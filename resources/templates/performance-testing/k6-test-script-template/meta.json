@@ -1,0 +1,32 @@
+{
+  "title": "k6 Test Script Template: Assertions — Companion",
+  "title_es": "Plantilla de Script k6: Aserciones — Companion",
+  "description": "Runnable k6 scripts for the QAPractices assertions template: a reusable assertions skeleton (check, expect, thresholds, custom metrics) and a filled checkout baseline example.",
+  "description_es": "Scripts k6 ejecutables para la plantilla de aserciones de QAPractices: un esqueleto reutilizable de aserciones (check, expect, thresholds, métricas custom) y un ejemplo rellenado de baseline de checkout.",
+  "type": "templates",
+  "topic": "performance-testing",
+  "slug": "k6-test-script-template",
+  "source_urls": [
+    "https://qapractices.com/templates/k6-test-script-template/",
+    "https://qapractices.com/es/templates/k6-test-script-template/"
+  ],
+  "language": "javascript",
+  "tags": [
+    "k6",
+    "load-testing",
+    "assertions",
+    "thresholds",
+    "ci"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "assertions-template.js",
+    "checkout-assertions.js"
+  ],
+  "tools": [
+    { "name": "k6", "version": "1.2.0" }
+  ],
+  "difficulty": "intermediate",
+  "lastUpdated": "2026-11-29"
+}

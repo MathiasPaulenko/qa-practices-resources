@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live region demo fixture</title>
+</head>
+<body>
+  <main>
+    <h1>Live region demo fixture</h1>
+
+    <div id="save-status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <button id="save-button" type="button">Save</button>
+
+    <div id="cart-summary" aria-live="polite" aria-atomic="true">3 items, total $48</div>
+    <button id="add-item" type="button">Add item</button>
+
+    <div id="progress-status" aria-live="polite" aria-atomic="true"></div>
+    <button id="start-progress" type="button">Start progress</button>
+  </main>
+
+  <script>
+    function observeLiveRegion(region) {
+      const writes = [];
+      const observer = new MutationObserver((mutations) => {
+        writes.push({ text: region.textContent.trim(), time: performance.now(), mutations: mutations.length });
+      });
+      observer.observe(region, { childList: true, subtree: true, characterData: true });
+      return { writes, disconnect: () => observer.disconnect() };
+    }
+
+    const saveStatus = document.querySelector('#save-status');
+    const saveObserver = observeLiveRegion(saveStatus);
+    window.saveStatusWrites = saveObserver.writes;
+
+    document.querySelector('#save-button').addEventListener('click', () => {
+      saveStatus.textContent = 'Saving…';
+      setTimeout(() => {
+        saveStatus.textContent = 'Changes saved';
+      }, 40);
+    });
+
+    const cartSummary = document.querySelector('#cart-summary');
+    document.querySelector('#add-item').addEventListener('click', () => {
+      cartSummary.textContent = '4 items, total $52';
+    });
+
+    const progressStatus = document.querySelector('#progress-status');
+    const progressObserver = observeLiveRegion(progressStatus);
+    window.progressWrites = progressObserver.writes;
+
+    document.querySelector('#start-progress').addEventListener('click', () => {
+      progressStatus.textContent = 'Progress complete';
+    });
+  </script>
+</body>
+</html>

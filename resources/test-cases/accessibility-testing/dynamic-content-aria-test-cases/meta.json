@@ -1,0 +1,33 @@
+{
+  "title": "Dynamic Content ARIA Test Cases — Live Region Companion",
+  "title_es": "Casos de Prueba de Contenido Dinámico ARIA — Companion de Regiones Activas",
+  "description": "Runnable live-region fixture plus Playwright 1.48 and axe-core 4.10 checks for polite status updates, atomic summaries, and coalesced progress announcements.",
+  "description_es": "Fixture ejecutable de regiones activas con comprobaciones de Playwright 1.48 y axe-core 4.10 para estados polite, resúmenes atómicos y anuncios de progreso agrupados.",
+  "type": "test-cases",
+  "topic": "accessibility-testing",
+  "slug": "dynamic-content-aria-test-cases",
+  "source_urls": [
+    "https://qapractices.com/test-cases/dynamic-content-aria-test-cases/",
+    "https://qapractices.com/es/test-cases/dynamic-content-aria-test-cases/"
+  ],
+  "language": "typescript",
+  "tags": [
+    "accessibility-testing",
+    "aria-live",
+    "live-regions",
+    "screen-reader-testing",
+    "playwright",
+    "axe-core"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "live-region-demo.html",
+    "announcement-observer.js",
+    "dynamic-content-aria.spec.ts",
+    "playwright.config.ts",
+    "package.json"
+  ],
+  "run": "npm install && npx playwright test dynamic-content-aria.spec.ts",
+  "requirements": "Node.js 20+, Playwright 1.48.0, @axe-core/playwright 4.10.0"
+}

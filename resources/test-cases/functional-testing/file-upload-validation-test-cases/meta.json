@@ -1,0 +1,32 @@
+{
+  "title": "File Upload Validation Test Cases — Validation Harness",
+  "title_es": "Casos de Prueba de Validación de Archivos — Harness de Validación",
+  "description": "Dependency-free Node.js 22 validation harness for upload size boundaries, MIME mismatches, magic bytes, filenames, batch counts and corrupt-file rejection.",
+  "description_es": "Harness de validación con Node.js 22 sin dependencias para límites de tamaño, MIME inconsistente, magic bytes, nombres, cantidad de archivos y corrupción.",
+  "type": "test-cases",
+  "topic": "functional-testing",
+  "slug": "file-upload-validation-test-cases",
+  "source_urls": [
+    "https://qapractices.com/test-cases/file-upload-validation-test-cases/",
+    "https://qapractices.com/es/test-cases/file-upload-validation-test-cases/"
+  ],
+  "language": "javascript",
+  "tags": [
+    "file-upload-validation",
+    "boundary-testing",
+    "mime-type-validation",
+    "magic-bytes",
+    "multipart-testing",
+    "nodejs"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "create-fixtures.js",
+    "validate-upload.js",
+    "validate-upload.test.js",
+    "package.json"
+  ],
+  "run": "npm test",
+  "requirements": "Node.js 22+"
+}

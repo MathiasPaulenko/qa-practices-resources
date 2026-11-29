@@ -1,0 +1,31 @@
+{
+  "title": "Form Label Association Test Cases — Playwright Companion",
+  "title_es": "Casos de Prueba de Asociación de Etiquetas — Companion de Playwright",
+  "description": "Runnable Playwright 1.65.1 checks for explicit labels, wrapping labels, aria-label, aria-labelledby, duplicate IDs, broken references, placeholders, and label-in-name mismatches.",
+  "description_es": "Comprobaciones ejecutables con Playwright 1.65.1 para etiquetas explícitas y envolventes, aria-label, aria-labelledby, IDs duplicados, referencias rotas, placeholders y conflictos label-in-name.",
+  "type": "test-cases",
+  "topic": "accessibility-testing",
+  "slug": "form-label-association-test-cases",
+  "source_urls": [
+    "https://qapractices.com/test-cases/form-label-association-test-cases/",
+    "https://qapractices.com/es/test-cases/form-label-association-test-cases/"
+  ],
+  "language": "typescript",
+  "tags": [
+    "accessibility-testing",
+    "form-labels",
+    "accessible-name",
+    "aria-label",
+    "aria-labelledby",
+    "playwright"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "form-label-association.spec.ts",
+    "playwright.config.ts",
+    "package.json"
+  ],
+  "run": "npm install && npx playwright test form-label-association.spec.ts",
+  "requirements": "Node.js 20+, Playwright 1.65.1"
+}

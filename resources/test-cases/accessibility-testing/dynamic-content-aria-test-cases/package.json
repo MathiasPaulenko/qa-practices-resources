@@ -1,0 +1,10 @@
+{
+  "name": "dynamic-content-aria-test-cases",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test dynamic-content-aria.spec.ts" },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.0",
+    "@playwright/test": "1.48.0"
+  }
+}
