@@ -1,0 +1,35 @@
+{
+  "title": "Interactive Map Pan Zoom Test Cases — Runnable Companion",
+  "title_es": "Casos de Prueba de Pan y Zoom en Mapas — Companion Ejecutable",
+  "description": "Deterministic Web Mercator camera model, throttling-aware local tile server, retina browser fixture and pytest 9.2 suite for map pan/zoom cases.",
+  "description_es": "Modelo determinista de cámara Web Mercator, servidor local con throttling, fixture retina y suite pytest 9.2 para casos de pan/zoom de mapas.",
+  "type": "test-cases",
+  "topic": "ui-component-testing",
+  "slug": "interactive-map-pan-zoom-test-cases",
+  "source_urls": [
+    "https://qapractices.com/test-cases/interactive-map-pan-zoom-test-cases/",
+    "https://qapractices.com/es/test-cases/interactive-map-pan-zoom-test-cases/"
+  ],
+  "language": "python",
+  "tags": [
+    "interactive-map-testing",
+    "pan-zoom-testing",
+    "tile-loading",
+    "web-mercator",
+    "pytest"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "map_engine.py",
+    "tile_server.py",
+    "map_fixture.html",
+    "requirements.txt",
+    "pytest.ini",
+    "tests/conftest.py",
+    "tests/test_map_engine.py",
+    "tests/test_tile_server.py"
+  ],
+  "run": "python -m pytest tests/ -q",
+  "requirements": "Python 3.10+"
+}

@@ -25,3 +25,5 @@ This repository contains a printable version of the test case set plus example s
 - Node.js 20+ (for `--heapsnapshot-near-heap-limit` and `process.memoryUsage()`)
 - Playwright 1.48+ (for SPA tests)
 - Chrome / Chromium (for DevTools heap snapshots)
+
+k6 v1.8.3 and Valgrind 3.28.0 are the reference versions for the cases that use them. They are not required to run the three scripts in `scripts/`.

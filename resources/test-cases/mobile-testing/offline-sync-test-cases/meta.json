@@ -1,0 +1,10 @@
+{
+  "id": "offline-sync-test-cases",
+  "slug": "offline-sync-test-cases",
+  "title": "Offline Sync Test Cases Companion",
+  "description": "Runnable SQLite-backed offline sync lab for durable queues, ordered replay, idempotency, transient retry, conflict detection, token expiry, payload limits and client-server consistency from TC-SYNC-001 to TC-SYNC-010.",
+  "type": "test-cases",
+  "topic": "mobile-testing",
+  "languages": ["en", "es"],
+  "files": ["README.md", "README.es.md", "meta.json", "requirements.txt", "pytest.ini", "sync_engine.py", "tests/__init__.py", "tests/test_sync_engine.py"]
+}

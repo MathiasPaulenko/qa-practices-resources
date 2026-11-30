@@ -1,0 +1,40 @@
+{
+  "title": "GraphQL API Test Cases — Runnable Companion",
+  "title_es": "Casos de Prueba de API GraphQL — Companion Ejecutable",
+  "description": "pytest 8.3 suite and stdlib mock GraphQL endpoint for query shape, depth limits, introspection policy, field authorization, mutation read-back and subscription events.",
+  "description_es": "Suite de pytest 8.3 y endpoint GraphQL mock stdlib para forma de queries, límites de profundidad, política de introspección, autorización de campos, lectura posterior de mutations y eventos de subscription.",
+  "type": "test-cases",
+  "topic": "api-testing",
+  "slug": "graphql-api-test-cases",
+  "source_urls": [
+    "https://qapractices.com/test-cases/graphql-api-test-cases/",
+    "https://qapractices.com/es/test-cases/graphql-api-test-cases/"
+  ],
+  "language": "python",
+  "tags": [
+    "graphql",
+    "api-testing",
+    "graphql-test-cases",
+    "query-depth",
+    "introspection",
+    "field-authorization",
+    "mutations",
+    "subscriptions",
+    "websocket",
+    "pytest",
+    "requests",
+    "websockets",
+    "mock-server"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "mock_server.py",
+    "requirements.txt",
+    "pytest.ini",
+    "tests/conftest.py",
+    "tests/test_queries.py",
+    "tests/test_mutations.py",
+    "tests/test_subscriptions.py"
+  ]
+}

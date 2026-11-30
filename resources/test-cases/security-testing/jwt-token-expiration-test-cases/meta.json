@@ -1,0 +1,10 @@
+{
+  "id": "jwt-token-expiration-test-cases",
+  "slug": "jwt-token-expiration-test-cases",
+  "title": "JWT Token Expiration Test Cases Companion",
+  "description": "Runnable Flask lab for the JWT Token Expiration Test Cases resource: deterministic access-token expiry, nbf and clock-skew boundaries, refresh rotation, concurrent refresh, replay detection, logout revocation, retirement grace and in-flight request coverage from TC-JWT-EXP-001 to TC-JWT-EXP-016.",
+  "type": "test-cases",
+  "topic": "security-testing",
+  "languages": ["en", "es"],
+  "files": ["README.md", "README.es.md", "meta.json", "requirements.txt", "pytest.ini", "app.py", "tests/__init__.py", "tests/test_expiration.py"]
+}

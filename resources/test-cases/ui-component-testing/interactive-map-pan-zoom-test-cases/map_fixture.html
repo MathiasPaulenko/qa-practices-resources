@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Map Pan/Zoom Fixture</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #102033; color: #172033; }
+    .toolbar { display: flex; gap: .5rem; align-items: center; padding: .75rem; background: #f8fafc; border-bottom: 1px solid #cbd5e1; }
+    button { min-width: 42px; min-height: 42px; font-size: 1.1rem; }
+    #status { font-size: .9rem; margin-left: auto; }
+    #map { position: relative; height: 560px; overflow: hidden; background: #aad3df; touch-action: none; outline: none; }
+    #map:focus { box-shadow: inset 0 0 0 3px #2563eb; }
+    .tile { position: absolute; width: 256px; height: 256px; box-sizing: border-box; border: 1px solid rgba(15, 23, 42, .18); background: rgba(224, 242, 254, .72); image-rendering: pixelated; }
+    .tile.failed { background: repeating-linear-gradient(45deg, #fee2e2, #fee2e2 8px, #fecaca 8px, #fecaca 16px); }
+    .marker { position: absolute; width: 18px; height: 18px; margin: -18px 0 0 -9px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #dc2626; border: 2px solid #fff; z-index: 5; }
+    .hud { position: absolute; left: 8px; bottom: 8px; z-index: 10; padding: .4rem .55rem; border-radius: 4px; background: rgba(255,255,255,.9); font-size: .82rem; }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button id="zoom-out" data-testid="zoom-out" aria-label="Zoom out">−</button>
+    <button id="zoom-in" data-testid="zoom-in" aria-label="Zoom in">+</button>
+    <button id="fly" data-testid="fly-to">Fly to NYC</button>
+    <span id="status">Starting tile fixture…</span>
+  </div>
+  <div id="map" tabindex="0" aria-label="Interactive map fixture"></div>
+  <script>
+    const TILE_SIZE = 256;
+    const TILE_BASE = 'http://127.0.0.1:8765/tiles';
+    const mapEl = document.getElementById('map');
+    const statusEl = document.getElementById('status');
+    const state = { lat: 37.7749, lng: -122.4194, zoom: 13, minZoom: 2, maxZoom: 17 };
+    const markers = [{ lat: 37.7899, lng: -122.4044, id: 'M-101' }];
+    const pointers = new Map();
+    let lastPinchDistance = 0;
+    let dragStart = null;
+    let tileErrors = 0;
+
+    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+    function project(lat, lng, zoom = state.zoom) {
+      const scale = TILE_SIZE * Math.pow(2, zoom);
+      const sin = Math.sin(lat * Math.PI / 180);
+      return {
+        x: (lng + 180) / 360 * scale,
+        y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale
+      };
+    }
+    function unproject(x, y, zoom = state.zoom) {
+      const scale = TILE_SIZE * Math.pow(2, zoom);
+      const lng = x / scale * 360 - 180;
+      const n = Math.PI - 2 * Math.PI * y / scale;
+      return { lat: Math.atan(Math.sinh(n)) * 180 / Math.PI, lng };
+    }
+    function screenPosition(lat, lng) {
+      const center = project(state.lat, state.lng);
+      const point = project(lat, lng);
+      return {
+        x: mapEl.clientWidth / 2 + point.x - center.x,
+        y: mapEl.clientHeight / 2 + point.y - center.y
+      };
+    }
+    function zoomAt(clientX, clientY, delta) {
+      const rect = mapEl.getBoundingClientRect();
+      const focalX = clientX - rect.left;
+      const focalY = clientY - rect.top;
+      const center = project(state.lat, state.lng);
+      const offsetX = focalX - mapEl.clientWidth / 2;
+      const offsetY = focalY - mapEl.clientHeight / 2;
+      const geo = unproject(center.x + offsetX, center.y + offsetY);
+      const nextZoom = clamp(state.zoom + delta, state.minZoom, state.maxZoom);
+      if (nextZoom === state.zoom) return;
+      state.zoom = nextZoom;
+      const focal = project(geo.lat, geo.lng);
+      const nextCenter = unproject(focal.x - offsetX, focal.y - offsetY);
+      state.lat = clamp(nextCenter.lat, -85.05112878, 85.05112878);
+      state.lng = clamp(nextCenter.lng, -180, 180);
+      render();
+    }
+    function panPixels(dx, dy) {
+      const center = project(state.lat, state.lng);
+      const next = unproject(center.x - dx, center.y - dy);
+      state.lat = clamp(next.lat, -85.05112878, 85.05112878);
+      state.lng = clamp(next.lng, -180, 180);
+      render();
+    }
+    function render() {
+      mapEl.querySelectorAll('.tile,.marker,.hud').forEach(node => node.remove());
+      const z = Math.floor(state.zoom);
+      const center = project(state.lat, state.lng, z);
+      const maxTile = Math.pow(2, z) - 1;
+      const x0 = Math.max(0, Math.floor((center.x - mapEl.clientWidth / 2) / TILE_SIZE));
+      const x1 = Math.min(maxTile, Math.floor((center.x + mapEl.clientWidth / 2) / TILE_SIZE));
+      const y0 = Math.max(0, Math.floor((center.y - mapEl.clientHeight / 2) / TILE_SIZE));
+      const y1 = Math.min(maxTile, Math.floor((center.y + mapEl.clientHeight / 2) / TILE_SIZE));
+      tileErrors = 0;
+      for (let x = x0; x <= x1; x++) {
+        for (let y = y0; y <= y1; y++) {
+          const img = document.createElement('img');
+          img.className = 'tile';
+          img.alt = `tile ${z}/${x}/${y}`;
+          const scaleSuffix = window.devicePixelRatio >= 1.5 ? '@2x' : '';
+          img.src = `${TILE_BASE}/${z}/${x}/${y}${scaleSuffix}.png`;
+          img.style.left = `${x * TILE_SIZE - (center.x - mapEl.clientWidth / 2)}px`;
+          img.style.top = `${y * TILE_SIZE - (center.y - mapEl.clientHeight / 2)}px`;
+          img.onerror = () => { tileErrors += 1; img.classList.add('failed'); updateStatus(); };
+          mapEl.appendChild(img);
+        }
+      }
+      markers.forEach(marker => {
+        const pos = screenPosition(marker.lat, marker.lng);
+        const el = document.createElement('div');
+        el.className = 'marker';
+        el.dataset.markerId = marker.id;
+        el.style.left = `${pos.x}px`;
+        el.style.top = `${pos.y}px`;
+        mapEl.appendChild(el);
+      });
+      const hud = document.createElement('div');
+      hud.className = 'hud';
+      hud.textContent = `center ${state.lat.toFixed(5)}, ${state.lng.toFixed(5)} · zoom ${state.zoom.toFixed(2)}`;
+      mapEl.appendChild(hud);
+      updateStatus();
+    }
+    function updateStatus() {
+      statusEl.textContent = `z${state.zoom.toFixed(1)} · ${tileErrors} tile errors`;
+      document.getElementById('zoom-in').disabled = state.zoom >= state.maxZoom;
+      document.getElementById('zoom-out').disabled = state.zoom <= state.minZoom;
+    }
+    mapEl.addEventListener('pointerdown', event => {
+      mapEl.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 1) dragStart = { x: event.clientX, y: event.clientY };
+      if (pointers.size === 2) {
+        const points = [...pointers.values()];
+        lastPinchDistance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+      }
+    });
+    mapEl.addEventListener('pointermove', event => {
+      if (!pointers.has(event.pointerId)) return;
+      const previous = pointers.get(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 1 && dragStart) {
+        panPixels(event.clientX - previous.x, event.clientY - previous.y);
+      } else if (pointers.size === 2) {
+        const points = [...pointers.values()];
+        const nextDistance = Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+        if (lastPinchDistance > 10 && nextDistance > 10) {
+          const midX = (points[0].x + points[1].x) / 2;
+          const midY = (points[0].y + points[1].y) / 2;
+          zoomAt(midX, midY, Math.log2(nextDistance / lastPinchDistance));
+        }
+        lastPinchDistance = nextDistance;
+      }
+    });
+    function endPointer(event) {
+      pointers.delete(event.pointerId);
+      dragStart = null;
+      lastPinchDistance = 0;
+    }
+    mapEl.addEventListener('pointerup', endPointer);
+    mapEl.addEventListener('pointercancel', endPointer);
+    mapEl.addEventListener('wheel', event => {
+      event.preventDefault();
+      zoomAt(event.clientX, event.clientY, event.deltaY < 0 ? 0.25 : -0.25);
+    }, { passive: false });
+    mapEl.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') panPixels(-80, 0);
+      else if (event.key === 'ArrowRight') panPixels(80, 0);
+      else if (event.key === 'ArrowUp') panPixels(0, -80);
+      else if (event.key === 'ArrowDown') panPixels(0, 80);
+      else if (event.key === '+') zoomAt(mapEl.clientWidth / 2, mapEl.clientHeight / 2, 1);
+      else if (event.key === '-') zoomAt(mapEl.clientWidth / 2, mapEl.clientHeight / 2, -1);
+      else return;
+      event.preventDefault();
+    });
+    document.getElementById('zoom-in').addEventListener('click', () => zoomAt(mapEl.clientWidth / 2, mapEl.clientHeight / 2, 1));
+    document.getElementById('zoom-out').addEventListener('click', () => zoomAt(mapEl.clientWidth / 2, mapEl.clientHeight / 2, -1));
+    document.getElementById('fly').addEventListener('click', () => {
+      state.lat = 40.7128; state.lng = -74.0060; state.zoom = 12; render();
+    });
+    new ResizeObserver(render).observe(mapEl);
+    render();
+  </script>
+</body>
+</html>

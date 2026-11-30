@@ -1,0 +1,33 @@
+{
+  "title": "Map Geolocation Test Cases - Runnable Companion",
+  "title_es": "Casos de Geolocalización en Mapas - Companion Ejecutable",
+  "description": "Deterministic permission, accuracy, geocoding, distance, rate-limit, offline recovery and antimeridian fixtures with a pytest 9.2 suite.",
+  "description_es": "Fixtures deterministas de permisos, precisión, geocodificación, distancia, rate limit, recuperación offline y antimeridiano con suite pytest 9.2.",
+  "type": "test-cases",
+  "topic": "mobile-testing",
+  "slug": "map-geolocation-feature-test-cases",
+  "source_urls": [
+    "https://qapractices.com/test-cases/map-geolocation-feature-test-cases/",
+    "https://qapractices.com/es/test-cases/map-geolocation-feature-test-cases/"
+  ],
+  "language": "python",
+  "tags": [
+    "geolocation-testing",
+    "geocoding",
+    "gps-permissions",
+    "offline-maps",
+    "pytest"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "geo_engine.py",
+    "mock_location_server.py",
+    "requirements.txt",
+    "pytest.ini",
+    "tests/conftest.py",
+    "tests/test_geo_engine.py"
+  ],
+  "run": "python -m pytest tests/ -q",
+  "requirements": "Python 3.10+"
+}
