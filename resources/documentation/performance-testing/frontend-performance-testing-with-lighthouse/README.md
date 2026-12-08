@@ -6,9 +6,9 @@ Runnable versions of the examples in [Frontend Performance Testing with Lighthou
 
 | Path | What it does |
 |---|---|
-| `scripts/lighthouse-audit.js` | Runs Lighthouse 12 through Puppeteer 24 and prints the performance score plus the five weighted metrics. |
-| `scripts/package.json` | Pinned dependencies: `lighthouse@12`, `puppeteer@24`. |
-| `ci/lighthouserc.json` | Lighthouse CI 0.14 config: 3 runs per URL, performance ≥ 0.9, LCP ≤ 2500ms, CLS ≤ 0.1, TBT warning at 300ms. |
+| `scripts/lighthouse-audit.js` | Runs Lighthouse 13 through Puppeteer 24 and prints the performance score plus the five weighted metrics. |
+| `scripts/package.json` | Pinned dependencies: `lighthouse@13`, `puppeteer@24`. |
+| `ci/lighthouserc.json` | Lighthouse CI 0.16 config: 3 runs per URL, performance ≥ 0.9, LCP ≤ 2500ms, CLS ≤ 0.1, TBT warning at 300ms. |
 | `ci/lighthouse-ci.yml` | GitHub Actions workflow running `treosh/lighthouse-ci-action@v12` on pull requests. |
 
 ## Usage

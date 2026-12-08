@@ -1,4 +1,4 @@
-// Run Lighthouse 12 against a URL through Puppeteer 24 and print the category scores.
+// Run Lighthouse 13 against a URL through Puppeteer 24 and print the category scores.
 // Usage: node lighthouse-audit.js https://staging.example.com
 const lighthouse = require('lighthouse');
 const puppeteer = require('puppeteer');

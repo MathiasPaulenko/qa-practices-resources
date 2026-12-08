@@ -1,5 +1,5 @@
-// Programmatic Lighthouse 12 usage in Node.js
-// Install: npm install lighthouse@12 chrome-launcher
+// Programmatic Lighthouse 13 usage in Node.js
+// Install: npm install lighthouse@13 chrome-launcher
 const lighthouse = require('lighthouse');
 const chromeLauncher = require('chrome-launcher');
 
