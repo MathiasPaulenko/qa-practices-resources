@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "data": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    }
+  },
+  "required": ["id", "name", "data"]
+}

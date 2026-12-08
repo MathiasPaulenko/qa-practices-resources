@@ -1,4 +1,4 @@
-// Cypress 13+ — companion for https://qapractices.com/documentation/cypress-best-practices/
+// Cypress 16.x — companion for https://qapractices.com/documentation/cypress-best-practices/
 const { defineConfig } = require('cypress');
 
 module.exports = defineConfig({

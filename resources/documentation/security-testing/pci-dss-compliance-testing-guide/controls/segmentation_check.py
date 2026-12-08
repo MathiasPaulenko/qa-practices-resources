@@ -1,6 +1,6 @@
 """Segmentation check — verifies an out-of-scope segment cannot reach the CDE.
 
-Requirement 11.4.5 (PCI DSS v4.0): penetration-testing segmentation
+Requirement 11.4.5 (PCI DSS v4.0.1): penetration-testing segmentation
 controls to prove isolation actually holds. Run this from a host in the
 segment you claim is out of scope, targeting every CDE system. Any
 reachable port invalidates the segmentation claim.

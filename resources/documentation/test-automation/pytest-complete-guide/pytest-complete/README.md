@@ -13,6 +13,8 @@ Companion project for [Pytest Complete Guide](https://qapractices.com/documentat
 - `pytest.ini` — markers and default options.
 - `pyproject.toml` — project metadata and coverage configuration.
 
+Verified with Python 3.10+ and pytest 9.2.0, pytest-cov 7.1.0, pytest-mock 3.17.0, pytest-xdist 3.8.0 and requests 2.34.2.
+
 ## Install
 
 ```bash

@@ -1,4 +1,4 @@
-// Cypress 13+ — deterministic login spec using cy.intercept + data-cy selectors.
+// Cypress 16.x — deterministic login spec using cy.intercept + data-cy selectors.
 // Point baseUrl at a real app exposing /login and POST /api/login before running.
 
 describe('Login', () => {

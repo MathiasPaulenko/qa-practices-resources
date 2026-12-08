@@ -1,4 +1,4 @@
-# Native terraform test suite (Terraform 1.6+) — run with `terraform test`
+# Native terraform test suite — run with Terraform 1.17.2 (`terraform test`)
 # Expects a module exposing aws_s3_bucket.main and
 # aws_s3_bucket_server_side_encryption_configuration.main
 run "valid_bucket_name" {
@@ -12,7 +12,7 @@ run "valid_bucket_name" {
 run "bucket_is_encrypted" {
   command = apply
   assert {
-    condition     = aws_s3_bucket_server_side_encryption_configuration.main.rule.apply_server_side_encryption_by_default.sse_algorithm == "AES256"
-    error_message = "S3 bucket is not encrypted"
+    condition     = aws_s3_bucket_server_side_encryption_configuration.main.rule[0].apply_server_side_encryption_by_default[0].sse_algorithm == "aws:kms"
+    error_message = "S3 bucket encryption must use aws:kms"
   }
 }

@@ -43,7 +43,8 @@ def test_sweep_flags_file_containing_pan(tmp_path):
 
 def good_result() -> TlsResult:
     return TlsResult(host="cde.internal", port=443,
-                     negotiated="TLSv1.3", cipher="TLS_AES_256_GCM_SHA384")
+                     negotiated="TLSv1.3", cipher="TLS_AES_256_GCM_SHA384",
+                     cert_expires="Jun  1 12:00:00 2027 GMT", chain_valid=True)
 
 
 def test_evaluate_tls_passes_modern_config():
@@ -65,6 +66,15 @@ def test_evaluate_tls_flags_weak_cipher():
 def test_evaluate_tls_flags_connection_error():
     r = TlsResult(host="down.internal", port=443, error="timed out")
     assert evaluate_tls(r).failures == ["connection failed: timed out"]
+
+
+def test_evaluate_tls_flags_invalid_certificate_chain():
+    r = good_result()
+    r.chain_valid = False
+    r.chain_error = "self-signed certificate"
+    assert evaluate_tls(r).failures == [
+        "certificate validation failed: self-signed certificate"
+    ]
 
 
 # --- Segmentation -------------------------------------------------------------

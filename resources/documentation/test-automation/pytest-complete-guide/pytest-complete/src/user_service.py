@@ -2,7 +2,7 @@ import requests
 
 
 class UserService:
-    def __init__(self, base_url: str = "https://api.example.com"):
+    def __init__(self, base_url: str = "https://staging.qapractices.com"):
         self.base_url = base_url
 
     def get_user(self, user_id: int):

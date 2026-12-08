@@ -1,6 +1,6 @@
 # Data Quality Guide — Companion Resources
 
-Runnable versions of the checks from the [Data Quality Guide](https://qapractices.com/documentation/data-quality-testing-guide/) on QAPractices.
+Runnable versions of the checks from the [Data Quality Testing Guide](https://qapractices.com/documentation/data-quality-testing-guide/) on QAPractices.
 
 ## Files
 

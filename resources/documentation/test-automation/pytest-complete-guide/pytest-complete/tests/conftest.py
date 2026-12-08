@@ -19,7 +19,7 @@ def calculator():
 
 @pytest.fixture
 def make_user():
-    def _make_user(email="alice@example.com", role="reader"):
+    def _make_user(email="alice@qapractices.test", role="reader"):
         return {"id": 1, "email": email, "role": role}
     return _make_user
 

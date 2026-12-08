@@ -39,6 +39,7 @@ def run_tls_check(targets: list[dict]) -> dict:
         results.append({
             "host": t["host"], "port": t.get("port", 443),
             "negotiated": r.negotiated, "cipher": r.cipher,
+            "cert_expires": r.cert_expires, "chain_valid": r.chain_valid,
             "failures": r.failures,
         })
     failed = [r for r in results if r["failures"]]
@@ -88,7 +89,7 @@ def main() -> int:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
     pack = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "standard": "PCI DSS v4.0",
+        "standard": "PCI DSS v4.0.1",
         "controls": results,
         "overall": "pass" if all(r["status"] == "pass" for r in results) else "fail",
     }

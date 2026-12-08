@@ -1,8 +1,8 @@
 {
   "title": "PCI DSS Compliance Testing — Runnable Controls Kit",
   "title_es": "Testing de Compliance PCI DSS — Kit de Controles Ejecutable",
-  "description": "Pre-assessment controls verification for PCI DSS v4.0: Luhn-validated PAN sweep for requirement 3, TLS 1.2+ probe and cipher evaluation for requirement 4, segmentation reachability test for requirement 11.4.5, and a runner that packages results into a dated evidence file for the assessor.",
-  "description_es": "Verificación de controles pre-assessment para PCI DSS v4.0: barrido de PAN con validación Luhn para el requerimiento 3, sonda TLS 1.2+ y evaluación de ciphers para el 4, test de alcanzabilidad de segmentación para el 11.4.5, y un runner que empaqueta resultados en un archivo de evidencia fechado para el assessor.",
+  "description": "Pre-assessment controls verification for PCI DSS v4.0.1: Luhn-validated PAN sweep for requirement 3, TLS 1.2+ probe with cipher and certificate-chain evaluation for requirement 4, segmentation reachability pre-flight for requirement 11.4.5, and a dated evidence runner.",
+  "description_es": "Verificación de controles previa a la evaluación para PCI DSS v4.0.1: barrido PAN con validación Luhn para el requisito 3, sonda TLS 1.2+ con evaluación de ciphers y cadena para el 4, chequeo previo de segmentación para 11.4.5 y runner de evidencia fechada.",
   "type": "documentation",
   "topic": "security-testing",
   "slug": "pci-dss-compliance-testing-guide",
@@ -36,5 +36,5 @@
     ".github/workflows/controls.yml"
   ],
   "difficulty": "advanced",
-  "lastUpdated": "2026-11-07"
+  "lastUpdated": "2026-12-02"
 }

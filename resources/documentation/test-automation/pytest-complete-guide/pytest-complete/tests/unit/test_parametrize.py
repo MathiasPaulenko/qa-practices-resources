@@ -13,10 +13,10 @@ def test_add_parametrized(calculator, a, b, expected):
 
 
 @pytest.mark.parametrize("email, is_valid", [
-    ("user@example.com", True),
+    ("user@qapractices.test", True),
     ("invalid-email", False),
     ("", False),
-    ("@example.com", False),
+    ("@qapractices.test", False),
     ("user@", False),
 ])
 def test_email_validation(email, is_valid):

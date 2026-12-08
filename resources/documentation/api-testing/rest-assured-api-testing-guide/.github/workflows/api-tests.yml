@@ -11,3 +11,5 @@ jobs:
           distribution: 'temurin'
       - name: Run API tests
         run: mvn clean test
+        env:
+          API_BASE_URL: ${{ secrets.API_BASE_URL || 'https://api.restful-api.dev' }}

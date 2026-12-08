@@ -9,15 +9,20 @@ from selenium.common.exceptions import NoSuchElementException
 from selenium.webdriver.common.by import By
 
 
-def find_with_fallback(driver, primary, healed):
+def find_with_fallback(driver, primary, healed, log=None):
     """Try the primary selector, then stable fallbacks in order.
 
-    Returns the located element. Raises NoSuchElementException when
-    every candidate misses — never return a wrong element silently.
+    When a fallback hits, call ``log(primary, selector)`` if provided so
+    a human can review the substitution later. Returns the located element.
+    Raises NoSuchElementException when every candidate misses — never
+    return a wrong element silently.
     """
     for selector in [primary] + healed:
         try:
-            return driver.find_element(By.CSS_SELECTOR, selector)
+            element = driver.find_element(By.CSS_SELECTOR, selector)
+            if selector != primary and log:
+                log(primary, selector)
+            return element
         except NoSuchElementException:
             continue
     raise NoSuchElementException(primary)

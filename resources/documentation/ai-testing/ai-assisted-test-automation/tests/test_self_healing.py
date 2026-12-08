@@ -35,6 +35,31 @@ def test_falls_back_when_primary_missing():
     assert el == "element<[data-testid='login']>"
 
 
+def test_logs_fallback_for_human_review():
+    driver = FakeDriver({"[data-testid='login']"})
+    events = []
+    el = find_with_fallback(
+        driver,
+        "#login-btn",
+        ["[data-testid='login']"],
+        log=lambda primary, healed: events.append((primary, healed)),
+    )
+    assert el == "element<[data-testid='login']>"
+    assert events == [("#login-btn", "[data-testid='login']")]
+
+
+def test_does_not_log_when_primary_hits():
+    driver = FakeDriver({"#login-btn"})
+    events = []
+    find_with_fallback(
+        driver,
+        "#login-btn",
+        ["[data-testid='login']"],
+        log=lambda primary, healed: events.append((primary, healed)),
+    )
+    assert events == []
+
+
 def test_tries_fallbacks_in_order():
     driver = FakeDriver({".btn-secondary"})
     el = find_with_fallback(

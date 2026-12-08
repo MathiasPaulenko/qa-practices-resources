@@ -1,8 +1,8 @@
-"""TLS configuration check — verifies the guarantees requirement 4 asks for.
+"""TLS configuration check for PCI DSS v4.0.1 requirement 4.
 
-Splits the network probe (probe_tls) from the evaluation logic
-(evaluate_tls) so the pass/fail rules can be unit-tested without a
-live endpoint. Minimum accepted version is TLS 1.2.
+The probe separates protocol/cipher collection from certificate-chain
+validation so weak configurations can be reported instead of hidden by the
+first handshake failure. Minimum accepted version is TLS 1.2.
 """
 
 import socket
@@ -21,30 +21,46 @@ class TlsResult:
     negotiated: str | None = None
     cipher: str | None = None
     cert_expires: str | None = None
+    chain_valid: bool | None = None
+    chain_error: str | None = None
     error: str | None = None
     failures: list[str] = field(default_factory=list)
 
 
 def probe_tls(host: str, port: int = 443, timeout: float = 5.0) -> TlsResult:
-    ctx = ssl.create_default_context()
-    ctx.minimum_version = ssl.TLSVersion.TLSv1  # probe: accept weak so we can report it
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
+    """Probe protocol and cipher, then validate chain and hostname."""
     result = TlsResult(host=host, port=port)
+
+    probe_ctx = ssl.create_default_context()
+    probe_ctx.minimum_version = ssl.TLSVersion.TLSv1
+    probe_ctx.check_hostname = False
+    probe_ctx.verify_mode = ssl.CERT_NONE
     try:
         with socket.create_connection((host, port), timeout=timeout) as raw:
-            with ctx.wrap_socket(raw, server_hostname=host) as conn:
+            with probe_ctx.wrap_socket(raw, server_hostname=host) as conn:
                 result.negotiated = conn.version()
                 result.cipher = conn.cipher()[0] if conn.cipher() else None
-                cert = conn.getpeercert(binary_form=True)
-                result.cert_expires = str(len(cert))  # presence only; expiry needs CERT_REQUIRED
     except (OSError, ssl.SSLError) as exc:
         result.error = str(exc)
+        return result
+
+    verify_ctx = ssl.create_default_context()
+    verify_ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    try:
+        with socket.create_connection((host, port), timeout=timeout) as raw:
+            with verify_ctx.wrap_socket(raw, server_hostname=host) as conn:
+                cert = conn.getpeercert()
+                result.cert_expires = cert.get("notAfter")
+                result.chain_valid = True
+    except (OSError, ssl.SSLError) as exc:
+        result.chain_valid = False
+        result.chain_error = str(exc)
+
     return result
 
 
 def evaluate_tls(result: TlsResult) -> TlsResult:
-    """Apply requirement-4 rules to a probe result. Pure logic — unit-testable."""
+    """Apply requirement-4 rules to a probe result. Pure logic, unit-testable."""
     if result.error:
         result.failures.append(f"connection failed: {result.error}")
         return result
@@ -56,6 +72,11 @@ def evaluate_tls(result: TlsResult) -> TlsResult:
         result.failures.append(f"weak cipher negotiated: {result.cipher}")
     if not result.negotiated:
         result.failures.append("no TLS version negotiated")
+    if result.chain_valid is False:
+        detail = result.chain_error or "chain or hostname validation failed"
+        result.failures.append(f"certificate validation failed: {detail}")
+    elif result.chain_valid is not True:
+        result.failures.append("certificate chain not validated")
     return result
 
 
@@ -68,11 +89,12 @@ def main() -> int:
     result = evaluate_tls(probe_tls(host, port))
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     print(f"[{ts}] {host}:{port} negotiated={result.negotiated} cipher={result.cipher}")
+    print(f"cert_expires={result.cert_expires} chain_valid={result.chain_valid}")
     if result.failures:
         for f in result.failures:
             print(f"FAIL: {f}")
         return 1
-    print("PASS: TLS configuration meets requirement 4 baseline")
+    print("PASS: TLS configuration meets PCI DSS v4.0.1 requirement 4 baseline")
     return 0
 
 

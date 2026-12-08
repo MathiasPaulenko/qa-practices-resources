@@ -13,6 +13,8 @@ Proyecto complementario para la [Guía Completa de Pytest](https://qapractices.c
 - `pytest.ini` — markers y opciones por defecto.
 - `pyproject.toml` — metadatos del proyecto y configuración de cobertura.
 
+Verificado con Python 3.10+ y pytest 9.2.0, pytest-cov 7.1.0, pytest-mock 3.17.0, pytest-xdist 3.8.0 y requests 2.34.2.
+
 ## Instalación
 
 ```bash

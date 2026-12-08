@@ -1,6 +1,6 @@
 # Cypress Best Practices — Companion Files
 
-Companion for [Cypress: Core Automation Patterns](https://qapractices.com/documentation/cypress-best-practices/). A deterministic spec, a session-cached login command and a CI-ready config that show the five patterns from the guide working together.
+Companion for [Cypress Best Practices: Core Automation Patterns](https://qapractices.com/documentation/cypress-best-practices/). A deterministic spec, a session-cached login command and a CI-ready config that show the five patterns from the guide working together.
 
 ## Files
 
@@ -13,7 +13,7 @@ Companion for [Cypress: Core Automation Patterns](https://qapractices.com/docume
 ## Quick Start
 
 ```bash
-npm install --save-dev cypress@14
+npm install --save-dev cypress@16.4.0
 # drop the files into your project, point baseUrl at your app, then:
 npx cypress run --spec cypress/e2e/login.cy.js
 ```
@@ -24,5 +24,5 @@ Rename the attributes to match your markup if your convention differs.
 
 ## Requirements
 
-- Node.js 18+
-- Cypress 13+ (14 recommended)
+- Node.js 22+
+- Cypress 16.4.0

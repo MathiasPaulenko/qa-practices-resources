@@ -1,6 +1,6 @@
 # GitHub Actions: three-job IaC gate (validate -> security -> plan).
-# Place at .github/workflows/iac-test.yml — the security job uploads
-# SARIF so Checkov findings land in the GitHub Security tab.
+# Place at .github/workflows/iac-test.yml. The validate and security jobs need
+# no cloud credentials; the plan job needs backend access plus cloud auth.
 name: IaC Tests
 on:
   pull_request:
@@ -13,6 +13,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.2
       - run: terraform fmt -check -recursive
       - run: terraform init -backend=false
       - run: terraform validate
@@ -21,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install "checkov>=3.2,<4"
+      - run: pip install checkov==3.4.14
       - run: checkov -d terraform/ --framework terraform -o sarif --output-file-path checkov.sarif
       - uses: github/codeql-action/upload-sarif@v3
         with:
@@ -32,7 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
-      - run: terraform init
+        with:
+          terraform_version: 1.17.2
+      - run: terraform init  # requires backend access and cloud credentials
       - run: terraform plan -out=tfplan
       - uses: actions/upload-artifact@v4
         with:

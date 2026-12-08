@@ -1,4 +1,4 @@
-// Cypress 12+ — session-cached login command.
+// Cypress 16.x — session-cached login command.
 // Usage: cy.login('user@domain.test', 'password') in a beforeEach.
 // The session is cached after the first run, so subsequent specs skip the UI.
 

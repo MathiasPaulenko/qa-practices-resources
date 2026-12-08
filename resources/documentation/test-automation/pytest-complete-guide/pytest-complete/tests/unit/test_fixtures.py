@@ -2,7 +2,7 @@ import pytest
 
 
 def test_admin_user(make_user):
-    admin = make_user(email="admin@example.com", role="admin")
+    admin = make_user(email="admin@qapractices.test", role="admin")
     assert admin["role"] == "admin"
 
 

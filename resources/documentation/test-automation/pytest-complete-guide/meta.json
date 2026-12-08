@@ -1,8 +1,8 @@
 {
   "title": "Pytest Complete Example Project",
   "title_es": "Proyecto Ejemplo Completo de Pytest",
-  "description": "Runnable pytest 8.3 project with fixtures, parametrization, markers, mocking, pytest-cov, pytest-mock and pytest-xdist.",
-  "description_es": "Proyecto ejecutable con pytest 8.3: fixtures, parametrización, markers, mocks, pytest-cov, pytest-mock y pytest-xdist.",
+  "description": "Runnable pytest 9.2.0 project with fixtures, parametrization, markers, mocking, pytest-cov, pytest-mock and pytest-xdist.",
+  "description_es": "Proyecto ejecutable con pytest 9.2.0: fixtures, parametrización, markers, mocks, pytest-cov, pytest-mock y pytest-xdist.",
   "type": "documentation",
   "topic": "test-automation",
   "slug": "pytest-complete-guide",

@@ -1,6 +1,6 @@
 # Guía de Calidad de Datos — Recursos Complementarios
 
-Versiones ejecutables de los checks de la [Guía de Calidad de Datos](https://qapractices.com/es/documentation/data-quality-testing-guide/) en QAPractices.
+Versiones ejecutables de los checks de la [Guía de Pruebas de Calidad de Datos](https://qapractices.com/es/documentation/data-quality-testing-guide/) en QAPractices.
 
 ## Archivos
 

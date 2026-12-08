@@ -2,14 +2,14 @@
 
 > Companion resource for [How to Build a Test Automation Framework from Scratch](https://qapractices.com/documentation/test-automation-framework) on QAPractices.com.
 
-A minimal Python/Playwright 1.48 framework scaffold showing layered architecture: config, page objects, and base tests. Designed as a starting point for teams building their first custom automation layer.
+A minimal Python/Playwright 1.65 framework scaffold showing layered architecture: config, page objects, and base tests. Designed as a starting point for teams building their first custom automation layer.
 
 ## Requirements
 
 - Python 3.12+
-- pytest 8.3
-- pytest-playwright 0.5
-- playwright 1.48
+- pytest 9.2
+- pytest-playwright 0.10
+- playwright 1.65
 
 ## Setup
 
@@ -17,7 +17,7 @@ A minimal Python/Playwright 1.48 framework scaffold showing layered architecture
 # Clone and install
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install pytest==8.3 pytest-playwright==0.5
+pip install pytest==9.2 pytest-playwright==0.10 pytest-xdist==3.8 playwright==1.65
 playwright install chromium
 
 # Run tests

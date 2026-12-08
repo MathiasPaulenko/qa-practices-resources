@@ -2,14 +2,14 @@
 
 > Recurso companion de [Cómo Construir un Framework de Test Automation desde Cero](https://qapractices.com/es/documentation/test-automation-framework) en QAPractices.com.
 
-Scaffold mínimo en Python/Playwright 1.48 que muestra arquitectura por capas: config, page objects y tests base. Diseñado como punto de partida para equipos que construyen su primera capa de automatización custom.
+Scaffold mínimo en Python/Playwright 1.65 que muestra arquitectura por capas: config, page objects y tests base. Diseñado como punto de partida para equipos que construyen su primera capa de automatización propia.
 
 ## Requisitos
 
 - Python 3.12+
-- pytest 8.3
-- pytest-playwright 0.5
-- playwright 1.48
+- pytest 9.2
+- pytest-playwright 0.10
+- playwright 1.65
 
 ## Setup
 
@@ -17,7 +17,7 @@ Scaffold mínimo en Python/Playwright 1.48 que muestra arquitectura por capas: c
 # Clonar e instalar
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install pytest==8.3 pytest-playwright==0.5
+pip install pytest==9.2 pytest-playwright==0.10 pytest-xdist==3.8 playwright==1.65
 playwright install chromium
 
 # Correr tests

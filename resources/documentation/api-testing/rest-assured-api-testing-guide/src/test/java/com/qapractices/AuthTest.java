@@ -7,54 +7,61 @@ import org.junit.jupiter.api.*;
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class AuthTest {
 
+    private static final String JWT_EXAMPLE = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+
     @BeforeAll
     void setUp() {
-        baseURI = "https://reqres.in/api";
+        baseURI = "https://httpbin.org";
     }
 
     @Test
-    @DisplayName("Basic Auth returns 200")
-    void testWithBasicAuth() {
+    @DisplayName("Basic Auth header is accepted")
+    void basicAuthHeaderIsAccepted() {
         given()
-            .auth().basic("testuser", "testpass")
+            .auth().preemptive().basic("user", "pass")
         .when()
-            .get("/protected")
+            .get("/basic-auth/user/pass")
         .then()
-            .statusCode(anyOf(is(200), is(401), is(404)));
+            .statusCode(200)
+            .body("authenticated", equalTo(true))
+            .body("user", equalTo("user"));
     }
 
     @Test
-    @DisplayName("Bearer Token (JWT) returns 200")
-    void testWithBearerToken() {
-        String token = "test-token-value";
-
+    @DisplayName("Bearer token header is sent")
+    void bearerTokenHeaderIsSent() {
         given()
-            .header("Authorization", "Bearer " + token)
+            .header("Authorization", "Bearer " + JWT_EXAMPLE)
         .when()
-            .get("/users/2")
+            .get("/bearer")
         .then()
-            .statusCode(200);
+            .statusCode(200)
+            .body("authenticated", equalTo(true))
+            .body("token", equalTo(JWT_EXAMPLE));
     }
 
     @Test
-    @DisplayName("OAuth2 returns 200")
-    void testWithOAuth2() {
+    @DisplayName("OAuth2 token is sent as Bearer")
+    void oauth2TokenIsSentAsBearer() {
         given()
-            .auth().oauth2("access-token-value")
+            .auth().oauth2(JWT_EXAMPLE)
         .when()
-            .get("/users/2")
+            .get("/bearer")
         .then()
-            .statusCode(200);
+            .statusCode(200)
+            .body("authenticated", equalTo(true))
+            .body("token", equalTo(JWT_EXAMPLE));
     }
 
     @Test
-    @DisplayName("API Key as query parameter returns 200")
-    void testWithApiKey() {
+    @DisplayName("API key is sent as query parameter")
+    void apiKeyIsSentAsQueryParameter() {
         given()
-            .queryParam("api_key", "test-api-key")
+            .queryParam("api_key", "public-demo-key")
         .when()
-            .get("/users")
+            .get("/get")
         .then()
-            .statusCode(200);
+            .statusCode(200)
+            .body("args.api_key", equalTo("public-demo-key"));
     }
 }
