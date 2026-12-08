@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-02T10:15:00Z","level":"INFO","service":"checkout","message":"health check completed","trace_id":"4bf92f3577b34da6a3ce929d0e0e4736"}
+{"timestamp":"2026-12-02T10:15:01Z","level":"ERROR","service":"checkout","message":"payment authorization failed","trace_id":"4bf92f3577b34da6a3ce929d0e0e4736"}

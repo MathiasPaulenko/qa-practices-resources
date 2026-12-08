@@ -1,0 +1,30 @@
+{
+  "title": "Data Integrity Testing — SQL Checks, Great Expectations 1.x Script and Playwright Spec",
+  "title_es": "Pruebas de Integridad de Datos — Checks SQL, script Great Expectations 1.x y spec de Playwright",
+  "description": "Companion for the Data Integrity Testing guide: runnable SQL integrity checks, a Great Expectations 1.x validation script for a Postgres orders table, and a Playwright spec that verifies UI totals against the API response.",
+  "description_es": "Companion de la guía de Pruebas de Integridad de Datos: checks SQL ejecutables, un script de validación con Great Expectations 1.x para una tabla orders en Postgres, y un spec de Playwright que verifica totales de la UI contra la respuesta de la API.",
+  "type": "documentation",
+  "topic": "database-testing",
+  "slug": "data-integrity",
+  "source_urls": [
+    "https://qapractices.com/documentation/data-integrity/",
+    "https://qapractices.com/es/documentation/data-integrity/"
+  ],
+  "language": "multi",
+  "tags": [
+    "data-integrity",
+    "data-quality",
+    "great-expectations",
+    "reconciliation",
+    "etl-testing",
+    "postgresql",
+    "playwright"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "integrity_checks.sql",
+    "gx_expectations.py",
+    "order-total.spec.ts"
+  ]
+}

@@ -1,0 +1,26 @@
+rule_files:
+  - checkout-alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  - name: sustained checkout errors fire, brief warmup stays quiet
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{service="checkout",status="500"}'
+        values: '0+3x20'
+      - series: 'http_requests_total{service="checkout",status="200"}'
+        values: '0+97x20'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: CheckoutErrorRateHigh
+        exp_alerts: []
+      - eval_time: 15m
+        alertname: CheckoutErrorRateHigh
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              service: checkout
+            exp_annotations:
+              summary: "Checkout error rate is above 2 percent"
+              runbook_url: "https://runbooks.qapractices.com/checkout-error-rate"

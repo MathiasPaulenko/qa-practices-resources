@@ -1,0 +1,22 @@
+{
+  "slug": "observability-testing-guide",
+  "type": "documentation",
+  "topic": "devops-testing",
+  "title": "Observability Testing Guide",
+  "titleEs": "Guía de Testing de Observabilidad",
+  "description": "Runnable observability testing artifacts for structured logs, Prometheus alert rules, W3C trace propagation, OpenTelemetry Collector validation and Grafana dashboard structure.",
+  "descriptionEs": "Artefactos ejecutables de testing de observabilidad para logs estructurados, reglas de alerta de Prometheus, propagación de trazas W3C, validación de OpenTelemetry Collector y estructura de dashboards de Grafana.",
+  "files": [
+    "validate_structured_logs.py",
+    "sample-valid-log.jsonl",
+    "sample-invalid-log.jsonl",
+    "checkout-alerts.yml",
+    "checkout-alerts.test.yml",
+    "trace_probe.py",
+    "otel-collector.yaml",
+    "validate_dashboard.py",
+    "checkout-dashboard.json"
+  ],
+  "language": ["python", "yaml", "json"],
+  "sourceUrl": "https://qapractices.com/documentation/observability-testing-guide"
+}

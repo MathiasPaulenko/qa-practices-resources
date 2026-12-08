@@ -1,0 +1,16 @@
+# Tested with Prometheus 3.16.0
+groups:
+  - name: checkout-alerts
+    rules:
+      - alert: CheckoutErrorRateHigh
+        expr: >-
+          sum(rate(http_requests_total{service="checkout",status=~"5.."}[5m]))
+          /
+          sum(rate(http_requests_total{service="checkout"}[5m])) > 0.02
+        for: 10m
+        labels:
+          severity: critical
+          service: checkout
+        annotations:
+          summary: "Checkout error rate is above 2 percent"
+          runbook_url: "https://runbooks.qapractices.com/checkout-error-rate"

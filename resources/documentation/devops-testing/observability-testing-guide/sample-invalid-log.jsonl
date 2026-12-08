@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-02T10:15:00","level":"INFORMATION","service":"checkout","message":"bad level and no timezone","trace_id":"not-a-trace"}
+{"level":"ERROR","service":"checkout","message":"missing timestamp"}
