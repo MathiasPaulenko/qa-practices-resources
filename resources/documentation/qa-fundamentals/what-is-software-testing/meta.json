@@ -1,0 +1,32 @@
+{
+  "title": "What Is Software Testing? — Runnable First Test",
+  "title_es": "¿Qué es el software testing? — Primera prueba ejecutable",
+  "description": "Runnable Playwright companion for the first software testing evidence exercise: malformed email, weak password, duplicate registration, pending account rejection, confirmation and successful login against the seeded auth playground.",
+  "description_es": "Companion Playwright ejecutable para el primer ejercicio de evidencia de software testing: email malformado, contraseña débil, registro duplicado, rechazo de cuenta pendiente, confirmación y login exitoso contra el playground auth con seed.",
+  "type": "documentation",
+  "topic": "qa-fundamentals",
+  "slug": "what-is-software-testing",
+  "source_urls": [
+    "https://qapractices.com/documentation/what-is-software-testing/",
+    "https://qapractices.com/es/documentation/what-is-software-testing/"
+  ],
+  "language": "typescript",
+  "tags": [
+    "software-testing",
+    "playwright",
+    "qa-fundamentals",
+    "testing-evidence",
+    "registration-testing"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "package.json",
+    "playwright.config.ts",
+    "tests/first-test.spec.ts"
+  ],
+  "run": "npm install && npx playwright install chromium && npm test",
+  "requirements": "Node.js 20+",
+  "difficulty": "beginner",
+  "lastUpdated": "2026-12-16"
+}
