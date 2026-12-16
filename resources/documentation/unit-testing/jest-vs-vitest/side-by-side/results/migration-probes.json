@@ -1,0 +1,752 @@
+{
+  "purpose": "Expected observable outcomes for the Jest to Vitest migration probes",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "jest": "30.5.2",
+    "vitest": "5.1.2",
+    "vite": "8.4.4"
+  },
+  "migrationProbes": [
+    {
+      "id": "mock-reset-semantics",
+      "files": [
+        "migration-probes/mock-reset.test.js"
+      ],
+      "observation": "Jest mockReset discards the implementation; Vitest restores the original implementation",
+      "runs": {
+        "jest": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/mock-reset.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "Test Suites: 1 passed, 1 total",
+            "Tests:       1 passed, 1 total",
+            "Snapshots:   0 total",
+            "Ran all test suites matching migration-probes/mock-reset.test.js."
+          ]
+        },
+        "vitest": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/mock-reset.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "AssertionError: expected 'original' to be undefined"
+          ],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "❯ migration-probes/mock-reset.test.js (1 test | 1 failed) <ms>",
+            "❯ mockReset probe (1)",
+            "× reset mock returns undefined <ms>",
+            "Test Files  1 failed (1)",
+            "Tests  1 failed (1)",
+            "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+            "FAIL  migration-probes/mock-reset.test.js > mockReset probe > reset mock returns undefined",
+            "AssertionError: expected 'original' to be undefined",
+            "- Expected:",
+            "undefined",
+            "+ Received:"
+          ]
+        }
+      }
+    },
+    {
+      "id": "globals-default",
+      "files": [
+        "migration-probes/globals.test.js"
+      ],
+      "observation": "Jest injects test globals; Vitest only does that when globals is enabled",
+      "runs": {
+        "jest": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/globals.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "Test Suites: 1 passed, 1 total",
+            "Tests:       1 passed, 1 total",
+            "Snapshots:   0 total",
+            "Ran all test suites matching migration-probes/globals.test.js."
+          ]
+        },
+        "vitestDefaultConfig": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.no-globals.config.ts",
+            "migration-probes/globals.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "ReferenceError: describe is not defined"
+          ],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "❯ migration-probes/globals.test.js (0 test)",
+            "Test Files  1 failed (1)",
+            "Tests  no tests",
+            "⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯",
+            "FAIL  migration-probes/globals.test.js [ migration-probes/globals.test.js ]",
+            "ReferenceError: describe is not defined",
+            "❯ migration-probes/globals.test.js:2:1",
+            "1| // Intentionally has no imports: Jest injects these globals by default.",
+            "2| describe('globals probe', () => {",
+            "| ^",
+            "3|   test('runs without importing test APIs', () => {"
+          ]
+        },
+        "vitestWithGlobalsTrue": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/globals.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "Test Files  1 passed (1)",
+            "Tests  1 passed (1)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "done-callback-timing",
+      "files": [
+        "migration-probes/done-callback.test.js"
+      ],
+      "observation": "Jest waits for the callback; Vitest can finish before the timer callback executes",
+      "runs": {
+        "jest": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/done-callback.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "Test Suites: 1 passed, 1 total",
+            "Tests:       1 passed, 1 total",
+            "Snapshots:   0 total",
+            "Ran all test suites matching migration-probes/done-callback.test.js."
+          ],
+          "callbackRan": true
+        },
+        "vitest": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/done-callback.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "Test Files  1 passed (1)",
+            "Tests  1 passed (1)"
+          ],
+          "callbackRan": false
+        }
+      }
+    },
+    {
+      "id": "clear-mocks-history",
+      "files": [
+        "migration-probes/clear-mocks-history.test.js"
+      ],
+      "observation": "Vitest 5 clears mock call history before every test by default; Jest keeps it unless clearMocks is enabled",
+      "runs": {
+        "jest": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/clear-mocks-history.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "Test Suites: 1 passed, 1 total",
+            "Tests:       2 passed, 2 total",
+            "Snapshots:   0 total",
+            "Ran all test suites matching migration-probes/clear-mocks-history.test.js."
+          ]
+        },
+        "vitestDefaultConfig": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/clear-mocks-history.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "AssertionError: expected \"vi.fn()\" to be called 2 times, but got 1 times"
+          ],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "❯ migration-probes/clear-mocks-history.test.js (2 tests | 1 failed) <ms>",
+            "❯ clearMocks history probe (2)",
+            "× second test still sees the first call <ms>",
+            "Test Files  1 failed (1)",
+            "Tests  1 failed | 1 passed (2)",
+            "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+            "FAIL  migration-probes/clear-mocks-history.test.js > clearMocks history probe > second test still sees the first call",
+            "AssertionError: expected \"vi.fn()\" to be called 2 times, but got 1 times",
+            "❯ migration-probes/clear-mocks-history.test.js:13:31",
+            "11|   test('second test still sees the first call', () => {",
+            "12|     sharedHistoryMock();"
+          ]
+        },
+        "vitestClearMocksFalse": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.no-clear-mocks.config.ts",
+            "migration-probes/clear-mocks-history.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "Test Files  1 passed (1)",
+            "Tests  2 passed (2)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "clear-mocks-false-green",
+      "files": [
+        "migration-probes/clear-mocks-false-green.test.js"
+      ],
+      "observation": "Clearing setup history can make a negative assertion pass even though the mock was called",
+      "runs": {
+        "jest": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/clear-mocks-false-green.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "Received number of calls: 1"
+          ],
+          "outputExcerpt": [
+            "FAIL migration-probes/clear-mocks-false-green.test.js",
+            "● clearMocks false-green probe › negative assertion still sees the setup call",
+            "expect(jest.fn()).not.toHaveBeenCalled()",
+            "Expected number of calls: 0",
+            "Received number of calls: 1",
+            "1: \"called during setup\"",
+            "9 |",
+            "10 |   test('negative assertion still sees the setup call', () => {",
+            "> 11 |     expect(setupCallMock).not.toHaveBeenCalled();",
+            "|                               ^",
+            "12 |   });",
+            "13 | });"
+          ]
+        },
+        "vitestDefaultConfig": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/clear-mocks-false-green.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "Test Files  1 passed (1)",
+            "Tests  1 passed (1)"
+          ]
+        },
+        "vitestClearMocksFalse": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.no-clear-mocks.config.ts",
+            "migration-probes/clear-mocks-false-green.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "AssertionError: expected \"vi.fn()\" to not be called at all, but actually been called 1 times"
+          ],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "❯ migration-probes/clear-mocks-false-green.test.js (1 test | 1 failed) <ms>",
+            "❯ clearMocks false-green probe (1)",
+            "× negative assertion still sees the setup call <ms>",
+            "Test Files  1 failed (1)",
+            "Tests  1 failed (1)",
+            "⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯",
+            "FAIL  migration-probes/clear-mocks-false-green.test.js > clearMocks false-green probe > negative assertion still sees the setup call",
+            "AssertionError: expected \"vi.fn()\" to not be called at all, but actually been called 1 times",
+            "Received:",
+            "1st vi.fn() call:",
+            "Array ["
+          ]
+        }
+      }
+    },
+    {
+      "id": "mock-state-persistence",
+      "files": [
+        "migration-probes/mock-state-persistence.test.js"
+      ],
+      "observation": "Jest recreates the mock.mock state object on mockClear; Vitest keeps the same object reference alive",
+      "runs": {
+        "jest": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/mock-state-persistence.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "FAIL migration-probes/mock-state-persistence.test.js",
+            "● mock state persistence probe › mock.mock keeps the same object reference after mockClear",
+            "expect(received).toBe(expected) // Object.is equality",
+            "- Expected  -  5",
+            "+ Received  + 20",
+            "Object {",
+            "-   \"calls\": Array [],",
+            "-   \"contexts\": Array [],",
+            "-   \"instances\": Array [],",
+            "-   \"invocationCallOrder\": Array [],",
+            "-   \"results\": Array [],",
+            "+   \"calls\": Array ["
+          ]
+        },
+        "vitest": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/mock-state-persistence.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "Test Files  1 passed (1)",
+            "Tests  1 passed (1)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "module-factory-shape",
+      "files": [
+        "migration-probes/module-factory.jest.test.js",
+        "migration-probes/module-factory.vitest.test.js",
+        "migration-probes/module-factory-fixed.vitest.test.js"
+      ],
+      "observation": "Jest treats the factory return value as the default export; Vitest expects an object with explicit exports",
+      "runs": {
+        "jest": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/module-factory.jest.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "Test Suites: 1 passed, 1 total",
+            "Tests:       1 passed, 1 total",
+            "Snapshots:   0 total",
+            "Ran all test suites matching migration-probes/module-factory.jest.test.js."
+          ]
+        },
+        "vitestJestShape": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/module-factory.vitest.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "[vitest] vi.mock(\"./fixtures/greeting.js\", factory?: () => unknown) is not returning an object. Did you mean to return an object with a \"default\" key?"
+          ],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "❯ migration-probes/module-factory.vitest.test.js (0 test)",
+            "Test Files  1 failed (1)",
+            "Tests  no tests",
+            "⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯",
+            "FAIL  migration-probes/module-factory.vitest.test.js [ migration-probes/module-factory.vitest.test.js ]",
+            "TypeError: [vitest] vi.mock(\"./fixtures/greeting.js\", factory?: () => unknown) is not returning an object. Did you mean to return an object with a \"default\" key?",
+            "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯"
+          ]
+        },
+        "vitestCorrectShape": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/module-factory-fixed.vitest.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "Test Files  1 passed (1)",
+            "Tests  1 passed (1)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hoisting-and-factory-variables",
+      "files": [
+        "migration-probes/hoisting.jest.test.js",
+        "migration-probes/hoisting.vitest.test.js",
+        "migration-probes/hoisting-block.jest.test.js",
+        "migration-probes/hoisting-block.vitest.test.js",
+        "migration-probes/hoisting-fixed.jest.test.js",
+        "migration-probes/hoisting-fixed.vitest.test.js"
+      ],
+      "observation": "Both runners hoist module mock factories; Vitest 5 is stricter about nested calls and offers vi.hoisted for safe initialization",
+      "runs": {
+        "jestUnsafeVariable": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/hoisting.jest.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "ReferenceError: Cannot access 'mockFetchUser' before initialization"
+          ],
+          "outputExcerpt": [
+            "FAIL migration-probes/hoisting.jest.test.js",
+            "● Test suite failed to run",
+            "ReferenceError: Cannot access 'mockFetchUser' before initialization",
+            "4 | const mockFetchUser = jest.fn(() => 'mocked user');",
+            "5 |",
+            "> 6 | jest.mock('./fixtures/api.js', () => ({ fetchUser: mockFetchUser }));",
+            "|                                                    ^",
+            "7 |",
+            "8 | describe('hoisting probe', () => {",
+            "9 |   test('factory can read the mock-prefixed variable', () => {",
+            "at mockFetchUser (migration-probes/hoisting.jest.test.js:6:52)",
+            "at Object.require (migration-probes/hoisting.jest.test.js:2:1)"
+          ]
+        },
+        "vitestUnsafeVariable": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/hoisting.vitest.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "There was an error when mocking a module",
+            "ReferenceError: Cannot access 'mockFetchUser' before initialization"
+          ],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "❯ migration-probes/hoisting.vitest.test.js (0 test)",
+            "Test Files  1 failed (1)",
+            "Tests  no tests",
+            "⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯",
+            "FAIL  migration-probes/hoisting.vitest.test.js [ migration-probes/hoisting.vitest.test.js ]",
+            "Error: [vitest] There was an error when mocking a module. If you are using \"vi.mock\" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock",
+            "Caused by: ReferenceError: Cannot access 'mockFetchUser' before initialization",
+            "❯ migration-probes/hoisting.vitest.test.js:6:50",
+            "⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯"
+          ]
+        },
+        "jestNestedMock": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/hoisting-block.jest.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "Expected: \"mocked user\"",
+            "Received: \"real user\""
+          ],
+          "outputExcerpt": [
+            "FAIL migration-probes/hoisting-block.jest.test.js",
+            "● mock declared inside a describe block › the hoisted factory still applies",
+            "expect(received).toBe(expected) // Object.is equality",
+            "Expected: \"mocked user\"",
+            "Received: \"real user\"",
+            "6 |",
+            "7 |   test('the hoisted factory still applies', () => {",
+            ">  8 |     expect(fetchUser()).toBe('mocked user');",
+            "|                         ^",
+            "9 |   });",
+            "10 | });",
+            "11 |"
+          ]
+        },
+        "vitestNestedMock": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/hoisting-block.vitest.test.js"
+          ],
+          "exitCode": 1,
+          "outcome": "fail",
+          "messageIncludes": [
+            "was defined outside of the module's top level scope",
+            "Move it to the top level to reflect its actual execution order."
+          ],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "❯ migration-probes/hoisting-block.vitest.test.js (0 test)",
+            "Test Files  1 failed (1)",
+            "Tests  no tests",
+            "⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯",
+            "FAIL  migration-probes/hoisting-block.vitest.test.js [ migration-probes/hoisting-block.vitest.test.js ]",
+            "Error: 1 call in \"migration-probes/hoisting-block.vitest.test.js\" was defined outside of the module's top level scope:",
+            "- vi.mock('./fixtures/api.js') at migration-probes/hoisting-block.vitest.test.js:5:3",
+            "Although it appears nested, it will be hoisted and executed before anything in this file. Move it to the top level to reflect its actual execution order.",
+            "See: https://vitest.dev/guide/mocking/modules#how-it-works",
+            "Plugin: vitest:mocks",
+            "File: <root>/migration-probes/hoisting-block.vitest.test.js"
+          ]
+        },
+        "jestSafeLazyClosure": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/hoisting-fixed.jest.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "Test Suites: 1 passed, 1 total",
+            "Tests:       1 passed, 1 total",
+            "Snapshots:   0 total",
+            "Ran all test suites matching migration-probes/hoisting-fixed.jest.test.js."
+          ]
+        },
+        "vitestSafeViHoisted": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/hoisting-fixed.vitest.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "Test Files  1 passed (1)",
+            "Tests  1 passed (1)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hook-order-and-teardown",
+      "files": [
+        "migration-probes/hooks.test.js"
+      ],
+      "observation": "Jest runs afterEach hooks as a list and ignores beforeEach teardown returns; Vitest runs hooks as a stack and executes returned teardown functions",
+      "runs": {
+        "jest": {
+          "runner": "jest",
+          "command": [
+            "node",
+            "node_modules/jest-cli/bin/jest.js",
+            "--config",
+            "jest.probes.config.cjs",
+            "--runInBand",
+            "migration-probes/hooks.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "Test Suites: 1 passed, 1 total",
+            "Tests:       2 passed, 2 total",
+            "Snapshots:   0 total",
+            "Ran all test suites matching migration-probes/hooks.test.js."
+          ],
+          "events": [
+            "inner-beforeEach",
+            "test-one",
+            "inner-afterEach-1",
+            "inner-afterEach-2",
+            "outer-afterEach-1",
+            "outer-afterEach-2",
+            "inner-beforeEach",
+            "test-two",
+            "inner-afterEach-1",
+            "inner-afterEach-2",
+            "outer-afterEach-1",
+            "outer-afterEach-2"
+          ]
+        },
+        "vitest": {
+          "runner": "vitest",
+          "command": [
+            "node",
+            "node_modules/vitest/vitest.mjs",
+            "run",
+            "--config",
+            "vitest.probes.config.ts",
+            "migration-probes/hooks.test.js"
+          ],
+          "exitCode": 0,
+          "outcome": "pass",
+          "messageIncludes": [],
+          "outputExcerpt": [
+            "RUN  v5.1.2 <root>",
+            "Test Files  1 passed (1)",
+            "Tests  2 passed (2)"
+          ],
+          "events": [
+            "inner-beforeEach",
+            "test-one",
+            "inner-afterEach-2",
+            "inner-afterEach-1",
+            "outer-afterEach-2",
+            "outer-afterEach-1",
+            "inner-beforeEach-teardown",
+            "inner-beforeEach",
+            "test-two",
+            "inner-afterEach-2",
+            "inner-afterEach-1",
+            "outer-afterEach-2",
+            "outer-afterEach-1",
+            "inner-beforeEach-teardown"
+          ]
+        }
+      }
+    }
+  ],
+  "recordedAt": "2026-12-16",
+  "artifactPolicy": "Expected outcomes are verified on every npm run verify. outputExcerpt is provenance from the reference run and is not byte-compared across machines."
+}

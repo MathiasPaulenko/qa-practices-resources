@@ -1,0 +1,48 @@
+{
+  "purpose": "Recorded reference output for the Jest vs Vitest side-by-side comparison",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "jest": "30.5.2",
+    "vitest": "5.1.2",
+    "vite": "8.4.4"
+  },
+  "suite": {
+    "rounds": 5,
+    "measurement": "wall-clock milliseconds per process invocation after two warm-up runs",
+    "jest": {
+      "exitCode": 0,
+      "testFilesPassed": 2,
+      "testFilesTotal": 2,
+      "testsPassed": 8,
+      "testsTotal": 8,
+      "samplesMs": [
+        614,
+        605,
+        621,
+        615,
+        613
+      ],
+      "medianWallMs": 614
+    },
+    "vitest": {
+      "exitCode": 0,
+      "testFilesPassed": 2,
+      "testFilesTotal": 2,
+      "testsPassed": 8,
+      "testsTotal": 8,
+      "samplesMs": [
+        342,
+        341,
+        333,
+        332,
+        337
+      ],
+      "medianWallMs": 337
+    }
+  },
+  "migrationProbesArtifact": "results/migration-probes.json",
+  "recordedAt": "2026-12-16",
+  "artifactPolicy": "Reference output for normal verification; record:reference regenerates it intentionally after reviewing environment changes."
+}

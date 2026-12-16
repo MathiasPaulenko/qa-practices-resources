@@ -1,4 +1,4 @@
-// Runs identically under Jest 30.5 and Vitest 5.0 — describe/it/expect are globals
+// Runs identically under Jest 30.5.2 and Vitest 5.1.2 — describe/it/expect are globals
 // in Jest and enabled via `test.globals: true` in vite.config.ts.
 import { validateEmail, validatePassword } from '../src/validators';
 

@@ -1,4 +1,4 @@
-// Uses the '@/src' alias — resolved by moduleNameMapper under Jest
+// Uses the '@' alias — resolved by moduleNameMapper under Jest
 // (via babel-jest) and by resolve.alias under Vitest, from the same
 // import specifier.
 import { totalPrice, applyDiscount } from '@/cart';
