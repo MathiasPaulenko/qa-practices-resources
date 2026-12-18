@@ -3,8 +3,8 @@
   "slug": "production-deployment-testing-checklist",
   "title": "Production Deployment Checklist: 70 Verified Checks with Risk Levels",
   "title_es": "Checklist de Despliegue a Producción: 70 Checks con Nivel de Riesgo",
-  "description": "Importable CSV companion for the Production Deployment Checklist: all 70 deployment checks across 9 areas with a risk level per item.",
-  "description_es": "Companion CSV importable para el Checklist de Despliegue a Producción: los 70 checks en 9 áreas con nivel de riesgo por ítem.",
+  "description": "Importable CSV companion for the Production Deployment Checklist: all 70 deployment checks across 9 areas with a risk level per item, plus executable pre-deploy and post-deploy verification scripts.",
+  "description_es": "Companion CSV importable para el Checklist de Despliegue a Producción: los 70 checks en 9 áreas con nivel de riesgo por ítem, más scripts ejecutables de verificación pre-deploy y post-deploy.",
   "type": "checklists",
   "topic": "deployment-testing",
   "companionVersion": "1.0.0",
@@ -25,7 +25,9 @@
   "files": [
     "README.md",
     "README.es.md",
-    "checklist-items.csv"
+    "checklist-items.csv",
+    "scripts/check-env-vars.sh",
+    "scripts/post-deploy-smoke-test.py"
   ],
   "difficulty": "advanced",
   "lastUpdated": "2026-12-18"
