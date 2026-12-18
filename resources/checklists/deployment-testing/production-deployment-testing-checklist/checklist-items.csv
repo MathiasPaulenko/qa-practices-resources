@@ -1,72 +1,71 @@
 area,item,risk
-Pre-Deployment Verification,All unit / integration / E2E tests pass in CI/CD — the build is green,High
-Pre-Deployment Verification,The change was reviewed and approved by at least one teammate,High
-Pre-Deployment Verification,Release notes and changelog document all changes — nothing ships undocumented,Medium
-Pre-Deployment Verification,Deploy scheduled inside an approved maintenance window — not peak traffic / not Friday afternoon,High
-Pre-Deployment Verification,Product / support / sales notified of deploy time and expected impact,Medium
-Pre-Deployment Verification,Feature flags configured for production defaults — new features off / toggleable without redeploy,High
-Pre-Deployment Verification,Dependencies (libraries / packages / services) compatible with the new version,Medium
-Infrastructure Readiness,Production CPU / memory / storage headroom covers the new version footprint,High
-Infrastructure Readiness,Auto-scaling policies configured and tested under load,Medium
-Infrastructure Readiness,Load balancer healthy with all backend targets registered,High
-Infrastructure Readiness,DNS records point to the right LB/CDN; TTL short enough for quick rollback,High
-Infrastructure Readiness,SSL/TLS certificates valid and not expiring within 30 days,High
-Infrastructure Readiness,CDN cache rules cover the new assets; invalidation strategy defined,Medium
-Infrastructure Readiness,Firewall rules and security groups allow the new services ports,High
-Infrastructure Readiness,All required secrets (API keys / DB passwords / OAuth secrets) exist in the secret manager,High
-Database Migrations,Migrations ran in staging mirroring production data volume,High
-Database Migrations,Migrations are backward-compatible — old app + new schema and new app + old schema both work,High
-Database Migrations,A tested down-migration or manual SQL rollback exists for each migration,High
-Database Migrations,Tables with 10M+ rows use an online tool (gh-ost / pt-online-schema-change) or batched updates,High
-Database Migrations,A database backup was taken right before the migration window,High
-Database Migrations,Estimated migration runtime fits inside the maintenance window,Medium
-Database Migrations,Migrations are idempotent — safe to re-run after a partial failure,Medium
-Database Migrations,Dependent migrations run in the correct order,Medium
-Configuration Management,Every required environment variable is set in production,High
-Configuration Management,Configuration was schema-validated before the deploy,High
-Configuration Management,No secrets hardcoded in code / config files / the repository,High
-Configuration Management,Logging level is INFO or WARN — not DEBUG,Low
-Configuration Management,API rate limits match production traffic — not development defaults,Medium
-Configuration Management,CORS allows only the expected origins — no wildcard,High
-Configuration Management,Configuration is versioned and can be rolled back,Medium
-Health Checks and Readiness,/health or /healthz endpoint returns 200 only when the service is actually healthy,High
-Health Checks and Readiness,A readiness probe gates traffic until the service is ready,High
-Health Checks and Readiness,A liveness probe restarts unresponsive containers,Medium
-Health Checks and Readiness,The health check verifies critical dependencies — DB / cache / queue — and returns non-200 if any is down,Medium
-Health Checks and Readiness,The service starts and passes readiness within the expected window (typically 30-60s),Medium
-Health Checks and Readiness,On SIGTERM the service stops accepting requests / drains in-flight ones / exits cleanly,Medium
-Rollback Procedures,A rollback plan is documented with exact steps — not just revert the deploy,High
-Rollback Procedures,The rollback was tested in staging or a previous deployment — never first-run during an incident,High
-Rollback Procedures,The rollback can execute within 5 minutes of the decision,High
-Rollback Procedures,Database rollback is prepared for any migration that ran,High
-Rollback Procedures,The previous version image or build artifact is still available,High
-Rollback Procedures,Rollback criteria are written down: error rate > 1% / p95 > 5s / critical flow broken,High
-Rollback Procedures,The communication plan covers who to notify and what to say,Medium
-Rollback Procedures,Partial rollback is possible when multiple services ship together,High
-Monitoring and Alerting,Dashboards (Grafana / Datadog / CloudWatch) include the new metrics and service names,Medium
-Monitoring and Alerting,Alerts cover error rate / response time / CPU / memory / disk — and page the on-call,High
-Monitoring and Alerting,Alert thresholds fit production traffic — no fatigue / no missed incidents,Medium
-Monitoring and Alerting,The on-call team knows the deploy is happening and can respond,Medium
-Monitoring and Alerting,Logs reach the aggregation system (ELK / Splunk / Datadog Logs) — not only local files,Medium
-Monitoring and Alerting,Distributed tracing (Jaeger / Zipkin / Datadog APM) covers the new services,Low
-Monitoring and Alerting,Synthetic checks monitor the critical user flows,Medium
-Monitoring and Alerting,Error tracking (Sentry / Rollbar / Bugsnag) is active on the new version,Medium
-Security Verification,SAST / DAST / dependency scans passed — no known critical vulnerabilities,High
-Security Verification,Authentication and authorization work correctly in production after the deploy,High
-Security Verification,All traffic is HTTPS; HTTP redirects to HTTPS,High
-Security Verification,Security headers present: CSP / HSTS / X-Frame-Options / X-Content-Type-Options,Medium
-Security Verification,Secrets do not leak into logs / error messages / API responses,High
-Security Verification,Rate limiting protects authentication and API endpoints from brute force,High
-Security Verification,WAF rules are updated for the new endpoints,Medium
-Performance Validation,A performance baseline (response time / throughput / resource usage) exists from before the deploy,Medium
-Performance Validation,Post-deploy metrics are compared against that baseline,High
-Performance Validation,A staging load test passed for performance-sensitive changes,Medium
-Performance Validation,Database query performance is verified after migrations — no missing indexes,Medium
-Performance Validation,Memory usage stays stable — watch for OOM for 24 hours,Medium
-Performance Validation,CDN cache hit rate holds after the deploy,Low
-Post-Deployment Smoke Tests,Critical flows — login / search / checkout / payment — verified in production,High
-Post-Deployment Smoke Tests,Key API endpoints return 200 with correct data,High
-Post-Deployment Smoke Tests,The 5xx error rate stays within the normal range,High
-Post-Deployment Smoke Tests,Scheduled jobs and background workers are processing tasks,Medium
-Post-Deployment Smoke Tests,Email and push notifications still deliver,Medium
-Post-Deployment Smoke Tests,Third-party integrations (payment gateway / email service / SMS) respond correctly,Medium
+"Pre-Deployment Verification","Feature flags carry their production defaults — new features off, toggleable without redeploy. Diff the flag state against your staging config, don't eyeball it",High
+"Pre-Deployment Verification","All unit, integration and E2E tests pass in CI on the exact commit being deployed — not on a branch that's since moved",High
+"Pre-Deployment Verification","The deploy sits inside an approved maintenance window — not peak traffic, not Friday afternoon",High
+"Pre-Deployment Verification","The change was reviewed and approved by at least one teammate",High
+"Pre-Deployment Verification","Dependencies — libraries, packages, downstream services — are compatible with the new version; check the ones your service calls, not just the ones it bundles",Medium
+"Pre-Deployment Verification","Release notes document everything in the diff — the person verifying post-deploy works off this list",Medium
+"Pre-Deployment Verification","Product, support and sales know the deploy time and expected impact",Medium
+"Infrastructure and Configuration Readiness","SSL/TLS certificates don't expire within 30 days — echo | openssl s_client -servername $PROD_HOST -connect $PROD_HOST:443 2>/dev/null | openssl x509 -noout -enddate prints the expiry; against this site today it answers notAfter=Mar  4 21:24:52 2027 GMT, well outside the window",High
+"Infrastructure and Configuration Readiness","Every required environment variable exists in production — compare against the schema or .env.example, not against memory. A missing DATABASE_URL is the classic deploy-time faceplant",High
+"Infrastructure and Configuration Readiness","All required secrets — API keys, DB passwords, OAuth secrets — exist in the secret manager and the new version's service account can read them",High
+"Infrastructure and Configuration Readiness","No secrets hardcoded in code, config files or the repository — gitleaks detect or your scanner of choice on the release commit",High
+"Infrastructure and Configuration Readiness","DNS records point to the right load balancer or CDN, and TTL is short enough (300s or less) for a quick rollback — resolving this very site answers four edge IPs (185.199.108.153 through .111) with a TTL counting down from 300, right at the boundary",High
+"Infrastructure and Configuration Readiness","Firewall rules and security groups allow the new services' ports — test with a real connection from the subnet that needs it, not a rules review",High
+"Infrastructure and Configuration Readiness","Configuration was schema-validated before the deploy — a YAML that parses isn't a config that's valid",High
+"Infrastructure and Configuration Readiness","Production CPU, memory and storage headroom covers the new version's footprint",High
+"Infrastructure and Configuration Readiness","The load balancer is healthy with all backend targets registered — check every target, not the aggregate",High
+"Infrastructure and Configuration Readiness","CORS allows only the expected origins — no wildcard * in production",High
+"Infrastructure and Configuration Readiness","API rate limits match production traffic, not development defaults",Medium
+"Infrastructure and Configuration Readiness","CDN cache rules cover the new assets and an invalidation strategy exists for the old ones",Medium
+"Infrastructure and Configuration Readiness","Configuration is versioned and can be rolled back independently of the code",Medium
+"Infrastructure and Configuration Readiness","Logging level is INFO or WARN — a DEBUG deployment floods your log pipeline and your bill",Low
+"Database Migration","Migrations are backward-compatible — old app with new schema and new app with old schema both work during the rolling window. Expand-contract: add first, migrate, remove in a later release",High
+"Database Migration","A tested down-migration or manual SQL rollback exists for each migration — tested, as in actually executed in staging, not just written",High
+"Database Migration","Migrations ran in staging against production-shaped data volume — a migration that's instant on 1K rows behaves differently at 10M",High
+"Database Migration","Tables with 10M+ rows use an online schema change tool or batched updates instead of a locking ALTER TABLE — gh-ost runs roughly like this:",High
+"Database Migration","A database backup completed right before the migration window — and you know how long a restore takes, because you've done one",High
+"Database Migration","Estimated migration runtime fits inside the maintenance window — measure it in staging, then multiply by the row-count ratio; don't extrapolate from a dev seed",Medium
+"Database Migration","Migrations are idempotent — safe to re-run after a partial failure without duplicating data",Medium
+"Database Migration","Dependent migrations run in the correct order",Medium
+"Health Checks and Graceful Shutdown","The health endpoint returns 200 only when the service is actually healthy — a healthy response looks like this, with real dependency status in it:",High
+"Health Checks and Graceful Shutdown","A readiness probe gates traffic until the service can actually serve:",High
+"Health Checks and Graceful Shutdown","The health check verifies critical dependencies — database, cache, queue — and returns non-200 when any is down",Medium
+"Health Checks and Graceful Shutdown","The service starts and passes readiness within the expected window, typically 30-60 seconds — slower means users hit 502s during the rollout",Medium
+"Health Checks and Graceful Shutdown","On SIGTERM the service stops accepting new requests, drains in-flight ones and exits cleanly — test it with a real kill, not a code review",Medium
+"Health Checks and Graceful Shutdown","A liveness probe restarts unresponsive containers",Medium
+"Rollback Readiness","The rollback was executed in staging on this release — an untested rollback is a hypothesis, not a plan",High
+"Rollback Readiness","Rollback criteria are written down before the deploy: error rate above 1% for 5 minutes, p95 above 5s, any critical flow broken — decided now, not negotiated at 2 a.m.",High
+"Rollback Readiness","The rollback can execute within 5 minutes of the decision — time the rehearsal; that number is your incident duration floor",High
+"Rollback Readiness","Database rollback is prepared for every migration that runs",High
+"Rollback Readiness","The previous version's image or build artifact is still available and deployable",High
+"Rollback Readiness","The rollback plan documents exact steps with commands, not ""revert the deploy""",High
+"Rollback Readiness","Partial rollback is possible when multiple services ship together — one service rolling back shouldn't force the rest down",High
+"Rollback Readiness","The communication plan names who gets notified and with what template",Medium
+"Monitoring and Alerting Readiness","Alerts cover error rate, response time, CPU, memory and disk — and they page the on-call, not a mailbox nobody reads",High
+"Monitoring and Alerting Readiness","The on-call engineer knows the deploy is happening and can respond during the window plus two hours after",High
+"Monitoring and Alerting Readiness","Dashboards (Grafana, Datadog, CloudWatch) already include the new service names and metrics — a dashboard you update after the deploy tells you nothing during it",Medium
+"Monitoring and Alerting Readiness","Error tracking (Sentry, Rollbar, Bugsnag) is active on the new version tag so you can tell new exceptions from background noise",Medium
+"Monitoring and Alerting Readiness","Logs reach the aggregation system — not only local files that die with the pod",Medium
+"Security and Performance Verification","Authentication and authorization work correctly in production after the deploy — log in with a real account and hit one protected route per role",High
+"Security and Performance Verification","Secrets don't leak into logs, error messages or API responses — grep the first minutes of production logs for key fragments",High
+"Security and Performance Verification","Rate limiting protects authentication and API endpoints from brute force",High
+"Security and Performance Verification","SAST, DAST and dependency scans pass with no known critical vulnerabilities on the release commit",High
+"Security and Performance Verification","All traffic is HTTPS and HTTP redirects — verify with curl -sI http://$PROD_HOST and look for the 301. Run against this site, the answer is exactly what you want to see — status 301 and Location pointing at the HTTPS version:",High
+"Security and Performance Verification","Security headers are present — curl -sI https://$PROD_HOST should show CSP, HSTS, X-Frame-Options, X-Content-Type-Options (see OWASP Secure Headers). Run the filtered version against this very site and the answer is silence — none of the four headers comes back:",Medium
+"Security and Performance Verification","WAF rules cover the new endpoints",Medium
+"Security and Performance Verification","A performance baseline — response time, throughput, resource usage — exists from this same week, not last month",Medium
+"Security and Performance Verification","Post-deploy metrics get compared against that baseline — write the comparison into the deploy ticket",High
+"Security and Performance Verification","Database query performance is verified after migrations — no missing indexes on the new access patterns",Medium
+"Security and Performance Verification","Memory usage stays flat over the first hours — a sawtooth curve means you'll meet the OOM killer tonight",Medium
+"Cutover Smoke Tests","The critical user flows — login, the core action, payment — complete end to end in production, executed by a human, not inferred from dashboards",High
+"Cutover Smoke Tests","Key API endpoints return the right status codes with correct data, not just any 2xx",High
+"Cutover Smoke Tests","The 5xx error rate stays at baseline for the first 15 minutes",High
+"Cutover Smoke Tests","Third-party integrations — payment gateway, email service, SMS — respond correctly on real calls",Medium
+"Cutover Smoke Tests","Scheduled jobs and background workers are processing tasks, not just running",Medium
+"Sign-off and Go/No-Go","Written rollback criteria and the actual measurements sit side by side in front of the person making the call",High
+"Sign-off and Go/No-Go","One named release owner makes the go/no-go decision — committees stall while error budget burns",High
+"Sign-off and Go/No-Go","Sign-offs are recorded: QA on functional verification, dev lead on the build, on-call on operational readiness",High
+"Sign-off and Go/No-Go","Evidence is attached to the deploy ticket — command outputs, dashboard screenshots, the exact checks that ran; ""looked fine"" doesn't survive an incident review",Medium
+"Sign-off and Go/No-Go","The extended watch is scheduled with a named owner before everyone disperses — see the post-deployment verification checklist for what that watch covers",High
+"Sign-off and Go/No-Go","Stakeholders and support know the deploy completed and what changed",Medium

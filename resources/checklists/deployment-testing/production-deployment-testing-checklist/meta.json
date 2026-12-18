@@ -1,10 +1,10 @@
 {
   "resourceType": "checklists",
   "slug": "production-deployment-testing-checklist",
-  "title": "Thorough Production Deployment Checklist: 71 Deploy Checks with Risk Levels",
-  "title_es": "Checklist Completo de Despliegue a Producción: 71 Checks con Nivel de Riesgo",
-  "description": "Importable CSV companion for the Thorough Production Deployment Checklist: all 71 deployment checks across 10 phases with a risk level per item.",
-  "description_es": "Companion CSV importable para el Checklist Completo de Despliegue a Producción: los 71 checks en 10 fases con nivel de riesgo por ítem.",
+  "title": "Production Deployment Checklist: 70 Verified Checks with Risk Levels",
+  "title_es": "Checklist de Despliegue a Producción: 70 Checks con Nivel de Riesgo",
+  "description": "Importable CSV companion for the Production Deployment Checklist: all 70 deployment checks across 9 areas with a risk level per item.",
+  "description_es": "Companion CSV importable para el Checklist de Despliegue a Producción: los 70 checks en 9 áreas con nivel de riesgo por ítem.",
   "type": "checklists",
   "topic": "deployment-testing",
   "companionVersion": "1.0.0",
@@ -28,5 +28,5 @@
     "checklist-items.csv"
   ],
   "difficulty": "advanced",
-  "lastUpdated": "2026-10-18"
+  "lastUpdated": "2026-12-18"
 }
