@@ -1,29 +1,45 @@
 {
-  "validUser": {
+  "playgroundUsers": {
+    "rememberUser": {
+      "username": "remember_user",
+      "password": "qaplayground"
+    },
+    "sessionUser": {
+      "username": "session_user",
+      "password": "qaplayground"
+    },
+    "revokeUser": {
+      "username": "revoke_user",
+      "password": "qaplayground"
+    }
+  },
+  "applicationUserTemplate": {
     "username": "qa_user_001",
     "password": "SecurePass123!",
-    "expected": "dashboard"
-  },
-  "lockedUser": {
-    "username": "locked_user",
-    "password": "SecurePass123!",
-    "expected": "account locked message"
-  },
-  "invalidUser": {
-    "username": "nonexistent_999",
-    "password": "SecurePass123!",
-    "expected": "generic invalid credentials error"
+    "note": "Create this user only in a non-production environment."
   },
   "edgeCases": {
+    "whitespaceOnly": "   ",
+    "paddedUppercaseUsername": "  REMEMBER_USER  ",
     "unicodePassword": "Pássw0rd🔒",
-    "paddedUsername": " qa_user_001 ",
-    "longPassword": "A1!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-    "openRedirectParam": "?redirect=https://evil.example"
+    "longPasswordLength": 128,
+    "caseChangedPassword": "QAPLAYGROUND",
+    "externalReturnTo": "https://evil.invalid"
   },
-  "injectionPayloads": [
-    "' OR '1'='1",
-    "admin'--",
-    "'; DROP TABLE users; --",
-    "<script>alert(1)</script>"
+  "securityPayloads": {
+    "sqlInjection": [
+      "' OR '1'='1",
+      "admin'--"
+    ],
+    "xss": [
+      "<script>alert(1)</script>",
+      "\"><img src=x onerror=alert(1)>"
+    ]
+  },
+  "executionLabels": [
+    "backend-required",
+    "manual-ux",
+    "mixed-playground-backend",
+    "playground-verified"
   ]
 }
