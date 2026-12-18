@@ -1,0 +1,86 @@
+{
+  "methodology": {
+    "date": "2026-12-18",
+    "type": "manual review of versioned model outputs",
+    "note": "Counts refer to visible cases in the saved artifact. Reviewed against the deterministic facts verified in playground-validation.json."
+  },
+  "llmStreaming": {
+    "targetBehaviors": [
+      "completion",
+      "error",
+      "retry",
+      "stopped",
+      "regenerate",
+      "hung stream"
+    ],
+    "weakQwen359b": {
+      "artifact": "weak-output-qwen3-5-9b-llm-streaming.md",
+      "visibleCases": 18,
+      "exactChecksums": 0,
+      "machineReadableOracles": 0,
+      "coverage": "Mentions generic stop, regenerate, retry and timeout ideas, but does not bind them to seed 42, data-streaming states or checksums.",
+      "defects": [
+        "Output is truncated mid-case.",
+        "Several cases assume unsupported features such as images, editing while streaming, clipboard behavior and memory-leak measurement."
+      ]
+    },
+    "strongQwen359b": {
+      "artifact": "strong-output-qwen3-5-9b-llm-streaming.md",
+      "visibleCases": 8,
+      "exactChecksums": 3,
+      "machineReadableOracles": 8,
+      "coverage": "Covers completion, error, retry, stopped, regenerate and hung-stream behavior with exact state, counter or checksum oracles.",
+      "defects": [
+        "Rows 2 and 8 duplicate the retry-success oracle.",
+        "Rows 1 and 6 overlap on first-completion coverage."
+      ]
+    },
+    "strongLlama318b": {
+      "artifact": "strong-output-llama3-1-8b-llm-streaming.md",
+      "visibleCases": 8,
+      "exactChecksums": 2,
+      "machineReadableOracles": 8,
+      "coverage": "Names the six target behaviors but does not preserve the evidence contract reliably.",
+      "defects": [
+        "Invents data-total-chars=123.",
+        "Omits checksum 0c9c6580 for the first answer.",
+        "Duplicates hung-stream and regenerate rows.",
+        "Adds narrative outside the requested table."
+      ]
+    }
+  },
+  "registration": {
+    "targetBehaviors": [
+      "blur validation",
+      "dependent selects",
+      "error summary focus",
+      "asynchronous username availability",
+      "duplicate-submit protection",
+      "error-error-success sequence",
+      "success reference"
+    ],
+    "weakQwen359b": {
+      "artifact": "weak-output-qwen3-5-9b-registration.md",
+      "visibleCases": 25,
+      "exactSelectors": 0,
+      "machineReadableOracles": 0,
+      "coverage": "Broad generic registration coverage, including security, usability and browser compatibility, but none of the deterministic seeded behaviors.",
+      "defects": [
+        "Invents backend rules such as password hashing, CSRF and rate limiting.",
+        "No seed, selector, state attribute or reference-pattern oracle."
+      ]
+    },
+    "strongQwen359b": {
+      "artifact": "strong-output-qwen3-5-9b-registration.md",
+      "visibleCases": 8,
+      "exactSelectors": 8,
+      "machineReadableOracles": 8,
+      "coverage": "Covers blur validation, dependent selects, username availability, error summary, duplicate protection, the error-error-success sequence and the success reference.",
+      "defects": [
+        "The markdown divider row is malformed.",
+        "TC-01 treats client readiness as a behavior even though the input marked it as setup synchronization.",
+        "TC-04 says to fill a random username instead of the deterministic available_qa_user value."
+      ]
+    }
+  }
+}

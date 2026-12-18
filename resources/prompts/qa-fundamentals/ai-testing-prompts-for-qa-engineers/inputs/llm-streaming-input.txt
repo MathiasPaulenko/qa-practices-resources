@@ -1,0 +1,13 @@
+Testing goal: Verify that streaming LLM chat responses expose a terminal state, preserve completion evidence, handle mid-stream errors and retries, treat stop as a valid partial state, replace messages on regenerate, and expose hung streams instead of passing on partial text.
+Test artifact: Manual test cases with executable assertions for a web UI.
+Source context:
+- Practice URL: https://qapractices.com/playground/llm-chat/streaming/?seed=42&errorRate=50
+- Controls: seed, latency and errorRate are URL parameters.
+- Machine-readable state: each assistant message exposes data-streaming with states streaming, done, stopped or error; data-char-count and data-total-chars expose completion.
+- Deterministic behavior for seed 42 and errorRate 50: the first answer completes with checksum 0c9c6580; the second answer cuts with an error and its retry completes with checksum 1a1bd392; the third answer can be stopped, and regenerating it completes with checksum e358fbd6; the fourth answer can hang without reaching a terminal state.
+- Available actions include ask, stop, retry and regenerate.
+Audience: QA engineer writing a small manual or automated regression suite for streaming chat behavior.
+Output contract: Markdown table with up to 8 rows and columns ID, Behavior, Setup, Action, Oracle, Priority. Include only rows justified by the source context. Each oracle must use the exact names data-streaming, data-char-count or data-total-chars, or the literal checksum string being checked.
+Constraints: Use only the behaviors and selectors in the source context. Do not invent backend APIs or UI controls. Do not assert that a full answer matches a long text prefix. Treat stopped as a valid terminal partial state. Use bounded waits for a hung stream. The only valid data-streaming values are streaming, done, stopped and error; assert a hung stream as data-streaming="streaming" after a bounded wait with data-char-count lower than data-total-chars, never as a value named hung.
+Verification oracle: A correct suite covers done, error, retry, stopped, regenerate and hung-stream behavior; every assertion is machine-readable; no case passes merely because partial streamed text looks complete.
+Max prompt words: 450

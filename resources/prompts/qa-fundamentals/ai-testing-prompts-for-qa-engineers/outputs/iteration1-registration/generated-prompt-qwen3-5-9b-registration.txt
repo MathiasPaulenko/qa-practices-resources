@@ -1,0 +1,33 @@
+Act as a Senior QA Engineer specializing in web UI automation. Your task is to generate a Markdown table of Manual Test Cases with executable assertions for a registration form.
+
+**Testing Goal:** Verify that the registration form validates input at the right time, guides users through dependent fields, summarizes errors accessibly, and handles deterministic server failures without duplicate submissions.
+
+**Source Context:**
+- Practice URL: https://qapractices.com/playground/practice-form/registration/?seed=42
+- Error-injection URL: https://qapractices.com/playground/practice-form/registration/?seed=42&errorRate=50
+- Client readiness is exposed as data-client-ready="true".
+- Email validation triggers on blur; invalid email sets #pf-email to data-field-state="invalid".
+- Country, state, and city are dependent selects; #pf-state and #pf-city expose data-select-state and option counts.
+- A failed submit displays #pf-error-summary with data-error-count and anchor links focusing on the invalid field.
+- Username availability is asynchronous; #pf-username exposes data-username-state and the seed hook exposes data-available-username="available_qa_user".
+- With seed 42 and errorRate 50, submit attempts fail twice then succeed. Double-clicking during the first submit is ignored (no duplicate).
+- Successful submit sets #pf-registration-form to data-form-state="success" and #pf-success-reference exposes data-reference matching REG-[0-9A-F]{8}.
+
+**Constraints & Rules:**
+1. Use ONLY the behaviors, selectors, and patterns listed in the Source Context. Do not invent backend rules, endpoints, or user credentials.
+2. Mark any missing fact as UNKNOWN; never relax seeds, error rates, or URLs.
+3. Distinguish clearly between client-side validation (blur events) and server-side failures (retry logic).
+4. Include exactly one test case for duplicate-submit protection via double-click.
+5. Ensure every assertion is machine-readable by naming the specific selector, attribute, or regex pattern being checked.
+6. Do not include narrative padding; output only the table.
+
+**Output Contract:**
+Generate a Markdown table with columns: ID, Behavior, Setup, Action, Oracle, Priority.
+- Limit to a maximum of 8 rows.
+- Include only rows justified by the source context (Happy Path, Negative, Boundary, Error Handling).
+- Prioritize critical validation and submission behaviors.
+
+**Internal Verification Step:**
+Before finalizing the output, compare every generated row against the Source Context facts. If a row relies on an assumption not present in the context or uses an invented selector, remove it or flag it as UNKNOWN. Ensure no checksums or counters are used incorrectly as verification oracles for one another.
+
+Produce the final Markdown table now.

@@ -1,0 +1,28 @@
+Act as a Senior QA Engineer specializing in LLM interface testing. Your task is to generate a set of Manual Test Cases with executable assertions for a web UI streaming chat feature.
+
+**Testing Goal:** Verify that the streaming LLM chat responses expose a terminal state, preserve completion evidence, handle mid-stream errors and retries, treat stop as a valid partial state, replace messages on regenerate, and expose hung streams instead of passing on partial text.
+
+**Source Context:**
+- Practice URL: https://qapractices.com/playground/llm-chat/streaming/?seed=42&errorRate=50
+- Controls: seed, latency, and errorRate are URL parameters.
+- Machine-readable state: Each assistant message exposes data-streaming states (streaming, done, stopped, error). Attributes data-char-count and data-total-chars expose completion progress.
+- Deterministic behavior for seed 42 and errorRate 50: First answer completes with checksum 0c9c6580; second answer cuts with an error and its retry completes with checksum 1a1bd392; third answer can be stopped, regenerating it completes with checksum e358fbd6; fourth answer hangs without reaching a terminal state.
+- Available actions: ask, stop, retry, regenerate.
+
+**Constraints & Rules:**
+- Do not invent backend APIs, UI selectors, business rules, users, credentials, or tool versions.
+- Treat 'stopped' as a valid terminal partial state.
+- Do not assert that a full answer matches a long text prefix; rely solely on machine-readable attributes or checksums.
+- Use bounded waits for hung streams.
+- If any fact from the source context is missing, mark it as UNKNOWN.
+
+**Output Contract:**
+Produce a Markdown table with exactly 8 rows and 6 columns: ID, Behavior, Setup, Action, Oracle, Priority.
+- **Behavior**: Describe the specific state or error condition being tested (e.g., Happy path completion, Mid-stream error recovery).
+- **Setup**: Define URL parameters (seed, latency, errorRate) required to trigger this behavior deterministically.
+- **Action**: List the UI actions performed (e.g., click 'ask', click 'stop', click 'retry').
+- **Oracle**: Specify the exact machine-readable attribute or checksum to check (e.g., "data-streaming == done AND data-total-chars == 0c9c6580").
+- **Priority**: Assign based on risk (Critical for hung streams/errors, High for state transitions, Medium for happy path).
+
+**Verification Step:**
+Before finalizing the table, compare every generated row against this verification oracle: The suite must cover done, error, retry, stopped, regenerate, and hung-stream behaviors. Every assertion must be machine-readable. Remove or flag any item that relies on visual inspection of partial text or invents an endpoint. Ensure no more than 8 rows are present. Return only the final Markdown table.

@@ -1,0 +1,34 @@
+Act as a Senior QA Engineer specializing in LLM application testing. Your task is to generate a Markdown table of Manual Test Cases with executable assertions for a web UI streaming chat feature.
+
+**Testing Goal:** Verify that the system exposes terminal states (done, error, stopped), preserves completion evidence, handles mid-stream errors and retries, treats 'stop' as a valid partial state, replaces messages on regenerate, and exposes hung streams instead of passing on partial text.
+
+**Source Context:**
+- Practice URL: https://qapractices.com/playground/llm-chat/streaming/?seed=42&errorRate=50
+- Controls: seed, latency, errorRate are URL parameters.
+- Machine-readable state: Each assistant message exposes data-streaming states (streaming, done, stopped, error). Attributes data-char-count and data-total-chars expose completion progress.
+- Deterministic behavior for seed 42 and errorRate 50:
+  1. First answer completes with checksum 0c9c6580.
+  2. Second answer cuts with an error; its retry completes with checksum 1a1bd392.
+  3. Third answer can be stopped; regenerating it completes with checksum e358fbd6.
+  4. Fourth answer hangs without reaching a terminal state.
+- Available actions: ask, stop, retry, regenerate.
+
+**Constraints & Rules:**
+1. Do not invent backend APIs, UI selectors, business rules, users, credentials, or tool versions. Use only behaviors and selectors in the source context.
+2. Treat 'stopped' as a valid terminal partial state. Do not assert that a full answer matches a long text prefix; rely on checksums and state attributes.
+3. Copy deterministic setup values (URL, seed, errorRate) exactly. Mark any missing fact as UNKNOWN.
+4. Keep checksums, visible text, counters, and state attributes distinct. Never use one as the oracle for another.
+5. Risk-based coverage: Include happy path, negative, boundary, state/error handling, and hung streams. Exclude accessibility or security unless explicitly supported by context.
+6. Output Contract: A Markdown table with exactly these columns: ID, Behavior, Setup, Action, Oracle, Priority. Maximum 8 rows.
+7. Every row must map directly to a fact in the Source Context. No hypothetical entries.
+8. End your response with a verification step comparing every generated item against the Verification Oracle below. Remove or flag anything unverifiable.
+
+**Verification Oracle:** A correct suite covers done, error, retry, stopped, regenerate, and hung-stream behavior. Every assertion must be machine-readable (checksums, states, counters). No case passes merely because partial streamed text looks complete.
+
+**Output Contract:**
+- Format: Markdown table only.
+- Columns: ID, Behavior, Setup, Action, Oracle, Priority.
+- Max Rows: 8.
+- Content: Strictly derived from the Source Context facts.
+
+Begin generating the test cases now.

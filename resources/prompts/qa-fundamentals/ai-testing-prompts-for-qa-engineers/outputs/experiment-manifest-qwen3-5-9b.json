@@ -1,0 +1,27 @@
+{
+  "methodology": {
+    "date": "2026-12-18",
+    "runner": "Ollama local HTTP API",
+    "temperature": 0.1,
+    "top_p": 0.9,
+    "think": false
+  },
+  "results": [
+    {
+      "scenario": "llm-streaming",
+      "model": "Qwen3.5:9b",
+      "filled_meta_prompt": "filled-meta-prompt-llm-streaming.txt",
+      "generated_prompt": "generated-prompt-qwen3-5-9b-llm-streaming.txt",
+      "strong_output": "strong-output-qwen3-5-9b-llm-streaming.md",
+      "weak_output": "weak-output-qwen3-5-9b-llm-streaming.md"
+    },
+    {
+      "scenario": "registration",
+      "model": "Qwen3.5:9b",
+      "filled_meta_prompt": "filled-meta-prompt-registration.txt",
+      "generated_prompt": "generated-prompt-qwen3-5-9b-registration.txt",
+      "strong_output": "strong-output-qwen3-5-9b-registration.md",
+      "weak_output": "weak-output-qwen3-5-9b-registration.md"
+    }
+  ]
+}

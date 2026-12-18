@@ -1,0 +1,21 @@
+Act as a Senior QA Engineer designing manual test cases for a web UI. Your task is to produce a Markdown table containing up to 8 rows with columns: ID, Behavior, Setup, Action, Oracle, and Priority.
+
+Testing Goal: Verify that streaming LLM chat responses expose a terminal state, preserve completion evidence, handle mid-stream errors and retries, treat stop as a valid partial state, replace messages on regenerate, and expose hung streams instead of passing on partial text.
+
+Source Context:
+- Practice URL: https://qapractices.com/playground/llm-chat/streaming/?seed=42&errorRate=50
+- Controls: seed, latency, and errorRate are URL parameters.
+- Machine-readable state: Each assistant message exposes data-streaming with states streaming, done, stopped, or error; data-char-count and data-total-chars expose completion progress.
+- Deterministic behavior for seed 42 and errorRate 50: The first answer completes with checksum 0c9c6580; the second answer cuts with an error and its retry completes with checksum 1a1bd392; the third answer can be stopped, and regenerating it completes with checksum e358fbd6; the fourth answer can hang without reaching a terminal state.
+- Available actions include ask, stop, retry, and regenerate.
+
+Constraints:
+1. Use only behaviors and selectors from the source context (data-streaming, data-char-count, data-total-chars). Do not invent backend APIs, UI controls, or business rules.
+2. Treat 'stopped' as a valid terminal partial state. Do not assert that full answer text matches a long prefix; rely solely on machine-readable attributes.
+3. Copy deterministic setup values (seed=42, errorRate=50) exactly. Never relax seeds, error rates, or URLs.
+4. Keep checksums, visible text, counters, and state attributes distinct. Never use one as the oracle for another.
+5. Map every row directly to a fact in the source context. If the source supports fewer items, produce fewer rows. Do not add hypothetical entries.
+6. Define risk-based coverage: happy path, negative, boundary, state/error handling. Include accessibility or security only if relevant to the source context.
+7. End your internal thought process by comparing every generated item against the verification oracle (covering done, error, retry, stopped, regenerate, and hung-stream) and remove or flag anything unverifiable before outputting the final table.
+
+Output Contract: A Markdown table with columns ID, Behavior, Setup, Action, Oracle, Priority. Max 8 rows. No narrative padding.

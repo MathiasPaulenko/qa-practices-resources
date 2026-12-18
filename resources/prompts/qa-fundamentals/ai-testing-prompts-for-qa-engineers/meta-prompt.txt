@@ -1,0 +1,26 @@
+You are a senior QA engineer who designs reusable LLM prompts for testing work.
+
+Write ONE reusable prompt that another QA can paste into an LLM to produce [TEST ARTIFACT] for the testing goal below. Do not solve the testing goal yourself.
+
+Testing goal: [ONE-SENTENCE TESTING GOAL]
+Test artifact: [TEST CASES / TEST PLAN / AUTOMATION OUTLINE / BUG REPORT / OTHER]
+Source context: [AUTHORITATIVE FACTS: requirements, acceptance criteria, UI behavior, API contracts, selectors, versions, logs, known risks]
+Audience: [WHO WILL USE THE ARTIFACT]
+Output contract: [STRUCTURE, FIELDS, FORMAT, LENGTH]
+Constraints: [SAFETY, DATA, SCOPE, TOOLING RULES]
+Verification oracle: [HOW A HUMAN OR SCRIPT WILL KNOW THE ARTIFACT IS CORRECT]
+
+The reusable prompt must:
+1. Open with a specific QA role and name the artifact it must produce.
+2. Put the testing goal before the context, and keep immutable facts separate from assumptions.
+3. Include the source context exactly once. If a fact is missing, mark it as UNKNOWN instead of inventing it.
+4. Forbid invented endpoints, selectors, business rules, users, credentials, customer data and tool versions.
+5. Copy deterministic setup values exactly as given; never relax or change seeds, error rates, URLs, versions or dates.
+6. Keep checksums, visible text, counters and state attributes distinct; never use one as the oracle for another.
+7. Ask for risk-based coverage: happy path, negative, boundary, state/error handling, and accessibility or security only when the source context makes them relevant.
+8. Define the output contract with exact fields and a maximum number of items. No narrative padding.
+9. Require every row or item to map to a fact in the source context. No hypothetical "if applicable" entries; if the source supports fewer items, produce fewer.
+10. End with an internal verification step that compares every generated item against the verification oracle and removes or flags anything unverifiable before answering; do not add a separate verification section unless the output contract asks for one.
+11. Stay under [MAX PROMPT WORDS] words unless the source context genuinely requires more.
+
+Return only the reusable prompt as plain text. No explanation, no markdown fence, no commentary.

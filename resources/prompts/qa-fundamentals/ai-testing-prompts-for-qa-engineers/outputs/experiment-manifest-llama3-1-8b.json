@@ -1,0 +1,19 @@
+{
+  "methodology": {
+    "date": "2026-12-18",
+    "runner": "Ollama local HTTP API",
+    "temperature": 0.1,
+    "top_p": 0.9,
+    "think": false
+  },
+  "results": [
+    {
+      "scenario": "llm-streaming",
+      "model": "llama3.1:8b",
+      "filled_meta_prompt": "filled-meta-prompt-llm-streaming.txt",
+      "generated_prompt": "generated-prompt-llama3-1-8b-llm-streaming.txt",
+      "strong_output": "strong-output-llama3-1-8b-llm-streaming.md",
+      "weak_output": "weak-output-llama3-1-8b-llm-streaming.md"
+    }
+  ]
+}

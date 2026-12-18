@@ -1,0 +1,56 @@
+{
+  "methodology": {
+    "date": "2026-12-18",
+    "browser": "Chromium headless",
+    "playwrightPython": "1.65.3",
+    "target": "production"
+  },
+  "llmStreaming": {
+    "url": "https://qapractices.com/playground/llm-chat/streaming/?seed=42&errorRate=50",
+    "firstMessage": {
+      "state": "done",
+      "checksum": "0c9c6580",
+      "charsEqualTotal": true
+    },
+    "secondMessage": {
+      "errorThenRetry": true,
+      "retryChecksum": "1a1bd392"
+    },
+    "thirdMessage": {
+      "stoppedIsPartial": true,
+      "regenerateChecksum": "e358fbd6",
+      "messageIdChanged": true
+    },
+    "fourthMessage": {
+      "stateAfterFourSeconds": "streaming",
+      "charsDifferFromTotal": true
+    },
+    "firstMessageId": "m-2"
+  },
+  "registration": {
+    "url": "https://qapractices.com/playground/practice-form/registration/?seed=42",
+    "errorInjectionUrl": "https://qapractices.com/playground/practice-form/registration/?seed=42&errorRate=50",
+    "blurValidation": {
+      "invalidEmailState": "invalid"
+    },
+    "dependentSelects": {
+      "stateOptionsForUS": 3
+    },
+    "errorSummary": {
+      "initialErrorCount": 9,
+      "anchorFocusesInvalidField": true
+    },
+    "success": {
+      "referencePattern": "REG-[0-9A-F]{8}",
+      "observedReference": "REG-7568A6E1"
+    },
+    "serverFailures": {
+      "sequence": [
+        "error",
+        "error",
+        "success"
+      ],
+      "doubleClickIgnored": true
+    }
+  }
+}

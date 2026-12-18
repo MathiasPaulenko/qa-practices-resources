@@ -1,0 +1,26 @@
+{
+  "title": "AI Testing Prompts for QA Engineers — Companion Evidence",
+  "slug": "ai-testing-prompts-for-qa-engineers",
+  "type": "prompts",
+  "topic": "qa-fundamentals",
+  "category": "qa-fundamentals",
+  "description": "Meta-prompt, deterministic playground inputs, raw local-model outputs, coverage review and executable Playwright validation.",
+  "language": [
+    "en",
+    "es"
+  ],
+  "files": [
+    "meta-prompt.txt",
+    "run_ollama_experiment.py",
+    "validate_playground.py",
+    "inputs/llm-streaming-input.txt",
+    "inputs/registration-input.txt",
+    "outputs/generated-prompt-qwen3-5-9b-llm-streaming.txt",
+    "outputs/strong-output-qwen3-5-9b-llm-streaming.md",
+    "outputs/weak-output-qwen3-5-9b-llm-streaming.md",
+    "outputs/strong-output-llama3-1-8b-llm-streaming.md",
+    "outputs/strong-output-qwen3-5-9b-registration.md",
+    "outputs/playground-validation.json",
+    "outputs/coverage-review.json"
+  ]
+}

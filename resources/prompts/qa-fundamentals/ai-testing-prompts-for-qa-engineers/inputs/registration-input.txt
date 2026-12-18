@@ -1,0 +1,17 @@
+Testing goal: Verify that a registration form validates input at the right time, guides the user through dependent fields, summarizes errors accessibly and handles deterministic server failures without duplicate submissions.
+Test artifact: Manual test cases with executable assertions for a web UI.
+Source context:
+- Practice URL: https://qapractices.com/playground/practice-form/registration/?seed=42
+- Error-injection URL: https://qapractices.com/playground/practice-form/registration/?seed=42&errorRate=50
+- Client readiness is exposed as data-client-ready="true".
+- Email validation is triggered on blur; an invalid email puts #pf-email in data-field-state="invalid".
+- Country, state and city are dependent selects; #pf-state and #pf-city expose data-select-state and option counts.
+- A failed submit shows #pf-error-summary with data-error-count and anchor links that move focus to the invalid field.
+- Username availability is asynchronous; #pf-username exposes data-username-state and the seed hook exposes data-available-username="available_qa_user".
+- With seed 42 and errorRate 50, submit attempts fail, fail, then succeed. A double click during the first submit is ignored instead of creating a duplicate attempt.
+- A successful submit puts #pf-registration-form in data-form-state="success" and #pf-success-reference exposes data-reference matching REG-[0-9A-F]{8}.
+Audience: QA engineer checking form validation and submission behavior before a release.
+Output contract: Markdown table with up to 8 rows and columns ID, Behavior, Setup, Action, Oracle, Priority. Include only rows justified by the source context. Each oracle must name the selector, attribute or reference pattern being checked.
+Constraints: Use only the behaviors and selectors in the source context. Do not invent backend validation rules. Distinguish client validation from server failure. Include one double-click or duplicate-submit check. Use synthetic user data only. Username availability is checked asynchronously while the form is being filled, before submit; do not use submit as the trigger. With errorRate=50 the deterministic sequence is three separate submit attempts: first error, second error, third success. A double-click during the first in-flight submit is ignored and is not a retry. Treat data-client-ready as setup synchronization, not as a behavior worth a test row.
+Verification oracle: A correct suite covers blur validation, dependent selects, error-summary focus, asynchronous username availability, server retry behavior, duplicate-submit protection and the success reference; every assertion is machine-readable.
+Max prompt words: 450

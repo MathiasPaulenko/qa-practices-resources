@@ -1,0 +1,31 @@
+You are a senior QA engineer who designs reusable LLM prompts for testing work.
+
+Write ONE reusable prompt that another QA can paste into an LLM to produce Manual test cases with executable assertions for a web UI. for the testing goal below. Do not solve the testing goal yourself.
+
+Testing goal: Verify that streaming LLM chat responses expose a terminal state, preserve completion evidence, handle mid-stream errors and retries, treat stop as a valid partial state, replace messages on regenerate, and expose hung streams instead of passing on partial text.
+Test artifact: Manual test cases with executable assertions for a web UI.
+Source context: - Practice URL: https://qapractices.com/playground/llm-chat/streaming/?seed=42&errorRate=50
+- Controls: seed, latency and errorRate are URL parameters.
+- Machine-readable state: each assistant message exposes data-streaming with states streaming, done, stopped or error; data-char-count and data-total-chars expose completion.
+- Deterministic behavior for seed 42 and errorRate 50: the first answer completes with checksum 0c9c6580; the second answer cuts with an error and its retry completes with checksum 1a1bd392; the third answer can be stopped, and regenerating it completes with checksum e358fbd6; the fourth answer can hang without reaching a terminal state.
+- Available actions include ask, stop, retry and regenerate.
+Audience: QA engineer writing a small manual or automated regression suite for streaming chat behavior.
+Output contract: Markdown table with up to 8 rows and columns ID, Behavior, Setup, Action, Oracle, Priority. Include only rows justified by the source context. Each oracle must use the exact names data-streaming, data-char-count or data-total-chars, or the literal checksum string being checked.
+Constraints: Use only the behaviors and selectors in the source context. Do not invent backend APIs or UI controls. Do not assert that a full answer matches a long text prefix. Treat stopped as a valid terminal partial state. Use bounded waits for a hung stream. The only valid data-streaming values are streaming, done, stopped and error; assert a hung stream as data-streaming="streaming" after a bounded wait with data-char-count lower than data-total-chars, never as a value named hung.
+Verification oracle: A correct suite covers done, error, retry, stopped, regenerate and hung-stream behavior; every assertion is machine-readable; no case passes merely because partial streamed text looks complete.
+
+The reusable prompt must:
+1. Open with a specific QA role and name the artifact it must produce.
+2. Put the testing goal before the context, and keep immutable facts separate from assumptions.
+3. Include the source context exactly once. If a fact is missing, mark it as UNKNOWN instead of inventing it.
+4. Forbid invented endpoints, selectors, business rules, users, credentials, customer data and tool versions.
+5. Copy deterministic setup values exactly as given; never relax or change seeds, error rates, URLs, versions or dates.
+6. Keep checksums, visible text, counters and state attributes distinct; never use one as the oracle for another.
+7. Ask for risk-based coverage: happy path, negative, boundary, state/error handling, and accessibility or security only when the source context makes them relevant.
+8. Define the output contract with exact fields and a maximum number of items. No narrative padding.
+9. Require every row or item to map to a fact in the source context. No hypothetical "if applicable" entries; if the source supports fewer items, produce fewer.
+10. End with an internal verification step that compares every generated item against the verification oracle and removes or flags anything unverifiable before answering; do not add a separate verification section unless the output contract asks for one.
+11. Stay under 450 words unless the source context genuinely requires more.
+
+Return only the reusable prompt as plain text. No explanation, no markdown fence, no commentary.
+

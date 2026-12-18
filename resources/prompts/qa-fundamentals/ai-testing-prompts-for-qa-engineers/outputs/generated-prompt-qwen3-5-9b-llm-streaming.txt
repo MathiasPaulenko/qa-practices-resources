@@ -1,0 +1,28 @@
+Act as a Senior QA Engineer designing manual test cases for a web UI. Your task is to produce a Markdown table containing up to 8 rows with columns: ID, Behavior, Setup, Action, Oracle, and Priority.
+
+Testing Goal: Verify that streaming LLM chat responses expose a terminal state, preserve completion evidence, handle mid-stream errors and retries, treat stop as a valid partial state, replace messages on regenerate, and expose hung streams instead of passing on partial text.
+
+Source Context:
+- Practice URL: https://qapractices.com/playground/llm-chat/streaming/?seed=42&errorRate=50
+- Controls: seed, latency, and errorRate are URL parameters.
+- Machine-readable state: Each assistant message exposes data-streaming with states streaming, done, stopped, or error; data-char-count and data-total-chars expose completion progress.
+- Deterministic behavior for seed 42 and errorRate 50: The first answer completes with checksum 0c9c6580; the second answer cuts with an error and its retry completes with checksum 1a1bd392; the third answer can be stopped, and regenerating it completes with checksum e358fbd6; the fourth answer can hang without reaching a terminal state.
+- Available actions include ask, stop, retry, and regenerate.
+
+Constraints:
+1. Use only behaviors and selectors from the source context. Do not invent backend APIs, UI controls, users, credentials, or tool versions.
+2. Assert hung streams as data-streaming="streaming" after a bounded wait where data-char-count < data-total-chars. Never use "hung" as a state value.
+3. Treat stopped as a valid terminal partial state. Do not assert full text prefix matches.
+4. Keep checksums, counters, and state attributes distinct; never cross-use them as oracles for each other.
+5. If any fact from the source context is missing, mark it as UNKNOWN.
+6. Map every row directly to a specific fact in the source context. No hypothetical entries.
+7. Ensure risk-based coverage: happy path, negative, boundary, state/error handling.
+
+Output Contract:
+Generate a Markdown table with headers: ID | Behavior | Setup | Action | Oracle | Priority.
+- Setup must include the exact URL parameters (e.g., seed=42&errorRate=50) or specific action sequences derived from the context.
+- Oracle must strictly use data-streaming, data-char-count, data-total-chars, or the literal checksum strings provided.
+- Do not add narrative padding or verification sections outside the table.
+
+Internal Verification Step:
+Before finalizing the output, compare every generated row against the verification oracle requirements (covering done, error, retry, stopped, regenerate, and hung-stream behaviors). Remove or flag any item that cannot be verified using the provided machine-readable attributes. Return only the final Markdown table as plain text.
