@@ -1,42 +1,32 @@
-"""HIL test: overcurrent protection with fault injection.
+"""HIL tests for the motor controller protection logic.
 
-This is the test from the HIL Testing Guide. It verifies that the
-motor controller disables the motor and sets the correct fault code
-when a phase-current short-to-ground fault is injected.
-
-Requirements:
-- A running HIL rig (dSPACE, NI PXI or OPAL-RT)
-- A DUT (motor controller) flashed with the firmware under test
-- CAN bus connectivity between the test runner and the DUT
+These run today against the fake rig — no hardware required. Every test
+advances simulated time with hil.advance(ms); nothing depends on wall
+clock, so results are deterministic in CI.
 """
-
-import pytest
-import time
 
 from conftest import rig  # noqa: F401 — pytest fixture
 
 
 def test_overcurrent_protection(rig):
-    """Motor must disable and set fault code 0x05 on short-to-ground."""
+    """Motor must disable and latch fault 0x05 on a phase short-to-ground."""
     hil, dut = rig
 
-    # Start with normal current — motor should be enabled
     hil.set_motor_current(10.0)
+    hil.advance(100)
     assert dut.motor_enabled is True
+    assert dut.fault_code == 0x00
 
-    # Inject short-to-ground fault and push current above threshold
     hil.inject_fault("phase_current_short_to_ground")
-    hil.set_motor_current(55.0)
-    time.sleep(0.05)  # 50ms — long enough for the diagnostic to react
+    hil.advance(50)
 
-    # Motor must be disabled and fault code must be 0x05
     assert dut.motor_enabled is False, "Motor should be disabled after overcurrent fault"
     assert dut.fault_code == 0x05, f"Expected fault code 0x05, got 0x{dut.fault_code:02X}"
 
-    # Clear faults — motor should re-enable
     hil.clear_faults()
-    dut.clear_fault_state()
-    assert dut.motor_enabled is True, "Motor should re-enable after clearing faults"
+    hil.advance(150)
+    assert dut.motor_enabled is True, "Motor should re-enable after the fault clears"
+    assert dut.fault_code == 0x00
 
 
 def test_normal_operation_no_fault(rig):
@@ -44,19 +34,70 @@ def test_normal_operation_no_fault(rig):
     hil, dut = rig
 
     hil.set_motor_current(8.0)
+    hil.advance(200)
+
     assert dut.motor_enabled is True
     assert dut.fault_code == 0x00
 
 
 def test_sensor_drift_does_not_trigger_overcurrent(rig):
-    """A 5% sensor drift must not false-trigger the overcurrent protection."""
+    """A 5% sensor drift at normal operating current must not false-trip."""
     hil, dut = rig
 
     hil.set_motor_current(10.0)
+    hil.advance(100)
     assert dut.motor_enabled is True
 
-    # Simulate 5% drift — within tolerance, should not trip
-    hil.set_motor_current(10.5)
-    time.sleep(0.1)
-    assert dut.motor_enabled is True, "5% drift should not trigger overcurrent"
+    hil.inject_fault("current_sensor_drift_5pc")
+    hil.advance(100)
+
+    assert dut.motor_enabled is True, "5% drift at 10 A must not trip a 50 A threshold"
+    assert dut.fault_code == 0x00
+
+
+def test_short_overcurrent_spike_does_not_trip(rig):
+    """A 10 ms overcurrent spike must not trip the 20 ms debounce.
+
+    This is the harness's discrimination case: if someone breaks the
+    debounce logic in the firmware model (or skips it on a real bench),
+    this test fails exactly here.
+    """
+    hil, dut = rig
+
+    hil.set_motor_current(10.0)
+    hil.advance(100)
+    assert dut.motor_enabled is True
+
+    start = len(hil.trace)
+    hil.inject_fault("phase_current_short_to_ground")
+    hil.advance(10)  # shorter than the 20 ms debounce window
+    hil.clear_faults()
+    hil.advance(100)
+
+    assert dut.motor_enabled is True, "A spike shorter than the debounce must not trip"
+    assert dut.fault_code == 0x00
+    # Final state is not enough: the firmware auto-recovers, so a transient
+    # trip would be invisible by now. Assert on the recorded trace instead —
+    # no millisecond of the scenario may show a latched fault.
+    tripped = any(fc != 0x00 for (_, _, _, _, fc) in hil.trace[start:])
+    assert not tripped, "A 10 ms spike must never latch a fault — check the debounce"
+
+
+def test_brownout_causes_undervoltage_shutdown(rig):
+    """A supply brownout must latch fault 0x03 and recover after restore."""
+    hil, dut = rig
+
+    hil.set_motor_current(10.0)
+    hil.advance(100)
+    assert dut.motor_enabled is True
+
+    hil.inject_fault("supply_brownout")
+    hil.advance(30)
+
+    assert dut.motor_enabled is False, "Motor should be disabled during brownout"
+    assert dut.fault_code == 0x03, f"Expected fault code 0x03, got 0x{dut.fault_code:02X}"
+
+    hil.clear_faults()
+    hil.advance(100)
+    assert dut.motor_enabled is True, "Motor should re-enable after supply recovery"
     assert dut.fault_code == 0x00

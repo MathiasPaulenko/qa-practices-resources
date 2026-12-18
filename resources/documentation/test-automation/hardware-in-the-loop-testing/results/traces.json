@@ -1,0 +1,5782 @@
+{
+  "methodology": "Deterministic replay of the pytest scenarios through the same HilRig API. All times are simulated plant milliseconds (fixed 1 ms steps). The sabotaged variant sets OVERCURRENT_DEBOUNCE_MS to 5 ms to demonstrate why the spike test discriminates.",
+  "scenarios": {
+    "overcurrent": {
+      "description": "Phase short-to-ground injected at t=100 ms, cleared at t=150 ms",
+      "trace": [
+        {
+          "tMs": 1,
+          "actualA": 0.6449,
+          "sensedA": 0.6449,
+          "filteredA": 0.6449,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 2,
+          "actualA": 1.2483,
+          "sensedA": 1.2483,
+          "filteredA": 0.9466,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 3,
+          "actualA": 1.8127,
+          "sensedA": 1.8127,
+          "filteredA": 1.2353,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 4,
+          "actualA": 2.3407,
+          "sensedA": 2.3407,
+          "filteredA": 1.5117,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 5,
+          "actualA": 2.8347,
+          "sensedA": 2.8347,
+          "filteredA": 1.7763,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 6,
+          "actualA": 3.2968,
+          "sensedA": 3.2968,
+          "filteredA": 2.0297,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 7,
+          "actualA": 3.7291,
+          "sensedA": 3.7291,
+          "filteredA": 2.2725,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 8,
+          "actualA": 4.1335,
+          "sensedA": 4.1335,
+          "filteredA": 2.5051,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 9,
+          "actualA": 4.5119,
+          "sensedA": 4.5119,
+          "filteredA": 2.7281,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 10,
+          "actualA": 4.8658,
+          "sensedA": 4.8658,
+          "filteredA": 2.9418,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 11,
+          "actualA": 5.1969,
+          "sensedA": 5.1969,
+          "filteredA": 3.397,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 12,
+          "actualA": 5.5067,
+          "sensedA": 5.5067,
+          "filteredA": 3.8229,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 13,
+          "actualA": 5.7965,
+          "sensedA": 5.7965,
+          "filteredA": 4.2213,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 14,
+          "actualA": 6.0676,
+          "sensedA": 6.0676,
+          "filteredA": 4.594,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 15,
+          "actualA": 6.3212,
+          "sensedA": 6.3212,
+          "filteredA": 4.9426,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 16,
+          "actualA": 6.5585,
+          "sensedA": 6.5585,
+          "filteredA": 5.2688,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 17,
+          "actualA": 6.7804,
+          "sensedA": 6.7804,
+          "filteredA": 5.5739,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 18,
+          "actualA": 6.9881,
+          "sensedA": 6.9881,
+          "filteredA": 5.8594,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 19,
+          "actualA": 7.1823,
+          "sensedA": 7.1823,
+          "filteredA": 6.1264,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 20,
+          "actualA": 7.364,
+          "sensedA": 7.364,
+          "filteredA": 6.3762,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 21,
+          "actualA": 7.534,
+          "sensedA": 7.534,
+          "filteredA": 6.6099,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 22,
+          "actualA": 7.6931,
+          "sensedA": 7.6931,
+          "filteredA": 6.8286,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 23,
+          "actualA": 7.8418,
+          "sensedA": 7.8418,
+          "filteredA": 7.0331,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 24,
+          "actualA": 7.981,
+          "sensedA": 7.981,
+          "filteredA": 7.2244,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 25,
+          "actualA": 8.1112,
+          "sensedA": 8.1112,
+          "filteredA": 7.4034,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 26,
+          "actualA": 8.2331,
+          "sensedA": 8.2331,
+          "filteredA": 7.5709,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 27,
+          "actualA": 8.347,
+          "sensedA": 8.347,
+          "filteredA": 7.7276,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 28,
+          "actualA": 8.4536,
+          "sensedA": 8.4536,
+          "filteredA": 7.8741,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 29,
+          "actualA": 8.5533,
+          "sensedA": 8.5533,
+          "filteredA": 8.0112,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 30,
+          "actualA": 8.6466,
+          "sensedA": 8.6466,
+          "filteredA": 8.1395,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 31,
+          "actualA": 8.7339,
+          "sensedA": 8.7339,
+          "filteredA": 8.2595,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 32,
+          "actualA": 8.8156,
+          "sensedA": 8.8156,
+          "filteredA": 8.3717,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 33,
+          "actualA": 8.892,
+          "sensedA": 8.892,
+          "filteredA": 8.4767,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 34,
+          "actualA": 8.9634,
+          "sensedA": 8.9634,
+          "filteredA": 8.575,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 35,
+          "actualA": 9.0303,
+          "sensedA": 9.0303,
+          "filteredA": 8.6669,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 36,
+          "actualA": 9.0928,
+          "sensedA": 9.0928,
+          "filteredA": 8.7529,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 37,
+          "actualA": 9.1513,
+          "sensedA": 9.1513,
+          "filteredA": 8.8333,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 38,
+          "actualA": 9.2061,
+          "sensedA": 9.2061,
+          "filteredA": 8.9085,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 39,
+          "actualA": 9.2573,
+          "sensedA": 9.2573,
+          "filteredA": 8.9789,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 40,
+          "actualA": 9.3052,
+          "sensedA": 9.3052,
+          "filteredA": 9.0448,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 41,
+          "actualA": 9.35,
+          "sensedA": 9.35,
+          "filteredA": 9.1064,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 42,
+          "actualA": 9.3919,
+          "sensedA": 9.3919,
+          "filteredA": 9.164,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 43,
+          "actualA": 9.4311,
+          "sensedA": 9.4311,
+          "filteredA": 9.2179,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 44,
+          "actualA": 9.4678,
+          "sensedA": 9.4678,
+          "filteredA": 9.2684,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 45,
+          "actualA": 9.5021,
+          "sensedA": 9.5021,
+          "filteredA": 9.3156,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 46,
+          "actualA": 9.5342,
+          "sensedA": 9.5342,
+          "filteredA": 9.3597,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 47,
+          "actualA": 9.5643,
+          "sensedA": 9.5643,
+          "filteredA": 9.401,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 48,
+          "actualA": 9.5924,
+          "sensedA": 9.5924,
+          "filteredA": 9.4396,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 49,
+          "actualA": 9.6187,
+          "sensedA": 9.6187,
+          "filteredA": 9.4758,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 50,
+          "actualA": 9.6433,
+          "sensedA": 9.6433,
+          "filteredA": 9.5096,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 51,
+          "actualA": 9.6663,
+          "sensedA": 9.6663,
+          "filteredA": 9.5412,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 52,
+          "actualA": 9.6878,
+          "sensedA": 9.6878,
+          "filteredA": 9.5708,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 53,
+          "actualA": 9.7079,
+          "sensedA": 9.7079,
+          "filteredA": 9.5985,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 54,
+          "actualA": 9.7268,
+          "sensedA": 9.7268,
+          "filteredA": 9.6244,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 55,
+          "actualA": 9.7444,
+          "sensedA": 9.7444,
+          "filteredA": 9.6486,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 56,
+          "actualA": 9.7609,
+          "sensedA": 9.7609,
+          "filteredA": 9.6713,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 57,
+          "actualA": 9.7763,
+          "sensedA": 9.7763,
+          "filteredA": 9.6925,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 58,
+          "actualA": 9.7907,
+          "sensedA": 9.7907,
+          "filteredA": 9.7123,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 59,
+          "actualA": 9.8042,
+          "sensedA": 9.8042,
+          "filteredA": 9.7308,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 60,
+          "actualA": 9.8168,
+          "sensedA": 9.8168,
+          "filteredA": 9.7482,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 61,
+          "actualA": 9.8287,
+          "sensedA": 9.8287,
+          "filteredA": 9.7644,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 62,
+          "actualA": 9.8397,
+          "sensedA": 9.8397,
+          "filteredA": 9.7796,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 63,
+          "actualA": 9.85,
+          "sensedA": 9.85,
+          "filteredA": 9.7938,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 64,
+          "actualA": 9.8597,
+          "sensedA": 9.8597,
+          "filteredA": 9.8071,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 65,
+          "actualA": 9.8688,
+          "sensedA": 9.8688,
+          "filteredA": 9.8196,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 66,
+          "actualA": 9.8772,
+          "sensedA": 9.8772,
+          "filteredA": 9.8312,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 67,
+          "actualA": 9.8851,
+          "sensedA": 9.8851,
+          "filteredA": 9.8421,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 68,
+          "actualA": 9.8926,
+          "sensedA": 9.8926,
+          "filteredA": 9.8523,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 69,
+          "actualA": 9.8995,
+          "sensedA": 9.8995,
+          "filteredA": 9.8618,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 70,
+          "actualA": 9.906,
+          "sensedA": 9.906,
+          "filteredA": 9.8707,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 71,
+          "actualA": 9.912,
+          "sensedA": 9.912,
+          "filteredA": 9.8791,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 72,
+          "actualA": 9.9177,
+          "sensedA": 9.9177,
+          "filteredA": 9.8869,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 73,
+          "actualA": 9.923,
+          "sensedA": 9.923,
+          "filteredA": 9.8942,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 74,
+          "actualA": 9.928,
+          "sensedA": 9.928,
+          "filteredA": 9.901,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 75,
+          "actualA": 9.9326,
+          "sensedA": 9.9326,
+          "filteredA": 9.9074,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 76,
+          "actualA": 9.937,
+          "sensedA": 9.937,
+          "filteredA": 9.9133,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 77,
+          "actualA": 9.941,
+          "sensedA": 9.941,
+          "filteredA": 9.9189,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 78,
+          "actualA": 9.9448,
+          "sensedA": 9.9448,
+          "filteredA": 9.9242,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 79,
+          "actualA": 9.9484,
+          "sensedA": 9.9484,
+          "filteredA": 9.9291,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 80,
+          "actualA": 9.9517,
+          "sensedA": 9.9517,
+          "filteredA": 9.9336,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 81,
+          "actualA": 9.9548,
+          "sensedA": 9.9548,
+          "filteredA": 9.9379,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 82,
+          "actualA": 9.9577,
+          "sensedA": 9.9577,
+          "filteredA": 9.9419,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 83,
+          "actualA": 9.9605,
+          "sensedA": 9.9605,
+          "filteredA": 9.9457,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 84,
+          "actualA": 9.963,
+          "sensedA": 9.963,
+          "filteredA": 9.9492,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 85,
+          "actualA": 9.9654,
+          "sensedA": 9.9654,
+          "filteredA": 9.9524,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 86,
+          "actualA": 9.9676,
+          "sensedA": 9.9676,
+          "filteredA": 9.9555,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 87,
+          "actualA": 9.9697,
+          "sensedA": 9.9697,
+          "filteredA": 9.9584,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 88,
+          "actualA": 9.9717,
+          "sensedA": 9.9717,
+          "filteredA": 9.9611,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 89,
+          "actualA": 9.9735,
+          "sensedA": 9.9735,
+          "filteredA": 9.9636,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 90,
+          "actualA": 9.9752,
+          "sensedA": 9.9752,
+          "filteredA": 9.9659,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 91,
+          "actualA": 9.9768,
+          "sensedA": 9.9768,
+          "filteredA": 9.9681,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 92,
+          "actualA": 9.9783,
+          "sensedA": 9.9783,
+          "filteredA": 9.9702,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 93,
+          "actualA": 9.9797,
+          "sensedA": 9.9797,
+          "filteredA": 9.9721,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 94,
+          "actualA": 9.981,
+          "sensedA": 9.981,
+          "filteredA": 9.9739,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 95,
+          "actualA": 9.9822,
+          "sensedA": 9.9822,
+          "filteredA": 9.9756,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 96,
+          "actualA": 9.9834,
+          "sensedA": 9.9834,
+          "filteredA": 9.9772,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 97,
+          "actualA": 9.9845,
+          "sensedA": 9.9845,
+          "filteredA": 9.9786,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 98,
+          "actualA": 9.9855,
+          "sensedA": 9.9855,
+          "filteredA": 9.98,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 99,
+          "actualA": 9.9864,
+          "sensedA": 9.9864,
+          "filteredA": 9.9813,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 100,
+          "actualA": 9.9873,
+          "sensedA": 9.9873,
+          "filteredA": 9.9825,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 101,
+          "actualA": 37.5351,
+          "sensedA": 37.5351,
+          "filteredA": 12.7383,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 102,
+          "actualA": 54.2438,
+          "sensedA": 54.2438,
+          "filteredA": 17.1649,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 103,
+          "actualA": 64.378,
+          "sensedA": 64.378,
+          "filteredA": 22.6047,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 104,
+          "actualA": 70.5248,
+          "sensedA": 70.5248,
+          "filteredA": 28.6591,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 105,
+          "actualA": 74.253,
+          "sensedA": 74.253,
+          "filteredA": 35.0862,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 106,
+          "actualA": 76.5143,
+          "sensedA": 76.5143,
+          "filteredA": 41.7393,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 107,
+          "actualA": 77.8858,
+          "sensedA": 77.8858,
+          "filteredA": 48.5294,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 108,
+          "actualA": 78.7177,
+          "sensedA": 78.7177,
+          "filteredA": 55.4026,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 109,
+          "actualA": 79.2222,
+          "sensedA": 79.2222,
+          "filteredA": 62.3262,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 110,
+          "actualA": 79.5283,
+          "sensedA": 79.5283,
+          "filteredA": 69.2803,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 111,
+          "actualA": 79.7139,
+          "sensedA": 79.7139,
+          "filteredA": 73.4982,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 112,
+          "actualA": 79.8265,
+          "sensedA": 79.8265,
+          "filteredA": 76.0564,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 113,
+          "actualA": 79.8947,
+          "sensedA": 79.8947,
+          "filteredA": 77.6081,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 114,
+          "actualA": 79.9362,
+          "sensedA": 79.9362,
+          "filteredA": 78.5492,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 115,
+          "actualA": 79.9613,
+          "sensedA": 79.9613,
+          "filteredA": 79.1201,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 116,
+          "actualA": 79.9765,
+          "sensedA": 79.9765,
+          "filteredA": 79.4663,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 117,
+          "actualA": 79.9858,
+          "sensedA": 79.9858,
+          "filteredA": 79.6763,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 118,
+          "actualA": 79.9914,
+          "sensedA": 79.9914,
+          "filteredA": 79.8037,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 119,
+          "actualA": 79.9948,
+          "sensedA": 79.9948,
+          "filteredA": 79.8809,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 120,
+          "actualA": 79.9968,
+          "sensedA": 79.9968,
+          "filteredA": 79.9278,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 121,
+          "actualA": 79.9981,
+          "sensedA": 79.9981,
+          "filteredA": 79.9562,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 122,
+          "actualA": 79.9988,
+          "sensedA": 79.9988,
+          "filteredA": 79.9734,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 123,
+          "actualA": 79.9993,
+          "sensedA": 79.9993,
+          "filteredA": 79.9839,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 124,
+          "actualA": 79.9996,
+          "sensedA": 79.9996,
+          "filteredA": 79.9902,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 125,
+          "actualA": 79.9997,
+          "sensedA": 79.9997,
+          "filteredA": 79.9941,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 126,
+          "actualA": 79.9998,
+          "sensedA": 79.9998,
+          "filteredA": 79.9964,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 127,
+          "actualA": 79.9999,
+          "sensedA": 79.9999,
+          "filteredA": 79.9978,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 128,
+          "actualA": 79.9999,
+          "sensedA": 79.9999,
+          "filteredA": 79.9987,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 129,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 79.9992,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 130,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 79.9995,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 131,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 79.9997,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 132,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 79.9998,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 133,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 79.9999,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 134,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 79.9999,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 135,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 136,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 137,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 138,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 139,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 140,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 141,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 142,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 143,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 144,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 145,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 146,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 147,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 148,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 149,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 150,
+          "actualA": 80.0,
+          "sensedA": 80.0,
+          "filteredA": 80.0,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 151,
+          "actualA": 74.8406,
+          "sensedA": 74.8406,
+          "filteredA": 79.4841,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 152,
+          "actualA": 70.0139,
+          "sensedA": 70.0139,
+          "filteredA": 78.4854,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 153,
+          "actualA": 65.4985,
+          "sensedA": 65.4985,
+          "filteredA": 77.0353,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 154,
+          "actualA": 61.2743,
+          "sensedA": 61.2743,
+          "filteredA": 75.1627,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 155,
+          "actualA": 57.3225,
+          "sensedA": 57.3225,
+          "filteredA": 72.895,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 156,
+          "actualA": 53.6256,
+          "sensedA": 53.6256,
+          "filteredA": 70.2575,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 157,
+          "actualA": 50.1671,
+          "sensedA": 50.1671,
+          "filteredA": 67.2742,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 158,
+          "actualA": 46.9317,
+          "sensedA": 46.9317,
+          "filteredA": 63.9674,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 159,
+          "actualA": 43.9049,
+          "sensedA": 43.9049,
+          "filteredA": 60.3579,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 160,
+          "actualA": 41.0734,
+          "sensedA": 41.0734,
+          "filteredA": 56.4652,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 161,
+          "actualA": 38.4244,
+          "sensedA": 38.4244,
+          "filteredA": 52.8236,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 162,
+          "actualA": 35.9463,
+          "sensedA": 35.9463,
+          "filteredA": 49.4169,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 163,
+          "actualA": 33.628,
+          "sensedA": 33.628,
+          "filteredA": 46.2298,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 164,
+          "actualA": 31.4593,
+          "sensedA": 31.4593,
+          "filteredA": 43.2483,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 165,
+          "actualA": 29.4304,
+          "sensedA": 29.4304,
+          "filteredA": 40.4591,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 166,
+          "actualA": 27.5323,
+          "sensedA": 27.5323,
+          "filteredA": 37.8498,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 167,
+          "actualA": 25.7567,
+          "sensedA": 25.7567,
+          "filteredA": 35.4087,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 168,
+          "actualA": 24.0955,
+          "sensedA": 24.0955,
+          "filteredA": 33.1251,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 169,
+          "actualA": 22.5415,
+          "sensedA": 22.5415,
+          "filteredA": 30.9888,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 170,
+          "actualA": 21.0878,
+          "sensedA": 21.0878,
+          "filteredA": 28.9902,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 171,
+          "actualA": 19.7278,
+          "sensedA": 19.7278,
+          "filteredA": 27.1206,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 172,
+          "actualA": 19.1004,
+          "sensedA": 19.1004,
+          "filteredA": 25.436,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 173,
+          "actualA": 18.5135,
+          "sensedA": 18.5135,
+          "filteredA": 23.9245,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 174,
+          "actualA": 17.9644,
+          "sensedA": 17.9644,
+          "filteredA": 22.575,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 175,
+          "actualA": 17.4508,
+          "sensedA": 17.4508,
+          "filteredA": 21.3771,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 176,
+          "actualA": 16.9702,
+          "sensedA": 16.9702,
+          "filteredA": 20.3209,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 177,
+          "actualA": 16.5207,
+          "sensedA": 16.5207,
+          "filteredA": 19.3973,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 178,
+          "actualA": 16.1002,
+          "sensedA": 16.1002,
+          "filteredA": 18.5977,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 179,
+          "actualA": 15.7068,
+          "sensedA": 15.7068,
+          "filteredA": 17.9142,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 180,
+          "actualA": 15.3387,
+          "sensedA": 15.3387,
+          "filteredA": 17.3393,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 181,
+          "actualA": 14.9944,
+          "sensedA": 14.9944,
+          "filteredA": 16.866,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 182,
+          "actualA": 14.6723,
+          "sensedA": 14.6723,
+          "filteredA": 16.4232,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 183,
+          "actualA": 14.371,
+          "sensedA": 14.371,
+          "filteredA": 16.0089,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 184,
+          "actualA": 14.0891,
+          "sensedA": 14.0891,
+          "filteredA": 15.6214,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 185,
+          "actualA": 13.8254,
+          "sensedA": 13.8254,
+          "filteredA": 15.2589,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 186,
+          "actualA": 13.5786,
+          "sensedA": 13.5786,
+          "filteredA": 14.9197,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 187,
+          "actualA": 13.3478,
+          "sensedA": 13.3478,
+          "filteredA": 14.6024,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 188,
+          "actualA": 13.1319,
+          "sensedA": 13.1319,
+          "filteredA": 14.3056,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 189,
+          "actualA": 12.9299,
+          "sensedA": 12.9299,
+          "filteredA": 14.0279,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 190,
+          "actualA": 12.741,
+          "sensedA": 12.741,
+          "filteredA": 13.7681,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 191,
+          "actualA": 12.5642,
+          "sensedA": 12.5642,
+          "filteredA": 13.5251,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 192,
+          "actualA": 12.3988,
+          "sensedA": 12.3988,
+          "filteredA": 13.2978,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 193,
+          "actualA": 12.2441,
+          "sensedA": 12.2441,
+          "filteredA": 13.0851,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 194,
+          "actualA": 12.0994,
+          "sensedA": 12.0994,
+          "filteredA": 12.8861,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 195,
+          "actualA": 11.964,
+          "sensedA": 11.964,
+          "filteredA": 12.7,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 196,
+          "actualA": 11.8373,
+          "sensedA": 11.8373,
+          "filteredA": 12.5259,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 197,
+          "actualA": 11.7188,
+          "sensedA": 11.7188,
+          "filteredA": 12.363,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 198,
+          "actualA": 11.608,
+          "sensedA": 11.608,
+          "filteredA": 12.2106,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 199,
+          "actualA": 11.5043,
+          "sensedA": 11.5043,
+          "filteredA": 12.068,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 200,
+          "actualA": 11.4073,
+          "sensedA": 11.4073,
+          "filteredA": 11.9346,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 201,
+          "actualA": 11.3165,
+          "sensedA": 11.3165,
+          "filteredA": 11.8099,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 202,
+          "actualA": 11.2316,
+          "sensedA": 11.2316,
+          "filteredA": 11.6931,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 203,
+          "actualA": 11.1522,
+          "sensedA": 11.1522,
+          "filteredA": 11.5839,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 204,
+          "actualA": 11.0779,
+          "sensedA": 11.0779,
+          "filteredA": 11.4818,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 205,
+          "actualA": 11.0084,
+          "sensedA": 11.0084,
+          "filteredA": 11.3862,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 206,
+          "actualA": 10.9433,
+          "sensedA": 10.9433,
+          "filteredA": 11.2968,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 207,
+          "actualA": 10.8825,
+          "sensedA": 10.8825,
+          "filteredA": 11.2132,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 208,
+          "actualA": 10.8256,
+          "sensedA": 10.8256,
+          "filteredA": 11.1349,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 209,
+          "actualA": 10.7723,
+          "sensedA": 10.7723,
+          "filteredA": 11.0617,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 210,
+          "actualA": 10.7225,
+          "sensedA": 10.7225,
+          "filteredA": 10.9933,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 211,
+          "actualA": 10.6759,
+          "sensedA": 10.6759,
+          "filteredA": 10.9292,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 212,
+          "actualA": 10.6323,
+          "sensedA": 10.6323,
+          "filteredA": 10.8693,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 213,
+          "actualA": 10.5915,
+          "sensedA": 10.5915,
+          "filteredA": 10.8132,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 214,
+          "actualA": 10.5534,
+          "sensedA": 10.5534,
+          "filteredA": 10.7608,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 215,
+          "actualA": 10.5177,
+          "sensedA": 10.5177,
+          "filteredA": 10.7117,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 216,
+          "actualA": 10.4843,
+          "sensedA": 10.4843,
+          "filteredA": 10.6658,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 217,
+          "actualA": 10.4531,
+          "sensedA": 10.4531,
+          "filteredA": 10.6229,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 218,
+          "actualA": 10.4239,
+          "sensedA": 10.4239,
+          "filteredA": 10.5827,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 219,
+          "actualA": 10.3965,
+          "sensedA": 10.3965,
+          "filteredA": 10.5451,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 220,
+          "actualA": 10.371,
+          "sensedA": 10.371,
+          "filteredA": 10.51,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 221,
+          "actualA": 10.347,
+          "sensedA": 10.347,
+          "filteredA": 10.4771,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 222,
+          "actualA": 10.3246,
+          "sensedA": 10.3246,
+          "filteredA": 10.4463,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 223,
+          "actualA": 10.3037,
+          "sensedA": 10.3037,
+          "filteredA": 10.4175,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 224,
+          "actualA": 10.2841,
+          "sensedA": 10.2841,
+          "filteredA": 10.3906,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 225,
+          "actualA": 10.2658,
+          "sensedA": 10.2658,
+          "filteredA": 10.3654,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 226,
+          "actualA": 10.2487,
+          "sensedA": 10.2487,
+          "filteredA": 10.3418,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 227,
+          "actualA": 10.2326,
+          "sensedA": 10.2326,
+          "filteredA": 10.3198,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 228,
+          "actualA": 10.2176,
+          "sensedA": 10.2176,
+          "filteredA": 10.2992,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 229,
+          "actualA": 10.2036,
+          "sensedA": 10.2036,
+          "filteredA": 10.2799,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 230,
+          "actualA": 10.1905,
+          "sensedA": 10.1905,
+          "filteredA": 10.2618,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 231,
+          "actualA": 10.1782,
+          "sensedA": 10.1782,
+          "filteredA": 10.2449,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 232,
+          "actualA": 10.1667,
+          "sensedA": 10.1667,
+          "filteredA": 10.2291,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 233,
+          "actualA": 10.1559,
+          "sensedA": 10.1559,
+          "filteredA": 10.2144,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 234,
+          "actualA": 10.1459,
+          "sensedA": 10.1459,
+          "filteredA": 10.2005,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 235,
+          "actualA": 10.1365,
+          "sensedA": 10.1365,
+          "filteredA": 10.1876,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 236,
+          "actualA": 10.1277,
+          "sensedA": 10.1277,
+          "filteredA": 10.1755,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 237,
+          "actualA": 10.1194,
+          "sensedA": 10.1194,
+          "filteredA": 10.1642,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 238,
+          "actualA": 10.1117,
+          "sensedA": 10.1117,
+          "filteredA": 10.1536,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 239,
+          "actualA": 10.1045,
+          "sensedA": 10.1045,
+          "filteredA": 10.1437,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 240,
+          "actualA": 10.0978,
+          "sensedA": 10.0978,
+          "filteredA": 10.1344,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 241,
+          "actualA": 10.0915,
+          "sensedA": 10.0915,
+          "filteredA": 10.1258,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 242,
+          "actualA": 10.0856,
+          "sensedA": 10.0856,
+          "filteredA": 10.1176,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 243,
+          "actualA": 10.0801,
+          "sensedA": 10.0801,
+          "filteredA": 10.1101,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 244,
+          "actualA": 10.0749,
+          "sensedA": 10.0749,
+          "filteredA": 10.103,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 245,
+          "actualA": 10.0701,
+          "sensedA": 10.0701,
+          "filteredA": 10.0963,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 246,
+          "actualA": 10.0655,
+          "sensedA": 10.0655,
+          "filteredA": 10.0901,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 247,
+          "actualA": 10.0613,
+          "sensedA": 10.0613,
+          "filteredA": 10.0843,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 248,
+          "actualA": 10.0574,
+          "sensedA": 10.0574,
+          "filteredA": 10.0789,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 249,
+          "actualA": 10.0537,
+          "sensedA": 10.0537,
+          "filteredA": 10.0738,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 250,
+          "actualA": 10.0502,
+          "sensedA": 10.0502,
+          "filteredA": 10.069,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 251,
+          "actualA": 10.047,
+          "sensedA": 10.047,
+          "filteredA": 10.0646,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 252,
+          "actualA": 10.0439,
+          "sensedA": 10.0439,
+          "filteredA": 10.0604,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 253,
+          "actualA": 10.0411,
+          "sensedA": 10.0411,
+          "filteredA": 10.0565,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 254,
+          "actualA": 10.0385,
+          "sensedA": 10.0385,
+          "filteredA": 10.0529,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 255,
+          "actualA": 10.036,
+          "sensedA": 10.036,
+          "filteredA": 10.0495,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 256,
+          "actualA": 10.0337,
+          "sensedA": 10.0337,
+          "filteredA": 10.0463,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 257,
+          "actualA": 10.0315,
+          "sensedA": 10.0315,
+          "filteredA": 10.0433,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 258,
+          "actualA": 10.0295,
+          "sensedA": 10.0295,
+          "filteredA": 10.0405,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 259,
+          "actualA": 10.0276,
+          "sensedA": 10.0276,
+          "filteredA": 10.0379,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 260,
+          "actualA": 10.0258,
+          "sensedA": 10.0258,
+          "filteredA": 10.0354,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 261,
+          "actualA": 10.0241,
+          "sensedA": 10.0241,
+          "filteredA": 10.0331,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 262,
+          "actualA": 10.0226,
+          "sensedA": 10.0226,
+          "filteredA": 10.031,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 263,
+          "actualA": 10.0211,
+          "sensedA": 10.0211,
+          "filteredA": 10.029,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 264,
+          "actualA": 10.0197,
+          "sensedA": 10.0197,
+          "filteredA": 10.0271,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 265,
+          "actualA": 10.0185,
+          "sensedA": 10.0185,
+          "filteredA": 10.0254,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 266,
+          "actualA": 10.0173,
+          "sensedA": 10.0173,
+          "filteredA": 10.0238,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 267,
+          "actualA": 10.0162,
+          "sensedA": 10.0162,
+          "filteredA": 10.0222,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 268,
+          "actualA": 10.0151,
+          "sensedA": 10.0151,
+          "filteredA": 10.0208,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 269,
+          "actualA": 10.0141,
+          "sensedA": 10.0141,
+          "filteredA": 10.0194,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 270,
+          "actualA": 10.0132,
+          "sensedA": 10.0132,
+          "filteredA": 10.0182,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 271,
+          "actualA": 10.0124,
+          "sensedA": 10.0124,
+          "filteredA": 10.017,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 272,
+          "actualA": 10.0116,
+          "sensedA": 10.0116,
+          "filteredA": 10.0159,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 273,
+          "actualA": 10.0108,
+          "sensedA": 10.0108,
+          "filteredA": 10.0149,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 274,
+          "actualA": 10.0101,
+          "sensedA": 10.0101,
+          "filteredA": 10.0139,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 275,
+          "actualA": 10.0095,
+          "sensedA": 10.0095,
+          "filteredA": 10.013,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 276,
+          "actualA": 10.0089,
+          "sensedA": 10.0089,
+          "filteredA": 10.0122,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 277,
+          "actualA": 10.0083,
+          "sensedA": 10.0083,
+          "filteredA": 10.0114,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 278,
+          "actualA": 10.0078,
+          "sensedA": 10.0078,
+          "filteredA": 10.0107,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 279,
+          "actualA": 10.0073,
+          "sensedA": 10.0073,
+          "filteredA": 10.01,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 280,
+          "actualA": 10.0068,
+          "sensedA": 10.0068,
+          "filteredA": 10.0093,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 281,
+          "actualA": 10.0064,
+          "sensedA": 10.0064,
+          "filteredA": 10.0087,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 282,
+          "actualA": 10.0059,
+          "sensedA": 10.0059,
+          "filteredA": 10.0082,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 283,
+          "actualA": 10.0056,
+          "sensedA": 10.0056,
+          "filteredA": 10.0076,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 284,
+          "actualA": 10.0052,
+          "sensedA": 10.0052,
+          "filteredA": 10.0072,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 285,
+          "actualA": 10.0049,
+          "sensedA": 10.0049,
+          "filteredA": 10.0067,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 286,
+          "actualA": 10.0046,
+          "sensedA": 10.0046,
+          "filteredA": 10.0063,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 287,
+          "actualA": 10.0043,
+          "sensedA": 10.0043,
+          "filteredA": 10.0059,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 288,
+          "actualA": 10.004,
+          "sensedA": 10.004,
+          "filteredA": 10.0055,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 289,
+          "actualA": 10.0037,
+          "sensedA": 10.0037,
+          "filteredA": 10.0051,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 290,
+          "actualA": 10.0035,
+          "sensedA": 10.0035,
+          "filteredA": 10.0048,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 291,
+          "actualA": 10.0033,
+          "sensedA": 10.0033,
+          "filteredA": 10.0045,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 292,
+          "actualA": 10.0031,
+          "sensedA": 10.0031,
+          "filteredA": 10.0042,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 293,
+          "actualA": 10.0029,
+          "sensedA": 10.0029,
+          "filteredA": 10.0039,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 294,
+          "actualA": 10.0027,
+          "sensedA": 10.0027,
+          "filteredA": 10.0037,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 295,
+          "actualA": 10.0025,
+          "sensedA": 10.0025,
+          "filteredA": 10.0034,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 296,
+          "actualA": 10.0023,
+          "sensedA": 10.0023,
+          "filteredA": 10.0032,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 297,
+          "actualA": 10.0022,
+          "sensedA": 10.0022,
+          "filteredA": 10.003,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 298,
+          "actualA": 10.002,
+          "sensedA": 10.002,
+          "filteredA": 10.0028,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 299,
+          "actualA": 10.0019,
+          "sensedA": 10.0019,
+          "filteredA": 10.0026,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 300,
+          "actualA": 10.0018,
+          "sensedA": 10.0018,
+          "filteredA": 10.0025,
+          "motorEnabled": true,
+          "faultCode": 0
+        }
+      ]
+    },
+    "spike_correct_debounce": {
+      "description": "10 ms spike with the correct 20 ms debounce \u2014 no fault ever latches",
+      "debounceMs": 20,
+      "trace": [
+        {
+          "tMs": 1,
+          "actualA": 0.6449,
+          "sensedA": 0.6449,
+          "filteredA": 0.6449,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 2,
+          "actualA": 1.2483,
+          "sensedA": 1.2483,
+          "filteredA": 0.9466,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 3,
+          "actualA": 1.8127,
+          "sensedA": 1.8127,
+          "filteredA": 1.2353,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 4,
+          "actualA": 2.3407,
+          "sensedA": 2.3407,
+          "filteredA": 1.5117,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 5,
+          "actualA": 2.8347,
+          "sensedA": 2.8347,
+          "filteredA": 1.7763,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 6,
+          "actualA": 3.2968,
+          "sensedA": 3.2968,
+          "filteredA": 2.0297,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 7,
+          "actualA": 3.7291,
+          "sensedA": 3.7291,
+          "filteredA": 2.2725,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 8,
+          "actualA": 4.1335,
+          "sensedA": 4.1335,
+          "filteredA": 2.5051,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 9,
+          "actualA": 4.5119,
+          "sensedA": 4.5119,
+          "filteredA": 2.7281,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 10,
+          "actualA": 4.8658,
+          "sensedA": 4.8658,
+          "filteredA": 2.9418,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 11,
+          "actualA": 5.1969,
+          "sensedA": 5.1969,
+          "filteredA": 3.397,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 12,
+          "actualA": 5.5067,
+          "sensedA": 5.5067,
+          "filteredA": 3.8229,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 13,
+          "actualA": 5.7965,
+          "sensedA": 5.7965,
+          "filteredA": 4.2213,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 14,
+          "actualA": 6.0676,
+          "sensedA": 6.0676,
+          "filteredA": 4.594,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 15,
+          "actualA": 6.3212,
+          "sensedA": 6.3212,
+          "filteredA": 4.9426,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 16,
+          "actualA": 6.5585,
+          "sensedA": 6.5585,
+          "filteredA": 5.2688,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 17,
+          "actualA": 6.7804,
+          "sensedA": 6.7804,
+          "filteredA": 5.5739,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 18,
+          "actualA": 6.9881,
+          "sensedA": 6.9881,
+          "filteredA": 5.8594,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 19,
+          "actualA": 7.1823,
+          "sensedA": 7.1823,
+          "filteredA": 6.1264,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 20,
+          "actualA": 7.364,
+          "sensedA": 7.364,
+          "filteredA": 6.3762,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 21,
+          "actualA": 7.534,
+          "sensedA": 7.534,
+          "filteredA": 6.6099,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 22,
+          "actualA": 7.6931,
+          "sensedA": 7.6931,
+          "filteredA": 6.8286,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 23,
+          "actualA": 7.8418,
+          "sensedA": 7.8418,
+          "filteredA": 7.0331,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 24,
+          "actualA": 7.981,
+          "sensedA": 7.981,
+          "filteredA": 7.2244,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 25,
+          "actualA": 8.1112,
+          "sensedA": 8.1112,
+          "filteredA": 7.4034,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 26,
+          "actualA": 8.2331,
+          "sensedA": 8.2331,
+          "filteredA": 7.5709,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 27,
+          "actualA": 8.347,
+          "sensedA": 8.347,
+          "filteredA": 7.7276,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 28,
+          "actualA": 8.4536,
+          "sensedA": 8.4536,
+          "filteredA": 7.8741,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 29,
+          "actualA": 8.5533,
+          "sensedA": 8.5533,
+          "filteredA": 8.0112,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 30,
+          "actualA": 8.6466,
+          "sensedA": 8.6466,
+          "filteredA": 8.1395,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 31,
+          "actualA": 8.7339,
+          "sensedA": 8.7339,
+          "filteredA": 8.2595,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 32,
+          "actualA": 8.8156,
+          "sensedA": 8.8156,
+          "filteredA": 8.3717,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 33,
+          "actualA": 8.892,
+          "sensedA": 8.892,
+          "filteredA": 8.4767,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 34,
+          "actualA": 8.9634,
+          "sensedA": 8.9634,
+          "filteredA": 8.575,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 35,
+          "actualA": 9.0303,
+          "sensedA": 9.0303,
+          "filteredA": 8.6669,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 36,
+          "actualA": 9.0928,
+          "sensedA": 9.0928,
+          "filteredA": 8.7529,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 37,
+          "actualA": 9.1513,
+          "sensedA": 9.1513,
+          "filteredA": 8.8333,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 38,
+          "actualA": 9.2061,
+          "sensedA": 9.2061,
+          "filteredA": 8.9085,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 39,
+          "actualA": 9.2573,
+          "sensedA": 9.2573,
+          "filteredA": 8.9789,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 40,
+          "actualA": 9.3052,
+          "sensedA": 9.3052,
+          "filteredA": 9.0448,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 41,
+          "actualA": 9.35,
+          "sensedA": 9.35,
+          "filteredA": 9.1064,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 42,
+          "actualA": 9.3919,
+          "sensedA": 9.3919,
+          "filteredA": 9.164,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 43,
+          "actualA": 9.4311,
+          "sensedA": 9.4311,
+          "filteredA": 9.2179,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 44,
+          "actualA": 9.4678,
+          "sensedA": 9.4678,
+          "filteredA": 9.2684,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 45,
+          "actualA": 9.5021,
+          "sensedA": 9.5021,
+          "filteredA": 9.3156,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 46,
+          "actualA": 9.5342,
+          "sensedA": 9.5342,
+          "filteredA": 9.3597,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 47,
+          "actualA": 9.5643,
+          "sensedA": 9.5643,
+          "filteredA": 9.401,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 48,
+          "actualA": 9.5924,
+          "sensedA": 9.5924,
+          "filteredA": 9.4396,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 49,
+          "actualA": 9.6187,
+          "sensedA": 9.6187,
+          "filteredA": 9.4758,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 50,
+          "actualA": 9.6433,
+          "sensedA": 9.6433,
+          "filteredA": 9.5096,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 51,
+          "actualA": 9.6663,
+          "sensedA": 9.6663,
+          "filteredA": 9.5412,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 52,
+          "actualA": 9.6878,
+          "sensedA": 9.6878,
+          "filteredA": 9.5708,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 53,
+          "actualA": 9.7079,
+          "sensedA": 9.7079,
+          "filteredA": 9.5985,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 54,
+          "actualA": 9.7268,
+          "sensedA": 9.7268,
+          "filteredA": 9.6244,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 55,
+          "actualA": 9.7444,
+          "sensedA": 9.7444,
+          "filteredA": 9.6486,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 56,
+          "actualA": 9.7609,
+          "sensedA": 9.7609,
+          "filteredA": 9.6713,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 57,
+          "actualA": 9.7763,
+          "sensedA": 9.7763,
+          "filteredA": 9.6925,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 58,
+          "actualA": 9.7907,
+          "sensedA": 9.7907,
+          "filteredA": 9.7123,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 59,
+          "actualA": 9.8042,
+          "sensedA": 9.8042,
+          "filteredA": 9.7308,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 60,
+          "actualA": 9.8168,
+          "sensedA": 9.8168,
+          "filteredA": 9.7482,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 61,
+          "actualA": 9.8287,
+          "sensedA": 9.8287,
+          "filteredA": 9.7644,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 62,
+          "actualA": 9.8397,
+          "sensedA": 9.8397,
+          "filteredA": 9.7796,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 63,
+          "actualA": 9.85,
+          "sensedA": 9.85,
+          "filteredA": 9.7938,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 64,
+          "actualA": 9.8597,
+          "sensedA": 9.8597,
+          "filteredA": 9.8071,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 65,
+          "actualA": 9.8688,
+          "sensedA": 9.8688,
+          "filteredA": 9.8196,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 66,
+          "actualA": 9.8772,
+          "sensedA": 9.8772,
+          "filteredA": 9.8312,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 67,
+          "actualA": 9.8851,
+          "sensedA": 9.8851,
+          "filteredA": 9.8421,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 68,
+          "actualA": 9.8926,
+          "sensedA": 9.8926,
+          "filteredA": 9.8523,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 69,
+          "actualA": 9.8995,
+          "sensedA": 9.8995,
+          "filteredA": 9.8618,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 70,
+          "actualA": 9.906,
+          "sensedA": 9.906,
+          "filteredA": 9.8707,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 71,
+          "actualA": 9.912,
+          "sensedA": 9.912,
+          "filteredA": 9.8791,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 72,
+          "actualA": 9.9177,
+          "sensedA": 9.9177,
+          "filteredA": 9.8869,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 73,
+          "actualA": 9.923,
+          "sensedA": 9.923,
+          "filteredA": 9.8942,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 74,
+          "actualA": 9.928,
+          "sensedA": 9.928,
+          "filteredA": 9.901,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 75,
+          "actualA": 9.9326,
+          "sensedA": 9.9326,
+          "filteredA": 9.9074,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 76,
+          "actualA": 9.937,
+          "sensedA": 9.937,
+          "filteredA": 9.9133,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 77,
+          "actualA": 9.941,
+          "sensedA": 9.941,
+          "filteredA": 9.9189,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 78,
+          "actualA": 9.9448,
+          "sensedA": 9.9448,
+          "filteredA": 9.9242,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 79,
+          "actualA": 9.9484,
+          "sensedA": 9.9484,
+          "filteredA": 9.9291,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 80,
+          "actualA": 9.9517,
+          "sensedA": 9.9517,
+          "filteredA": 9.9336,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 81,
+          "actualA": 9.9548,
+          "sensedA": 9.9548,
+          "filteredA": 9.9379,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 82,
+          "actualA": 9.9577,
+          "sensedA": 9.9577,
+          "filteredA": 9.9419,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 83,
+          "actualA": 9.9605,
+          "sensedA": 9.9605,
+          "filteredA": 9.9457,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 84,
+          "actualA": 9.963,
+          "sensedA": 9.963,
+          "filteredA": 9.9492,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 85,
+          "actualA": 9.9654,
+          "sensedA": 9.9654,
+          "filteredA": 9.9524,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 86,
+          "actualA": 9.9676,
+          "sensedA": 9.9676,
+          "filteredA": 9.9555,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 87,
+          "actualA": 9.9697,
+          "sensedA": 9.9697,
+          "filteredA": 9.9584,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 88,
+          "actualA": 9.9717,
+          "sensedA": 9.9717,
+          "filteredA": 9.9611,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 89,
+          "actualA": 9.9735,
+          "sensedA": 9.9735,
+          "filteredA": 9.9636,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 90,
+          "actualA": 9.9752,
+          "sensedA": 9.9752,
+          "filteredA": 9.9659,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 91,
+          "actualA": 9.9768,
+          "sensedA": 9.9768,
+          "filteredA": 9.9681,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 92,
+          "actualA": 9.9783,
+          "sensedA": 9.9783,
+          "filteredA": 9.9702,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 93,
+          "actualA": 9.9797,
+          "sensedA": 9.9797,
+          "filteredA": 9.9721,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 94,
+          "actualA": 9.981,
+          "sensedA": 9.981,
+          "filteredA": 9.9739,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 95,
+          "actualA": 9.9822,
+          "sensedA": 9.9822,
+          "filteredA": 9.9756,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 96,
+          "actualA": 9.9834,
+          "sensedA": 9.9834,
+          "filteredA": 9.9772,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 97,
+          "actualA": 9.9845,
+          "sensedA": 9.9845,
+          "filteredA": 9.9786,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 98,
+          "actualA": 9.9855,
+          "sensedA": 9.9855,
+          "filteredA": 9.98,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 99,
+          "actualA": 9.9864,
+          "sensedA": 9.9864,
+          "filteredA": 9.9813,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 100,
+          "actualA": 9.9873,
+          "sensedA": 9.9873,
+          "filteredA": 9.9825,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 101,
+          "actualA": 37.5351,
+          "sensedA": 37.5351,
+          "filteredA": 12.7383,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 102,
+          "actualA": 54.2438,
+          "sensedA": 54.2438,
+          "filteredA": 17.1649,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 103,
+          "actualA": 64.378,
+          "sensedA": 64.378,
+          "filteredA": 22.6047,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 104,
+          "actualA": 70.5248,
+          "sensedA": 70.5248,
+          "filteredA": 28.6591,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 105,
+          "actualA": 74.253,
+          "sensedA": 74.253,
+          "filteredA": 35.0862,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 106,
+          "actualA": 76.5143,
+          "sensedA": 76.5143,
+          "filteredA": 41.7393,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 107,
+          "actualA": 77.8858,
+          "sensedA": 77.8858,
+          "filteredA": 48.5294,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 108,
+          "actualA": 78.7177,
+          "sensedA": 78.7177,
+          "filteredA": 55.4026,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 109,
+          "actualA": 79.2222,
+          "sensedA": 79.2222,
+          "filteredA": 62.3262,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 110,
+          "actualA": 79.5283,
+          "sensedA": 79.5283,
+          "filteredA": 69.2803,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 111,
+          "actualA": 75.0442,
+          "sensedA": 75.0442,
+          "filteredA": 73.0312,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 112,
+          "actualA": 70.8493,
+          "sensedA": 70.8493,
+          "filteredA": 74.6918,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 113,
+          "actualA": 66.9249,
+          "sensedA": 66.9249,
+          "filteredA": 74.9464,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 114,
+          "actualA": 63.2537,
+          "sensedA": 63.2537,
+          "filteredA": 74.2193,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 115,
+          "actualA": 59.8192,
+          "sensedA": 59.8192,
+          "filteredA": 72.7759,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 116,
+          "actualA": 56.6062,
+          "sensedA": 56.6062,
+          "filteredA": 70.7851,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 117,
+          "actualA": 53.6004,
+          "sensedA": 53.6004,
+          "filteredA": 68.3566,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 118,
+          "actualA": 50.7885,
+          "sensedA": 50.7885,
+          "filteredA": 65.5637,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 119,
+          "actualA": 48.1579,
+          "sensedA": 48.1579,
+          "filteredA": 62.4572,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 120,
+          "actualA": 45.697,
+          "sensedA": 45.697,
+          "filteredA": 59.0741,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 121,
+          "actualA": 43.3948,
+          "sensedA": 43.3948,
+          "filteredA": 55.9092,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 122,
+          "actualA": 41.2411,
+          "sensedA": 41.2411,
+          "filteredA": 52.9484,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 123,
+          "actualA": 39.2262,
+          "sensedA": 39.2262,
+          "filteredA": 50.1785,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 124,
+          "actualA": 37.3413,
+          "sensedA": 37.3413,
+          "filteredA": 47.5873,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 125,
+          "actualA": 35.578,
+          "sensedA": 35.578,
+          "filteredA": 45.1631,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 126,
+          "actualA": 33.9284,
+          "sensedA": 33.9284,
+          "filteredA": 42.8954,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 127,
+          "actualA": 32.3852,
+          "sensedA": 32.3852,
+          "filteredA": 40.7738,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 128,
+          "actualA": 30.9415,
+          "sensedA": 30.9415,
+          "filteredA": 38.7891,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 129,
+          "actualA": 29.5909,
+          "sensedA": 29.5909,
+          "filteredA": 36.9324,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 130,
+          "actualA": 28.3274,
+          "sensedA": 28.3274,
+          "filteredA": 35.1955,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 131,
+          "actualA": 27.1455,
+          "sensedA": 27.1455,
+          "filteredA": 33.5706,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 132,
+          "actualA": 26.0397,
+          "sensedA": 26.0397,
+          "filteredA": 32.0504,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 133,
+          "actualA": 25.0052,
+          "sensedA": 25.0052,
+          "filteredA": 30.6283,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 134,
+          "actualA": 24.0375,
+          "sensedA": 24.0375,
+          "filteredA": 29.2979,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 135,
+          "actualA": 23.1322,
+          "sensedA": 23.1322,
+          "filteredA": 28.0534,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 136,
+          "actualA": 22.2853,
+          "sensedA": 22.2853,
+          "filteredA": 26.889,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 137,
+          "actualA": 21.4929,
+          "sensedA": 21.4929,
+          "filteredA": 25.7998,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 138,
+          "actualA": 20.7517,
+          "sensedA": 20.7517,
+          "filteredA": 24.7808,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 139,
+          "actualA": 20.0583,
+          "sensedA": 20.0583,
+          "filteredA": 23.8276,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 140,
+          "actualA": 19.4096,
+          "sensedA": 19.4096,
+          "filteredA": 22.9358,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 141,
+          "actualA": 18.8028,
+          "sensedA": 18.8028,
+          "filteredA": 22.1015,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 142,
+          "actualA": 18.2351,
+          "sensedA": 18.2351,
+          "filteredA": 21.3211,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 143,
+          "actualA": 17.704,
+          "sensedA": 17.704,
+          "filteredA": 20.5909,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 144,
+          "actualA": 17.2071,
+          "sensedA": 17.2071,
+          "filteredA": 19.9079,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 145,
+          "actualA": 16.7423,
+          "sensedA": 16.7423,
+          "filteredA": 19.2689,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 146,
+          "actualA": 16.3075,
+          "sensedA": 16.3075,
+          "filteredA": 18.6711,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 147,
+          "actualA": 15.9007,
+          "sensedA": 15.9007,
+          "filteredA": 18.1119,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 148,
+          "actualA": 15.5201,
+          "sensedA": 15.5201,
+          "filteredA": 17.5887,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 149,
+          "actualA": 15.1641,
+          "sensedA": 15.1641,
+          "filteredA": 17.0993,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 150,
+          "actualA": 14.8311,
+          "sensedA": 14.8311,
+          "filteredA": 16.6415,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 151,
+          "actualA": 14.5195,
+          "sensedA": 14.5195,
+          "filteredA": 16.2131,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 152,
+          "actualA": 14.228,
+          "sensedA": 14.228,
+          "filteredA": 15.8124,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 153,
+          "actualA": 13.9553,
+          "sensedA": 13.9553,
+          "filteredA": 15.4376,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 154,
+          "actualA": 13.7002,
+          "sensedA": 13.7002,
+          "filteredA": 15.0869,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 155,
+          "actualA": 13.4616,
+          "sensedA": 13.4616,
+          "filteredA": 14.7588,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 156,
+          "actualA": 13.2384,
+          "sensedA": 13.2384,
+          "filteredA": 14.4519,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 157,
+          "actualA": 13.0295,
+          "sensedA": 13.0295,
+          "filteredA": 14.1648,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 158,
+          "actualA": 12.8341,
+          "sensedA": 12.8341,
+          "filteredA": 13.8962,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 159,
+          "actualA": 12.6513,
+          "sensedA": 12.6513,
+          "filteredA": 13.6449,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 160,
+          "actualA": 12.4804,
+          "sensedA": 12.4804,
+          "filteredA": 13.4098,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 161,
+          "actualA": 12.3204,
+          "sensedA": 12.3204,
+          "filteredA": 13.1899,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 162,
+          "actualA": 12.1707,
+          "sensedA": 12.1707,
+          "filteredA": 12.9842,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 163,
+          "actualA": 12.0307,
+          "sensedA": 12.0307,
+          "filteredA": 12.7917,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 164,
+          "actualA": 11.8998,
+          "sensedA": 11.8998,
+          "filteredA": 12.6117,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 165,
+          "actualA": 11.7772,
+          "sensedA": 11.7772,
+          "filteredA": 12.4433,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 166,
+          "actualA": 11.6626,
+          "sensedA": 11.6626,
+          "filteredA": 12.2857,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 167,
+          "actualA": 11.5554,
+          "sensedA": 11.5554,
+          "filteredA": 12.1383,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 168,
+          "actualA": 11.4551,
+          "sensedA": 11.4551,
+          "filteredA": 12.0004,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 169,
+          "actualA": 11.3612,
+          "sensedA": 11.3612,
+          "filteredA": 11.8714,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 170,
+          "actualA": 11.2735,
+          "sensedA": 11.2735,
+          "filteredA": 11.7507,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 171,
+          "actualA": 11.1913,
+          "sensedA": 11.1913,
+          "filteredA": 11.6378,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 172,
+          "actualA": 11.1145,
+          "sensedA": 11.1145,
+          "filteredA": 11.5321,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 173,
+          "actualA": 11.0426,
+          "sensedA": 11.0426,
+          "filteredA": 11.4333,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 174,
+          "actualA": 10.9754,
+          "sensedA": 10.9754,
+          "filteredA": 11.3409,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 175,
+          "actualA": 10.9125,
+          "sensedA": 10.9125,
+          "filteredA": 11.2544,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 176,
+          "actualA": 10.8536,
+          "sensedA": 10.8536,
+          "filteredA": 11.1735,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 177,
+          "actualA": 10.7986,
+          "sensedA": 10.7986,
+          "filteredA": 11.0978,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 178,
+          "actualA": 10.7471,
+          "sensedA": 10.7471,
+          "filteredA": 11.027,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 179,
+          "actualA": 10.6989,
+          "sensedA": 10.6989,
+          "filteredA": 10.9608,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 180,
+          "actualA": 10.6538,
+          "sensedA": 10.6538,
+          "filteredA": 10.8988,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 181,
+          "actualA": 10.6116,
+          "sensedA": 10.6116,
+          "filteredA": 10.8409,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 182,
+          "actualA": 10.5722,
+          "sensedA": 10.5722,
+          "filteredA": 10.7866,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 183,
+          "actualA": 10.5353,
+          "sensedA": 10.5353,
+          "filteredA": 10.7359,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 184,
+          "actualA": 10.5008,
+          "sensedA": 10.5008,
+          "filteredA": 10.6884,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 185,
+          "actualA": 10.4685,
+          "sensedA": 10.4685,
+          "filteredA": 10.644,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 186,
+          "actualA": 10.4383,
+          "sensedA": 10.4383,
+          "filteredA": 10.6025,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 187,
+          "actualA": 10.41,
+          "sensedA": 10.41,
+          "filteredA": 10.5636,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 188,
+          "actualA": 10.3836,
+          "sensedA": 10.3836,
+          "filteredA": 10.5273,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 189,
+          "actualA": 10.3588,
+          "sensedA": 10.3588,
+          "filteredA": 10.4933,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 190,
+          "actualA": 10.3357,
+          "sensedA": 10.3357,
+          "filteredA": 10.4615,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 191,
+          "actualA": 10.314,
+          "sensedA": 10.314,
+          "filteredA": 10.4317,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 192,
+          "actualA": 10.2938,
+          "sensedA": 10.2938,
+          "filteredA": 10.4039,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 193,
+          "actualA": 10.2748,
+          "sensedA": 10.2748,
+          "filteredA": 10.3778,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 194,
+          "actualA": 10.2571,
+          "sensedA": 10.2571,
+          "filteredA": 10.3535,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 195,
+          "actualA": 10.2405,
+          "sensedA": 10.2405,
+          "filteredA": 10.3307,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 196,
+          "actualA": 10.225,
+          "sensedA": 10.225,
+          "filteredA": 10.3093,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 197,
+          "actualA": 10.2105,
+          "sensedA": 10.2105,
+          "filteredA": 10.2894,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 198,
+          "actualA": 10.1969,
+          "sensedA": 10.1969,
+          "filteredA": 10.2707,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 199,
+          "actualA": 10.1842,
+          "sensedA": 10.1842,
+          "filteredA": 10.2533,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 200,
+          "actualA": 10.1723,
+          "sensedA": 10.1723,
+          "filteredA": 10.2369,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 201,
+          "actualA": 10.1612,
+          "sensedA": 10.1612,
+          "filteredA": 10.2216,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 202,
+          "actualA": 10.1508,
+          "sensedA": 10.1508,
+          "filteredA": 10.2074,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 203,
+          "actualA": 10.1411,
+          "sensedA": 10.1411,
+          "filteredA": 10.194,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 204,
+          "actualA": 10.132,
+          "sensedA": 10.132,
+          "filteredA": 10.1815,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 205,
+          "actualA": 10.1235,
+          "sensedA": 10.1235,
+          "filteredA": 10.1698,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 206,
+          "actualA": 10.1155,
+          "sensedA": 10.1155,
+          "filteredA": 10.1588,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 207,
+          "actualA": 10.1081,
+          "sensedA": 10.1081,
+          "filteredA": 10.1486,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 208,
+          "actualA": 10.1011,
+          "sensedA": 10.1011,
+          "filteredA": 10.139,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 209,
+          "actualA": 10.0946,
+          "sensedA": 10.0946,
+          "filteredA": 10.13,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 210,
+          "actualA": 10.0885,
+          "sensedA": 10.0885,
+          "filteredA": 10.1216,
+          "motorEnabled": true,
+          "faultCode": 0
+        }
+      ]
+    },
+    "spike_sabotaged_debounce": {
+      "description": "Same 10 ms spike with the debounce sabotaged to 5 ms \u2014 fault 0x05 latches",
+      "debounceMs": 5,
+      "trace": [
+        {
+          "tMs": 1,
+          "actualA": 0.6449,
+          "sensedA": 0.6449,
+          "filteredA": 0.6449,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 2,
+          "actualA": 1.2483,
+          "sensedA": 1.2483,
+          "filteredA": 0.9466,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 3,
+          "actualA": 1.8127,
+          "sensedA": 1.8127,
+          "filteredA": 1.2353,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 4,
+          "actualA": 2.3407,
+          "sensedA": 2.3407,
+          "filteredA": 1.5117,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 5,
+          "actualA": 2.8347,
+          "sensedA": 2.8347,
+          "filteredA": 1.7763,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 6,
+          "actualA": 3.2968,
+          "sensedA": 3.2968,
+          "filteredA": 2.0297,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 7,
+          "actualA": 3.7291,
+          "sensedA": 3.7291,
+          "filteredA": 2.2725,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 8,
+          "actualA": 4.1335,
+          "sensedA": 4.1335,
+          "filteredA": 2.5051,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 9,
+          "actualA": 4.5119,
+          "sensedA": 4.5119,
+          "filteredA": 2.7281,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 10,
+          "actualA": 4.8658,
+          "sensedA": 4.8658,
+          "filteredA": 2.9418,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 11,
+          "actualA": 5.1969,
+          "sensedA": 5.1969,
+          "filteredA": 3.397,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 12,
+          "actualA": 5.5067,
+          "sensedA": 5.5067,
+          "filteredA": 3.8229,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 13,
+          "actualA": 5.7965,
+          "sensedA": 5.7965,
+          "filteredA": 4.2213,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 14,
+          "actualA": 6.0676,
+          "sensedA": 6.0676,
+          "filteredA": 4.594,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 15,
+          "actualA": 6.3212,
+          "sensedA": 6.3212,
+          "filteredA": 4.9426,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 16,
+          "actualA": 6.5585,
+          "sensedA": 6.5585,
+          "filteredA": 5.2688,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 17,
+          "actualA": 6.7804,
+          "sensedA": 6.7804,
+          "filteredA": 5.5739,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 18,
+          "actualA": 6.9881,
+          "sensedA": 6.9881,
+          "filteredA": 5.8594,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 19,
+          "actualA": 7.1823,
+          "sensedA": 7.1823,
+          "filteredA": 6.1264,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 20,
+          "actualA": 7.364,
+          "sensedA": 7.364,
+          "filteredA": 6.3762,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 21,
+          "actualA": 7.534,
+          "sensedA": 7.534,
+          "filteredA": 6.6099,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 22,
+          "actualA": 7.6931,
+          "sensedA": 7.6931,
+          "filteredA": 6.8286,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 23,
+          "actualA": 7.8418,
+          "sensedA": 7.8418,
+          "filteredA": 7.0331,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 24,
+          "actualA": 7.981,
+          "sensedA": 7.981,
+          "filteredA": 7.2244,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 25,
+          "actualA": 8.1112,
+          "sensedA": 8.1112,
+          "filteredA": 7.4034,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 26,
+          "actualA": 8.2331,
+          "sensedA": 8.2331,
+          "filteredA": 7.5709,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 27,
+          "actualA": 8.347,
+          "sensedA": 8.347,
+          "filteredA": 7.7276,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 28,
+          "actualA": 8.4536,
+          "sensedA": 8.4536,
+          "filteredA": 7.8741,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 29,
+          "actualA": 8.5533,
+          "sensedA": 8.5533,
+          "filteredA": 8.0112,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 30,
+          "actualA": 8.6466,
+          "sensedA": 8.6466,
+          "filteredA": 8.1395,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 31,
+          "actualA": 8.7339,
+          "sensedA": 8.7339,
+          "filteredA": 8.2595,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 32,
+          "actualA": 8.8156,
+          "sensedA": 8.8156,
+          "filteredA": 8.3717,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 33,
+          "actualA": 8.892,
+          "sensedA": 8.892,
+          "filteredA": 8.4767,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 34,
+          "actualA": 8.9634,
+          "sensedA": 8.9634,
+          "filteredA": 8.575,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 35,
+          "actualA": 9.0303,
+          "sensedA": 9.0303,
+          "filteredA": 8.6669,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 36,
+          "actualA": 9.0928,
+          "sensedA": 9.0928,
+          "filteredA": 8.7529,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 37,
+          "actualA": 9.1513,
+          "sensedA": 9.1513,
+          "filteredA": 8.8333,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 38,
+          "actualA": 9.2061,
+          "sensedA": 9.2061,
+          "filteredA": 8.9085,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 39,
+          "actualA": 9.2573,
+          "sensedA": 9.2573,
+          "filteredA": 8.9789,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 40,
+          "actualA": 9.3052,
+          "sensedA": 9.3052,
+          "filteredA": 9.0448,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 41,
+          "actualA": 9.35,
+          "sensedA": 9.35,
+          "filteredA": 9.1064,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 42,
+          "actualA": 9.3919,
+          "sensedA": 9.3919,
+          "filteredA": 9.164,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 43,
+          "actualA": 9.4311,
+          "sensedA": 9.4311,
+          "filteredA": 9.2179,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 44,
+          "actualA": 9.4678,
+          "sensedA": 9.4678,
+          "filteredA": 9.2684,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 45,
+          "actualA": 9.5021,
+          "sensedA": 9.5021,
+          "filteredA": 9.3156,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 46,
+          "actualA": 9.5342,
+          "sensedA": 9.5342,
+          "filteredA": 9.3597,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 47,
+          "actualA": 9.5643,
+          "sensedA": 9.5643,
+          "filteredA": 9.401,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 48,
+          "actualA": 9.5924,
+          "sensedA": 9.5924,
+          "filteredA": 9.4396,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 49,
+          "actualA": 9.6187,
+          "sensedA": 9.6187,
+          "filteredA": 9.4758,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 50,
+          "actualA": 9.6433,
+          "sensedA": 9.6433,
+          "filteredA": 9.5096,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 51,
+          "actualA": 9.6663,
+          "sensedA": 9.6663,
+          "filteredA": 9.5412,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 52,
+          "actualA": 9.6878,
+          "sensedA": 9.6878,
+          "filteredA": 9.5708,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 53,
+          "actualA": 9.7079,
+          "sensedA": 9.7079,
+          "filteredA": 9.5985,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 54,
+          "actualA": 9.7268,
+          "sensedA": 9.7268,
+          "filteredA": 9.6244,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 55,
+          "actualA": 9.7444,
+          "sensedA": 9.7444,
+          "filteredA": 9.6486,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 56,
+          "actualA": 9.7609,
+          "sensedA": 9.7609,
+          "filteredA": 9.6713,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 57,
+          "actualA": 9.7763,
+          "sensedA": 9.7763,
+          "filteredA": 9.6925,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 58,
+          "actualA": 9.7907,
+          "sensedA": 9.7907,
+          "filteredA": 9.7123,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 59,
+          "actualA": 9.8042,
+          "sensedA": 9.8042,
+          "filteredA": 9.7308,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 60,
+          "actualA": 9.8168,
+          "sensedA": 9.8168,
+          "filteredA": 9.7482,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 61,
+          "actualA": 9.8287,
+          "sensedA": 9.8287,
+          "filteredA": 9.7644,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 62,
+          "actualA": 9.8397,
+          "sensedA": 9.8397,
+          "filteredA": 9.7796,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 63,
+          "actualA": 9.85,
+          "sensedA": 9.85,
+          "filteredA": 9.7938,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 64,
+          "actualA": 9.8597,
+          "sensedA": 9.8597,
+          "filteredA": 9.8071,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 65,
+          "actualA": 9.8688,
+          "sensedA": 9.8688,
+          "filteredA": 9.8196,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 66,
+          "actualA": 9.8772,
+          "sensedA": 9.8772,
+          "filteredA": 9.8312,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 67,
+          "actualA": 9.8851,
+          "sensedA": 9.8851,
+          "filteredA": 9.8421,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 68,
+          "actualA": 9.8926,
+          "sensedA": 9.8926,
+          "filteredA": 9.8523,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 69,
+          "actualA": 9.8995,
+          "sensedA": 9.8995,
+          "filteredA": 9.8618,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 70,
+          "actualA": 9.906,
+          "sensedA": 9.906,
+          "filteredA": 9.8707,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 71,
+          "actualA": 9.912,
+          "sensedA": 9.912,
+          "filteredA": 9.8791,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 72,
+          "actualA": 9.9177,
+          "sensedA": 9.9177,
+          "filteredA": 9.8869,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 73,
+          "actualA": 9.923,
+          "sensedA": 9.923,
+          "filteredA": 9.8942,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 74,
+          "actualA": 9.928,
+          "sensedA": 9.928,
+          "filteredA": 9.901,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 75,
+          "actualA": 9.9326,
+          "sensedA": 9.9326,
+          "filteredA": 9.9074,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 76,
+          "actualA": 9.937,
+          "sensedA": 9.937,
+          "filteredA": 9.9133,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 77,
+          "actualA": 9.941,
+          "sensedA": 9.941,
+          "filteredA": 9.9189,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 78,
+          "actualA": 9.9448,
+          "sensedA": 9.9448,
+          "filteredA": 9.9242,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 79,
+          "actualA": 9.9484,
+          "sensedA": 9.9484,
+          "filteredA": 9.9291,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 80,
+          "actualA": 9.9517,
+          "sensedA": 9.9517,
+          "filteredA": 9.9336,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 81,
+          "actualA": 9.9548,
+          "sensedA": 9.9548,
+          "filteredA": 9.9379,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 82,
+          "actualA": 9.9577,
+          "sensedA": 9.9577,
+          "filteredA": 9.9419,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 83,
+          "actualA": 9.9605,
+          "sensedA": 9.9605,
+          "filteredA": 9.9457,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 84,
+          "actualA": 9.963,
+          "sensedA": 9.963,
+          "filteredA": 9.9492,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 85,
+          "actualA": 9.9654,
+          "sensedA": 9.9654,
+          "filteredA": 9.9524,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 86,
+          "actualA": 9.9676,
+          "sensedA": 9.9676,
+          "filteredA": 9.9555,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 87,
+          "actualA": 9.9697,
+          "sensedA": 9.9697,
+          "filteredA": 9.9584,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 88,
+          "actualA": 9.9717,
+          "sensedA": 9.9717,
+          "filteredA": 9.9611,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 89,
+          "actualA": 9.9735,
+          "sensedA": 9.9735,
+          "filteredA": 9.9636,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 90,
+          "actualA": 9.9752,
+          "sensedA": 9.9752,
+          "filteredA": 9.9659,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 91,
+          "actualA": 9.9768,
+          "sensedA": 9.9768,
+          "filteredA": 9.9681,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 92,
+          "actualA": 9.9783,
+          "sensedA": 9.9783,
+          "filteredA": 9.9702,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 93,
+          "actualA": 9.9797,
+          "sensedA": 9.9797,
+          "filteredA": 9.9721,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 94,
+          "actualA": 9.981,
+          "sensedA": 9.981,
+          "filteredA": 9.9739,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 95,
+          "actualA": 9.9822,
+          "sensedA": 9.9822,
+          "filteredA": 9.9756,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 96,
+          "actualA": 9.9834,
+          "sensedA": 9.9834,
+          "filteredA": 9.9772,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 97,
+          "actualA": 9.9845,
+          "sensedA": 9.9845,
+          "filteredA": 9.9786,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 98,
+          "actualA": 9.9855,
+          "sensedA": 9.9855,
+          "filteredA": 9.98,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 99,
+          "actualA": 9.9864,
+          "sensedA": 9.9864,
+          "filteredA": 9.9813,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 100,
+          "actualA": 9.9873,
+          "sensedA": 9.9873,
+          "filteredA": 9.9825,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 101,
+          "actualA": 37.5351,
+          "sensedA": 37.5351,
+          "filteredA": 12.7383,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 102,
+          "actualA": 54.2438,
+          "sensedA": 54.2438,
+          "filteredA": 17.1649,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 103,
+          "actualA": 64.378,
+          "sensedA": 64.378,
+          "filteredA": 22.6047,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 104,
+          "actualA": 70.5248,
+          "sensedA": 70.5248,
+          "filteredA": 28.6591,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 105,
+          "actualA": 74.253,
+          "sensedA": 74.253,
+          "filteredA": 35.0862,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 106,
+          "actualA": 76.5143,
+          "sensedA": 76.5143,
+          "filteredA": 41.7393,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 107,
+          "actualA": 77.8858,
+          "sensedA": 77.8858,
+          "filteredA": 48.5294,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 108,
+          "actualA": 78.7177,
+          "sensedA": 78.7177,
+          "filteredA": 55.4026,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 109,
+          "actualA": 79.2222,
+          "sensedA": 79.2222,
+          "filteredA": 62.3262,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 110,
+          "actualA": 79.5283,
+          "sensedA": 79.5283,
+          "filteredA": 69.2803,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 111,
+          "actualA": 75.0442,
+          "sensedA": 75.0442,
+          "filteredA": 73.0312,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 112,
+          "actualA": 70.8493,
+          "sensedA": 70.8493,
+          "filteredA": 74.6918,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 113,
+          "actualA": 66.28,
+          "sensedA": 66.28,
+          "filteredA": 74.8819,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 114,
+          "actualA": 62.0054,
+          "sensedA": 62.0054,
+          "filteredA": 74.03,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 115,
+          "actualA": 58.0065,
+          "sensedA": 58.0065,
+          "filteredA": 72.4054,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 116,
+          "actualA": 54.2655,
+          "sensedA": 54.2655,
+          "filteredA": 70.1805,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 117,
+          "actualA": 50.7657,
+          "sensedA": 50.7657,
+          "filteredA": 67.4685,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 118,
+          "actualA": 47.4917,
+          "sensedA": 47.4917,
+          "filteredA": 64.3459,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 119,
+          "actualA": 44.4288,
+          "sensedA": 44.4288,
+          "filteredA": 60.8665,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 120,
+          "actualA": 41.5635,
+          "sensedA": 41.5635,
+          "filteredA": 57.07,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 121,
+          "actualA": 38.8829,
+          "sensedA": 38.8829,
+          "filteredA": 53.4539,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 122,
+          "actualA": 36.3752,
+          "sensedA": 36.3752,
+          "filteredA": 50.0065,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 123,
+          "actualA": 34.0293,
+          "sensedA": 34.0293,
+          "filteredA": 46.7814,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 124,
+          "actualA": 31.8346,
+          "sensedA": 31.8346,
+          "filteredA": 43.7644,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 125,
+          "actualA": 29.7815,
+          "sensedA": 29.7815,
+          "filteredA": 40.9419,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 126,
+          "actualA": 27.8608,
+          "sensedA": 27.8608,
+          "filteredA": 38.3014,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 127,
+          "actualA": 26.064,
+          "sensedA": 26.064,
+          "filteredA": 35.8312,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 128,
+          "actualA": 24.383,
+          "sensedA": 24.383,
+          "filteredA": 33.5204,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 129,
+          "actualA": 22.8105,
+          "sensedA": 22.8105,
+          "filteredA": 31.3585,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 130,
+          "actualA": 21.3394,
+          "sensedA": 21.3394,
+          "filteredA": 29.3361,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 131,
+          "actualA": 19.9632,
+          "sensedA": 19.9632,
+          "filteredA": 27.4442,
+          "motorEnabled": false,
+          "faultCode": 5
+        },
+        {
+          "tMs": 132,
+          "actualA": 18.6757,
+          "sensedA": 18.6757,
+          "filteredA": 25.6742,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 133,
+          "actualA": 18.1161,
+          "sensedA": 18.1161,
+          "filteredA": 24.0829,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 134,
+          "actualA": 17.5927,
+          "sensedA": 17.5927,
+          "filteredA": 22.6587,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 135,
+          "actualA": 17.103,
+          "sensedA": 17.103,
+          "filteredA": 21.3908,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 136,
+          "actualA": 16.6449,
+          "sensedA": 16.6449,
+          "filteredA": 20.2693,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 137,
+          "actualA": 16.2164,
+          "sensedA": 16.2164,
+          "filteredA": 19.2845,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 138,
+          "actualA": 15.8155,
+          "sensedA": 15.8155,
+          "filteredA": 18.4277,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 139,
+          "actualA": 15.4404,
+          "sensedA": 15.4404,
+          "filteredA": 17.6907,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 140,
+          "actualA": 15.0895,
+          "sensedA": 15.0895,
+          "filteredA": 17.0657,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 141,
+          "actualA": 14.7613,
+          "sensedA": 14.7613,
+          "filteredA": 16.5456,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 142,
+          "actualA": 14.4542,
+          "sensedA": 14.4542,
+          "filteredA": 16.1234,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 143,
+          "actualA": 14.167,
+          "sensedA": 14.167,
+          "filteredA": 15.7285,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 144,
+          "actualA": 13.8982,
+          "sensedA": 13.8982,
+          "filteredA": 15.3591,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 145,
+          "actualA": 13.6468,
+          "sensedA": 13.6468,
+          "filteredA": 15.0134,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 146,
+          "actualA": 13.4116,
+          "sensedA": 13.4116,
+          "filteredA": 14.6901,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 147,
+          "actualA": 13.1916,
+          "sensedA": 13.1916,
+          "filteredA": 14.3876,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 148,
+          "actualA": 12.9858,
+          "sensedA": 12.9858,
+          "filteredA": 14.1047,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 149,
+          "actualA": 12.7932,
+          "sensedA": 12.7932,
+          "filteredA": 13.8399,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 150,
+          "actualA": 12.6131,
+          "sensedA": 12.6131,
+          "filteredA": 13.5923,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 151,
+          "actualA": 12.4445,
+          "sensedA": 12.4445,
+          "filteredA": 13.3606,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 152,
+          "actualA": 12.2869,
+          "sensedA": 12.2869,
+          "filteredA": 13.1439,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 153,
+          "actualA": 12.1394,
+          "sensedA": 12.1394,
+          "filteredA": 12.9411,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 154,
+          "actualA": 12.0014,
+          "sensedA": 12.0014,
+          "filteredA": 12.7514,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 155,
+          "actualA": 11.8723,
+          "sensedA": 11.8723,
+          "filteredA": 12.574,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 156,
+          "actualA": 11.7516,
+          "sensedA": 11.7516,
+          "filteredA": 12.408,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 157,
+          "actualA": 11.6386,
+          "sensedA": 11.6386,
+          "filteredA": 12.2527,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 158,
+          "actualA": 11.5329,
+          "sensedA": 11.5329,
+          "filteredA": 12.1074,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 159,
+          "actualA": 11.4341,
+          "sensedA": 11.4341,
+          "filteredA": 11.9715,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 160,
+          "actualA": 11.3416,
+          "sensedA": 11.3416,
+          "filteredA": 11.8443,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 161,
+          "actualA": 11.2551,
+          "sensedA": 11.2551,
+          "filteredA": 11.7254,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 162,
+          "actualA": 11.1741,
+          "sensedA": 11.1741,
+          "filteredA": 11.6141,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 163,
+          "actualA": 11.0984,
+          "sensedA": 11.0984,
+          "filteredA": 11.51,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 164,
+          "actualA": 11.0276,
+          "sensedA": 11.0276,
+          "filteredA": 11.4126,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 165,
+          "actualA": 10.9613,
+          "sensedA": 10.9613,
+          "filteredA": 11.3215,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 166,
+          "actualA": 10.8993,
+          "sensedA": 10.8993,
+          "filteredA": 11.2363,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 167,
+          "actualA": 10.8413,
+          "sensedA": 10.8413,
+          "filteredA": 11.1566,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 168,
+          "actualA": 10.787,
+          "sensedA": 10.787,
+          "filteredA": 11.082,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 169,
+          "actualA": 10.7363,
+          "sensedA": 10.7363,
+          "filteredA": 11.0122,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 170,
+          "actualA": 10.6888,
+          "sensedA": 10.6888,
+          "filteredA": 10.9469,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 171,
+          "actualA": 10.6444,
+          "sensedA": 10.6444,
+          "filteredA": 10.8858,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 172,
+          "actualA": 10.6028,
+          "sensedA": 10.6028,
+          "filteredA": 10.8287,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 173,
+          "actualA": 10.5639,
+          "sensedA": 10.5639,
+          "filteredA": 10.7753,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 174,
+          "actualA": 10.5276,
+          "sensedA": 10.5276,
+          "filteredA": 10.7253,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 175,
+          "actualA": 10.4935,
+          "sensedA": 10.4935,
+          "filteredA": 10.6785,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 176,
+          "actualA": 10.4617,
+          "sensedA": 10.4617,
+          "filteredA": 10.6347,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 177,
+          "actualA": 10.4319,
+          "sensedA": 10.4319,
+          "filteredA": 10.5938,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 178,
+          "actualA": 10.4041,
+          "sensedA": 10.4041,
+          "filteredA": 10.5555,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 179,
+          "actualA": 10.378,
+          "sensedA": 10.378,
+          "filteredA": 10.5197,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 180,
+          "actualA": 10.3536,
+          "sensedA": 10.3536,
+          "filteredA": 10.4862,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 181,
+          "actualA": 10.3308,
+          "sensedA": 10.3308,
+          "filteredA": 10.4548,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 182,
+          "actualA": 10.3095,
+          "sensedA": 10.3095,
+          "filteredA": 10.4255,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 183,
+          "actualA": 10.2895,
+          "sensedA": 10.2895,
+          "filteredA": 10.398,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 184,
+          "actualA": 10.2709,
+          "sensedA": 10.2709,
+          "filteredA": 10.3724,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 185,
+          "actualA": 10.2534,
+          "sensedA": 10.2534,
+          "filteredA": 10.3484,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 186,
+          "actualA": 10.2371,
+          "sensedA": 10.2371,
+          "filteredA": 10.3259,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 187,
+          "actualA": 10.2218,
+          "sensedA": 10.2218,
+          "filteredA": 10.3049,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 188,
+          "actualA": 10.2075,
+          "sensedA": 10.2075,
+          "filteredA": 10.2852,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 189,
+          "actualA": 10.1941,
+          "sensedA": 10.1941,
+          "filteredA": 10.2668,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 190,
+          "actualA": 10.1816,
+          "sensedA": 10.1816,
+          "filteredA": 10.2496,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 191,
+          "actualA": 10.1699,
+          "sensedA": 10.1699,
+          "filteredA": 10.2335,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 192,
+          "actualA": 10.1589,
+          "sensedA": 10.1589,
+          "filteredA": 10.2184,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 193,
+          "actualA": 10.1487,
+          "sensedA": 10.1487,
+          "filteredA": 10.2044,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 194,
+          "actualA": 10.1391,
+          "sensedA": 10.1391,
+          "filteredA": 10.1912,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 195,
+          "actualA": 10.1301,
+          "sensedA": 10.1301,
+          "filteredA": 10.1788,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 196,
+          "actualA": 10.1217,
+          "sensedA": 10.1217,
+          "filteredA": 10.1673,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 197,
+          "actualA": 10.1139,
+          "sensedA": 10.1139,
+          "filteredA": 10.1565,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 198,
+          "actualA": 10.1065,
+          "sensedA": 10.1065,
+          "filteredA": 10.1464,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 199,
+          "actualA": 10.0996,
+          "sensedA": 10.0996,
+          "filteredA": 10.137,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 200,
+          "actualA": 10.0932,
+          "sensedA": 10.0932,
+          "filteredA": 10.1282,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 201,
+          "actualA": 10.0872,
+          "sensedA": 10.0872,
+          "filteredA": 10.1199,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 202,
+          "actualA": 10.0816,
+          "sensedA": 10.0816,
+          "filteredA": 10.1122,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 203,
+          "actualA": 10.0763,
+          "sensedA": 10.0763,
+          "filteredA": 10.1049,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 204,
+          "actualA": 10.0714,
+          "sensedA": 10.0714,
+          "filteredA": 10.0982,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 205,
+          "actualA": 10.0668,
+          "sensedA": 10.0668,
+          "filteredA": 10.0918,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 206,
+          "actualA": 10.0625,
+          "sensedA": 10.0625,
+          "filteredA": 10.0859,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 207,
+          "actualA": 10.0585,
+          "sensedA": 10.0585,
+          "filteredA": 10.0804,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 208,
+          "actualA": 10.0547,
+          "sensedA": 10.0547,
+          "filteredA": 10.0752,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 209,
+          "actualA": 10.0512,
+          "sensedA": 10.0512,
+          "filteredA": 10.0703,
+          "motorEnabled": true,
+          "faultCode": 0
+        },
+        {
+          "tMs": 210,
+          "actualA": 10.0479,
+          "sensedA": 10.0479,
+          "filteredA": 10.0658,
+          "motorEnabled": true,
+          "faultCode": 0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "methodology": "Reference run of the fake-rig scenarios on the deterministic bench. All times are simulated plant time in milliseconds (fixed 1 ms steps), not wall clock — results are platform-independent and must reproduce exactly in every run. Measured with pytest 9.2 / Python 3.15 on Windows 11; verify_harness.py replays the scenarios and fails on any divergence.",
+  "scenarios": {
+    "overcurrent_short_to_ground": {
+      "trip_latency_ms": 27,
+      "recovery_ms": 21
+    },
+    "short_spike_within_debounce": {
+      "fault_ever_latched": false
+    },
+    "supply_brownout": {
+      "trip_latency_ms": 5
+    }
+  }
+}

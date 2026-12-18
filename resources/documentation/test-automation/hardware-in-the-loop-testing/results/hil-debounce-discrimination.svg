@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" role="img" aria-labelledby="title desc">
+<title id="title">Why the spike test discriminates: correct versus sabotaged debounce</title>
+<desc id="desc">Same ten millisecond overcurrent spike replayed twice. With the correct twenty millisecond debounce no fault ever latches. With the debounce sabotaged to five milliseconds the fault latches and the test fails exactly there.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif}</style>
+<rect width="720" height="500" fill="#f8fafc"/>
+<text x="32" y="40" font-size="19" fill="#0f172a" font-weight="800" text-anchor="start">The discrimination proof, visualized</text>
+<text x="32" y="60" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">Same 10 ms spike, two debounce configurations · sabotaged variant exported by export_traces.py</text>
+<rect x="20" y="78" width="680" height="208" rx="14" fill="#ffffff" stroke="#dbe4ef"/>
+<text x="40" y="100" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start">Correct debounce (20 ms) — green</text>
+<text x="420" y="100" font-size="11" fill="#64748b" font-weight="400" text-anchor="start">spike cleared before the window closes</text>
+<line x1="56" y1="248.0" x2="676" y2="248.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48" y="252.0" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="end">0</text>
+<line x1="56" y1="211.9" x2="676" y2="211.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48" y="215.9" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="end">25</text>
+<line x1="56" y1="175.8" x2="676" y2="175.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48" y="179.8" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="end">50</text>
+<line x1="56" y1="139.7" x2="676" y2="139.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48" y="143.7" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="end">75</text>
+<line x1="56" y1="175.8" x2="676" y2="175.8" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="97.3" y1="118" x2="97.3" y2="248" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="180.0" y1="118" x2="180.0" y2="248" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="101.3" y="242" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">10 ms spike</text>
+<polyline points="56.0,233.6 64.3,233.6 72.5,233.6 80.8,233.6 89.1,233.6 97.3,233.6 105.6,193.8 113.9,169.6 122.1,155.0 130.4,146.1 138.7,140.7 146.9,137.5 155.2,135.5 163.5,134.3 171.7,133.6 180.0,133.1 188.3,139.6 196.5,145.7 204.8,151.3 213.1,156.6 221.3,161.6 229.6,166.2 237.9,170.6 246.1,174.6 254.4,178.4 262.7,182.0 270.9,185.3 279.2,188.4 287.5,191.3 295.7,194.1 304.0,196.6 312.3,199.0 320.5,201.2 328.8,203.3 337.1,205.3 345.3,207.1 353.6,208.8 361.9,210.4 370.1,211.9 378.4,213.3 386.7,214.6 394.9,215.8 403.2,217.0 411.5,218.0 419.7,219.0 428.0,220.0 436.3,220.8 444.5,221.7 452.8,222.4 461.1,223.1 469.3,223.8 477.6,224.4 485.9,225.0 494.1,225.6 502.4,226.1 510.7,226.6 518.9,227.0 527.2,227.4 535.5,227.8 543.7,228.2 552.0,228.6 560.3,228.9 568.5,229.2 576.8,229.5 585.1,229.7 593.3,230.0 601.6,230.2 609.9,230.4 618.1,230.6 626.4,230.8 634.7,231.0 642.9,231.2 651.2,231.3 659.5,231.5 667.7,231.6 676.0,231.7" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-opacity="0.45" stroke-linejoin="round"/>
+<polyline points="56.0,233.6 64.3,233.6 72.5,233.6 80.8,233.6 89.1,233.6 97.3,233.6 105.6,229.6 113.9,223.2 122.1,215.3 130.4,206.6 138.7,197.3 146.9,187.7 155.2,177.9 163.5,168.0 171.7,158.0 180.0,147.9 188.3,142.5 196.5,140.1 204.8,139.7 213.1,140.8 221.3,142.9 229.6,145.8 237.9,149.3 246.1,153.3 254.4,157.8 262.7,162.7 270.9,167.2 279.2,171.5 287.5,175.5 295.7,179.3 304.0,182.8 312.3,186.0 320.5,189.1 328.8,192.0 337.1,194.7 345.3,197.2 353.6,199.5 361.9,201.7 370.1,203.8 378.4,205.7 386.7,207.5 394.9,209.2 403.2,210.7 411.5,212.2 419.7,213.6 428.0,214.9 436.3,216.1 444.5,217.2 452.8,218.3 461.1,219.2 469.3,220.2 477.6,221.0 485.9,221.8 494.1,222.6 502.4,223.3 510.7,224.0 518.9,224.6 527.2,225.2 535.5,225.7 543.7,226.2 552.0,226.7 560.3,227.1 568.5,227.5 576.8,227.9 585.1,228.3 593.3,228.6 601.6,228.9 609.9,229.2 618.1,229.5 626.4,229.8 634.7,230.0 642.9,230.3 651.2,230.5 659.5,230.7 667.7,230.9 676.0,231.0" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="394.9" y="138" font-size="12" fill="#047857" font-weight="800" text-anchor="start">no millisecond latched — the test passes</text>
+<rect x="20" y="290" width="680" height="208" rx="14" fill="#ffffff" stroke="#dbe4ef"/>
+<text x="40" y="312" font-size="14" fill="#0f172a" font-weight="700" text-anchor="start">Sabotaged debounce (5 ms) — red</text>
+<text x="420" y="312" font-size="11" fill="#64748b" font-weight="400" text-anchor="start">identical spike, identical harness</text>
+<line x1="56" y1="460.0" x2="676" y2="460.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48" y="464.0" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="end">0</text>
+<line x1="56" y1="423.9" x2="676" y2="423.9" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48" y="427.9" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="end">25</text>
+<line x1="56" y1="387.8" x2="676" y2="387.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48" y="391.8" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="end">50</text>
+<line x1="56" y1="351.7" x2="676" y2="351.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="48" y="355.7" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="end">75</text>
+<line x1="56" y1="387.8" x2="676" y2="387.8" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="97.3" y1="330" x2="97.3" y2="460" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="180.0" y1="330" x2="180.0" y2="460" stroke="#64748b" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="101.3" y="454" font-size="10" fill="#64748b" font-weight="400" text-anchor="start">10 ms spike</text>
+<polyline points="56.0,445.6 64.3,445.6 72.5,445.6 80.8,445.6 89.1,445.6 97.3,445.6 105.6,405.8 113.9,381.6 122.1,367.0 130.4,358.1 138.7,352.7 146.9,349.5 155.2,347.5 163.5,346.3 171.7,345.6 180.0,345.1 188.3,351.6 196.5,357.7 204.8,364.3 213.1,370.4 221.3,376.2 229.6,381.6 237.9,386.7 246.1,391.4 254.4,395.8 262.7,400.0 270.9,403.8 279.2,407.5 287.5,410.8 295.7,414.0 304.0,417.0 312.3,419.8 320.5,422.4 328.8,424.8 337.1,427.1 345.3,429.2 353.6,431.2 361.9,433.0 370.1,433.8 378.4,434.6 386.7,435.3 394.9,436.0 403.2,436.6 411.5,437.2 419.7,437.7 428.0,438.2 436.3,438.7 444.5,439.1 452.8,439.5 461.1,439.9 469.3,440.3 477.6,440.6 485.9,440.9 494.1,441.2 502.4,441.5 510.7,441.8 518.9,442.0 527.2,442.3 535.5,442.5 543.7,442.7 552.0,442.9 560.3,443.0 568.5,443.2 576.8,443.3 585.1,443.5 593.3,443.6 601.6,443.7 609.9,443.9 618.1,444.0 626.4,444.1 634.7,444.2 642.9,444.3 651.2,444.3 659.5,444.4 667.7,444.5 676.0,444.6" fill="none" stroke="#2563eb" stroke-width="1.2" stroke-opacity="0.45" stroke-linejoin="round"/>
+<polyline points="56.0,445.6 64.3,445.6 72.5,445.6 80.8,445.6 89.1,445.6 97.3,445.6 105.6,441.6 113.9,435.2 122.1,427.3 130.4,418.6 138.7,409.3 146.9,399.7 155.2,389.9 163.5,380.0 171.7,370.0 180.0,359.9 188.3,354.5 196.5,352.1 204.8,351.8 213.1,353.1 221.3,355.4 229.6,358.6 237.9,362.5 246.1,367.1 254.4,372.1 262.7,377.6 270.9,382.8 279.2,387.8 287.5,392.4 295.7,396.8 304.0,400.9 312.3,404.7 320.5,408.2 328.8,411.6 337.1,414.7 345.3,417.6 353.6,420.4 361.9,422.9 370.1,425.2 378.4,427.3 386.7,429.1 394.9,430.7 403.2,432.1 411.5,433.4 419.7,434.4 428.0,435.3 436.3,436.1 444.5,436.7 452.8,437.3 461.1,437.8 469.3,438.3 477.6,438.8 485.9,439.2 494.1,439.6 502.4,440.0 510.7,440.4 518.9,440.7 527.2,441.0 535.5,441.3 543.7,441.6 552.0,441.8 560.3,442.1 568.5,442.3 576.8,442.5 585.1,442.7 593.3,442.9 601.6,443.1 609.9,443.2 618.1,443.4 626.4,443.5 634.7,443.6 642.9,443.8 651.2,443.9 659.5,444.0 667.7,444.1 676.0,444.2" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="196.5" cy="352.1" r="5" fill="#b91c1c"/>
+<text x="208.5" y="336.1" font-size="12" fill="#b91c1c" font-weight="800" text-anchor="start">latches at t=112 ms — pytest fails here</text>
+<rect x="196.5" y="444" width="165.4" height="8" fill="#b91c1c" fill-opacity="0.6"/>
+<text x="97.3" y="472" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="middle">100</text>
+<text x="180.0" y="472" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="middle">110</text>
+<text x="345.3" y="472" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="middle">130</text>
+<text x="510.7" y="472" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="middle">150</text>
+<text x="676" y="492" font-size="11" fill="#94a3b8" font-weight="400" text-anchor="end">simulated plant time (ms)</text>
+<text x="32" y="492" font-size="10" fill="#94a3b8" font-weight="400" text-anchor="start">Trace source: results/traces.json</text>
+</svg>

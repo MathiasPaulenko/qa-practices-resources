@@ -1,8 +1,8 @@
 {
   "title": "HIL Testing Guide Companion",
   "title_es": "Companion de la Guía de Testing HIL",
-  "description": "Runnable pytest framework for HIL testing: HilRig abstraction, fault injection test, conftest fixtures and CI workflow for the QAPractices guide.",
-  "description_es": "Framework de pytest ejecutable para testing HIL: abstracción HilRig, test de inyección de fallas, fixtures de conftest y workflow de CI para la guía de QAPractices.",
+  "description": "Executable pytest harness for HIL testing: deterministic fake rig, fault injection tests, migration path to real benches via ASAM XIL, two-layer CI workflow.",
+  "description_es": "Harness de pytest ejecutable para testing HIL: fake rig determinista, tests de inyección de fallas, ruta de migración a benches reales vía ASAM XIL, workflow de CI de dos capas.",
   "type": "documentation",
   "topic": "test-automation",
   "slug": "hardware-in-the-loop-testing",
@@ -16,16 +16,25 @@
     "pytest",
     "fault-injection",
     "embedded-testing",
-    "dspace",
+    "asam-xil",
     "automation"
   ],
   "files": [
     "README.md",
     "README.es.md",
+    "plant.py",
+    "firmware_model.py",
     "hil_rig.py",
     "dut_interface.py",
     "conftest.py",
     "test_hil_motor.py",
+    "verify_harness.py",
+    "export_traces.py",
+    "generate_trace_charts.py",
+    "results/harness-results.json",
+    "results/traces.json",
+    "results/hil-overcurrent-trace.svg",
+    "results/hil-debounce-discrimination.svg",
     ".github/workflows/hil-tests.yml"
   ]
 }
