@@ -13,6 +13,7 @@
     "meta-prompt.txt",
     "run_ollama_experiment.py",
     "validate_playground.py",
+    "capture_evidence.py",
     "inputs/llm-streaming-input.txt",
     "inputs/registration-input.txt",
     "outputs/generated-prompt-qwen3-5-9b-llm-streaming.txt",
@@ -21,6 +22,11 @@
     "outputs/strong-output-llama3-1-8b-llm-streaming.md",
     "outputs/strong-output-qwen3-5-9b-registration.md",
     "outputs/playground-validation.json",
-    "outputs/coverage-review.json"
+    "outputs/coverage-review.json",
+    "evidence/llm-streaming-oracles-seed-42.mp4",
+    "evidence/llm-streaming-keyframes-seed-42.webp",
+    "evidence/registration-error-retry-seed-42.mp4",
+    "evidence/registration-keyframes-seed-42.webp",
+    "evidence/capture-manifest.json"
   ]
 }

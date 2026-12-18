@@ -1,0 +1,59 @@
+{
+  "captured": "2026-12-18",
+  "videos": {
+    "llm-streaming-oracles-seed-42.mp4": {
+      "url": "https://qapractices.com/playground/llm-chat/streaming/?seed=42&errorRate=50",
+      "facts": {
+        "firstMessage": {
+          "state": "done",
+          "checksum": "0c9c6580",
+          "charCount": "581",
+          "totalChars": "581"
+        },
+        "secondMessageError": {
+          "state": "error",
+          "charCount": "184",
+          "totalChars": "519"
+        },
+        "secondMessageRetry": {
+          "state": "done",
+          "checksum": "1a1bd392"
+        },
+        "thirdMessageStopped": {
+          "state": "stopped",
+          "charCount": "165",
+          "totalChars": "503"
+        },
+        "thirdMessageRegenerated": {
+          "state": "done",
+          "checksum": "e358fbd6",
+          "messageIdChanged": true
+        },
+        "fourthMessageHung": {
+          "stateAfterFourSeconds": "streaming",
+          "charCount": "176",
+          "totalChars": "581"
+        }
+      }
+    },
+    "registration-error-retry-seed-42.mp4": {
+      "url": "https://qapractices.com/playground/practice-form/registration/?seed=42&errorRate=50",
+      "facts": {
+        "firstSubmit": {
+          "state": "error",
+          "submitAttempts": "1",
+          "ignoredClicks": "1"
+        },
+        "secondSubmit": {
+          "state": "error",
+          "submitAttempts": "2"
+        },
+        "thirdSubmit": {
+          "state": "success",
+          "reference": "REG-7568A6E1",
+          "submitAttempts": "3"
+        }
+      }
+    }
+  }
+}
