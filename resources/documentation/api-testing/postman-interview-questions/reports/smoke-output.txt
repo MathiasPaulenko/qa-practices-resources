@@ -1,0 +1,62 @@
+newman
+
+FinFlow Payments — Postman Interview Pack
+
+□ Auth
+└ POST /auth/login — login
+  POST http://127.0.0.1:4010/auth/login [200 OK, 312B, 23ms]
+  √  login returns 200
+  √  access token is stored for chained requests
+
+□ Payment Lifecycle
+└ POST /v3/payments — createPayment
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 399B, 2ms]
+  √  payment is created with 201
+  √  processor code is the expected success code
+  √  payment id is chained to the next request
+  √  payment creation stays under the local SLA
+
+└ GET /v3/payments/{{payment_id}} — getPayment
+  GET http://127.0.0.1:4010/v3/payments/pay_002 [200 OK, 394B, 2ms]
+  √  chained payment lookup returns 200
+  √  response returns the same payment id created before
+
+□ Payment Cases
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 403B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+□ Refunds
+└ POST /v3/refunds — createRefund
+  POST http://127.0.0.1:4010/v3/refunds [201 Created, 436B, 2ms]
+  √  refund status matches the edge-case row
+  √  refund processor code matches the edge-case row
+  √  refund echoes the idempotency key used for the retry
+  √  retry count stays bounded
+
+□ Webhooks
+└ POST /v3/webhooks/processor — receiveEvent
+  POST http://127.0.0.1:4010/v3/webhooks/processor [204 No Content, 134B, 2ms]
+  √  signed webhook is accepted
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               9 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              16 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 531ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 750B (approx)                          │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 2ms, max: 23ms, s.d.: 7ms] │
+└─────────────────────────────────────────────────────────────┘

@@ -1,10 +1,31 @@
 {
   "info": {
-    "_postman_id": "8f3b1c4e-9a2d-4f6e-b5c7-1d2e3f4a5b6c",
-    "name": "FinFlow-Payments-v3",
-    "description": "Companion collection for the Top 20 Postman Interview Questions resource. Payments API folders: Auth, Payments, Refunds, Webhooks. Collection-level pre-request script computes the X-Request-Signature HMAC header.",
+    "_postman_id": "8f36d336-0000-4aa0-9000-finflowpack01",
+    "name": "FinFlow Payments \u2014 Postman Interview Pack",
+    "description": "Runnable interview practice collection for the fictional FinFlow payments scenario. Use environments/local.json with the mock server in this repository.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const cryptoJs = require('crypto-js');",
+          "",
+          "const correlationId = `corr-${Date.now()}-${Math.floor(Math.random() * 100000)}`;",
+          "pm.environment.set('correlation_id', correlationId);",
+          "",
+          "const merchantSecret = pm.environment.get('merchant_secret');",
+          "const payload = [pm.request.method, pm.request.url.toString(), correlationId].join('\\n');",
+          "const signature = cryptoJs.HmacSHA256(payload, merchantSecret).toString(cryptoJs.enc.Hex);",
+          "",
+          "pm.request.headers.upsert({ key: 'x-correlation-id', value: correlationId });",
+          "pm.request.headers.upsert({ key: 'x-request-signature', value: signature });"
+        ]
+      }
+    }
+  ],
   "variable": [
     {
       "key": "api_version",
@@ -15,39 +36,8 @@
       "value": "mch_finflow_001"
     },
     {
-      "key": "merchant_secret",
-      "value": "change-me-in-environment",
-      "type": "secret"
-    }
-  ],
-  "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "type": "text/javascript",
-        "exec": [
-          "// Collection-level: compute X-Request-Signature HMAC for every call",
-          "const merchantSecret = pm.collectionVariables.get('merchant_secret');",
-          "const correlationId = pm.variables.get('correlation_id') || pm.environment.get('correlation_id') || '';",
-          "const body = pm.request.body && pm.request.body.raw ? pm.request.body.raw : '';",
-          "const payload = pm.request.method + pm.request.url.toString() + body + correlationId;",
-          "const signature = CryptoJS.HmacSHA256(payload, merchantSecret).toString(CryptoJS.enc.Hex);",
-          "pm.request.headers.upsert({ key: 'X-Request-Signature', value: signature });",
-          "",
-          "// Correlation ID for idempotent retries",
-          "if (!pm.environment.get('correlation_id')) {",
-          "  pm.environment.set('correlation_id', pm.variables.replaceIn('{{$randomUUID}}'));",
-          "}",
-          "pm.request.headers.upsert({ key: 'X-Correlation-Id', value: pm.environment.get('correlation_id') });",
-          "pm.request.headers.upsert({ key: 'X-Request-Time', value: new Date().toISOString() });",
-          "",
-          "// Refresh JWT when expired (see Debugging scenario note)",
-          "const expiry = parseInt(pm.environment.get('token_expiry') || '0', 10);",
-          "if (!pm.environment.get('auth_token') || Date.now() > expiry) {",
-          "  console.log('auth_token missing or expired — run Auth > POST /auth/login first');",
-          "}"
-        ]
-      }
+      "key": "payment_id",
+      "value": "pay_seed_001"
     }
   ],
   "item": [
@@ -55,131 +45,248 @@
       "name": "Auth",
       "item": [
         {
-          "name": "POST /auth/login — login",
+          "name": "POST /auth/login \u2014 login",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
             "body": {
               "mode": "raw",
               "raw": "{\n  \"merchant_id\": \"{{merchant_id}}\",\n  \"api_key\": \"{{api_key}}\"\n}"
-            },
-            "url": {
-              "raw": "{{base_url}}/auth/login",
-              "host": ["{{base_url}}"],
-              "path": ["auth", "login"]
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Status code is 200', () => {",
-                  "  pm.response.to.have.status(200)",
-                  "})",
+                  "pm.test('login returns 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
                   "",
-                  "pm.test('JWT extracted and stored', () => {",
-                  "  const json = pm.response.json()",
-                  "  pm.expect(json.access_token).to.exist",
-                  "  pm.environment.set('auth_token', json.access_token)",
-                  "  const expiresIn = json.expires_in || 900",
-                  "  pm.environment.set('token_expiry', Date.now() + expiresIn * 1000)",
-                  "})"
+                  "pm.test('access token is stored for chained requests', () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.access_token).to.be.a('string').and.not.empty;",
+                  "  pm.environment.set('auth_token', body.access_token);",
+                  "  pm.environment.set('token_expiry', Date.now() + (body.expires_in * 1000));",
+                  "});"
                 ]
               }
             }
-          ],
-          "response": []
+          ]
         }
       ]
     },
     {
-      "name": "Payments",
+      "name": "Payment Lifecycle",
       "item": [
         {
-          "name": "POST /v3/payments — createPayment",
+          "name": "POST /v3/payments \u2014 createPayment",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"amount\": {{amount}},\n  \"currency\": \"{{currency}}\",\n  \"idempotency_key\": \"{{correlation_id}}\",\n  \"merchant_id\": \"{{merchant_id}}\"\n}"
-            },
             "url": {
               "raw": "{{base_url}}/v3/payments",
-              "host": ["{{base_url}}"],
-              "path": ["v3", "payments"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v3",
+                "payments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 125.50,\n  \"currency\": \"USD\",\n  \"idempotency_key\": \"{{payment_lifecycle_key}}\",\n  \"merchant_id\": \"{{merchant_id}}\"\n}"
             }
           },
+          "response": [],
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set('payment_lifecycle_key', `pay-lifecycle-${pm.info.iteration}-${Date.now()}`);"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Expected HTTP status', () => {",
-                  "  const expected = parseInt(pm.iterationData.get('expectedStatus') || '201', 10)",
-                  "  pm.response.to.have.status(expected)",
-                  "})",
+                  "pm.test('payment is created with 201', () => {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
                   "",
-                  "pm.test('processorCode present', () => {",
-                  "  const json = pm.response.json()",
-                  "  pm.expect(json.processorCode).to.exist",
-                  "  const expectedCode = pm.iterationData.get('processorCode')",
-                  "  if (expectedCode) {",
-                  "    pm.expect(json.processorCode).to.eql(expectedCode)",
-                  "  }",
-                  "})",
+                  "pm.test('processor code is the expected success code', () => {",
+                  "  pm.expect(pm.response.json().processorCode).to.eql('PAY-2025-OK');",
+                  "});",
                   "",
-                  "pm.test('Response time under 600ms SLA', () => {",
-                  "  pm.expect(pm.response.responseTime).to.below(600)",
-                  "})",
+                  "pm.test('payment id is chained to the next request', () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.payment_id).to.match(/^pay_/);",
+                  "  pm.collectionVariables.set('payment_id', body.payment_id);",
+                  "});",
                   "",
-                  "if (pm.response.code === 201) {",
-                  "  pm.collectionVariables.set('payment_id', pm.response.json().payment_id)",
-                  "}"
+                  "pm.test('payment creation stays under the local SLA', () => {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(600);",
+                  "});"
                 ]
               }
             }
-          ],
-          "response": []
+          ]
         },
         {
-          "name": "GET /v3/payments/{payment_id} — getPayment",
+          "name": "GET /v3/payments/{{payment_id}} \u2014 getPayment",
           "request": {
             "method": "GET",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
             ],
             "url": {
               "raw": "{{base_url}}/v3/payments/{{payment_id}}",
-              "host": ["{{base_url}}"],
-              "path": ["v3", "payments", "{{payment_id}}"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v3",
+                "payments",
+                "{{payment_id}}"
+              ]
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Status code is 200', () => {",
-                  "  pm.response.to.have.status(200)",
-                  "})",
-                  "pm.test('Payment matches chained id', () => {",
-                  "  pm.expect(pm.response.json().payment_id).to.eql(pm.collectionVariables.get('payment_id'))",
-                  "})"
+                  "pm.test('chained payment lookup returns 200', () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('response returns the same payment id created before', () => {",
+                  "  const expected = pm.collectionVariables.get('payment_id');",
+                  "  pm.expect(pm.response.json().payment_id).to.eql(expected);",
+                  "});"
                 ]
               }
             }
-          ],
-          "response": []
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Payment Cases",
+      "item": [
+        {
+          "name": "POST /v3/payments \u2014 data-driven payment case",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v3/payments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v3",
+                "payments"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": {{case_amount}},\n  \"currency\": \"{{case_currency}}\",\n  \"idempotency_key\": \"{{case_idempotency_key}}\",\n  \"merchant_id\": \"{{merchant_id}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rowAmount = pm.iterationData.get('amount') || '125.50';",
+                  "const rowCurrency = pm.iterationData.get('currency') || 'USD';",
+                  "const rowReason = pm.iterationData.get('reason') || 'purchase';",
+                  "const iterationNumber = typeof pm.info.iteration === 'number' ? pm.info.iteration + 1 : 1;",
+                  "const caseKey = rowReason === 'duplicate-idempotency-key'",
+                  "  ? 'dup-seeded-key'",
+                  "  : `pay-case-${iterationNumber}-${rowReason}-${Date.now()}`;",
+                  "",
+                  "pm.variables.set('case_amount', rowAmount);",
+                  "pm.variables.set('case_currency', rowCurrency);",
+                  "pm.variables.set('case_reason', rowReason);",
+                  "pm.variables.set('case_idempotency_key', caseKey);",
+                  "pm.request.headers.upsert({",
+                  "  key: 'Authorization',",
+                  "  value: rowReason === 'expired-token' ? 'Bearer expired-token' : `Bearer ${pm.environment.get('auth_token')}`",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status matches the data row', () => {",
+                  "  const expectedStatus = Number(pm.iterationData.get('expectedStatus') || 201);",
+                  "  pm.response.to.have.status(expectedStatus);",
+                  "});",
+                  "",
+                  "pm.test('processor code matches the data row', () => {",
+                  "  const expectedCode = pm.iterationData.get('processorCode') || 'PAY-2025-OK';",
+                  "  pm.expect(pm.response.json().processorCode).to.eql(expectedCode);",
+                  "});",
+                  "",
+                  "pm.test('response stays under the local SLA', () => {",
+                  "  pm.expect(pm.response.responseTime).to.be.below(600);",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -187,52 +294,79 @@
       "name": "Refunds",
       "item": [
         {
-          "name": "POST /v3/refunds — createRefund",
+          "name": "POST /v3/refunds \u2014 createRefund",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{auth_token}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"payment_id\": \"{{payment_id}}\",\n  \"amount\": {{amount}},\n  \"reason\": \"{{reason}}\",\n  \"correlation_id\": \"{{correlation_id}}\"\n}"
-            },
             "url": {
               "raw": "{{base_url}}/v3/refunds",
-              "host": ["{{base_url}}"],
-              "path": ["v3", "refunds"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v3",
+                "refunds"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payment_id\": \"{{payment_id}}\",\n  \"amount\": {{refund_amount}},\n  \"reason\": \"{{refund_reason}}\",\n  \"correlation_id\": \"{{correlation_id}}\"\n}"
             }
           },
+          "response": [],
           "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rowAmount = pm.iterationData.get('amount') || '150.00';",
+                  "const rowReason = pm.iterationData.get('reason') || 'duplicate-charge';",
+                  "pm.variables.set('refund_amount', rowAmount);",
+                  "pm.variables.set('refund_reason', rowReason);",
+                  "",
+                  "if (rowReason === 'duplicate-charge' || rowReason === 'duplicate-charge-retry') {",
+                  "  pm.environment.set('correlation_id', 'corr-duplicate-charge');",
+                  "  pm.request.headers.upsert({ key: 'x-correlation-id', value: 'corr-duplicate-charge' });",
+                  "}"
+                ]
+              }
+            },
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Refund accepted', () => {",
-                  "  pm.expect([201, 202]).to.include(pm.response.code)",
-                  "})",
+                  "pm.test('refund status matches the edge-case row', () => {",
+                  "  const expectedStatus = Number(pm.iterationData.get('expectedStatus') || 201);",
+                  "  pm.response.to.have.status(expectedStatus);",
+                  "});",
                   "",
-                  "pm.test('idempotency_key persisted', () => {",
-                  "  const json = pm.response.json()",
-                  "  pm.expect(json.idempotency_key).to.eql(pm.environment.get('correlation_id'))",
-                  "})",
+                  "pm.test('refund processor code matches the edge-case row', () => {",
+                  "  const expectedCode = pm.iterationData.get('processorCode') || 'RFN-2025-OK';",
+                  "  pm.expect(pm.response.json().processorCode).to.eql(expectedCode);",
+                  "});",
                   "",
-                  "pm.test('retryCount does not exceed 3', () => {",
-                  "  const json = pm.response.json()",
-                  "  pm.expect(json.retryCount || 0).to.be.at.most(3)",
-                  "})",
+                  "pm.test('refund echoes the idempotency key used for the retry', () => {",
+                  "  pm.expect(pm.response.json().idempotency_key).to.eql(pm.environment.get('correlation_id'));",
+                  "});",
                   "",
-                  "pm.test('processorCode is expected', () => {",
-                  "  const expectedCode = pm.iterationData.get('processorCode') || 'RFN-2025-OK'",
-                  "  pm.expect(pm.response.json().processorCode).to.eql(expectedCode)",
-                  "})"
+                  "pm.test('retry count stays bounded', () => {",
+                  "  pm.expect(pm.response.json().retryCount).to.be.at.most(3);",
+                  "});"
                 ]
               }
             }
-          ],
-          "response": []
+          ]
         }
       ]
     },
@@ -240,37 +374,49 @@
       "name": "Webhooks",
       "item": [
         {
-          "name": "POST /v3/webhooks/processor — receiveEvent",
+          "name": "POST /v3/webhooks/processor \u2014 receiveEvent",
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "X-Webhook-Signature", "value": "{{webhook_signature}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Webhook-Signature",
+                "value": "{{webhook_signature}}"
+              }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"event\": \"payment.settled\",\n  \"payment_id\": \"{{payment_id}}\",\n  \"occurred_at\": \"{{$isoTimestamp}}\"\n}"
-            },
             "url": {
               "raw": "{{base_url}}/v3/webhooks/processor",
-              "host": ["{{base_url}}"],
-              "path": ["v3", "webhooks", "processor"]
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v3",
+                "webhooks",
+                "processor"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"payment.settled\",\n  \"payment_id\": \"{{payment_id}}\",\n  \"occurred_at\": \"2025-11-14T16:42:00Z\"\n}"
             }
           },
+          "response": [],
           "event": [
             {
               "listen": "test",
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "pm.test('Webhook acknowledged', () => {",
-                  "  pm.expect(pm.response.code).to.be.oneOf([200, 204])",
-                  "})"
+                  "pm.test('signed webhook is accepted', () => {",
+                  "  pm.response.to.have.status(204);",
+                  "});"
                 ]
               }
             }
-          ],
-          "response": []
+          ]
         }
       ]
     }

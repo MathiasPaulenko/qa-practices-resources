@@ -1,0 +1,78 @@
+newman
+
+FinFlow Payments — Postman Interview Pack
+
+Iteration 1/6
+
+□ Refunds
+└ POST /v3/refunds — createRefund
+  POST http://127.0.0.1:4010/v3/refunds [201 Created, 441B, 22ms]
+  √  refund status matches the edge-case row
+  √  refund processor code matches the edge-case row
+  √  refund echoes the idempotency key used for the retry
+  √  retry count stays bounded
+
+Iteration 2/6
+
+└ POST /v3/refunds — createRefund
+  POST http://127.0.0.1:4010/v3/refunds [201 Created, 461B, 3ms]
+  √  refund status matches the edge-case row
+  √  refund processor code matches the edge-case row
+  √  refund echoes the idempotency key used for the retry
+  √  retry count stays bounded
+
+Iteration 3/6
+
+└ POST /v3/refunds — createRefund
+  POST http://127.0.0.1:4010/v3/refunds [201 Created, 450B, 2ms]
+  √  refund status matches the edge-case row
+  √  refund processor code matches the edge-case row
+  √  refund echoes the idempotency key used for the retry
+  √  retry count stays bounded
+
+Iteration 4/6
+
+└ POST /v3/refunds — createRefund
+  POST http://127.0.0.1:4010/v3/refunds [422 Unprocessable Entity, 383B, 2ms]
+  √  refund status matches the edge-case row
+  √  refund processor code matches the edge-case row
+  √  refund echoes the idempotency key used for the retry
+  √  retry count stays bounded
+
+Iteration 5/6
+
+└ POST /v3/refunds — createRefund
+  POST http://127.0.0.1:4010/v3/refunds [422 Unprocessable Entity, 383B, 2ms]
+  √  refund status matches the edge-case row
+  √  refund processor code matches the edge-case row
+  √  refund echoes the idempotency key used for the retry
+  √  retry count stays bounded
+
+Iteration 6/6
+
+└ POST /v3/refunds — createRefund
+  POST http://127.0.0.1:4010/v3/refunds [422 Unprocessable Entity, 381B, 2ms]
+  √  refund status matches the edge-case row
+  √  refund processor code matches the edge-case row
+  √  refund echoes the idempotency key used for the retry
+  √  retry count stays bounded
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               6 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              12 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              24 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 567ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 1.01kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 2ms, max: 22ms, s.d.: 7ms] │
+└─────────────────────────────────────────────────────────────┘

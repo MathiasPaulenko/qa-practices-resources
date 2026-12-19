@@ -1,0 +1,44 @@
+name: Postman interview pack
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'resources/documentation/api-testing/postman-interview-questions/**'
+      - '.github/workflows/postman-interview-pack.yml'
+  pull_request:
+    paths:
+      - 'resources/documentation/api-testing/postman-interview-questions/**'
+      - '.github/workflows/postman-interview-pack.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newman-pack:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: resources/documentation/api-testing/postman-interview-questions
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: resources/documentation/api-testing/postman-interview-questions/npm-shrinkwrap.json
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Run mock-backed Newman evidence pack
+        run: npm run evidence
+
+      - name: Upload Newman evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: finflow-newman-evidence
+          path: resources/documentation/api-testing/postman-interview-questions/reports/

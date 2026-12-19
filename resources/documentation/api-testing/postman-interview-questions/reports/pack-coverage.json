@@ -1,0 +1,55 @@
+{
+  "schema": "finflow-pack-coverage/v1",
+  "mock": "server/finflow-mock.js",
+  "collection": "collections/FinFlow-Payments-v3.json",
+  "environment": "environments/local.json",
+  "dataFiles": {
+    "data/payments-test-data.csv": {
+      "rows": 120,
+      "format": "csv"
+    },
+    "data/refunds-edge-cases.json": {
+      "rows": 6,
+      "format": "json"
+    }
+  },
+  "scenarios": {
+    "smoke": {
+      "mode": "fixed",
+      "expected": "pass",
+      "exitCode": 0,
+      "failureEvidenceMet": true,
+      "requests": 6,
+      "assertionsExecuted": 16,
+      "assertionsFailed": 0
+    },
+    "payments-data": {
+      "mode": "fixed",
+      "expected": "pass",
+      "exitCode": 0,
+      "failureEvidenceMet": true,
+      "requests": 120,
+      "assertionsExecuted": 360,
+      "assertionsFailed": 0
+    },
+    "refunds-regression": {
+      "mode": "regression",
+      "expected": "fail",
+      "exitCode": 1,
+      "failureEvidenceMet": true,
+      "requests": 2,
+      "assertionsExecuted": 8,
+      "assertionsFailed": 2
+    },
+    "refunds-fixed": {
+      "mode": "fixed",
+      "expected": "pass",
+      "exitCode": 0,
+      "failureEvidenceMet": true,
+      "requests": 6,
+      "assertionsExecuted": 24,
+      "assertionsFailed": 0
+    }
+  },
+  "discriminatingCase": "duplicate-charge-retry returns 422/RFN-2025-RETRY in regression mode and 201/RFN-2025-OK in fixed mode"
+}

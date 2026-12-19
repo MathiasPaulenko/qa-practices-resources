@@ -1,0 +1,60 @@
+newman
+
+FinFlow Payments — Postman Interview Pack
+
+Iteration 1/6
+
+□ Refunds
+└ POST /v3/refunds — createRefund
+  POST http://127.0.0.1:4010/v3/refunds [201 Created, 441B, 22ms]
+  √  refund status matches the edge-case row
+  √  refund processor code matches the edge-case row
+  √  refund echoes the idempotency key used for the retry
+  √  retry count stays bounded
+
+Iteration 2/6
+
+└ POST /v3/refunds — createRefund
+  POST http://127.0.0.1:4010/v3/refunds [422 Unprocessable Entity, 378B, 2ms]
+  1. refund status matches the edge-case row
+  2. refund processor code matches the edge-case row
+  √  refund echoes the idempotency key used for the retry
+  √  retry count stays bounded
+  3⠄ AssertionFailure in test-script
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                2 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                2 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                2 │                1 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                4 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                8 │                2 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 171ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 324B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 12ms [min: 2ms, max: 22ms, s.d.: 10ms] │
+└───────────────────────────────────────────────────────────────┘
+
+  #  failure           detail                                                                                   
+                                                                                                                
+ 1.  AssertionError    refund status matches the edge-case row                                                  
+     iteration: 2      expected response to have status code 201 but got 422                                    
+                       at assertion:0 in test-script                                                            
+                       inside "Refunds / POST /v3/refunds — createRefund"                                       
+                                                                                                                
+ 2.  AssertionError    refund processor code matches the edge-case row                                          
+     iteration: 2      expected 'RFN-2025-RETRY' to deeply equal 'RFN-2025-OK'                                  
+                       at assertion:1 in test-script                                                            
+                       inside "Refunds / POST /v3/refunds — createRefund"                                       
+                                                                                                                
+ 3.  AssertionFailure                                                                                           
+     iteration: 2      refund status matches the edge-case row, refund processor code matches the edge-case row 
+                       at test-script:39:17                                                                     
+                       inside "Refunds / POST /v3/refunds — createRefund"                                       

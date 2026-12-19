@@ -1,6 +1,6 @@
 {
-  "id": "1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
-  "name": "FinFlow Staging",
+  "id": "finflow-staging-template",
+  "name": "FinFlow Staging Template",
   "values": [
     {
       "key": "base_url",
@@ -9,13 +9,14 @@
     },
     {
       "key": "api_key",
-      "value": "staging-key",
+      "value": "replace-with-staging-key",
       "type": "secret",
       "enabled": true
     },
     {
-      "key": "payment_processor_url",
-      "value": "https://processor.finflow.example",
+      "key": "merchant_secret",
+      "value": "replace-with-hmac-secret",
+      "type": "secret",
       "enabled": true
     },
     {
@@ -36,7 +37,7 @@
     },
     {
       "key": "webhook_signature",
-      "value": "whsec_staging_placeholder",
+      "value": "replace-with-webhook-secret",
       "type": "secret",
       "enabled": true
     }

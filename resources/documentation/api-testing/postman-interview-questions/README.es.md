@@ -1,63 +1,121 @@
-# Top 20 Preguntas de Entrevista Postman — Recursos Companion
+# Preguntas de entrevista Postman — pack ejecutable FinFlow
 
-Recursos complementarios de la guía [Top 20 Preguntas de Entrevista Postman: API FinFlow](https://qapractices.com/es/documentation/postman-interview-questions/) en QAPractices.com.
+Recursos complementarios de [Preguntas de entrevista Postman: 20 respuestas + pack CI](https://qapractices.com/es/documentation/postman-interview-questions/) en QAPractices.com.
 
-Los archivos reproducen el escenario FinFlow usado en toda la guía: una colección `FinFlow-Payments-v3` con carpetas `Auth`, `Payments`, `Refunds` y `Webhooks`, un pre-request script a nivel de colección que calcula el header HMAC `X-Request-Signature`, un environment de staging y los archivos de datos que mencionan las preguntas de Newman y testing data-driven.
+FinFlow es un escenario ficticio de API de pagos. El pack sí es real: la colección corre contra el mock Express local de esta carpeta, los archivos de datos alimentan iteraciones de Newman y el caso de retry de refunds tiene un modo regression que falla y un modo corregido que pasa.
 
 ## Contenido
 
 | Archivo | Descripción |
 | --- | --- |
-| `collections/FinFlow-Payments-v3.json` | Colección Postman v2.1: 4 carpetas, peticiones encadenadas (`login → createPayment → getPayment → createRefund`), aserciones `pm.test` sobre status, `processorCode`, `idempotency_key`, `retryCount` y el SLA de 600 ms. |
-| `environments/staging.json` | Environment de staging con `base_url`, `api_key`, `auth_token`, `token_expiry` y `correlation_id`. Los dominios `*.finflow.example` son ficticios: apuntalos a tu propio mock o API de staging. |
-| `data/payments-test-data.csv` | 120 filas de datos de pago para ejecuciones `newman -d`: pagos válidos, monedas inválidas, tokens expirados y casos de `idempotency_key` duplicado. |
-| `data/refunds-edge-cases.json` | Edge cases de reintento de reembolso del caso de estudio (`correlation_id` expirado, montos negativos, reintentos). |
-| `.github/workflows/api-tests.yml` | Workflow de GitHub Actions que instala Newman 6 y bloquea pull requests contra `staging`. |
+| `server/finflow-mock.js` | Mock local con Express 4 para auth, payments, refunds y webhooks del processor. Solo escucha en `127.0.0.1` y usa credenciales de demostración. |
+| `collections/FinFlow-Payments-v3.json` | Colección Postman v2.1: 5 carpetas, 6 peticiones, 16 aserciones smoke, cadena `login → createPayment → getPayment`, una petición data-driven de payments, checks de retry de refunds y un webhook firmado. |
+| `environments/local.json` | Environment para el mock local en `http://127.0.0.1:4010`. |
+| `environments/staging.json` | Plantilla para una API real de staging. La URL `finflow.example` es un placeholder deliberado, no un servicio ejecutable. |
+| `data/payments-test-data.csv` | 120 filas de payments: compras válidas, monedas inválidas, tokens expirados y claves de idempotencia duplicadas. |
+| `data/refunds-edge-cases.json` | 6 filas de refunds con reintentos duplicados, reembolso parcial mínimo, montos inválidos y correlation IDs expirados. |
+| `scripts/run-pack.js` | Arranca el mock en el modo necesario, ejecuta Newman, comprueba los resultados esperados y escribe la evidencia. |
+| `reports/` | Salidas versionadas de la corrida local verificada, incluido `pack-coverage.json`. |
+| `.github/workflows/api-tests.yml` | Plantilla copiable de GitHub Actions para ejecutar el pack en CI. |
+| `package.json` / `npm-shrinkwrap.json` | Dependencias locales fijadas: Express 4.22.3 y Newman 6.2.3. |
 
 ## Requisitos
 
-- Postman v11 (GUI) o Newman 6.x (CLI)
-- Node.js 20 LTS
+- Node.js 22 recomendado (Node.js 20+ también funciona)
+- Newman 6.2.3 queda instalado localmente con `npm ci`; no hace falta instalación global
+- Postman v11 o v12 si quieres inspeccionar la colección en la GUI
 
-## Inicio Rápido
+Nota de seguridad: Newman 6.2.3 está en maintenance mode y su árbol de dependencias tiene hallazgos transitivos en `npm audit`. Ejecuta este pack solo con los archivos confiables de este repositorio, mantén el mock en `127.0.0.1` y usa Postman CLI para automatización nueva.
 
-Importá la colección y el environment en Postman:
-
-1. Abrí Postman v11
-2. Hacé click en **Import** y seleccioná `collections/FinFlow-Payments-v3.json`
-3. Hacé click en **Import** otra vez y seleccioná `environments/staging.json`
-4. Elegí el environment **FinFlow Staging** en el desplegable
-5. Seteá `merchant_secret` como variable de colección (la colección trae un valor placeholder)
-6. Ejecutá primero **Auth > POST /auth/login** para que el test script guarde `auth_token`
-
-## Ejecutar con Newman (CLI)
+## Inicio rápido
 
 ```bash
-# Instalar Newman 6.x
-npm install -g newman@6
-npm install -g newman-reporter-htmlextra
-
-# Ejecución data-driven completa (120 iteraciones)
-newman run collections/FinFlow-Payments-v3.json \
-  -e environments/staging.json \
-  -d data/payments-test-data.csv \
-  --reporters cli,junit,htmlextra
-
-# Solo la carpeta Refunds con edge cases — el comando del caso de estudio
-newman run collections/FinFlow-Payments-v3.json \
-  -e environments/staging.json \
-  -d data/refunds-edge-cases.json \
-  --folder Refunds
+npm ci
+npm run test:pack
 ```
 
-> **Nota:** las URLs `*.finflow.example` son placeholders. Para ver respuestas reales, corré la colección contra un mock local (por ejemplo `json-server` o un mock server de Postman) y actualizá `base_url` en `environments/staging.json`.
+`test:pack` ejecuta cuatro escenarios:
 
-## Integración CI/CD (GitHub Actions)
+| Escenario | Resultado esperado | Salida verificada |
+| --- | --- | --- |
+| smoke | pasa | 6 peticiones, 16 aserciones, 0 fallidas |
+| payments-data | pasa | 120 peticiones, 360 aserciones, 0 fallidas |
+| refunds-regression | falla | 2 peticiones, 8 aserciones, 2 fallidas |
+| refunds-fixed | pasa | 6 peticiones, 24 aserciones, 0 fallidas |
 
-`.github/workflows/api-tests.yml` corre en cada PR contra `staging` y todas las noches a las 03:00 UTC: instala Newman 6, ejecuta la suite data-driven completa, exporta reportes JUnit + htmlextra y los sube como artifacts. Copialo en la carpeta `.github/workflows/` de tu repo.
+El fallo de regression es intencional. En modo regression, el retry que reutiliza el correlation ID del duplicate charge devuelve `422` con `RFN-2025-RETRY`; en modo corregido, el mismo retry devuelve `201` con `RFN-2025-OK`. Es el control negativo del pack: si el mock deja de reproducir el bug, `npm run test:pack` falla.
 
-## Recursos Relacionados
+Para regenerar los archivos de evidencia versionados:
 
-- [Top 20 Preguntas de Entrevista Postman: API FinFlow](https://qapractices.com/es/documentation/postman-interview-questions/)
-- [Cómo Testear APIs REST con Postman](https://qapractices.com/es/documentation/how-to-test-rest-api-postman/)
+```bash
+npm run evidence
+```
+
+Esto reescribe las salidas de texto y `reports/pack-coverage.json`.
+
+## Ejecutar escenarios individuales de Newman
+
+Arranca el mock en una terminal:
+
+```bash
+npm run mock
+```
+
+El mock arranca por defecto en modo corregido (fixed). Para reproducir la regresión manualmente, arráncalo con la variable de modo:
+
+```bash
+# Linux / macOS
+FINFLOW_MODE=regression npm run mock
+
+# Windows (cmd)
+set FINFLOW_MODE=regression&& npm run mock
+
+# Windows (PowerShell)
+$env:FINFLOW_MODE="regression"; npm run mock
+```
+
+Después ejecuta una carpeta en otra terminal:
+
+```bash
+# Archivo de datos de payments con 120 filas
+npx newman run collections/FinFlow-Payments-v3.json \
+  -e environments/local.json \
+  --folder "Payment Cases" \
+  --iteration-data data/payments-test-data.csv \
+  --color off --bail
+
+# Edge cases de refunds
+npx newman run collections/FinFlow-Payments-v3.json \
+  -e environments/local.json \
+  --folder Refunds \
+  --iteration-data data/refunds-edge-cases.json \
+  --color off --bail
+```
+
+Los archivos de datos están acotados por carpeta a propósito. Ejecutar toda la colección con `-d` repetiría auth, lifecycle y webhook una vez por fila. Es una buena respuesta de entrevista porque demuestra que el diseño data-driven no depende solo del formato del archivo: también depende de la estructura de la colección.
+
+## Integración CI
+
+En este repositorio, `.github/workflows/postman-interview-pack.yml` ejecuta `npm ci` y `npm run evidence` para este recurso y sube `reports/` como artifact.
+
+El workflow dentro de esta carpeta, `.github/workflows/api-tests.yml`, es la plantilla copiable. Muévelo al directorio `.github/workflows/` del repositorio donde copies este pack. Usa las dependencias fijadas en `npm-shrinkwrap.json`; no instala una versión global móvil de Newman.
+
+## Importar en Postman
+
+1. Importa `collections/FinFlow-Payments-v3.json`.
+2. Importa `environments/local.json`.
+3. Arranca el mock con `npm run mock`.
+4. Selecciona **FinFlow Local Mock** en Postman.
+5. Ejecuta la colección completa o carpetas individuales.
+
+La petición de login guarda `auth_token` en el environment. `environments/local.json` también incluye el token determinista de demostración para que las corridas de carpetas aisladas puedan autenticarse sin ejecutar antes la carpeta Auth.
+
+## Notas de seguridad
+
+Este mock es para practicar entrevistas en local. No lo expongas como servicio productivo, no reutilices sus credenciales de demostración y no tomes las fechas o métricas del incidente FinFlow como datos empíricos de producción. Son un escenario compuesto para entrevistas.
+
+## Recursos relacionados
+
+- [Preguntas de entrevista Postman: 20 respuestas + pack CI](https://qapractices.com/es/documentation/postman-interview-questions/)
+- [Cómo testear APIs REST con Postman](https://qapractices.com/es/documentation/how-to-test-rest-api-postman/)
 - [Guía de API Testing](https://qapractices.com/es/documentation/api-testing-guide/)

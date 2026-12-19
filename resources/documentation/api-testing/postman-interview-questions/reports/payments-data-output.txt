@@ -1,0 +1,984 @@
+newman
+
+FinFlow Payments — Postman Interview Pack
+
+Iteration 1/120
+
+□ Payment Cases
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 404B, 21ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 2/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 405B, 3ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 3/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 4/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 404B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 5/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 6/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 7/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 8/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 9/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 375B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 10/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 11/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 12/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 13/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 14/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 15/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 16/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 17/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 18/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 19/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 20/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 21/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 22/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 23/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 24/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 25/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 26/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 404B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 27/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 405B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 28/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 29/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 30/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 31/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 32/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 33/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [409 Conflict, 375B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 34/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 405B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 35/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 36/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 37/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [409 Conflict, 375B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 38/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 39/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 40/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 41/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 42/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 43/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [409 Conflict, 375B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 44/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 45/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 46/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 47/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 48/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 49/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 50/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 405B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 51/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [409 Conflict, 375B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 52/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 53/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 54/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [409 Conflict, 373B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 55/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 56/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 57/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 58/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 59/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 60/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 61/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 62/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 63/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 64/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 65/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 66/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 67/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 68/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 69/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 70/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 71/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 405B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 72/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 73/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 74/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 75/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 76/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 77/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 78/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 79/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 80/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [409 Conflict, 374B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 81/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 82/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 83/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 84/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 85/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 86/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 87/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [409 Conflict, 375B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 88/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 89/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 90/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 91/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 92/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 93/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 94/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 95/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 96/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 97/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [409 Conflict, 375B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 98/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 99/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 100/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 101/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 408B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 102/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 408B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 103/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 104/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 408B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 105/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 106/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 107/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 108/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 408B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 109/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 110/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 111/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 407B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 112/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 408B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 113/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 408B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 114/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 408B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 115/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 408B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 116/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 117/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 406B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 118/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [401 Unauthorized, 370B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 119/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [201 Created, 408B, 2ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+Iteration 120/120
+
+└ POST /v3/payments — data-driven payment case
+  POST http://127.0.0.1:4010/v3/payments [422 Unprocessable Entity, 377B, 1ms]
+  √  status matches the data row
+  √  processor code matches the data row
+  √  response stays under the local SLA
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │             120 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             120 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             120 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             240 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             360 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 10.9s                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 18.55kB (approx)                       │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 1ms [min: 1ms, max: 21ms, s.d.: 1ms] │
+└─────────────────────────────────────────────────────────────┘
