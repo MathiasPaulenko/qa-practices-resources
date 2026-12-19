@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "resource": "login-test-cases",
+  "caseCount": 25,
+  "executionLabels": [
+    "playground-verified",
+    "mixed-playground-backend",
+    "backend-required",
+    "manual-ux"
+  ],
+  "cases": [
+    {
+      "id": "TC-001",
+      "section": "Input boundaries",
+      "scenario": "Whitespace-only credentials never authenticate",
+      "preconditions": "Signed out; login form or endpoint reachable in a non-production environment.",
+      "testData": "username: `\"   \"`; password: `\"   \"`",
+      "steps": [
+        "Open the login form",
+        "Enter spaces in both fields",
+        "Submit and inspect the request/response"
+      ],
+      "passFailEvidence": "Pass: no session is created; client-side validation blocks the request or the server returns 400/401. Fail: any 2xx response, token or authenticated cookie.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-002",
+      "section": "Input boundaries",
+      "scenario": "Malformed identifiers are rejected without a server fault",
+      "preconditions": "Signed out; login endpoint reachable; access to server error telemetry.",
+      "testData": "username: `not-an-email` or `%00admin`; valid-format password",
+      "steps": [
+        "Submit each malformed identifier",
+        "Record status code, body and server error telemetry"
+      ],
+      "passFailEvidence": "Pass: deterministic 400/401 with the normal validation shape and no 5xx or stack trace. Fail: parser exception, inconsistent response or authentication attempt with malformed input.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-003",
+      "section": "Input boundaries",
+      "scenario": "Username normalization follows one written rule",
+      "preconditions": "Seeded remember_user account; documented username normalization policy; audit-log access.",
+      "testData": "`remember_user`, `REMEMBER_USER` and `\"  REMEMBER_USER  \"`; password: `qaplayground`",
+      "steps": [
+        "Authenticate once with each variant",
+        "Compare the canonical account identity in audit logs",
+        "Repeat through every login client"
+      ],
+      "passFailEvidence": "Pass: every variant follows the documented trim/case rule and maps to one account. Fail: duplicate identities or different behavior between UI and API.",
+      "execution": "mixed-playground-backend",
+      "priority": "Medium"
+    },
+    {
+      "id": "TC-004",
+      "section": "Input boundaries",
+      "scenario": "Password encoding, length and case boundaries stay intact",
+      "preconditions": "Ability to seed boundary passwords in a non-production account; documented password policy.",
+      "testData": "`Pássw0rd🔒`; a 128-character password; `qaplayground` vs `QAPLAYGROUND`",
+      "steps": [
+        "Set or seed each boundary password",
+        "Authenticate with the exact value",
+        "Retry with changed case and truncated length"
+      ],
+      "passFailEvidence": "Pass: UTF-8 is preserved, the policy maximum is explicit, no silent truncation occurs and passwords remain case-sensitive. Fail: a changed byte sequence authenticates.",
+      "execution": "mixed-playground-backend",
+      "priority": "Medium"
+    },
+    {
+      "id": "TC-005",
+      "section": "Input boundaries",
+      "scenario": "Duplicate submits cannot create parallel authentication attempts",
+      "preconditions": "Valid non-production account; ability to inspect authentication attempts and created sessions.",
+      "testData": "valid credentials; double click, repeated Enter and rapid refresh-resubmit",
+      "steps": [
+        "Throttle the network",
+        "Submit the same credentials twice within 200 ms",
+        "Count authentication attempts and created sessions"
+      ],
+      "passFailEvidence": "Pass: the server deduplicates or safely serializes the attempts, rate counters see the real attempts and the user receives one valid session. Fail: lockout counters or sessions diverge.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-006",
+      "section": "Positive path and session creation",
+      "scenario": "Valid login creates a usable authenticated state",
+      "preconditions": "Fresh browser profile; QAPractices playground reachable.",
+      "testData": "playground user: `remember_user`; password: `qaplayground`",
+      "steps": [
+        "Open the login form",
+        "Submit valid credentials",
+        "Open a protected or authenticated area"
+      ],
+      "passFailEvidence": "Pass: authentication succeeds once and the protected state is visible; in the playground `auth-remember-storage-type` is `session` when remember-me is off. Fail: success message without durable state.",
+      "execution": "playground-verified",
+      "priority": "High"
+    },
+    {
+      "id": "TC-007",
+      "section": "Positive path and session creation",
+      "scenario": "Enter key submission matches button submission",
+      "preconditions": "Fresh browser profile; QAPractices playground reachable.",
+      "testData": "`remember_user` / `qaplayground`",
+      "steps": [
+        "Fill both fields",
+        "Press Enter inside the password field",
+        "Repeat using the submit button and compare state"
+      ],
+      "passFailEvidence": "Pass: both paths reach the same authenticated state and create the same number of attempts. Fail: Enter reloads the page, bypasses validation or submits twice.",
+      "execution": "playground-verified",
+      "priority": "Medium"
+    },
+    {
+      "id": "TC-008",
+      "section": "Positive path and session creation",
+      "scenario": "Remember-me off keeps the session non-persistent",
+      "preconditions": "Remember-me feature available; fresh browser profile.",
+      "testData": "valid credentials; remember-me unchecked; fresh browser profile",
+      "steps": [
+        "Login without remember-me",
+        "Record cookie/storage persistence",
+        "Restart the browser and open a protected route"
+      ],
+      "passFailEvidence": "Pass: no persistent credential artifact survives the restart; the playground evidence is `local=false · session=true`. Fail: a long-lived token or cookie remains.",
+      "execution": "playground-verified",
+      "priority": "High"
+    },
+    {
+      "id": "TC-009",
+      "section": "Positive path and session creation",
+      "scenario": "Remember-me on has a bounded persistent lifetime",
+      "preconditions": "Remember-me feature available; remembered TTL configured or visible.",
+      "testData": "valid credentials; remember-me checked; remember TTL 300 s in the playground",
+      "steps": [
+        "Login with remember-me",
+        "Record expiry and storage location",
+        "Restart the browser before and after expiry"
+      ],
+      "passFailEvidence": "Pass: the artifact is persistent only until the documented expiry; the playground evidence is `local=true · session=false` plus a visible expiry. Fail: no expiry or unclear lifetime.",
+      "execution": "playground-verified",
+      "priority": "High"
+    },
+    {
+      "id": "TC-010",
+      "section": "Positive path and session creation",
+      "scenario": "Reauthentication returns the user to interrupted work",
+      "preconditions": "QAPractices playground reachable; session_user seeded; seed 1 selected.",
+      "testData": "playground user: `session_user`; TTL 2 s; seed 1; draft vendor `Acme QA Supplies`",
+      "steps": [
+        "Login and start the order draft",
+        "Let the session expire mid-flow",
+        "Reauthenticate",
+        "Inspect route and draft state"
+      ],
+      "passFailEvidence": "Pass: the expired attempt is blocked, `returnTo` points to the interrupted step and the draft is restored after login. Fail: silent data loss or redirect to an unrelated start page.",
+      "execution": "playground-verified",
+      "priority": "High"
+    },
+    {
+      "id": "TC-011",
+      "section": "Protection and abuse resistance",
+      "scenario": "Unknown user and wrong password expose the same visible error",
+      "preconditions": "Fresh browser profile; one existing playground user and one unknown username.",
+      "testData": "`missing_user` / `qaplayground`; `remember_user` / `wrong-password`",
+      "steps": [
+        "Submit the unknown-user pair",
+        "Save exact text, status and error attributes",
+        "Submit the wrong-password pair",
+        "Compare byte for byte"
+      ],
+      "passFailEvidence": "Pass: status, visible copy and error classification are identical. Fail: any difference that reveals whether the account exists; timing is assessed separately in TC-012.",
+      "execution": "playground-verified",
+      "priority": "High"
+    },
+    {
+      "id": "TC-012",
+      "section": "Protection and abuse resistance",
+      "scenario": "Authentication timing does not enumerate accounts",
+      "preconditions": "Controlled staging environment; one existing and one unknown account; network noise minimized.",
+      "testData": "one existing username and one unknown username; 30 valid-format attempts each",
+      "steps": [
+        "Warm the endpoint",
+        "Measure alternating attempts for both users",
+        "Compare median and distribution, not a single sample"
+      ],
+      "passFailEvidence": "Pass: status/body are identical and the median delta stays inside the approved local budget, for example 25 ms in a controlled environment. Fail: a repeatable separation or user-dependent backend work.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-013",
+      "section": "Protection and abuse resistance",
+      "scenario": "SQL injection payloads cannot bypass credential verification",
+      "preconditions": "Non-production authentication backend; test payloads approved for use.",
+      "testData": "username: `' OR '1'='1`, `admin'--`; password: `anything`",
+      "steps": [
+        "Submit each payload",
+        "Record response, authentication state and database error telemetry",
+        "Repeat against the API if the UI encodes input"
+      ],
+      "passFailEvidence": "Pass: every payload receives normal 400/401 handling, no session is created and no SQL error or row-count timing appears. Fail: authentication succeeds or database internals leak.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-014",
+      "section": "Protection and abuse resistance",
+      "scenario": "XSS payloads in login input are rendered inert",
+      "preconditions": "Non-production authentication backend; browser developer tools or CSP reporting available.",
+      "testData": "`<script>alert(1)</script>` and `\"><img src=x onerror=alert(1)>` as username",
+      "steps": [
+        "Submit each payload",
+        "Inspect the error HTML and any echoed value",
+        "Monitor console and CSP reports"
+      ],
+      "passFailEvidence": "Pass: the payload is text or stripped, no script executes and no unsafe HTML appears in DOM. Fail: execution, mutation after reload or a CSP report for inline script.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-015",
+      "section": "Protection and abuse resistance",
+      "scenario": "Throttling starts before the NIST outer limit",
+      "preconditions": "Valid staging account; throttle state reset before the run; security configuration visible.",
+      "testData": "valid username; repeated wrong passwords from one test client",
+      "steps": [
+        "Send consecutive failures without parallelizing",
+        "Record status, delay, CAPTCHA or lockout at each attempt",
+        "Stop before 100 attempts",
+        "Verify recovery policy separately"
+      ],
+      "passFailEvidence": "Pass: a control activates well below 100 consecutive failures and delays increase or challenges appear; NIST SP 800-63B-4 uses 100 as the outer limit, not as a target. Fail: unrestricted attempts.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-016",
+      "section": "Protection and abuse resistance",
+      "scenario": "Credential stuffing controls survive source rotation",
+      "preconditions": "Valid staging account; controlled way to rotate source IP or user-agent without production traffic.",
+      "testData": "one account; wrong passwords from rotated IP/user-agent combinations in staging",
+      "steps": [
+        "Baseline the per-IP throttle",
+        "Rotate source metadata within the authorized test range",
+        "Inspect account-level and risk-level counters"
+      ],
+      "passFailEvidence": "Pass: protection does not depend only on one IP and the account/risk control still converges. Fail: rotation resets all protection or creates an untracked distributed bypass.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-017",
+      "section": "Protection and abuse resistance",
+      "scenario": "Missing or stale CSRF state cannot submit login",
+      "preconditions": "Valid staging account; ability to inspect and alter CSRF state before submission.",
+      "testData": "valid credentials; missing token, stale token and token from another session",
+      "steps": [
+        "Capture a valid login request in staging",
+        "Replay each token variant",
+        "Inspect status and whether any session is created"
+      ],
+      "passFailEvidence": "Pass: invalid CSRF state receives 403 or the documented rejection and never creates a session. Fail: missing token succeeds or the error is indistinguishable from a successful redirect chain.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-018",
+      "section": "Protection and abuse resistance",
+      "scenario": "Post-login redirects stay inside the allowlist",
+      "preconditions": "Valid staging account; documented post-login redirect allowlist.",
+      "testData": "`returnTo=/dashboard`; `returnTo=https://evil.invalid`; encoded and protocol-relative variants",
+      "steps": [
+        "Login with each returnTo value",
+        "Follow redirects manually rather than trusting the browser bar",
+        "Record final origin"
+      ],
+      "passFailEvidence": "Pass: internal paths continue working and every external or obfuscated target is rejected or replaced with the safe default. Fail: any cross-origin redirect after authentication.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-019",
+      "section": "Protection and abuse resistance",
+      "scenario": "Disabled, locked and unverified accounts follow explicit policy",
+      "preconditions": "Seeded disabled, locked and email-unverified accounts with known correct passwords.",
+      "testData": "seeded disabled, locked and email-unverified users with correct passwords",
+      "steps": [
+        "Attempt login for each account state",
+        "Record visible copy, status, audit event and session state",
+        "Compare against the written account policy"
+      ],
+      "passFailEvidence": "Pass: no account state creates a session, copy follows policy and audit events identify the real reason internally. Fail: contradictory copy, missing audit trail or accidental access.",
+      "execution": "backend-required",
+      "priority": "Medium"
+    },
+    {
+      "id": "TC-020",
+      "section": "Session lifecycle",
+      "scenario": "Login rotates and protects the session cookie",
+      "preconditions": "Valid staging account; access to session cookies and a protected route.",
+      "testData": "pre-login session id; valid credentials; protected-route replay with the old id",
+      "steps": [
+        "Record the anonymous session id",
+        "Login",
+        "Compare the new cookie attributes and id",
+        "Replay the old id against a protected route"
+      ],
+      "passFailEvidence": "Pass: the id rotates, `Secure`, `HttpOnly` and an appropriate `SameSite` are present, and the old id is rejected. Fail: fixation, missing flags or session data in a URL.",
+      "execution": "backend-required",
+      "priority": "High"
+    },
+    {
+      "id": "TC-021",
+      "section": "Session lifecycle",
+      "scenario": "Idle timeout interrupts work without losing return state",
+      "preconditions": "QAPractices playground reachable; session_user seeded; short TTL scenario selected.",
+      "testData": "`session_user`; TTL 2 s; seed 1; partially completed order draft",
+      "steps": [
+        "Login and start a multi-step draft",
+        "Remain idle past the TTL",
+        "Attempt the next step",
+        "Reauthenticate"
+      ],
+      "passFailEvidence": "Pass: the action is blocked, the user sees an expired-session explanation, `returnTo` is preserved and the draft survives reauthentication. Fail: the action proceeds or data disappears silently.",
+      "execution": "playground-verified",
+      "priority": "High"
+    },
+    {
+      "id": "TC-022",
+      "section": "Session lifecycle",
+      "scenario": "Logout invalidates the session even through Back",
+      "preconditions": "Logged-in non-production account; access to the old session artifact and a protected route.",
+      "testData": "logged-in user; logout; browser Back; replay of the old session artifact",
+      "steps": [
+        "Login and open protected data",
+        "Logout",
+        "Press Back",
+        "Replay the old cookie/token against the protected route"
+      ],
+      "passFailEvidence": "Pass: Back cannot perform authenticated actions, sensitive data is not served again and the replayed artifact is rejected server-side. Fail: only local storage is cleared while the server session remains valid.",
+      "execution": "mixed-playground-backend",
+      "priority": "High"
+    },
+    {
+      "id": "TC-023",
+      "section": "Session lifecycle",
+      "scenario": "Revoking other sessions propagates across tabs",
+      "preconditions": "QAPractices playground reachable; revoke_user seeded; two browser tabs or contexts.",
+      "testData": "`revoke_user`; two browser tabs or contexts; seed 1",
+      "steps": [
+        "Login in two tabs",
+        "Revoke other sessions in the first tab",
+        "Sync or reload the second tab",
+        "Attempt a protected action there"
+      ],
+      "passFailEvidence": "Pass: the revoked tab changes to a revoked state and cannot act; the active tab retains exactly one session. Fail: the revoked artifact still works until expiry.",
+      "execution": "playground-verified",
+      "priority": "Medium"
+    },
+    {
+      "id": "TC-024",
+      "section": "UX and accessibility",
+      "scenario": "Keyboard and screen-reader users can complete and recover login",
+      "preconditions": "Keyboard-only setup; one screen reader pass available; valid non-production account.",
+      "testData": "valid credentials, wrong password and empty fields; keyboard only; one screen reader pass",
+      "steps": [
+        "Tab through the form without a mouse",
+        "Submit empty, wrong and valid credentials",
+        "Track focus, labels and error announcements"
+      ],
+      "passFailEvidence": "Pass: every control is reachable and labeled, focus remains visible, errors are associated with fields and the error summary is announced. Fail: keyboard trap, lost focus or silent errors.",
+      "execution": "manual-ux",
+      "priority": "Medium"
+    },
+    {
+      "id": "TC-025",
+      "section": "UX and accessibility",
+      "scenario": "Masking, autofill and mobile keyboards do not corrupt credentials",
+      "preconditions": "Password manager or autofill available; mobile viewport or device; valid non-production account.",
+      "testData": "password manager/autofill; mobile viewport; password with spaces and symbols; visibility toggle",
+      "steps": [
+        "Fill through password manager and manual typing",
+        "Toggle visibility",
+        "Submit on a mobile viewport",
+        "Compare the exact submitted value"
+      ],
+      "passFailEvidence": "Pass: masking is on by default, autocomplete metadata is correct, no whitespace or autocapitalization is added and the visibility control never submits the form. Fail: credential mutation or accidental exposure.",
+      "execution": "manual-ux",
+      "priority": "Low"
+    }
+  ]
+}

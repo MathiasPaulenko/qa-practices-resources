@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "target": "embedded-mock",
+  "mockMode": "secure",
+  "results": [
+    {
+      "test": "test_unknown_user_and_wrong_password_do_not_enumerate_accounts",
+      "oracle": "unknown user and wrong password expose the same external response",
+      "observed": "status/body identical; median timing delta within the 25 ms budget",
+      "result": "pass"
+    },
+    {
+      "test": "test_throttling_engages_before_the_nist_outer_limit",
+      "oracle": "throttling starts well before 100 consecutive failures and also blocks the correct password",
+      "observed": "first protection at attempt 11; correct password blocked afterwards",
+      "result": "pass"
+    },
+    {
+      "test": "test_login_rotates_the_session_identifier_and_rejects_the_old_one",
+      "oracle": "login rotates the session identifier and invalidates the pre-login artifact",
+      "observed": "identifier changed after login; old artifact rejected; new artifact accepted",
+      "result": "pass"
+    },
+    {
+      "test": "test_external_return_to_is_not_honored_after_login",
+      "oracle": "an external post-login target is rejected or replaced with a safe default",
+      "observed": "status 400; no external target in redirect evidence",
+      "result": "pass"
+    }
+  ]
+}

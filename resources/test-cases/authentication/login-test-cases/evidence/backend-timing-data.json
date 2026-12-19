@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "backend-timing-measurements",
+  "target": "embedded-mock",
+  "note": "One-time captured measurements. Regenerate charts with generate_timing_charts.py; do not re-measure for byte verification.",
+  "enumeration": {
+    "secure": {
+      "samplesPerUser": 20,
+      "existingUserMs": [
+        28.3,
+        27.33,
+        27.03,
+        27.14,
+        27.03,
+        26.85,
+        27.01,
+        27.42,
+        27.22,
+        26.95,
+        26.97,
+        27.46,
+        26.95,
+        26.88,
+        26.59,
+        26.85,
+        38.54,
+        27.03,
+        27.03,
+        26.53
+      ],
+      "unknownUserMs": [
+        27.09,
+        27.64,
+        26.99,
+        27.41,
+        27.04,
+        27.15,
+        27.46,
+        27.02,
+        27.38,
+        27.1,
+        27.01,
+        27.05,
+        27.19,
+        26.8,
+        27.14,
+        27.0,
+        26.7,
+        27.56,
+        26.78,
+        27.0
+      ],
+      "medianExistingMs": 27.03,
+      "medianUnknownMs": 27.07
+    },
+    "vulnerable": {
+      "samplesPerUser": 20,
+      "existingUserMs": [
+        31.88,
+        31.6,
+        31.38,
+        32.36,
+        31.76,
+        31.6,
+        31.83,
+        31.48,
+        31.66,
+        31.99,
+        31.69,
+        31.49,
+        52.75,
+        31.69,
+        31.74,
+        31.35,
+        31.31,
+        31.62,
+        32.75,
+        31.23
+      ],
+      "unknownUserMs": [
+        2.59,
+        2.41,
+        2.86,
+        2.55,
+        13.38,
+        2.76,
+        2.59,
+        2.55,
+        2.36,
+        2.66,
+        2.36,
+        2.41,
+        2.88,
+        2.84,
+        2.6,
+        2.72,
+        3.02,
+        2.51,
+        2.6,
+        2.28
+      ],
+      "medianExistingMs": 31.68,
+      "medianUnknownMs": 2.59
+    }
+  },
+  "throttling": {
+    "secure": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 401,
+          "elapsedMs": 27.15
+        },
+        {
+          "attempt": 2,
+          "status": 401,
+          "elapsedMs": 26.93
+        },
+        {
+          "attempt": 3,
+          "status": 401,
+          "elapsedMs": 43.2
+        },
+        {
+          "attempt": 4,
+          "status": 401,
+          "elapsedMs": 26.93
+        },
+        {
+          "attempt": 5,
+          "status": 401,
+          "elapsedMs": 51.1
+        },
+        {
+          "attempt": 6,
+          "status": 401,
+          "elapsedMs": 27.06
+        },
+        {
+          "attempt": 7,
+          "status": 401,
+          "elapsedMs": 26.91
+        },
+        {
+          "attempt": 8,
+          "status": 401,
+          "elapsedMs": 28.54
+        },
+        {
+          "attempt": 9,
+          "status": 401,
+          "elapsedMs": 26.89
+        },
+        {
+          "attempt": 10,
+          "status": 401,
+          "elapsedMs": 26.93
+        },
+        {
+          "attempt": 11,
+          "status": 429,
+          "elapsedMs": 27.09
+        },
+        {
+          "attempt": 12,
+          "status": 429,
+          "elapsedMs": 27.47
+        },
+        {
+          "attempt": 13,
+          "status": 429,
+          "elapsedMs": 27.52
+        },
+        {
+          "attempt": 14,
+          "status": 429,
+          "elapsedMs": 26.96
+        },
+        {
+          "attempt": 15,
+          "status": 429,
+          "elapsedMs": 48.9
+        }
+      ],
+      "correctPasswordProbe": {
+        "status": 429,
+        "elapsedMs": 27.76
+      },
+      "firstProtectedAttempt": 11
+    },
+    "vulnerable": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": 401,
+          "elapsedMs": 54.59
+        },
+        {
+          "attempt": 2,
+          "status": 401,
+          "elapsedMs": 31.95
+        },
+        {
+          "attempt": 3,
+          "status": 401,
+          "elapsedMs": 31.93
+        },
+        {
+          "attempt": 4,
+          "status": 401,
+          "elapsedMs": 32.05
+        },
+        {
+          "attempt": 5,
+          "status": 401,
+          "elapsedMs": 31.72
+        },
+        {
+          "attempt": 6,
+          "status": 401,
+          "elapsedMs": 42.06
+        },
+        {
+          "attempt": 7,
+          "status": 401,
+          "elapsedMs": 31.74
+        },
+        {
+          "attempt": 8,
+          "status": 401,
+          "elapsedMs": 31.88
+        },
+        {
+          "attempt": 9,
+          "status": 401,
+          "elapsedMs": 32.17
+        },
+        {
+          "attempt": 10,
+          "status": 401,
+          "elapsedMs": 32.44
+        },
+        {
+          "attempt": 11,
+          "status": 401,
+          "elapsedMs": 31.89
+        },
+        {
+          "attempt": 12,
+          "status": 401,
+          "elapsedMs": 32.06
+        },
+        {
+          "attempt": 13,
+          "status": 401,
+          "elapsedMs": 31.86
+        },
+        {
+          "attempt": 14,
+          "status": 401,
+          "elapsedMs": 32.0
+        },
+        {
+          "attempt": 15,
+          "status": 401,
+          "elapsedMs": 32.22
+        }
+      ],
+      "correctPasswordProbe": {
+        "status": 200,
+        "elapsedMs": 32.07
+      },
+      "firstProtectedAttempt": null
+    }
+  }
+}

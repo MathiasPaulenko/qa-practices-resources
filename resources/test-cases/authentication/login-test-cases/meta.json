@@ -1,13 +1,13 @@
 {
   "resourceType": "test-cases",
   "slug": "login-test-cases",
-  "title": "Login Page Test Cases: Verifiable Evidence + Playwright Practice",
-  "title_es": "Casos de prueba de página de login: evidencia verificable + práctica con Playwright",
-  "description": "Companion for the login test cases resource: 25-case CSV matrix, reusable test data and Playwright specs verified against the QAPractices playground.",
-  "description_es": "Companion de los casos de prueba de login: matriz CSV de 25 casos, datos reutilizables y specs de Playwright verificados contra el playground de QAPractices.",
+  "title": "25 Login Page Test Cases You Can Actually Verify",
+  "title_es": "25 casos de prueba de login que sí puedes verificar",
+  "description": "Companion for the login test cases resource: 25-case CSV/JSON matrix, reusable data, Playwright specs and backend contract tests.",
+  "description_es": "Companion de los casos de prueba de login: matriz CSV/JSON de 25 casos, datos reutilizables, specs de Playwright y contratos backend.",
   "type": "test-cases",
   "topic": "authentication",
-  "companionVersion": "2.0.0",
+  "companionVersion": "2.2.0",
   "source_urls": [
     "https://qapractices.com/test-cases/login-test-cases/",
     "https://qapractices.com/es/test-cases/login-test-cases/"
@@ -19,19 +19,34 @@
     "security-testing",
     "playwright",
     "csv",
-    "test-data"
+    "test-data",
+    "pytest",
+    "httpx",
+    "backend-contract"
   ],
   "files": [
     "README.md",
     "README.es.md",
     "login-test-cases.csv",
+    "login-test-cases.json",
     "test-data.json",
     "package.json",
     "playwright.config.ts",
     "tests/remember-me-evidence.spec.ts",
     "tests/login-session-evidence.spec.ts",
-    "evidence/playwright-output.txt"
+    "backend/requirements.txt",
+    "backend/mock_auth_server.py",
+    "backend/conftest.py",
+    "backend/test_login_contract.py",
+    "evidence/playwright-output.txt",
+    "evidence/backend-evidence-output.txt",
+    "evidence/backend-evidence.json",
+    "backend/capture_timing_evidence.py",
+    "backend/generate_timing_charts.py",
+    "evidence/backend-timing-data.json",
+    "evidence/enumeration-timing.svg",
+    "evidence/throttling-ramp.svg"
   ],
   "difficulty": "intermediate",
-  "lastUpdated": "2026-12-17"
+  "lastUpdated": "2026-12-19"
 }

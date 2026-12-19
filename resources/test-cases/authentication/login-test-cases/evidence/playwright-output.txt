@@ -5,12 +5,12 @@
 
 Running 7 tests using 2 workers
 
-  ok 2 tests\remember-me-evidence.spec.ts:24:5 › valid login without remember-me uses session storage (15.4s)
-  ok 1 tests\login-session-evidence.spec.ts:24:5 › Enter submits a valid login (15.7s)
-  ok 3 tests\remember-me-evidence.spec.ts:35:5 › remember-me uses local storage and logout clears both keys (13.0s)
-  ok 4 tests\login-session-evidence.spec.ts:34:5 › padded uppercase usernames normalize and passwords stay case-sensitive (14.1s)
-  ok 5 tests\remember-me-evidence.spec.ts:52:5 › unknown user and wrong password expose the same visible error (13.3s)
-  ok 6 tests\login-session-evidence.spec.ts:50:5 › expired session interrupts a draft and resumes after reauthentication (15.2s)
-  ok 7 tests\login-session-evidence.spec.ts:79:5 › revoking other sessions propagates to another tab on sync (15.7s)
+  ok 1 tests\remember-me-evidence.spec.ts:24:5 › valid login without remember-me uses session storage (6.4s)
+  ok 2 tests\login-session-evidence.spec.ts:24:5 › Enter submits a valid login (6.5s)
+  ok 3 tests\remember-me-evidence.spec.ts:35:5 › remember-me uses local storage and logout clears both keys (5.0s)
+  ok 4 tests\login-session-evidence.spec.ts:34:5 › padded uppercase usernames normalize and passwords stay case-sensitive (5.5s)
+  ok 5 tests\remember-me-evidence.spec.ts:52:5 › unknown user and wrong password expose the same visible error (5.7s)
+  ok 6 tests\login-session-evidence.spec.ts:50:5 › expired session interrupts a draft and resumes after reauthentication (8.3s)
+  ok 7 tests\login-session-evidence.spec.ts:79:5 › revoking other sessions propagates to another tab on sync (5.2s)
 
-  7 passed (1.0m)
+  7 passed (26.0s)
