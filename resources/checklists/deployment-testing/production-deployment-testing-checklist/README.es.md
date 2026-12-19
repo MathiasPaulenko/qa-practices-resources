@@ -14,6 +14,8 @@ Los 70 checks de despliegue vienen en un CSV importable para que un release mana
 | `scripts/capture-performance-baseline.py` | Captura de baseline con curl: escribe timings crudos por request en CSV y un resumen JSON con metodología fija |
 | `scripts/graceful-shutdown-evidence.py` | Harness de drenaje ante SIGTERM: levanta un servidor HTTP threaded, manda un SIGTERM real a mitad de request y valida el comportamiento |
 | `scripts/generate-evidence-charts.py` | Generador determinista de los SVG de evidencia; solo lee los archivos de medición versionados |
+| `run_tests.py` | Runner de un comando para la suite de regresión |
+| `tests/test_scripts_regression.py` | Suite pytest de regresión para los gates de smoke test y variables de entorno, incluidos sus casos negativos |
 | `evidence/performance-baseline-qapractices.csv` | Medición cruda de latencia, 40 muestras contra la página publicada del checklist |
 | `evidence/performance-baseline-qapractices.json` | Metodología de captura y percentiles del baseline de latencia |
 | `evidence/production-performance-baseline.svg` | Gráfico desktop generado embebido en el artículo |
@@ -43,6 +45,20 @@ python scripts/post-deploy-smoke-test.py https://tu-app.example.com 2.4.1 --envi
 ```
 
 Requisitos: bash 5+ para el gate; Python 3.10+ para los scripts de Python; curl para la captura del baseline. Los scripts de Python usan solo biblioteca estándar, así que no hace falta pip install en el contenedor de deploy. Los scripts de verificación salen con código distinto de cero al fallar, así que enchufan directo en un gate de pipeline. El smoke test espera un endpoint `/health` que responda JSON con campo `version` (y opcionalmente `environment`) — si el tuyo tiene otra forma, trata el script como el patrón a adaptar, que es lo que el ítem del checklist realmente pide.
+
+## Suite de regresión
+
+`tests/test_scripts_regression.py` versiona los casos negativos detrás de los scripts de verificación: un control verde del smoke test, un sabotaje de versión vieja, un sabotaje HTTP 500, un sabotaje de JSON inválido, un control verde de variables de entorno y un sabotaje de variable ausente. Cada caso del smoke test levanta su propio stub `/health` en un puerto localhost efímero y lo apaga al terminar; los casos de variables ejecutan el gate bash real en un entorno controlado del subproceso.
+
+Ejecuta la suite desde este directorio:
+
+```bash
+python run_tests.py
+```
+
+Requisitos: Python 3.10+, pytest 8+ y bash. No hay un workflow de GitHub Actions dedicado a este companion, así que la convención es correr la suite localmente antes de cambiar o reverificar estos scripts.
+
+El caso discriminable es el artefacto viejo: el control verde solo pasa cuando `/health` reporta exactamente la versión `2.4.1`; cuando el stub reporta `2.4.0`, el smoke script debe salir con 1. Si el script alguna vez acepta cualquier versión, la suite de regresión falla aunque el control verde siga pasando.
 
 ## Captura de evidencia
 

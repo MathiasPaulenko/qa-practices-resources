@@ -14,6 +14,8 @@ The 70 deployment checks ship as one importable CSV so a release manager can dro
 | `scripts/capture-performance-baseline.py` | curl-based baseline capture: writes raw per-request timings to CSV and a fixed-methodology JSON summary |
 | `scripts/graceful-shutdown-evidence.py` | SIGTERM drain harness: starts a threaded HTTP server, sends a real SIGTERM mid-request and validates the drain behavior |
 | `scripts/generate-evidence-charts.py` | Deterministic SVG generator for both evidence charts; it only reads the versioned measurement files |
+| `run_tests.py` | One-command runner for the regression suite |
+| `tests/test_scripts_regression.py` | Pytest regression suite for the smoke-test and environment-variable gates, including their negative cases |
 | `evidence/performance-baseline-qapractices.csv` | Raw 40-sample latency measurement against the published checklist page |
 | `evidence/performance-baseline-qapractices.json` | Capture methodology and percentiles for the latency baseline |
 | `evidence/production-performance-baseline.svg` | Generated desktop chart embedded in the article |
@@ -43,6 +45,20 @@ python scripts/post-deploy-smoke-test.py https://your-app.example.com 2.4.1 --en
 ```
 
 Requirements: bash 5+ for the gate; Python 3.10+ for the Python scripts; curl for the baseline capture. The Python scripts use the standard library only, so no pip install is needed in the deploy container. The verification scripts exit non-zero on failure so they plug straight into a pipeline gate. The smoke test expects a `/health` endpoint answering JSON with a `version` field (and optionally `environment`) — if yours is shaped differently, treat the script as the pattern to adapt, which is what the checklist item actually asks for.
+
+## Regression suite
+
+`tests/test_scripts_regression.py` versions the negative cases behind the verification scripts: a green smoke-test control, a stale-version sabotage, an HTTP 500 sabotage, an invalid-JSON sabotage, a green environment-variable control and a missing-variable sabotage. Each smoke-test case starts its own `/health` stub on an ephemeral localhost port and shuts it down; the environment-variable cases execute the real bash gate in a controlled subprocess environment.
+
+Run it from this directory:
+
+```bash
+python run_tests.py
+```
+
+Requirements: Python 3.10+, pytest 8+ and bash. There is no GitHub Actions workflow dedicated to this companion, so the convention is to run the suite locally before changing or re-verifying these scripts.
+
+The discriminable case is the stale artifact: the green control passes only when `/health` reports exactly version `2.4.1`; when the stub reports `2.4.0`, the smoke script must exit 1. If the script ever accepts any version, the regression suite fails even though the green control still passes.
 
 ## Evidence capture
 

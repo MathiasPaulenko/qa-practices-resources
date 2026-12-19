@@ -3,11 +3,11 @@
   "slug": "production-deployment-testing-checklist",
   "title": "Production Deployment Checklist: 70 Verified Checks with Risk Levels",
   "title_es": "Checklist de Despliegue a Producción: 70 Checks Verificados con Nivel de Riesgo",
-  "description": "Importable CSV companion for the Production Deployment Checklist, plus executable verification scripts and reproducible latency and SIGTERM shutdown evidence.",
-  "description_es": "Companion CSV importable para el Checklist de Despliegue a Producción, más scripts ejecutables y evidencia reproducible de latencia y apagado ante SIGTERM.",
+  "description": "Importable CSV companion for the Production Deployment Checklist, plus executable verification scripts with a regression suite and reproducible latency and SIGTERM shutdown evidence.",
+  "description_es": "Companion CSV importable para el Checklist de Despliegue a Producción, más scripts ejecutables con suite de regresión y evidencia reproducible de latencia y apagado ante SIGTERM.",
   "type": "checklists",
   "topic": "deployment-testing",
-  "companionVersion": "1.1.0",
+  "companionVersion": "1.2.0",
   "source_urls": [
     "https://qapractices.com/checklists/production-deployment-testing-checklist/",
     "https://qapractices.com/es/checklists/production-deployment-testing-checklist/"
@@ -33,6 +33,8 @@
     "scripts/capture-performance-baseline.py",
     "scripts/graceful-shutdown-evidence.py",
     "scripts/generate-evidence-charts.py",
+    "tests/test_scripts_regression.py",
+    "run_tests.py",
     "evidence/performance-baseline-qapractices.csv",
     "evidence/performance-baseline-qapractices.json",
     "evidence/production-performance-baseline.svg",
