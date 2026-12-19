@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "measurement": {
+    "capturedOn": "2026-12-19",
+    "environment": "python:3.13-slim Docker container on a Linux VM",
+    "pythonVersion": "3.13.18",
+    "server": "Python ThreadingHTTPServer with non-daemon request threads and SIGTERM-triggered shutdown",
+    "signal": "SIGTERM",
+    "slowRequestDelayMs": 1800.0
+  },
+  "timeline": [
+    {
+      "event": "server_ready",
+      "ms": -18.038
+    },
+    {
+      "event": "slow_client_start",
+      "ms": 0.182
+    },
+    {
+      "event": "slow_start",
+      "ms": 0.601
+    },
+    {
+      "event": "sigterm_sent",
+      "ms": 250.389
+    },
+    {
+      "event": "sigterm_received",
+      "ms": 250.479
+    },
+    {
+      "event": "new_probe_after_sigterm",
+      "ms": 330.788,
+      "status": null,
+      "detail": "connection_failed:URLError"
+    },
+    {
+      "event": "slow_complete",
+      "ms": 1800.713
+    },
+    {
+      "event": "server_socket_closed",
+      "ms": 1801.005
+    },
+    {
+      "event": "slow_client_complete",
+      "ms": 1801.121,
+      "status": 200,
+      "detail": "response"
+    },
+    {
+      "event": "process_exited",
+      "ms": 1847.541,
+      "exitCode": 0
+    }
+  ],
+  "summary": {
+    "sigtermAfterSlowStartMs": 250.389,
+    "newProbeMs": 330.788,
+    "newProbeResult": "connection_failed:URLError",
+    "slowRequestCompletedMs": 1801.121,
+    "processExitMs": 1847.541,
+    "drainAfterSigtermMs": 1597.152
+  }
+}

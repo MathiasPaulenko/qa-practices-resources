@@ -1,13 +1,13 @@
 area,item,risk
-"Pre-Deployment Verification","Feature flags carry their production defaults — new features off, toggleable without redeploy. Diff the flag state against your staging config, don't eyeball it",High
-"Pre-Deployment Verification","All unit, integration and E2E tests pass in CI on the exact commit being deployed — not on a branch that's since moved",High
-"Pre-Deployment Verification","The deploy sits inside an approved maintenance window — not peak traffic, not Friday afternoon",High
-"Pre-Deployment Verification","The change was reviewed and approved by at least one teammate",High
-"Pre-Deployment Verification","Dependencies — libraries, packages, downstream services — are compatible with the new version; check the ones your service calls, not just the ones it bundles",Medium
-"Pre-Deployment Verification","Release notes document everything in the diff — the person verifying post-deploy works off this list",Medium
-"Pre-Deployment Verification","Product, support and sales know the deploy time and expected impact",Medium
+"Pre-Deployment Verification","Feature flags carry their production defaults — new features off, toggleable without redeploy. Diff the exported production flag state against your staging config, don't eyeball it",High
+"Pre-Deployment Verification","All unit, integration and E2E tests pass in CI on the exact commit being deployed — open the run attached to that commit SHA, not the latest green run on the branch",High
+"Pre-Deployment Verification","The deploy sits inside an approved maintenance window — check the change calendar and freeze list before starting the pipeline; peak traffic and Friday afternoon don't count",High
+"Pre-Deployment Verification","At least one blocking deploy gate has been proven to fail closed in staging — force a smoke-test or artifact-signature failure there and confirm the pipeline stops instead of deploying",High
+"Pre-Deployment Verification","Dependencies — libraries, packages, downstream services — are compatible with the new version; run the contract or integration suite against the services you call and compare pinned versions, not just the dependencies you bundle",Medium
+"Pre-Deployment Verification","Release notes document everything in the diff — compare them against the commit log or merged PR list before handoff",Medium
+"Pre-Deployment Verification","Product, support and sales know the deploy time and expected impact — the announcement should exist in the release channel before the pipeline starts",Medium
 "Infrastructure and Configuration Readiness","SSL/TLS certificates don't expire within 30 days — echo | openssl s_client -servername $PROD_HOST -connect $PROD_HOST:443 2>/dev/null | openssl x509 -noout -enddate prints the expiry; against this site today it answers notAfter=Mar  4 21:24:52 2027 GMT, well outside the window",High
-"Infrastructure and Configuration Readiness","Every required environment variable exists in production — compare against the schema or .env.example, not against memory. A missing DATABASE_URL is the classic deploy-time faceplant",High
+"Infrastructure and Configuration Readiness","Every required environment variable exists in production — compare against the schema or .env.example, not against memory. The companion's check-env-vars.sh automates that gate.",High
 "Infrastructure and Configuration Readiness","All required secrets — API keys, DB passwords, OAuth secrets — exist in the secret manager and the new version's service account can read them",High
 "Infrastructure and Configuration Readiness","No secrets hardcoded in code, config files or the repository — gitleaks detect or your scanner of choice on the release commit",High
 "Infrastructure and Configuration Readiness","DNS records point to the right load balancer or CDN, and TTL is short enough (300s or less) for a quick rollback — resolving this very site answers four edge IPs (185.199.108.153 through .111) with a TTL counting down from 300, right at the boundary",High
@@ -39,33 +39,33 @@ area,item,risk
 "Rollback Readiness","The rollback can execute within 5 minutes of the decision — time the rehearsal; that number is your incident duration floor",High
 "Rollback Readiness","Database rollback is prepared for every migration that runs",High
 "Rollback Readiness","The previous version's image or build artifact is still available and deployable",High
-"Rollback Readiness","The rollback plan documents exact steps with commands, not ""revert the deploy""",High
+"Rollback Readiness","The rollback plan documents exact steps with commands, not ""revert the deploy"" — including the fix-forward or restore path if the rollback itself cannot complete",High
 "Rollback Readiness","Partial rollback is possible when multiple services ship together — one service rolling back shouldn't force the rest down",High
 "Rollback Readiness","The communication plan names who gets notified and with what template",Medium
-"Monitoring and Alerting Readiness","Alerts cover error rate, response time, CPU, memory and disk — and they page the on-call, not a mailbox nobody reads",High
-"Monitoring and Alerting Readiness","The on-call engineer knows the deploy is happening and can respond during the window plus two hours after",High
-"Monitoring and Alerting Readiness","Dashboards (Grafana, Datadog, CloudWatch) already include the new service names and metrics — a dashboard you update after the deploy tells you nothing during it",Medium
-"Monitoring and Alerting Readiness","Error tracking (Sentry, Rollbar, Bugsnag) is active on the new version tag so you can tell new exceptions from background noise",Medium
-"Monitoring and Alerting Readiness","Logs reach the aggregation system — not only local files that die with the pod",Medium
-"Security and Performance Verification","Authentication and authorization work correctly in production after the deploy — log in with a real account and hit one protected route per role",High
-"Security and Performance Verification","Secrets don't leak into logs, error messages or API responses — grep the first minutes of production logs for key fragments",High
+"Monitoring and Alerting Readiness","Alerts cover error rate, response time, CPU, memory and disk — trigger a test alert or inspect the last drill; the pass condition is a page reaching the on-call, not a green config screen",High
+"Monitoring and Alerting Readiness","The on-call engineer knows the deploy is happening and can respond during the window plus two hours after — named in the rota and acknowledged in the deploy channel before the start",High
+"Monitoring and Alerting Readiness","Dashboards (Grafana, Datadog, CloudWatch) already include the new service names and metrics — open them before the deploy and confirm the new service or version series is visible",Medium
+"Monitoring and Alerting Readiness","Error tracking (Sentry, Rollbar, Bugsnag) is active on the new version tag — confirm a test event or the release tag appears under the new version",Medium
+"Monitoring and Alerting Readiness","Logs reach the aggregation system — query for the new version or pod in the log backend before traffic shifts",Medium
+"Security and Performance Verification","Before sign-off, authentication and authorization work correctly in production — log in with a real account and hit one protected route per role",High
+"Security and Performance Verification","Secrets don't leak into logs, error messages or API responses — grep the first minutes of production logs for key fragments as a cutover check; the sustained log review belongs to the extended watch",High
 "Security and Performance Verification","Rate limiting protects authentication and API endpoints from brute force",High
 "Security and Performance Verification","SAST, DAST and dependency scans pass with no known critical vulnerabilities on the release commit",High
 "Security and Performance Verification","All traffic is HTTPS and HTTP redirects — verify with curl -sI http://$PROD_HOST and look for the 301. Run against this site, the answer is exactly what you want to see — status 301 and Location pointing at the HTTPS version:",High
 "Security and Performance Verification","Security headers are present — curl -sI https://$PROD_HOST should show CSP, HSTS, X-Frame-Options, X-Content-Type-Options (see OWASP Secure Headers). Run the filtered version against this very site and the answer is silence — none of the four headers comes back:",Medium
 "Security and Performance Verification","WAF rules cover the new endpoints",Medium
-"Security and Performance Verification","A performance baseline — response time, throughput, resource usage — exists from this same week, not last month",Medium
-"Security and Performance Verification","Post-deploy metrics get compared against that baseline — write the comparison into the deploy ticket",High
-"Security and Performance Verification","Database query performance is verified after migrations — no missing indexes on the new access patterns",Medium
-"Security and Performance Verification","Memory usage stays flat over the first hours — a sawtooth curve means you'll meet the OOM killer tonight",Medium
+"Security and Performance Verification","A performance baseline — response time, throughput, resource usage — exists from this same week, not last month; paste the numbers into the deploy ticket before the pipeline starts",Medium
+"Security and Performance Verification","The extended-watch comparison is prepared before the deploy — the ticket names the baseline values, the comparison owner and where the result will be recorded; the comparison itself happens in post-deployment verification",High
+"Security and Performance Verification","Database query performance is checked immediately after migrations run — before sign-off, confirm the new access patterns use their indexes; the longer trend belongs to the extended watch",Medium
+"Security and Performance Verification","Memory baseline and alert threshold are recorded before the deploy — the extended watch uses them to spot sawtooth creep before the OOM killer does",Medium
 "Cutover Smoke Tests","The critical user flows — login, the core action, payment — complete end to end in production, executed by a human, not inferred from dashboards",High
-"Cutover Smoke Tests","Key API endpoints return the right status codes with correct data, not just any 2xx",High
+"Cutover Smoke Tests","Key API endpoints return the right status codes with correct data, not just any 2xx; the health endpoint must also report the exact version you deployed. For the health/version part, the companion's post-deploy-smoke-test.py fails when the old artifact is still serving.",High
 "Cutover Smoke Tests","The 5xx error rate stays at baseline for the first 15 minutes",High
 "Cutover Smoke Tests","Third-party integrations — payment gateway, email service, SMS — respond correctly on real calls",Medium
 "Cutover Smoke Tests","Scheduled jobs and background workers are processing tasks, not just running",Medium
 "Sign-off and Go/No-Go","Written rollback criteria and the actual measurements sit side by side in front of the person making the call",High
 "Sign-off and Go/No-Go","One named release owner makes the go/no-go decision — committees stall while error budget burns",High
-"Sign-off and Go/No-Go","Sign-offs are recorded: QA on functional verification, dev lead on the build, on-call on operational readiness",High
-"Sign-off and Go/No-Go","Evidence is attached to the deploy ticket — command outputs, dashboard screenshots, the exact checks that ran; ""looked fine"" doesn't survive an incident review",Medium
+"Sign-off and Go/No-Go","Cutover sign-offs are recorded: QA on functional verification, dev lead on the build, on-call on operational readiness",High
+"Sign-off and Go/No-Go","Evidence from this pass is attached to the deploy ticket — command outputs, dashboard screenshots, the exact checks that ran; ""looked fine"" doesn't survive an incident review",Medium
 "Sign-off and Go/No-Go","The extended watch is scheduled with a named owner before everyone disperses — see the post-deployment verification checklist for what that watch covers",High
-"Sign-off and Go/No-Go","Stakeholders and support know the deploy completed and what changed",Medium
+"Sign-off and Go/No-Go","Stakeholders and support know the cutover outcome and who owns the extended watch",Medium

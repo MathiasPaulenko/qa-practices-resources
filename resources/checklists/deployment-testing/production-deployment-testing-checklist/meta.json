@@ -2,17 +2,17 @@
   "resourceType": "checklists",
   "slug": "production-deployment-testing-checklist",
   "title": "Production Deployment Checklist: 70 Verified Checks with Risk Levels",
-  "title_es": "Checklist de Despliegue a Producción: 70 Checks con Nivel de Riesgo",
-  "description": "Importable CSV companion for the Production Deployment Checklist: all 70 deployment checks across 9 areas with a risk level per item, plus executable pre-deploy and post-deploy verification scripts.",
-  "description_es": "Companion CSV importable para el Checklist de Despliegue a Producción: los 70 checks en 9 áreas con nivel de riesgo por ítem, más scripts ejecutables de verificación pre-deploy y post-deploy.",
+  "title_es": "Checklist de Despliegue a Producción: 70 Checks Verificados con Nivel de Riesgo",
+  "description": "Importable CSV companion for the Production Deployment Checklist, plus executable verification scripts and reproducible latency and SIGTERM shutdown evidence.",
+  "description_es": "Companion CSV importable para el Checklist de Despliegue a Producción, más scripts ejecutables y evidencia reproducible de latencia y apagado ante SIGTERM.",
   "type": "checklists",
   "topic": "deployment-testing",
-  "companionVersion": "1.0.0",
+  "companionVersion": "1.1.0",
   "source_urls": [
     "https://qapractices.com/checklists/production-deployment-testing-checklist/",
     "https://qapractices.com/es/checklists/production-deployment-testing-checklist/"
   ],
-  "language": "csv",
+  "language": "multi",
   "tags": [
     "production-deployment",
     "release-management",
@@ -20,15 +20,27 @@
     "health-checks",
     "smoke-tests",
     "csv",
-    "checklist"
+    "checklist",
+    "performance-baseline",
+    "graceful-shutdown"
   ],
   "files": [
     "README.md",
     "README.es.md",
     "checklist-items.csv",
     "scripts/check-env-vars.sh",
-    "scripts/post-deploy-smoke-test.py"
+    "scripts/post-deploy-smoke-test.py",
+    "scripts/capture-performance-baseline.py",
+    "scripts/graceful-shutdown-evidence.py",
+    "scripts/generate-evidence-charts.py",
+    "evidence/performance-baseline-qapractices.csv",
+    "evidence/performance-baseline-qapractices.json",
+    "evidence/production-performance-baseline.svg",
+    "evidence/graceful-shutdown-trace.json",
+    "evidence/graceful-shutdown-trace.svg",
+    "evidence/production-performance-baseline-mobile.svg",
+    "evidence/graceful-shutdown-trace-mobile.svg"
   ],
   "difficulty": "advanced",
-  "lastUpdated": "2026-12-18"
+  "lastUpdated": "2026-12-19"
 }
