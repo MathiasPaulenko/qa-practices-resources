@@ -1,0 +1,35 @@
+Green run: the reconciliation SQL pack against a fresh warehouse
+Command: python tools/verify_reconciliation.py
+Expected: source_rows equals accounted_rows, fact matches audit,
+and every rejected row shows its rejection reason.
+
+----- verbatim output -----
+
+reconciliation.sql execution report
+===================================
+
+[1. Bucket census: every staged row lands in exactly one bucket.]
+bucket | rows
+deduplicated | 2
+filtered | 2
+loaded | 43
+rejected | 3
+
+[2. The accounting identity: staged rows must equal accounted rows.]
+source_rows | accounted_rows | fully_accounted
+50 | 50 | 1
+
+[3. Control totals per currency: staged amounts split by destination bucket.]
+currency | source_total | loaded_total | rejected_total | filtered_total | deduplicated_total
+EUR | 7841.02 | 7530.39 | 25.5 | 198.0 | 87.13
+USD | 2316.0 | 2196.0 | 120.0 | 0 | 0
+
+[4. Cross-check: fact table rows match the loaded bucket in the audit trail.]
+fact_rows | audit_loaded_rows | fact_matches_audit
+43 | 43 | 1
+
+[5. Quarantine visibility: rejected rows carry their rejection reason.]
+rejection_reason | rows
+customer_email malformed | 1
+order_id missing or not a positive integer | 1
+total negative | 1

@@ -1,0 +1,18 @@
+Negative control: the same GX gate over the fixture with defects stripped
+The defective, test-only and duplicate rows are removed in memory; the original
+fixture is never touched. The six expectations are identical.
+Expected: every expectation passes — proof that the red run in gx-validation-report.txt
+is caused by the seeded defects and not by broken rules. stderr (progress bars) is excluded.
+
+----- verbatim output -----
+
+GX validation gate report (fixture with seeded defects)
+=======================================================
+order_id unique: PASS
+order_id positive integer: PASS
+total non-negative numeric: PASS
+customer_email well-formed: PASS
+currency in ISO set: PASS
+order_date ISO format: PASS
+
+gate outcome: 0 violating rows caught across 6 expectations

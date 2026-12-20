@@ -1,0 +1,15 @@
+Negative drill: rows dropped without audit record break the reconciliation identity
+Sabotage applied to an in-memory copy of tools/etl_harness.py; the original is never touched.
+The mutated pipeline skips the audit insert for deduplicated rows — silent data loss.
+Expected: the load still produces 43 fact rows (everything looks fine) but the
+accounting identity breaks with exactly 2 unaccounted rows. That break is what
+you alert on in production.
+
+----- verbatim output -----
+
+sabotaged pipeline run: deduplicated rows dropped without audit record
+staging rows: 50
+accounted rows: 48
+unaccounted rows: 2
+reconciliation identity: BROKEN
+fact_orders rows: 43 (the load itself looks fine)

@@ -1,0 +1,22 @@
+Red-by-design run: the Great Expectations gate over the seeded fixture
+Command: python expectations/gx_orders_validation.py
+Expected: four expectations FAIL on the seeded defects, two pass.
+The gate catching defects is the correct behavior — a fully green run here
+would mean the fixture or the rules drifted. stderr (progress bars) is excluded.
+
+----- verbatim output -----
+
+GX validation gate report (fixture with seeded defects)
+=======================================================
+order_id unique: FAIL - 4 violating rows
+  sample violating values: ['1001', '1002', '1001']
+order_id positive integer: FAIL - 1 violating rows
+  sample violating values: ['']
+total non-negative numeric: FAIL - 1 violating rows
+  sample violating values: ['-50.00']
+customer_email well-formed: FAIL - 1 violating rows
+  sample violating values: ['not-an-email']
+currency in ISO set: PASS
+order_date ISO format: PASS
+
+gate outcome: 7 violating rows caught across 6 expectations

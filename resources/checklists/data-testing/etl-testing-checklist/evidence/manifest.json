@@ -1,0 +1,33 @@
+{
+  "methodology": "Transcripts are verbatim stdout of real runs captured by tools/capture_evidence.py. pytest elapsed time is normalized, newlines are LF, and pytest runs with plugin autoload disabled; GX progress bars (stderr) are excluded from GX transcripts. Nothing else is edited. The capture aborts without writing when a drill does not produce the expected outcome.",
+  "provenance": {
+    "python": "3.12.10",
+    "os": "Windows"
+  },
+  "files": {
+    "drill-gx-clean-fixture-green.txt": {
+      "sha256": "f6dd10b504716324ec2f4c3da5a6bda30cc4fd69010d6f84ab47496d794d49ad",
+      "bytes": 776
+    },
+    "drill-silent-drop-breaks-identity.txt": {
+      "sha256": "3e50b85718478795549e565fe3623db063fa68b963261fffe8c21f953a6321de",
+      "bytes": 691
+    },
+    "gx-validation-report.txt": {
+      "sha256": "acb927d854c30bde7ed66535799a11420ad82c39801aa3ef31be38d22f513c41",
+      "bytes": 967
+    },
+    "harness-report.txt": {
+      "sha256": "67acfb33df2fff71c38acccfc74a5a861ac20fd1f576c1c936bb07156a2d3301",
+      "bytes": 1206
+    },
+    "pytest-pass.txt": {
+      "sha256": "9474bb568c4eaa8a638b076a7a5329c397c9f15772dedecb12baa3405e020230",
+      "bytes": 1164
+    },
+    "reconciliation-sql-report.txt": {
+      "sha256": "8d236b1c0f40e7315b7457f337203113a9953e37585c24782e194de02524695a",
+      "bytes": 1187
+    }
+  }
+}

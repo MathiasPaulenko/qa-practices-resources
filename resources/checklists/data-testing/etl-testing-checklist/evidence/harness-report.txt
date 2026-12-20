@@ -1,0 +1,26 @@
+Green run: the pipeline harness verification report
+Command: python tools/etl_harness.py --db <tempfile>
+Expected: every check marked [OK] — the reconciliation identity, the control totals,
+the rerun idempotency proof and the quarantine census.
+These are the exact numbers the checklist page cites.
+
+----- verbatim output -----
+
+ETL harness verification report
+===============================
+extract: 50 rows read from orders_source.csv
+filter: 2 rows excluded by business rule (status=test)
+validate: 3 rows rejected to quarantine
+  - customer_email malformed: 1
+  - order_id missing or not a positive integer: 1
+  - total negative: 1
+dedupe: 2 duplicate order_id rows dropped (first occurrence kept)
+load: 43 rows inserted into fact_orders
+
+reconciliation: 50 = 43 loaded + 3 rejected + 2 filtered + 2 deduplicated [OK]
+control totals per currency [OK]
+  EUR: source 7841.02 = loaded 7530.39 + rejected 25.50 + filtered 198.00 + deduplicated 87.13
+  USD: source 2316.00 = loaded 2196.00 + rejected 120.00 + filtered 0 + deduplicated 0
+
+rerun proof: second run of the same batch inserted 0 new rows (fact_orders still 43) [OK]
+quarantine: 3 rows parked in quarantine_orders with rejection reasons [OK]

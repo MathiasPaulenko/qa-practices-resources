@@ -1,0 +1,51 @@
+order_id,customer_email,order_date,total,currency,status,updated_at,ship_city
+1001,customer1001@example.org,2026-11-01,25.00,EUR,confirmed,2026-12-01T00:15:00Z,Lisbon
+1002,customer1002@example.org,2026-11-02,62.13,EUR,shipped,2026-12-01T01:15:00Z,São Paulo
+1003,customer1003@example.org,2026-11-03,99.26,EUR,delivered,2026-12-01T02:15:00Z,München
+1004,customer1004@example.org,2026-11-04,136.39,USD,confirmed,2026-12-01T03:15:00Z,Zürich
+1005,customer1005@example.org,2026-11-05,173.52,EUR,shipped,2026-12-01T04:15:00Z,Madrid
+1006,customer1006@example.org,2026-11-06,210.65,USD,delivered,2026-12-01T05:15:00Z,Lyon
+1007,customer1007@example.org,2026-11-07,247.78,EUR,confirmed,2026-12-01T06:15:00Z,Porto
+1008,customer1008@example.org,2026-11-08,284.91,EUR,shipped,2026-12-01T07:15:00Z,Vienna
+1009,customer1009@example.org,2026-11-09,321.04,EUR,confirmed,2026-12-01T08:15:00Z,Lisbon
+1010,customer1010@example.org,2026-11-10,358.17,EUR,shipped,2026-12-01T09:15:00Z,São Paulo
+1011,customer1011@example.org,2026-11-11,395.30,EUR,delivered,2026-12-01T10:15:00Z,München
+1012,customer1012@example.org,2026-11-12,432.43,USD,confirmed,2026-12-01T11:15:00Z,Zürich
+1013,customer1013@example.org,2026-11-13,49.56,EUR,shipped,2026-12-01T12:15:00Z,Madrid
+1014,customer1014@example.org,2026-11-14,86.69,USD,delivered,2026-12-01T13:15:00Z,Lyon
+1015,customer1015@example.org,2026-11-15,123.82,EUR,confirmed,2026-12-01T14:15:00Z,Porto
+1016,customer1016@example.org,2026-11-16,160.95,EUR,shipped,2026-12-01T15:15:00Z,Vienna
+1017,customer1017@example.org,2026-11-17,197.08,EUR,confirmed,2026-12-01T16:15:00Z,Lisbon
+1018,customer1018@example.org,2026-11-18,234.21,EUR,shipped,2026-12-01T17:15:00Z,São Paulo
+1019,customer1019@example.org,2026-11-19,271.34,EUR,delivered,2026-12-01T18:15:00Z,München
+1020,customer1020@example.org,2026-11-20,308.47,USD,confirmed,2026-12-01T19:15:00Z,Zürich
+1021,customer1021@example.org,2026-11-21,345.60,EUR,shipped,2026-12-01T20:15:00Z,Madrid
+1022,customer1022@example.org,2026-11-22,382.73,USD,delivered,2026-12-01T21:15:00Z,Lyon
+1023,customer1023@example.org,2026-11-23,419.86,EUR,confirmed,2026-12-01T22:15:00Z,Porto
+1024,customer1024@example.org,2026-11-24,36.99,EUR,shipped,2026-12-01T00:15:00Z,Vienna
+1025,customer1025@example.org,2026-11-25,73.12,EUR,confirmed,2026-12-01T01:15:00Z,Lisbon
+1026,customer1026@example.org,2026-11-26,110.25,EUR,shipped,2026-12-01T02:15:00Z,São Paulo
+1027,customer1027@example.org,2026-11-27,147.38,EUR,delivered,2026-12-01T03:15:00Z,München
+1028,customer1028@example.org,2026-11-28,184.51,USD,confirmed,2026-12-01T04:15:00Z,Zürich
+1029,customer1029@example.org,2026-11-01,221.64,EUR,shipped,2026-12-01T05:15:00Z,Madrid
+1030,customer1030@example.org,2026-11-02,258.77,USD,delivered,2026-12-01T06:15:00Z,Lyon
+1031,customer1031@example.org,2026-11-03,295.90,EUR,confirmed,2026-12-01T07:15:00Z,Porto
+1032,customer1032@example.org,2026-11-04,332.03,EUR,shipped,2026-12-01T08:15:00Z,Vienna
+1033,customer1033@example.org,2026-11-05,369.16,EUR,confirmed,2026-12-01T09:15:00Z,Lisbon
+1034,customer1034@example.org,2026-11-06,406.29,EUR,shipped,2026-12-01T10:15:00Z,São Paulo
+1035,customer1035@example.org,2026-11-07,443.42,EUR,delivered,2026-12-01T11:15:00Z,München
+1036,customer1036@example.org,2026-11-08,60.55,USD,confirmed,2026-12-01T12:15:00Z,Zürich
+1037,customer1037@example.org,2026-11-09,97.68,EUR,shipped,2026-12-01T13:15:00Z,Madrid
+1038,customer1038@example.org,2026-11-10,134.81,USD,delivered,2026-12-01T14:15:00Z,Lyon
+1039,customer1039@example.org,2026-11-11,171.94,EUR,confirmed,2026-12-01T15:15:00Z,Porto
+1040,customer1040@example.org,2026-11-12,208.07,EUR,shipped,2026-12-01T16:15:00Z,Vienna
+1041,customer1041@example.org,2026-11-13,245.20,EUR,confirmed,2026-12-01T17:15:00Z,Lisbon
+1042,customer1042@example.org,2026-11-14,282.33,EUR,shipped,2026-12-01T18:15:00Z,São Paulo
+1043,customer1043@example.org,2026-11-15,319.46,EUR,delivered,2026-12-01T19:15:00Z,München
+1044,qa+test0@example.org,2026-11-20,99.00,EUR,test,2026-12-01T10:00:00Z,Lisbon
+1045,qa+test1@example.org,2026-11-20,99.00,EUR,test,2026-12-01T10:00:00Z,Lisbon
+1046,customer1046@example.org,2026-11-21,-50.00,EUR,confirmed,2026-12-01T11:00:00Z,Madrid
+1047,not-an-email,2026-11-21,75.50,EUR,confirmed,2026-12-01T11:05:00Z,Lyon
+,customer1048@example.org,2026-11-22,120.00,USD,confirmed,2026-12-01T11:10:00Z,Porto
+1001,customer1001@example.org,2026-11-01,25.00,EUR,confirmed,2026-12-01T23:59:00Z,Lisbon
+1002,customer1002@example.org,2026-11-02,62.13,EUR,shipped,2026-12-01T23:59:00Z,São Paulo
