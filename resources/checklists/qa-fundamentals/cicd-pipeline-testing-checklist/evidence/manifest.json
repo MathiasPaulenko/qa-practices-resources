@@ -1,0 +1,43 @@
+{
+  "methodology": "Transcripts are verbatim stdout of real runs captured by tools/capture_evidence.py. pytest elapsed time and loopback ports are normalized, newlines are LF, and pytest runs with plugin autoload disabled; nothing else is edited. The capture aborts without writing when a drill does not produce the expected failure.",
+  "provenance": {
+    "python": "3.15.2",
+    "pytest": "8.3.5",
+    "pyyaml": "6.0.3",
+    "os": "Windows"
+  },
+  "files": {
+    "drill-github-concurrency-missing.txt": {
+      "sha256": "0710324d70291277f08a43d0655b0f8d7fe7633bd2951eaacc1b623d169f96a9",
+      "bytes": 818
+    },
+    "drill-github-token-writable.txt": {
+      "sha256": "84afaaa60b5ef30d71a0fdd4ef28265c9d341e5693f3635711205b70b5b85ebf",
+      "bytes": 819
+    },
+    "drill-gitlab-artifact-dependency-missing.txt": {
+      "sha256": "f86a91253ca644dc5902d214d76fb53f39d89780d9f0da06be0da09c1b67d77f",
+      "bytes": 814
+    },
+    "drill-gitlab-resource-group-missing.txt": {
+      "sha256": "9d508a85f53b30aa8d1a7bee682460a50ffb65327647f2f3a4010da3e5d270bf",
+      "bytes": 829
+    },
+    "drill-smoke-unhealthy-service.txt": {
+      "sha256": "bf65df604c12c0786b3a551c5412722d3b030a45819cfa7964a2563cb786289d",
+      "bytes": 1585
+    },
+    "pytest-pass.txt": {
+      "sha256": "1cb6577b8c8eafd0af50a74e61a8135f8576d95c1796749f92f0cca404dc1cfd",
+      "bytes": 513
+    },
+    "validator-github-pass.txt": {
+      "sha256": "fc0e3aebc8dea70b511672f304aa300fc2f9d836f03be7120a515f60f58f3c77",
+      "bytes": 672
+    },
+    "validator-gitlab-pass.txt": {
+      "sha256": "9eddee4bba03e9760e1793b61f33f5627a942194266a0de21d8838a0b999d1c5",
+      "bytes": 674
+    }
+  }
+}

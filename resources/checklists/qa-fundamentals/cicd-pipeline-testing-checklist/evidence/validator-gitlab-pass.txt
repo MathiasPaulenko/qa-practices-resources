@@ -1,0 +1,12 @@
+Green run: validator against the gitlab reference workflow
+Command: python tools/validate_pipeline_controls.py workflows/gitlab-ci.yml --platform gitlab
+Expected: exit 0 with 5/5 controls passed.
+
+----- verbatim output -----
+
+GitLab CI workflow: 5/5 controls passed
+PASS serialized-deployment-resource-group - deploy job declares resource_group
+PASS artifact-built-once - a pre-deploy job publishes artifact paths
+PASS artifact-promoted-not-rebuilt - deploy depends on the artifact producer and does not rebuild
+PASS deployment-environment-declared - deploy job references a GitLab environment
+PASS deploy-version-visible - deploy script reads the promoted artifact version

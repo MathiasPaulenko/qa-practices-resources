@@ -1,0 +1,13 @@
+Negative drill: deployment token with write scope in GitHub Actions
+Sabotage applied to a temporary copy of workflows/test-and-deploy.yml; the original is never touched.
+Command: python tools/validate_pipeline_controls.py <temporary-copy> --platform github
+Expected: exit 1 with FAIL token-read-only while every other control still passes.
+
+----- verbatim output -----
+
+GitHub Actions workflow: 4/5 controls passed
+FAIL token-read-only - top-level permissions do not pin contents to read
+PASS deployment-concurrency - deploy job declares a concurrency group
+PASS artifact-built-once - an immutable commit-named artifact is uploaded before deploy
+PASS artifact-promoted-not-rebuilt - deploy downloads the artifact and does not rebuild it
+PASS deployment-environment-declared - deploy job references a GitHub environment

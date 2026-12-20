@@ -1,0 +1,12 @@
+Green run: validator against the github reference workflow
+Command: python tools/validate_pipeline_controls.py workflows/test-and-deploy.yml --platform github
+Expected: exit 0 with 5/5 controls passed.
+
+----- verbatim output -----
+
+GitHub Actions workflow: 5/5 controls passed
+PASS token-read-only - top-level permissions set contents: read
+PASS deployment-concurrency - deploy job declares a concurrency group
+PASS artifact-built-once - an immutable commit-named artifact is uploaded before deploy
+PASS artifact-promoted-not-rebuilt - deploy downloads the artifact and does not rebuild it
+PASS deployment-environment-declared - deploy job references a GitHub environment

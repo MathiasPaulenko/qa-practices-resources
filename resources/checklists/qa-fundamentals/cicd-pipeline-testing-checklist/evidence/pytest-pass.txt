@@ -1,0 +1,10 @@
+Green run: full companion test suite
+Command: python -m pytest tests -q
+Expected: exit 0 with every test passing.
+Note: pytest elapsed time is normalized to `in <elapsed>s`; everything else is verbatim.
+pytest runs with PYTEST_DISABLE_PLUGIN_AUTOLOAD=1: the companion suite needs zero plugins, so evidence must not depend on whatever a reader happens to have installed globally.
+
+----- verbatim output -----
+
+.............                                                            [100%]
+13 passed in <elapsed>s

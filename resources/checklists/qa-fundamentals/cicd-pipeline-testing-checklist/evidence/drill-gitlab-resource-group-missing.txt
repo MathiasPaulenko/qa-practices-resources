@@ -1,0 +1,13 @@
+Negative drill: resource_group serialization removed in GitLab CI
+Sabotage applied to a temporary copy of workflows/gitlab-ci.yml; the original is never touched.
+Command: python tools/validate_pipeline_controls.py <temporary-copy> --platform gitlab
+Expected: exit 1 with FAIL serialized-deployment-resource-group while every other control still passes.
+
+----- verbatim output -----
+
+GitLab CI workflow: 4/5 controls passed
+FAIL serialized-deployment-resource-group - deploy job has no resource_group
+PASS artifact-built-once - a pre-deploy job publishes artifact paths
+PASS artifact-promoted-not-rebuilt - deploy depends on the artifact producer and does not rebuild
+PASS deployment-environment-declared - deploy job references a GitLab environment
+PASS deploy-version-visible - deploy script reads the promoted artifact version

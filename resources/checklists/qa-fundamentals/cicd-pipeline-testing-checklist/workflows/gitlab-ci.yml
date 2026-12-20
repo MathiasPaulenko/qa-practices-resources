@@ -1,31 +1,37 @@
 stages:
-  - build
-  - test
+  - validate
+  - package
   - deploy
 
-build:
-  stage: build
+default:
+  image: python:3.12
+
+validate:
+  stage: validate
+  before_script:
+    - python -m pip install -r requirements.txt
   script:
-    - npm ci
-    - npm run build
+    - python -m pytest tests -q
+
+package:
+  stage: package
+  script:
+    - mkdir -p dist
+    - echo "$CI_COMMIT_SHA" > dist/pipeline-version.txt
+    - echo "$CI_PIPELINE_ID" > dist/pipeline-run.txt
   artifacts:
     paths:
       - dist/
-
-sast:
-  stage: test
-  image: semgrep/semgrep
-  script:
-    - semgrep --config=auto --json --output=semgrep.json .
-  artifacts:
-    reports:
-      sast: semgrep.json
+    expire_in: 1 week
 
 deploy_staging:
   stage: deploy
   dependencies:
-    - build
-  script:
-    - echo "Promoting artifact $CI_COMMIT_SHA to staging"
+    - package
+  resource_group: companion-staging-deploy
   environment:
     name: staging
+  script:
+    - test -f dist/pipeline-version.txt
+    - test "$(cat dist/pipeline-version.txt)" = "$CI_COMMIT_SHA"
+    - cat dist/pipeline-version.txt

@@ -1,0 +1,13 @@
+Negative drill: artifact dependency chain removed in GitLab CI
+Sabotage applied to a temporary copy of workflows/gitlab-ci.yml; the original is never touched.
+Command: python tools/validate_pipeline_controls.py <temporary-copy> --platform gitlab
+Expected: exit 1 with FAIL artifact-promoted-not-rebuilt while every other control still passes.
+
+----- verbatim output -----
+
+GitLab CI workflow: 4/5 controls passed
+PASS serialized-deployment-resource-group - deploy job declares resource_group
+PASS artifact-built-once - a pre-deploy job publishes artifact paths
+FAIL artifact-promoted-not-rebuilt - deploy does not cleanly consume the prebuilt artifact
+PASS deployment-environment-declared - deploy job references a GitLab environment
+PASS deploy-version-visible - deploy script reads the promoted artifact version
