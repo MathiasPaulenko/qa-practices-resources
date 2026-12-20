@@ -1,8 +1,8 @@
 {
   "title": "Behave BDD Book Catalog Example",
   "title_es": "Ejemplo de catálogo de libros con Behave BDD",
-  "description": "Complete, runnable Behave example for the Behave BDD Project Setup Guide: in-memory catalog, HTTP API and SQLite variants.",
-  "description_es": "Ejemplo completo y ejecutable de Behave para la guía Behave BDD Project Setup Guide: catálogo en memoria, API HTTP y variantes con SQLite.",
+  "description": "Runnable Behave 1.3.3 example for the Behave Python tutorial: in-memory, HTTP API, SQLite and Playwright UI layers with a minimal CI workflow.",
+  "description_es": "Ejemplo ejecutable de Behave 1.3.3 para el tutorial de Behave en Python: capas en memoria, API HTTP, SQLite y UI con Playwright, con workflow mínimo de CI.",
   "type": "documentation",
   "topic": "behave-bdd-testing",
   "slug": "book-catalog",
@@ -11,7 +11,7 @@
     "https://qapractices.com/es/documentation/behave-bdd-project-setup-guide"
   ],
   "language": "python",
-  "tags": ["behave", "gherkin", "bdd", "python", "sqlite", "api", "requests"],
+  "tags": ["behave", "gherkin", "bdd", "python", "sqlite", "api", "requests", "playwright", "ci"],
   "files": [
     "catalog_service.py",
     "catalog_db.py",
@@ -20,6 +20,7 @@
     "behave.ini",
     "requirements-dev.txt",
     "pyproject.toml",
+    "ci/behave.yml",
     "features/environment.py",
     "features/steps/book_catalog_steps.py",
     "features/steps/ui_steps.py",

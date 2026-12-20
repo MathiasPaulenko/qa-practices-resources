@@ -1,6 +1,5 @@
 # features/steps/book_catalog_steps.py
 from behave import given, when, then, register_type
-from catalog_service import Catalog
 import parse
 
 
@@ -22,14 +21,6 @@ def step_catalog_contains_availability(context, title, availability):
     context.catalog.add(title, available=availability)
 
 
-@given('the catalog contains the following books:')
-def step_catalog_contains_table(context):
-    for row in context.table:
-        title = row['Title']
-        available = row['Available'].lower() == 'true'
-        context.catalog.add(title, available=available)
-
-
 @when('I search for "{title}"')
 def step_search(context, title):
     context.results = context.catalog.search(title)
@@ -46,3 +37,11 @@ def step_result_availability(context, availability):
     assert len(context.results) == 1
     actual = context.results[0].available
     assert actual == availability, f'Expected available={availability}, got {actual}'
+
+
+@given('the catalog contains the following books:')
+def step_catalog_contains_table(context):
+    for row in context.table:
+        title = row['Title']
+        available = row['Available'].lower() == 'true'
+        context.catalog.add(title, available=available)
