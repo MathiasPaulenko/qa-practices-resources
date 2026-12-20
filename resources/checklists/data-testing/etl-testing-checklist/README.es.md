@@ -42,4 +42,4 @@ Ejecutá `python tools/drill_silent_drop.py` (o leé `evidence/drill-silent-drop
 python tools/capture_evidence.py
 ```
 
-La captura aborta sin escribir nada si un drill no produce el resultado esperado. El tiempo de pytest se normaliza y los saltos de línea son LF; nada más se edita, así que ejecuciones idénticas producen transcripciones byte a byte idénticas.
+La captura aborta sin escribir nada si un drill no produce el resultado esperado. El tiempo de pytest y las rutas locales del venv se normalizan y los saltos de línea son LF; nada más se edita, así que ejecuciones idénticas producen transcripciones byte a byte idénticas.

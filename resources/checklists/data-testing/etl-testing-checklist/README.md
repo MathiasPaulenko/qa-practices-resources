@@ -42,4 +42,4 @@ Run `python tools/drill_silent_drop.py` (or read `evidence/drill-silent-drop-bre
 python tools/capture_evidence.py
 ```
 
-The capture aborts without writing anything if a drill does not produce the expected outcome. pytest elapsed time is normalized and newlines are LF; nothing else is edited, so identical runs produce byte-identical transcripts.
+The capture aborts without writing anything if a drill does not produce the expected outcome. pytest elapsed time and local venv paths are normalized and newlines are LF; nothing else is edited, so identical runs produce byte-identical transcripts.

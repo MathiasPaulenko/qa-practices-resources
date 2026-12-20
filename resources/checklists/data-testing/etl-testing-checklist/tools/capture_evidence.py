@@ -43,7 +43,14 @@ PYTEST_ENV_NOTE = (
 def normalize(text: str) -> str:
     """Strip machine-volatile data so identical runs produce identical bytes."""
     text = text.replace("\r\n", "\n").replace("\r", "\n")
-    return ELAPSED_RE.sub("in <elapsed>s", text)
+    text = ELAPSED_RE.sub("in <elapsed>s", text)
+    # Warning traces reference installed modules by absolute path, which leaks
+    # the local venv location into the transcripts and breaks byte-stability on
+    # any other machine. Normalize both slash variants of the interpreter prefix.
+    for variant in {sys.prefix, sys.prefix.replace("\\", "/")}:
+        if variant:
+            text = text.replace(variant, "<venv>")
+    return text
 
 
 def run(command: list[str], env: dict[str, str] | None = None, include_stderr: bool = True) -> tuple[int, str]:
@@ -86,7 +93,7 @@ def capture_green(transcripts: dict[str, str]) -> None:
         [
             "Command: python -m pytest tests/test_pipeline.py tests/test_reconciliation_sql.py -q",
             "Expected: exit 0 with every test passing.",
-            "Note: pytest elapsed time is normalized to `in <elapsed>s`; everything else is verbatim.",
+            "Note: pytest elapsed time becomes `in <elapsed>s` and local venv paths become `<venv>`; everything else is verbatim.",
             PYTEST_ENV_NOTE,
         ],
     ) + out
@@ -200,7 +207,7 @@ def build_manifest(transcripts: dict[str, str]) -> str:
     manifest = {
         "methodology": (
             "Transcripts are verbatim stdout of real runs captured by tools/capture_evidence.py. "
-            "pytest elapsed time is normalized, newlines are LF, and pytest runs with plugin autoload "
+            "pytest elapsed time and local venv paths are normalized, newlines are LF, and pytest runs with plugin autoload "
             "disabled; GX progress bars (stderr) are excluded from GX transcripts. Nothing else is edited. "
             "The capture aborts without writing when a drill does not produce the expected outcome."
         ),

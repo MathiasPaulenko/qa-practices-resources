@@ -1,5 +1,5 @@
 {
-  "methodology": "Transcripts are verbatim stdout of real runs captured by tools/capture_evidence.py. pytest elapsed time is normalized, newlines are LF, and pytest runs with plugin autoload disabled; GX progress bars (stderr) are excluded from GX transcripts. Nothing else is edited. The capture aborts without writing when a drill does not produce the expected outcome.",
+  "methodology": "Transcripts are verbatim stdout of real runs captured by tools/capture_evidence.py. pytest elapsed time and local venv paths are normalized, newlines are LF, and pytest runs with plugin autoload disabled; GX progress bars (stderr) are excluded from GX transcripts. Nothing else is edited. The capture aborts without writing when a drill does not produce the expected outcome.",
   "provenance": {
     "python": "3.12.10",
     "os": "Windows"
@@ -22,8 +22,8 @@
       "bytes": 1206
     },
     "pytest-pass.txt": {
-      "sha256": "9474bb568c4eaa8a638b076a7a5329c397c9f15772dedecb12baa3405e020230",
-      "bytes": 1164
+      "sha256": "536a60e1723279325a6a7d01ac8d2d6ed846cd92e66bb25fc16a12cd58bcf4f4",
+      "bytes": 1127
     },
     "reconciliation-sql-report.txt": {
       "sha256": "8d236b1c0f40e7315b7457f337203113a9953e37585c24782e194de02524695a",

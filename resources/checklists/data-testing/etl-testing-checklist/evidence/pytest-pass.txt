@@ -1,7 +1,7 @@
 Green run: companion behavioral test suite
 Command: python -m pytest tests/test_pipeline.py tests/test_reconciliation_sql.py -q
 Expected: exit 0 with every test passing.
-Note: pytest elapsed time is normalized to `in <elapsed>s`; everything else is verbatim.
+Note: pytest elapsed time becomes `in <elapsed>s` and local venv paths become `<venv>`; everything else is verbatim.
 pytest runs with PYTEST_DISABLE_PLUGIN_AUTOLOAD=1: the companion suite needs zero plugins, so evidence must not depend on whatever a reader happens to have installed globally.
 
 ----- verbatim output -----
@@ -9,7 +9,7 @@ pytest runs with PYTEST_DISABLE_PLUGIN_AUTOLOAD=1: the companion suite needs zer
 ..............                                                           [100%]
 ============================== warnings summary ===============================
 tests/test_pipeline.py::test_gx_gate_catches_the_seeded_defects
-  D:\Proyectos\codigo\qa-practices-web\scratch\etl-testing-checklist\venv\Lib\site-packages\great_expectations\expectations\metrics\column_map_metrics\column_values_match_regex.py:41: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  <venv>\Lib\site-packages\great_expectations\expectations\metrics\column_map_metrics\column_values_match_regex.py:41: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
     return column.astype(str).str.contains(regex)
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
