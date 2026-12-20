@@ -12,7 +12,7 @@ A complete Selenium 4 + pytest suite scaffold: page object model, `conftest.py` 
 - `data/` — `test_data.json` (users, products, URLs) and `credentials.yaml` (passwords; swap for CI secrets)
 - `config/` — `browsers.yaml` with per-environment URLs and timeouts
 - `conftest.py` — `driver` fixture (browser + headless via CLI flags) and failure-screenshot hook
-- `requirements.txt` — pinned versions: selenium 4.27.0, pytest 8.4.2, pytest-xdist 3.8.1, allure-pytest 2.15.0
+- `requirements.txt` — pinned versions: selenium 4.27.0, pytest 8.4.2, pytest-xdist 3.9.0, allure-pytest 2.15.0
 
 ## Usage
 

@@ -12,7 +12,7 @@ Esqueleto completo de suite Selenium 4 + pytest: page object model, fixtures de 
 - `data/` — `test_data.json` (usuarios, productos, URLs) y `credentials.yaml` (contraseñas; cámbialo por secretos de CI)
 - `config/` — `browsers.yaml` con URLs por entorno y timeouts
 - `conftest.py` — fixture `driver` (navegador + headless por flags CLI) y hook de captura en fallo
-- `requirements.txt` — versiones fijadas: selenium 4.27.0, pytest 8.4.2, pytest-xdist 3.8.1, allure-pytest 2.15.0
+- `requirements.txt` — versiones fijadas: selenium 4.27.0, pytest 8.4.2, pytest-xdist 3.9.0, allure-pytest 2.15.0
 
 ## Uso
 

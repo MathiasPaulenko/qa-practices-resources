@@ -5,7 +5,10 @@
   "description": "Executable verification kit for the ETL testing checklist: a seeded-defect fixture, a batch pipeline harness with reconciliation accounting, a SQL reconciliation pack, and a Great Expectations 1.x validation gate.",
   "type": "checklists",
   "topic": "data-testing",
-  "languages": ["en", "es"],
+  "languages": [
+    "en",
+    "es"
+  ],
   "files": [
     "README.md",
     "README.es.md",
@@ -30,5 +33,5 @@
     "evidence/manifest.json"
   ],
   "run": "python tools/etl_harness.py && python -m pytest tests -q",
-  "requirements": "Python 3.12+, great-expectations 1.25.0, pytest, pandas"
+  "requirements": "Python 3.10+, pytest; Great Expectations 1.25.0 and pandas on Python 3.10-3.14 only (GX excludes 3.15 via requires_python)"
 }

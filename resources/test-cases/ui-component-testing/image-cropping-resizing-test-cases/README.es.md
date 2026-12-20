@@ -26,4 +26,4 @@ Esperado: `20 passed` en menos de un segundo. Los tests generan sus propios fixt
 - `tests/test_image_pipeline.py` — 20 tests agrupados por etapa del pipeline, nombrados según los ids TC del recurso.
 - `crop-preset.spec.ts` — spec de Playwright para el flujo de crop con preset en el navegador (requiere tu UI de crop corriendo).
 - `crop.feature` — feature Gherkin que cubre el flujo de crop de punta a punta.
-- `requirements.txt`, `pytest.ini` — Pillow 11.2.1 + pytest 8.3.4 fijados.
+- `requirements.txt`, `pytest.ini` — Pillow 12.3.0 + pytest 8.3.4 fijados.

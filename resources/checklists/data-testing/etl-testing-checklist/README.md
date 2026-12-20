@@ -12,6 +12,17 @@ Executable verification kit for the [ETL testing checklist](https://qapractices.
 - `expectations/gx_orders_validation.py` — a Great Expectations 1.25 validation gate over the raw extract. Four expectations fail on the seeded defects; that failure is the correct behavior.
 - `evidence/` — verbatim transcripts of real runs, including negative drills, with sha256 hashes in `manifest.json`.
 
+## Requirements
+
+Python 3.10 or newer. What you get depends on your interpreter, because Great Expectations 1.x does not support Python 3.15 yet (`requires_python < 3.15` on PyPI, verified against 1.25.0 — the latest release):
+
+| Your Python | What pip installs | What you get |
+|---|---|---|
+| 3.10 – 3.14 | pytest, pandas, Great Expectations | The full suite: **18 passed**, plus the GX validation gate |
+| 3.15+ | pytest only | **17 passed + 1 skipped** — the GX gate test skips itself declaratively; the harness, the reconciliation pack and the drill all run, they never depended on GX |
+
+The environment markers in `requirements.txt` make this automatic: on 3.15 pip cleanly omits Great Expectations and pandas instead of failing the whole install atomically. pandas carries the same marker because every consumer of it is GX-dependent — installing it on 3.15 would be dead weight. `python expectations/gx_orders_validation.py` and `python tools/capture_evidence.py` need the full environment, so they run on Python 3.10 – 3.14 only.
+
 ## Run it
 
 ```bash
@@ -19,7 +30,8 @@ python -m venv .venv && source .venv/bin/activate   # or .venv\Scripts\activate 
 pip install -r requirements.txt
 python tools/etl_harness.py
 python tools/verify_reconciliation.py
-python expectations/gx_orders_validation.py
+python tools/drill_silent_drop.py
+python expectations/gx_orders_validation.py   # Python 3.10 – 3.14 only
 python -m pytest tests -q
 ```
 

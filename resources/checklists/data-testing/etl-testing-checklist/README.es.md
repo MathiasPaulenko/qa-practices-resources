@@ -12,6 +12,17 @@ Kit de verificación ejecutable para la [checklist de testing ETL](https://qapra
 - `expectations/gx_orders_validation.py` — una puerta de validación con Great Expectations 1.25 sobre el extracto crudo. Cuatro expectations fallan sobre los defectos sembrados; ese fallo es el comportamiento correcto.
 - `evidence/` — transcripciones verbatim de ejecuciones reales, incluidos drills negativos, con hashes sha256 en `manifest.json`.
 
+## Requisitos
+
+Python 3.10 o superior. Lo que obtenés depende de tu intérprete, porque Great Expectations 1.x todavía no soporta Python 3.15 (`requires_python < 3.15` en PyPI, verificado contra 1.25.0 — la última release):
+
+| Tu Python | Lo que instala pip | Lo que obtenés |
+|---|---|---|
+| 3.10 – 3.14 | pytest, pandas, Great Expectations | La suite completa: **18 passed**, más la puerta de validación GX |
+| 3.15+ | solo pytest | **17 passed + 1 skipped** — el test de la puerta GX se salta solo de forma declarada; el harness, el paquete de reconciliación y el drill corren igual, nunca dependieron de GX |
+
+Los markers de entorno en `requirements.txt` hacen esto automático: en 3.15 pip omite limpiamente Great Expectations y pandas en vez de fallar toda la instalación atómicamente. pandas lleva el mismo marker porque todo lo que la consume depende de GX — instalarla en 3.15 sería peso muerto. `python expectations/gx_orders_validation.py` y `python tools/capture_evidence.py` necesitan el entorno completo, así que corren solo en Python 3.10 – 3.14.
+
 ## Cómo ejecutarlo
 
 ```bash
@@ -19,7 +30,8 @@ python -m venv .venv && source .venv/bin/activate   # o .venv\Scripts\activate e
 pip install -r requirements.txt
 python tools/etl_harness.py
 python tools/verify_reconciliation.py
-python expectations/gx_orders_validation.py
+python tools/drill_silent_drop.py
+python expectations/gx_orders_validation.py   # solo Python 3.10 – 3.14
 python -m pytest tests -q
 ```
 
