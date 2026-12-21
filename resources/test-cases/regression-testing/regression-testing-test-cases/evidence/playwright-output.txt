@@ -1,0 +1,19 @@
+
+> test
+> playwright test --reporter=line
+
+
+Running 11 tests using 2 workers
+
+[1/11] tests\regression-visual-config.spec.ts:29:5 › TC-REG-010 visual baseline and variant differ only in oracle mutations
+[2/11] tests\regression-ecommerce.spec.ts:40:5 › TC-REG-001 seeded catalog renders the revenue surface
+[3/11] tests\regression-ecommerce.spec.ts:53:5 › TC-REG-002 canonical cart preserves exact money math
+[4/11] tests\regression-visual-config.spec.ts:70:5 › TC-REG-011 environment noise and configuration drift stay separated from product regressions
+[5/11] tests\regression-ecommerce.spec.ts:59:5 › TC-REG-003 cart state survives a browser reload
+[6/11] tests\regression-ecommerce.spec.ts:68:5 › TC-REG-004 checkout validation and payment outcomes stay deterministic
+[7/11] tests\regression-ecommerce.spec.ts:100:5 › TC-REG-005 stale cart data triggers explicit revalidation
+[8/11] tests\regression-ecommerce.spec.ts:118:5 › TC-REG-006 advanced coupon rules keep distinct states and totals
+[9/11] tests\regression-ecommerce.spec.ts:147:5 › TC-REG-007 shipping method and country tax matrix stays exact
+[10/11] tests\regression-ecommerce.spec.ts:203:5 › TC-REG-008 guest order lookup does not leak order details
+[11/11] tests\regression-ecommerce.spec.ts:222:5 › TC-REG-009 cancellation window and reorder merge rules survive regression
+  11 passed (1.1m)

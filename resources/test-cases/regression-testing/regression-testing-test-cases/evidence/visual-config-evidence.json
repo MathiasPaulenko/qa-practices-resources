@@ -1,0 +1,42 @@
+{
+  "layoutVisualRegression": {
+    "baselineSeed": "baseline",
+    "variantSeed": "variant",
+    "baselineOracle": "button-shift,hero-shift,avatar-resize",
+    "baselineMutationCount": 3,
+    "variantOracle": "button-shift,avatar-resize",
+    "variantMutationCount": 2,
+    "negativeControlSeed": "475",
+    "negativeControlOracle": "",
+    "negativeControlMutationCount": 0,
+    "negativeControlSha256": "25cc1951e1174aabd7f6adea9883bfd98f102a35bdf4080efcadb50f73272468",
+    "negativeControlRepeatByteIdentical": true,
+    "baselineRepeatByteIdentical": true,
+    "baselineVariantByteDifferent": true,
+    "baselineSha256": "7c202c2e04090e5296db2bd33b8d5961fa594b53f2b56cda4104ec1b801a14c0",
+    "variantSha256": "32a71fba04a43205272a109ce0de5be4dbe1741e6e7da61c16d707648ee95db7",
+    "baselineBytes": 33194,
+    "variantBytes": 33036
+  },
+  "environmentAndFalsePositives": {
+    "falsePositiveSeed": "42",
+    "oracle": "logo-nudge,badge-shape",
+    "unstableRegions": [
+      "clock",
+      "counter",
+      "chart",
+      "loading"
+    ],
+    "unfrozenFullCapturesDiffer": true,
+    "stableRegionByteIdentical": true,
+    "frozenRepeatByteIdentical": true,
+    "limitedStockProbe": {
+      "price": "1650",
+      "effectiveStock": "18"
+    },
+    "unlimitedStockProbe": {
+      "price": "1650",
+      "effectiveStock": "99"
+    }
+  }
+}

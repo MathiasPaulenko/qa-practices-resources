@@ -1,0 +1,41 @@
+{
+  "resourceType": "test-cases",
+  "slug": "regression-testing-test-cases",
+  "title": "Regression Testing Test Cases You Can Run Live",
+  "title_es": "Casos de prueba de regresión que puedes ejecutar en vivo",
+  "description": "Companion for the regression test cases resource: 11-case CSV/JSON matrix, Playwright specs and captured evidence against deterministic playground scenarios.",
+  "description_es": "Companion de los casos de prueba de regresión: matriz CSV/JSON de 11 casos, specs de Playwright y evidencia capturada contra escenarios deterministas del playground.",
+  "type": "test-cases",
+  "topic": "regression-testing",
+  "companionVersion": "1.0.0",
+  "source_urls": [
+    "https://qapractices.com/test-cases/regression-testing-test-cases/",
+    "https://qapractices.com/es/test-cases/regression-testing-test-cases/"
+  ],
+  "language": "typescript",
+  "tags": [
+    "regression-testing",
+    "test-cases",
+    "playwright",
+    "visual-regression",
+    "ecommerce-testing",
+    "csv",
+    "test-data",
+    "playground-evidence"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "regression-test-cases.csv",
+    "regression-test-cases.json",
+    "regression-test-cases-source.json",
+    "scripts/generate_matrix.py",
+    "package.json",
+    "playwright.config.ts",
+    "tests/helpers.ts",
+    "tests/regression-ecommerce.spec.ts",
+    "tests/regression-visual-config.spec.ts",
+    "evidence/playwright-output.txt",
+    "evidence/visual-config-evidence.json"
+  ]
+}

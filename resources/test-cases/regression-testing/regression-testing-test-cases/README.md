@@ -1,0 +1,41 @@
+# Regression Testing Test Cases — Companion
+
+Companion files for [Regression Testing Test Cases You Can Run Live](https://qapractices.com/test-cases/regression-testing-test-cases).
+
+## Files
+
+| File | Contents |
+|---|---|
+| `regression-test-cases.csv` | Importable 11-case matrix with tier, priority, preconditions, data, steps, expected oracle and playground URL |
+| `regression-test-cases.json` | Machine-readable version of the same matrix |
+| `regression-test-cases-source.json` | Canonical source used to generate the CSV and JSON byte-stably |
+| `scripts/generate_matrix.py` | Regenerates the CSV and JSON from the canonical source |
+| `tests/regression-ecommerce.spec.ts` | Nine executable regression checks for catalog, cart, checkout, coupons, shipping, orders, cancellation and reorder |
+| `tests/regression-visual-config.spec.ts` | Visual baseline/variant, zero-mutation control, masking noise and stock-configuration checks |
+| `tests/helpers.ts` | Shared deterministic carts, orders and playground hydration helpers |
+| `evidence/playwright-output.txt` | Captured output from the verification run |
+| `evidence/visual-config-evidence.json` | Stable oracle, hash and byte-comparison evidence produced by the visual/config tests |
+
+## Usage
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+The suite runs against the live QAPractices playground. The verification run captured in `evidence/playwright-output.txt` passed 11/11 tests with Playwright 1.61.1. It uses production as the system under test on purpose: every case in the matrix links to the same deterministic scenario a reader can open manually.
+
+Regenerate the matrix after editing `regression-test-cases-source.json`:
+
+```bash
+python scripts/generate_matrix.py
+```
+
+## Discriminating controls
+
+This harness is not designed to be green no matter what. TC-REG-010 includes seed `475`, the playground's zero-mutation visual control: a correct run sees an empty oracle and zero mutations. The strictest sabotage points are the exact money oracles — changing the seed-42 product price, shipping cost, tax rate or order id makes the corresponding test fail at the exact contract — and the visual oracle sets, where removing `hero-shift` from the baseline contract breaks TC-REG-010 instead of letting the diff pass as unexplained noise.
+
+The evidence JSON is data, not a screenshot of code. It records the baseline and variant mutation sets, the zero-mutation control, screenshot hashes for the byte comparisons, the four unstable regions and the limited/unlimited stock measurements.
+
+Site resource: [qapractices.com/test-cases/regression-testing-test-cases](https://qapractices.com/test-cases/regression-testing-test-cases)
