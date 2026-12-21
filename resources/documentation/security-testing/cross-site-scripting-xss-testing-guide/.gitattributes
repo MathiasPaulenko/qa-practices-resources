@@ -1,0 +1,3 @@
+# Probe scripts and workflow are byte-compared companion vs page embeds.
+# LF checkout everywhere, or a Windows clone with autocrlf hashes different bytes.
+* text=auto eol=lf
