@@ -1,0 +1,29 @@
+name: Postman API Tests
+
+on: [push, pull_request]
+
+jobs:
+  postman-api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: npm-shrinkwrap.json
+
+      - name: Install pinned runners
+        run: npm ci
+
+      - name: Run the verified collection pack
+        run: npm run evidence
+
+      - name: Upload runner reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postman-runner-reports
+          path: reports/*.txt

@@ -1,0 +1,61 @@
+newman
+
+Postman REST API Practice — Local Deterministic API
+
+□ 00 Setup
+└ POST Reset Practice Data
+  POST http://127.0.0.1:4020/__reset [200 OK, 198B, 38ms]
+  √  Practice data reset
+
+└ POST Login
+  POST http://127.0.0.1:4020/login [200 OK, 307B, 31ms]
+  √  Login returns a reusable token
+
+□ 01 Authenticated CRUD
+└ GET Current User
+  GET http://127.0.0.1:4020/users/1 [200 OK, 248B, 31ms]
+  √  Authenticated user returns 200
+  √  Response matches the user schema
+  √  Content-Type is JSON
+  √  Local response stays below the 500ms practice budget
+
+└ POST Create User
+  POST http://127.0.0.1:4020/users [201 Created, 287B, 31ms]
+  √  User created successfully
+
+└ GET Created User
+  GET http://127.0.0.1:4020/users/3 [404 Not Found, 246B, 31ms]
+  1. Created user can be read back
+  2⠄ AssertionFailure in test-script
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                5 │                1 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                8 │                1 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 578ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 422B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 32ms [min: 31ms, max: 38ms, s.d.: 2ms] │
+└───────────────────────────────────────────────────────────────┘
+
+  #  failure           detail                                                
+                                                                             
+ 1.  AssertionError    Created user can be read back                         
+                       expected response to have status code 200 but got 404 
+                       at assertion:0 in test-script                         
+                       inside "01 Authenticated CRUD / GET Created User"     
+                                                                             
+ 2.  AssertionFailure                                                        
+                       Created user can be read back                         
+                       at test-script:39:17                                  
+                       inside "01 Authenticated CRUD / GET Created User"     

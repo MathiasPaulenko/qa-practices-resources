@@ -1,0 +1,84 @@
+{
+  "schema": "postman-practice-pack-coverage/v1",
+  "api": "practice-api/server.mjs",
+  "collection": "collections/local-api-workflow.postman_collection.json",
+  "environment": "environments/local.postman_environment.json",
+  "dataFile": "data/user-update-cases.json",
+  "dataRows": 5,
+  "scenarios": {
+    "newman-fixed": {
+      "runner": "newman",
+      "mode": "fixed",
+      "expected": "pass",
+      "exitCode": 0,
+      "failureEvidenceMet": true,
+      "failureEvidence": [],
+      "requests": 11,
+      "assertionsExecuted": 17,
+      "assertionsFailed": 0
+    },
+    "postman-cli-fixed": {
+      "runner": "postman-cli",
+      "mode": "fixed",
+      "expected": "pass",
+      "exitCode": 0,
+      "failureEvidenceMet": true,
+      "failureEvidence": [],
+      "requests": 11,
+      "assertionsExecuted": 17,
+      "assertionsFailed": 0
+    },
+    "newman-data-driven": {
+      "runner": "newman",
+      "mode": "fixed",
+      "expected": "pass",
+      "exitCode": 0,
+      "failureEvidenceMet": true,
+      "failureEvidence": [],
+      "requests": 10,
+      "assertionsExecuted": 15,
+      "assertionsFailed": 0
+    },
+    "postman-cli-data-driven": {
+      "runner": "postman-cli",
+      "mode": "fixed",
+      "expected": "pass",
+      "exitCode": 0,
+      "failureEvidenceMet": true,
+      "failureEvidence": [],
+      "requests": 10,
+      "assertionsExecuted": 15,
+      "assertionsFailed": 0
+    },
+    "newman-broken-validation": {
+      "runner": "newman",
+      "mode": "broken-validation",
+      "expected": "fail",
+      "exitCode": 1,
+      "failureEvidenceMet": true,
+      "failureEvidence": [
+        "expected response to have status code 422 but got 201"
+      ],
+      "requests": 8,
+      "assertionsExecuted": 12,
+      "assertionsFailed": 2
+    },
+    "newman-broken-persistence": {
+      "runner": "newman",
+      "mode": "broken-persistence",
+      "expected": "fail",
+      "exitCode": 1,
+      "failureEvidenceMet": true,
+      "failureEvidence": [
+        "expected response to have status code 200 but got 404"
+      ],
+      "requests": 5,
+      "assertionsExecuted": 8,
+      "assertionsFailed": 1
+    }
+  },
+  "discriminatingCases": [
+    "broken-validation makes POST /users accept invalid-email as 201; the negative assertion must fail expecting 422",
+    "broken-persistence skips writes after POST /users; the read-after-write assertion must fail expecting 200 but receiving 404"
+  ]
+}

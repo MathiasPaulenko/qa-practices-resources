@@ -1,0 +1,77 @@
+newman
+
+Postman REST API Practice — Local Deterministic API
+
+□ 00 Setup
+└ POST Reset Practice Data
+  POST http://127.0.0.1:4020/__reset [200 OK, 198B, 49ms]
+  √  Practice data reset
+
+└ POST Login
+  POST http://127.0.0.1:4020/login [200 OK, 307B, 32ms]
+  √  Login returns a reusable token
+
+□ 01 Authenticated CRUD
+└ GET Current User
+  GET http://127.0.0.1:4020/users/1 [200 OK, 248B, 16ms]
+  √  Authenticated user returns 200
+  √  Response matches the user schema
+  √  Content-Type is JSON
+  √  Local response stays below the 500ms practice budget
+
+└ POST Create User
+  POST http://127.0.0.1:4020/users [201 Created, 287B, 32ms]
+  √  User created successfully
+
+└ GET Created User
+  GET http://127.0.0.1:4020/users/3 [200 OK, 282B, 32ms]
+  √  Created user can be read back
+
+└ DELETE Created User
+  DELETE http://127.0.0.1:4020/users/3 [204 No Content, 111B, 31ms]
+  √  Delete returns 204
+
+└ GET Deleted User Returns 404
+  GET http://127.0.0.1:4020/users/3 [404 Not Found, 246B, 31ms]
+  √  Deleted user returns 404
+
+□ 02 Negative Checks
+└ POST Invalid User Returns 422
+  POST http://127.0.0.1:4020/users [422 Unprocessable Entity, 290B, 32ms]
+  √  Invalid email returns 422
+  √  Validation failure is machine-readable
+
+└ GET User Without Token Returns 401
+  GET http://127.0.0.1:4020/users/1 [401 Unauthorized, 259B, 31ms]
+  √  Missing token returns 401
+  √  Auth failure explains the missing credential
+
+□ 03 Data-Driven Validation
+└ POST Login for Data Run
+  POST http://127.0.0.1:4020/login [200 OK, 307B, 32ms]
+  √  Login returns a reusable token
+
+└ PUT Update User Validation
+  PUT http://127.0.0.1:4020/users/2 [200 OK, 249B, 31ms]
+  √  Status matches row expectation (200)
+  √  Updated user echoes the row data
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               11 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               11 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                2 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               17 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1312ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 928B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 31ms [min: 16ms, max: 49ms, s.d.: 7ms] │
+└───────────────────────────────────────────────────────────────┘

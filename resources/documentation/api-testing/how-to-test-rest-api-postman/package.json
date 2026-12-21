@@ -1,0 +1,24 @@
+{
+  "name": "postman-rest-api-practice-pack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic local API and verified Postman collections for the REST API Postman tutorial.",
+  "scripts": {
+    "api": "node practice-api/server.mjs",
+    "build:collections": "node scripts/build-collections.mjs",
+    "build:evidence": "node scripts/generate-evidence-matrix.mjs",
+    "verify": "node scripts/build-collections.mjs && node scripts/verify-pack.js",
+    "evidence": "node scripts/build-collections.mjs && node scripts/verify-pack.js --write-reports && node scripts/generate-evidence-matrix.mjs",
+    "run:postman-cli": "node node_modules/postman-cli/bin/postman.js collection run collections/local-api-workflow.postman_collection.json -e environments/local.postman_environment.json --no-report-events --disable-unicode",
+    "run:newman": "node node_modules/newman/bin/newman.js run collections/local-api-workflow.postman_collection.json -e environments/local.postman_environment.json --reporters cli --color off",
+    "run:data:postman-cli": "node node_modules/postman-cli/bin/postman.js collection run collections/local-api-workflow.postman_collection.json -e environments/local.postman_environment.json -i \"03 Data-Driven Validation\" -d data/user-update-cases.json --no-report-events",
+    "run:data:newman": "node node_modules/newman/bin/newman.js run collections/local-api-workflow.postman_collection.json -e environments/local.postman_environment.json --folder \"03 Data-Driven Validation\" -d data/user-update-cases.json --reporters cli --color off"
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "postman-cli": "1.97.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

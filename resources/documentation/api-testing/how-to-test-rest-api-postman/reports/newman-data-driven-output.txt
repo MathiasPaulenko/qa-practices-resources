@@ -1,0 +1,79 @@
+newman
+
+Postman REST API Practice — Local Deterministic API
+
+Iteration 1/5
+
+□ 03 Data-Driven Validation
+└ POST Login for Data Run
+  POST http://127.0.0.1:4020/login [200 OK, 307B, 42ms]
+  √  Login returns a reusable token
+
+└ PUT Update User Validation
+  PUT http://127.0.0.1:4020/users/2 [200 OK, 249B, 31ms]
+  √  Status matches row expectation (200)
+  √  Updated user echoes the row data
+
+Iteration 2/5
+
+└ POST Login for Data Run
+  POST http://127.0.0.1:4020/login [200 OK, 307B, 31ms]
+  √  Login returns a reusable token
+
+└ PUT Update User Validation
+  PUT http://127.0.0.1:4020/users/2 [400 Bad Request, 300B, 32ms]
+  √  Status matches row expectation (400)
+  √  Error response matches the row oracle
+
+Iteration 3/5
+
+└ POST Login for Data Run
+  POST http://127.0.0.1:4020/login [200 OK, 307B, 31ms]
+  √  Login returns a reusable token
+
+└ PUT Update User Validation
+  PUT http://127.0.0.1:4020/users/2 [422 Unprocessable Entity, 290B, 31ms]
+  √  Status matches row expectation (422)
+  √  Error response matches the row oracle
+
+Iteration 4/5
+
+└ POST Login for Data Run
+  POST http://127.0.0.1:4020/login [200 OK, 307B, 31ms]
+  √  Login returns a reusable token
+
+└ PUT Update User Validation
+  PUT http://127.0.0.1:4020/users/2 [400 Bad Request, 301B, 31ms]
+  √  Status matches row expectation (400)
+  √  Error response matches the row oracle
+
+Iteration 5/5
+
+└ POST Login for Data Run
+  POST http://127.0.0.1:4020/login [200 OK, 307B, 30ms]
+  √  Login returns a reusable token
+
+└ PUT Update User Validation
+  PUT http://127.0.0.1:4020/users/2 [422 Unprocessable Entity, 290B, 32ms]
+  √  Status matches row expectation (422)
+  √  Error response matches the row oracle
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               10 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               10 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                5 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               15 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1152ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 1.2kB (approx)                           │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 32ms [min: 30ms, max: 42ms, s.d.: 3ms] │
+└───────────────────────────────────────────────────────────────┘

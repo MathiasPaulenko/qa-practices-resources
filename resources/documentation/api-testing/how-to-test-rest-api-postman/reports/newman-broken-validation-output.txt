@@ -1,0 +1,80 @@
+newman
+
+Postman REST API Practice — Local Deterministic API
+
+□ 00 Setup
+└ POST Reset Practice Data
+  POST http://127.0.0.1:4020/__reset [200 OK, 198B, 48ms]
+  √  Practice data reset
+
+└ POST Login
+  POST http://127.0.0.1:4020/login [200 OK, 307B, 32ms]
+  √  Login returns a reusable token
+
+□ 01 Authenticated CRUD
+└ GET Current User
+  GET http://127.0.0.1:4020/users/1 [200 OK, 248B, 32ms]
+  √  Authenticated user returns 200
+  √  Response matches the user schema
+  √  Content-Type is JSON
+  √  Local response stays below the 500ms practice budget
+
+└ POST Create User
+  POST http://127.0.0.1:4020/users [201 Created, 287B, 31ms]
+  √  User created successfully
+
+└ GET Created User
+  GET http://127.0.0.1:4020/users/3 [200 OK, 282B, 31ms]
+  √  Created user can be read back
+
+└ DELETE Created User
+  DELETE http://127.0.0.1:4020/users/3 [204 No Content, 111B, 16ms]
+  √  Delete returns 204
+
+└ GET Deleted User Returns 404
+  GET http://127.0.0.1:4020/users/3 [404 Not Found, 246B, 32ms]
+  √  Deleted user returns 404
+
+□ 02 Negative Checks
+└ POST Invalid User Returns 422
+  POST http://127.0.0.1:4020/users [201 Created, 246B, 32ms]
+  1. Invalid email returns 422
+  2. Validation failure is machine-readable
+  3⠄ AssertionFailure in test-script
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                8 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                8 │                1 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               12 │                2 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 938ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 604B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 31ms [min: 16ms, max: 48ms, s.d.: 8ms] │
+└───────────────────────────────────────────────────────────────┘
+
+  #  failure           detail                                                            
+                                                                                         
+ 1.  AssertionError    Invalid email returns 422                                         
+                       expected response to have status code 422 but got 201             
+                       at assertion:0 in test-script                                     
+                       inside "02 Negative Checks / POST Invalid User Returns 422"       
+                                                                                         
+ 2.  TypeError         Validation failure is machine-readable                            
+                       Cannot read properties of undefined (reading 'code')              
+                       at assertion:1 in test-script                                     
+                       inside "02 Negative Checks / POST Invalid User Returns 422"       
+                                                                                         
+ 3.  AssertionFailure                                                                    
+                       Invalid email returns 422, Validation failure is machine-readable 
+                       at test-script:39:17                                              
+                       inside "02 Negative Checks / POST Invalid User Returns 422"       

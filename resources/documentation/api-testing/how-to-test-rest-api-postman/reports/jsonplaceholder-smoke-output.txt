@@ -1,0 +1,46 @@
+newman
+
+JSONPlaceholder Smoke and Limits
+
+□ JSONPlaceholder truth serum
+└ GET User Shape
+  GET https://jsonplaceholder.typicode.com/users/1 [200 OK, 1.45kB, 1434ms]
+  √  Status code is 200
+  √  Response contains a user shape
+  √  Content-Type is JSON
+
+└ POST Fake Create
+  POST https://jsonplaceholder.typicode.com/users [201 Created, 1.12kB, 537ms]
+  √  JSONPlaceholder accepts the write with 201
+
+└ GET Created Id Is Missing
+  GET https://jsonplaceholder.typicode.com/users/11 [404 Not Found, 928B, 308ms]
+  √  The created id is not persisted
+
+└ POST Invalid Payload Is Accepted
+  POST https://jsonplaceholder.typicode.com/users [201 Created, 1.13kB, 511ms]
+  √  An invalid payload still returns 201
+
+└ POST Login Does Not Exist
+  POST https://jsonplaceholder.typicode.com/login [404 Not Found, 945B, 465ms]
+  √  JSONPlaceholder has no login endpoint
+
+┌─────────────────────────┬─────────────────────┬─────────────────────┐
+│                         │            executed │              failed │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              iterations │                   1 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│                requests │                   5 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│            test-scripts │                   5 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│      prerequest-scripts │                   0 │                   0 │
+├─────────────────────────┼─────────────────────┼─────────────────────┤
+│              assertions │                   7 │                   0 │
+├─────────────────────────┴─────────────────────┴─────────────────────┤
+│ total run duration: 3.6s                                            │
+├─────────────────────────────────────────────────────────────────────┤
+│ total data received: 692B (approx)                                  │
+├─────────────────────────────────────────────────────────────────────┤
+│ average response time: 651ms [min: 308ms, max: 1434ms, s.d.: 399ms] │
+└─────────────────────────────────────────────────────────────────────┘

@@ -1,0 +1,92 @@
+Running your collection...
+postman
+
+Postman REST API Practice — Local Deterministic API
+
+Folder 00 Setup
+Sub-folder POST Reset Practice Data
+
+  POST http://127.0.0.1:4020/__reset [200 OK, 198 B, 33 ms]
+  Pass  Practice data reset
+
+Sub-folder POST Login
+
+  POST http://127.0.0.1:4020/login [200 OK, 307 B, 31 ms]
+  Pass  Login returns a reusable token
+
+Folder 01 Authenticated CRUD
+Sub-folder GET Current User
+
+  GET http://127.0.0.1:4020/users/1 [200 OK, 248 B, 32 ms]
+  Pass  Authenticated user returns 200
+  Pass  Response matches the user schema
+  Pass  Content-Type is JSON
+  Pass  Local response stays below the 500ms practice budget
+
+Sub-folder POST Create User
+
+  POST http://127.0.0.1:4020/users [201 Created, 287 B, 32 ms]
+  Pass  User created successfully
+
+Sub-folder GET Created User
+
+  GET http://127.0.0.1:4020/users/3 [200 OK, 282 B, 32 ms]
+  Pass  Created user can be read back
+
+Sub-folder DELETE Created User
+
+  DELETE http://127.0.0.1:4020/users/3 [204 No Content, 111 B, 31 ms]
+  Pass  Delete returns 204
+
+Sub-folder GET Deleted User Returns 404
+
+  GET http://127.0.0.1:4020/users/3 [404 Not Found, 246 B, 32 ms]
+  Pass  Deleted user returns 404
+
+Folder 02 Negative Checks
+Sub-folder POST Invalid User Returns 422
+
+  POST http://127.0.0.1:4020/users [422 Unprocessable Entity, 290 B, 32 ms]
+  Pass  Invalid email returns 422
+  Pass  Validation failure is machine-readable
+
+Sub-folder GET User Without Token Returns 401
+
+  GET http://127.0.0.1:4020/users/1 [401 Unauthorized, 259 B, 32 ms]
+  Pass  Missing token returns 401
+  Pass  Auth failure explains the missing credential
+
+Folder 03 Data-Driven Validation
+Sub-folder POST Login for Data Run
+
+  POST http://127.0.0.1:4020/login [200 OK, 307 B, 31 ms]
+  Pass  Login returns a reusable token
+
+Sub-folder PUT Update User Validation
+
+  PUT http://127.0.0.1:4020/users/2 [200 OK, 249 B, 32 ms]
+  Pass  Status matches row expectation (200)
+  Pass  Updated user echoes the row data
+Generating run report [json]...
+Saving run report [json]...
+Report created successfully! Saved to: D:\Proyectos\codigo\qa-practices-resources\resources\documentation\api-testing\how-to-test-rest-api-postman\.tmp-verify\postman-cli-fixed.json
+
+-----------------------------------------------------------------------
+|                         |            executed |              failed |
+--------------------------+---------------------+----------------------
+|              iterations |                   1 |                   0 |
+--------------------------+---------------------+----------------------
+|                requests |                  11 |                   0 |
+--------------------------+---------------------+----------------------
+|            test-scripts |                  11 |                   0 |
+--------------------------+---------------------+----------------------
+|      prerequest-scripts |                   2 |                   0 |
+--------------------------+---------------------+----------------------
+|              assertions |                  17 |                   0 |
+-----------------------------------------------------------------------
+| total run duration: 1365 ms                                         |
+-----------------------------------------------------------------------
+| total data received: 928 B (approx)                                 |
+-----------------------------------------------------------------------
+| average response time: 31 ms [min: 31 ms, max: 33 ms, s.d.: 574 us] |
+-----------------------------------------------------------------------
