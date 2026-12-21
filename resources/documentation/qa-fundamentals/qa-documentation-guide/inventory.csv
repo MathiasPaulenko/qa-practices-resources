@@ -1,0 +1,13 @@
+document,owner,reader,decision,lifetime,update_trigger,last_reviewed,age_days,canonical_location,required_by_compliance,incoming_links,duplicate_of,duplicate_similarity,signals
+compliance-signoff-2026-q3.md,compliance manager,external auditor,provide immutable evidence that regulated testing was approved,one-off,,2026-09-30,82,controlled-document-store,yes,2,,,
+documentation-index.md,QA Lead,QA team,find the canonical QA document without searching four tools,living,documentation inventory changes,2026-12-15,6,git,no,0,,,
+environment-setup-guide.md,QA environment owner,tester joining the release,prepare the same staging environment used by the release tests,living,"staging services, seed data or credentials change",2026-07-14,160,git,no,2,,,stale_review
+meeting-notes-sprint-24.md,,sprint participants,remember actions agreed during the sprint 24 test planning meeting,one-off,,2026-10-24,58,shared-drive,no,0,,,missing_owner;orphan_document
+regression-suite-notes.md,QA automation engineer,QA team,know which checks must pass before a release candidate is accepted,living,critical user journey or automation coverage changes,2026-11-18,33,test-management-tool,no,2,,,
+release-2-4-test-summary.md,QA Lead,release manager,make the go/no-go decision with explicit residual risk,one-off,,2026-12-12,9,git,no,2,,,
+staging-setup-guide.md,,tester joining the release,prepare the same staging environment used by the release tests,living,,2026-08-03,140,shared-drive,no,0,environment-setup-guide.md,0.98,missing_owner;missing_trigger;stale_review;orphan_document;duplicate_near
+test-data-requirements.md,,test automation engineer,"know which accounts, payment cards and orders each suite needs",living,"test data reset, suite scope or data privacy rules change",2026-10-30,52,git,no,2,,,missing_owner
+test-plan-release-2-4.md,QA Lead,release manager,approve the release testing scope and residual risk,living,release scope or risk changes,2026-12-10,11,git,no,2,,,
+test-strategy-copy.md,,QA team and engineering leads,align the testing approach across teams,living,"architecture, team topology or quality risk changes",2026-06-02,202,shared-drive,no,0,test-strategy.md,0.99,missing_owner;stale_review;orphan_document;duplicate_near
+test-strategy.md,QA Lead,QA team and engineering leads,align the testing approach across teams,living,"architecture, team topology or quality risk changes",2026-05-18,217,git,no,1,,,stale_review
+traceability-matrix.md,QA Lead,compliance auditor,prove that regulated requirements have covering tests and results,living,"regulated requirement, test coverage or release scope changes",2026-12-05,16,controlled-document-store,yes,2,,,

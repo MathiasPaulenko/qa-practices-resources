@@ -1,0 +1,13 @@
+document,action,reason
+documentation-index.md,keep,"Current entry point with owner and links; keep it as the controlled inventory."
+test-plan-release-2-4.md,keep,"Current, owned and linked; supports the release go/no-go decision."
+regression-suite-notes.md,link,"Execution results belong in the test management tool; keep only a link and the rationale."
+environment-setup-guide.md,keep,"Still needed for onboarding and release execution, but the stale content must be revalidated."
+test-data-requirements.md,keep,"Several suites depend on the same controlled data; assign an owner before the next reset."
+release-2-4-test-summary.md,keep,"One-off release record with a clear reader and go/no-go decision."
+traceability-matrix.md,keep,"Required for compliance and current enough to audit."
+test-strategy.md,merge,"Durable strategy decisions should move into the test plan or a single strategy source; the stale standalone copy should not continue drifting."
+test-strategy-copy.md,delete,"Near duplicate of the strategy with no inbound use, no owner and a weaker storage location."
+staging-setup-guide.md,delete,"Stale near duplicate of the environment setup guide with no owner or trigger."
+meeting-notes-sprint-24.md,archive,"Historical meeting record; actions already live in the sprint board."
+compliance-signoff-2026-q3.md,archive,"Immutable compliance evidence; retain in the controlled archive rather than maintain as a living document."
