@@ -1,31 +1,33 @@
 #!/usr/bin/env python3
-# reflected_xss_probe.py
 # Requires: Python 3.12, requests 2.32
-"""Test a search endpoint for reflected XSS by sending a payload and checking if it is reflected unencoded."""
+"""Test an endpoint for reflected XSS by verifying contextual HTML escaping."""
 import argparse
 import html
 import sys
 import requests
 
-PAYLOAD = "<script>alert(1)</script>"
+CANARY_PAYLOAD = "<script>console.log('XSS_PROBE')</script>"
 
 
-def probe(url: str, param: str = "q") -> str:
-    """Return one of: REFLECTED_UNENCODED, REFLECTED_ENCODED, NOT_REFLECTED."""
-    response = requests.get(url, params={param: PAYLOAD}, timeout=10)
-    if PAYLOAD in response.text:
-        return "REFLECTED_UNENCODED: payload appears verbatim"
-    if html.escape(PAYLOAD) in response.text:
-        return "REFLECTED_ENCODED: payload is HTML-escaped"
-    return "NOT_REFLECTED"
+def probe_endpoint(url: str, param_name: str = "q") -> str:
+    """Evaluate whether an input parameter is reflected unencoded."""
+    response = requests.get(url, params={param_name: CANARY_PAYLOAD}, timeout=10)
+    
+    if CANARY_PAYLOAD in response.text:
+        return "REFLECTED_UNENCODED: Vulnerability detected, payload rendered verbatim"
+    elif html.escape(CANARY_PAYLOAD) in response.text:
+        return "REFLECTED_ENCODED: Passed, payload is HTML-escaped in response"
+    return "NOT_REFLECTED: Input parameter is omitted from response body"
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Reflected XSS probe")
+    parser = argparse.ArgumentParser(description="Reflected XSS Probe")
     parser.add_argument("--url", required=True, help="Target URL (e.g. https://staging.qa.local/search)")
-    parser.add_argument("--param", default="q", help="Query parameter name (default: q)")
+    parser.add_argument("--param", default="q", help="Query parameter name to test")
     args = parser.parse_args()
-    result = probe(args.url, args.param)
-    print(f"[{args.url}] {result}")
+
+    result = probe_endpoint(args.url, args.param)
+    print(f"[{args.url}] Result: {result}")
+    
     if result.startswith("REFLECTED_UNENCODED"):
         sys.exit(1)
