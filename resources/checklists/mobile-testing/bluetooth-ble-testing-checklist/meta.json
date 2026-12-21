@@ -1,0 +1,34 @@
+{
+  "title": "Bluetooth & BLE Testing Checklist — Runnable Companion",
+  "title_es": "Checklist de Testing Bluetooth & BLE — Companion Ejecutable",
+  "description": "Hardware-free BLE test harness on Google's bumble stack: two virtual controllers walk discovery, connection, MTU negotiation, notification throughput, pairing/bonding and reconnection, plus a pytest suite mapping the checklist sections on qapractices.com.",
+  "description_es": "Harness de pruebas BLE sin hardware sobre el stack bumble de Google: dos controladores virtuales recorren discovery, conexión, negociación de MTU, throughput de notificaciones, pairing/bonding y reconexión, más una suite pytest que mapea las secciones de la checklist de qapractices.com.",
+  "type": "checklists",
+  "topic": "mobile-testing",
+  "slug": "bluetooth-ble-testing-checklist",
+  "source_urls": [
+    "https://qapractices.com/checklists/bluetooth-ble-testing-checklist/",
+    "https://qapractices.com/es/checklists/bluetooth-ble-testing-checklist/"
+  ],
+  "language": "python",
+  "tags": [
+    "bluetooth",
+    "ble",
+    "gatt",
+    "iot-testing",
+    "hardware-testing",
+    "pytest"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "ble_harness.py",
+    "throughput-results.json",
+    "tests/test_ble_harness.py",
+    "generate-evidence-charts.py",
+    "ble-throughput-mtu-scaling.svg",
+    "ble-throughput-mtu-scaling-mobile.svg"
+  ],
+  "run": "pytest tests/ -q",
+  "requirements": "Python 3.10+, bumble 0.0.236+, pytest 8.x"
+}
