@@ -1,0 +1,8 @@
+Selenium locator-contract probe — flaky-elements/locator-rot, seed 42
+URL: https://qapractices.com/playground/flaky-elements/locator-rot/?seed=42
+
+locator-rot id: initial=flaky-morph-0002, after one click=flaky-morph-6837, locating initial id again -> NoSuchElementException
+locator-rot id: two clicks through [data-testid="flaky-morph"] completed the exercise
+locator-rot text: initial label="Confirm", matching contract buttons with that label after one click=0
+locator-rot text: three clicks through [data-testid="flaky-chameleon"] completed the exercise
+locator-rot order: before=['zebra', 'delta', 'kiwi', 'alpha', 'mango'], after clicking zebra=['zebra', 'kiwi', 'mango', 'alpha', 'delta']; identity-based click completed the exercise

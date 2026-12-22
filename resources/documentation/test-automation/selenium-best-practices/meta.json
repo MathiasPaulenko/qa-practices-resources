@@ -1,0 +1,44 @@
+{
+  "id": "selenium-best-practices",
+  "slug": "selenium-best-practices",
+  "title": "Selenium Best Practices — Companion",
+  "title_es": "Selenium Best Practices — Companion",
+  "description": "Runnable Selenium 4.53 evidence for the best-practices guide: measured explicit-wait benchmark, locator contracts, stale DOM recovery and timing synchronization against the live QA Practices playground.",
+  "description_es": "Evidencia ejecutable de Selenium 4.53 para la guía de buenas prácticas: benchmark medido de esperas explícitas, contratos de localizadores, recuperación de stale DOM y sincronización de timing contra el playground público de QA Practices.",
+  "type": "documentation",
+  "topic": "test-automation",
+  "source_urls": [
+    "https://qapractices.com/documentation/selenium-best-practices/",
+    "https://qapractices.com/es/documentation/selenium-best-practices/"
+  ],
+  "languages": ["en", "es"],
+  "tags": [
+    "selenium",
+    "explicit-waits",
+    "data-testid",
+    "stale-element",
+    "flaky-tests",
+    "python",
+    "pytest"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "meta.json",
+    "artifacts/failure-mode-probes.txt",
+    "artifacts/locator-contract-transcript.txt",
+    "artifacts/selenium-wait-strategy-distribution-mobile.svg",
+    "artifacts/selenium-wait-strategy-distribution.svg",
+    "artifacts/wait-strategy-runs.csv",
+    "generate_wait_strategy_svg.py",
+    "python/capture_playground_evidence.py",
+    "python/conftest.py",
+    "python/requirements.txt",
+    "python/run_wait_strategy_benchmark.py",
+    "python/selenium_playground.py",
+    "python/test_locator_contracts.py",
+    "python/test_stale_dom_contracts.py",
+    "python/test_timing_contracts.py",
+    "python/test_wait_strategy_benchmark.py"
+  ]
+}

@@ -1,0 +1,18 @@
+Selenium failure-mode probes — QA Practices playground, seed 42
+dynamic-loading URL: https://qapractices.com/playground/dynamic-loading/basic-loads/?seed=42&latency=300
+locator-rot URL: https://qapractices.com/playground/flaky-elements/locator-rot/?seed=42
+stale-dom URL: https://qapractices.com/playground/flaky-elements/stale-dom/?seed=42
+timing URL: https://qapractices.com/playground/flaky-elements/timing/?seed=42
+
+dynamic-loading: after fixed sleep 500ms, visible content elements=0
+dynamic-loading: explicit wait reached visible state; log="#2 · content visible after 700ms"
+locator-rot id: initial=flaky-morph-0002, after one click=flaky-morph-6837, locating initial id again -> NoSuchElementException
+locator-rot id: two clicks through [data-testid="flaky-morph"] completed the exercise
+locator-rot text: initial label="Confirm", matching contract buttons with that label after one click=0
+locator-rot text: three clicks through [data-testid="flaky-chameleon"] completed the exercise
+locator-rot order: before=['zebra', 'delta', 'kiwi', 'alpha', 'mango'], after clicking zebra=['zebra', 'kiwi', 'mango', 'alpha', 'delta']; identity-based click completed the exercise
+stale-dom: second click through the cached WebElement -> StaleElementReferenceException
+stale-dom: re-finding #flaky-stale before the second click completed the exercise
+timing animation: click during entrance animation completed=False
+timing animation: waiting for data-settled="true" before clicking completed the exercise
+timing race: first seeded save outcome after waiting for the terminal state=ok
