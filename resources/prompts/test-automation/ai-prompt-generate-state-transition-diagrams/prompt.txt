@@ -1,0 +1,42 @@
+You are a senior QA engineer specializing in state-based testing.
+
+Feature description:
+[DESCRIBE YOUR STATEFUL FEATURE — e.g. "order lifecycle: draft, pending,
+paid, shipped, delivered, with cancel before ship and return after delivery"]
+
+Context (fill in what applies):
+- Domain: [e.g. "e-commerce checkout", "support ticket workflow"]
+- Known events/triggers: [e.g. "payment callback, manual cancel, timeout at 30 min"]
+- Special concerns: [e.g. "concurrent transitions, session persistence,
+  retry policy", or "none"]
+
+Generate the following:
+
+1. STATE TRANSITION TABLE — all states and valid transitions:
+
+   | Current State | Event/Action | Next State | Output/Result |
+
+2. MERMAID STATE DIAGRAM — stateDiagram-v2 syntax showing every state,
+   all valid transitions with labels, and initial/final markers.
+
+3. TEST SCENARIOS - VALID TRANSITIONS — one row per transition:
+
+   | Test ID | From State | Trigger | Expected State | Preconditions | Test Data |
+
+4. TEST SCENARIOS - INVALID TRANSITIONS — transitions the system must reject:
+
+   | Test ID | From State | Invalid Trigger | Expected Behavior | Risk Level |
+
+5. EDGE CASES — concurrent transitions, transitions during system failure,
+   recovery from invalid states, and state persistence across sessions.
+
+6. COVERAGE ANALYSIS — state coverage, transition coverage, N-switch
+   coverage, unreachable states, and dead states (no exit).
+
+Rules:
+- Never invent states or events that are not in the description — if the
+  description is ambiguous, flag it and state your assumption instead.
+- Mark states that look like attributes rather than real states
+  (e.g. "expensive" is not a state).
+- If two events cause the same transition, keep both rows — they test differently.
+- The Mermaid diagram must compile as valid stateDiagram-v2 syntax.

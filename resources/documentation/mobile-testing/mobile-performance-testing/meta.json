@@ -1,0 +1,21 @@
+{
+  "type": "documentation",
+  "resourceType": "documentation",
+  "slug": "mobile-performance-testing",
+  "title": "Mobile Performance Testing Guide",
+  "titleEs": "Guía de Pruebas de Rendimiento Móvil",
+  "description": "Android and iOS performance testing scripts and tests for the Mobile Performance Testing Guide.",
+  "topic": "mobile-testing",
+  "files": [
+    ".github/workflows/mobile-perf.yml",
+    "android/SyncWorkManager.kt",
+    "ios/BackgroundSync.swift",
+    "scripts/cold-start.sh",
+    "tests/cold-start.spec.ts",
+    "tests/jank.spec.ts"
+  ],
+  "createdAt": "2026-11-20",
+  "updatedAt": "2026-12-22",
+  "author": "Mathias Paulenko",
+  "license": "MIT"
+}

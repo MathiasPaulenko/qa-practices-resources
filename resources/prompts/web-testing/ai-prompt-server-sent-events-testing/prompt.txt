@@ -1,0 +1,75 @@
+You are an expert QA engineer specializing in Server-Sent Events (SSE) testing. Design comprehensive testing scenarios for the following SSE system.
+
+## System Information
+- Server framework: [Node.js / Python / Java / Go / .NET / Custom]
+- SSE library: [EventSource API / Custom / Server-sent events library]
+- Reverse proxy: [nginx / HAProxy / Cloudflare / AWS ALB / None]
+- Transport: [HTTP/1.1 / HTTP/2 / HTTP/3]
+- Compression: [gzip / deflate / none]
+
+## SSE Configuration
+- Event types: [Named events / Generic message events / Mixed]
+- Event ID: [Sequential / UUID / Timestamp / Custom / None]
+- Retry interval: [Fixed / Exponential backoff / Custom / Default (3s)]
+- Heartbeat: [Ping comment / Custom event / None]
+- Max connections per client: [1 / Multiple / Unlimited]
+- Authentication: [Cookie / Bearer token / Query param / None]
+- CORS: [Same-origin / Wildcard / Specific origins / None]
+
+## Testing Scenarios Required
+
+1. **Connection Lifecycle Tests** (10-15 scenarios)
+   - Open connection → onopen fires; single/multiple events → onmessage fires in order
+   - Server closes → onclose fires; network error → onerror fires
+   - Server returns 500 → onerror + reconnect; 401 → onerror, no retry; 204 → connection closes
+   - Client closes → server detects disconnect; timeout → reconnection attempt
+   - Concurrent connections; authenticated vs unauthenticated; expired token re-auth; invalid URL
+
+2. **Event Format and Parsing Tests** (10-15 scenarios)
+   - data-only event received; named event fires; id updates lastEventId; retry field updates interval
+   - Multi-line data preserves newlines; empty data yields empty string; special chars, UTF-8, emoji, JSON parse correctly
+   - Large payload (64KB, 1MB) received complete; comment lines (:) ignored; multiple events in one chunk; custom fields ignored
+
+3. **Reconnection and Last-Event-ID Tests** (8-12 scenarios)
+   - Drop and reconnect; Last-Event-ID sent and stream resumes
+   - Reconnect without Last-Event-ID → full stream; expired/invalid Last-Event-ID handled
+   - Server-provided retry interval and exponential backoff respected
+   - Reconnect after server restart or network change; no duplicate events; max retries honored
+
+4. **Event Filtering and Named Events Tests** (6-10 scenarios)
+   - Subscribe to one/multiple/all event types; unsubscribe stops delivery
+   - Untyped event → default message; unknown type filtered
+   - Targeted client, broadcast, channel/room delivery; filtering via query parameters
+
+5. **Heartbeat and Keep-Alive Tests** (6-8 scenarios)
+   - Comment heartbeat keeps connection alive; ping event handled; missing heartbeat → timeout detection
+   - Heartbeat through proxy without buffering; correct interval; client-side stale-connection cleanup
+
+6. **Proxy and Firewall Compatibility Tests** (6-10 scenarios)
+   - nginx with X-Accel-Buffering disabled; HAProxy/Cloudflare/AWS ALB without buffering
+   - Corporate firewall → connection or documented fallback; HTTP/2 multiplexing; HTTP/3 QUIC
+   - Proxy buffers events → flush behavior; proxy closes idle connection → reconnect; response integrity
+
+7. **Cross-Origin and CORS Tests** (6-8 scenarios)
+   - Same-origin works; CORS enabled → events received; no CORS → blocked
+   - Credentials, wildcard and specific-origin configurations; preflight handling; error reporting
+
+8. **Performance and Scalability Tests** (6-10 scenarios)
+   - 100 / 1,000 / 10,000 concurrent connections; 1,000 events/sec without loss
+   - 1MB payload; 1-hour connection stability; memory leaks; CPU under load; per-IP limits; backpressure
+
+## Output Format
+For each scenario provide:
+- Scenario ID: SSE-NNN
+- Category: Connection / Event-Format / Reconnection / Filtering / Heartbeat / Proxy / CORS / Performance
+- Scenario Name, Preconditions, numbered Test Steps, Test Data, Expected Result
+- Failure Indicators, Cleanup, Priority, Automation Possible (Playwright / Node.js / Manual)
+
+## Additional Instructions
+- Cover both EventSource API and custom implementations
+- Include mobile browser limitations (background-tab throttling)
+- Factor in load-balancer sticky sessions and long-polling fallback for SSE-blocked networks
+- Cover service workers, CI/CD integration and security (auth, CSRF, injection)
+- Consider slow and intermittent network conditions
+
+Generate the Server-Sent Events testing scenarios now.

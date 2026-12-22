@@ -1,0 +1,13 @@
+{
+  "resourceType": "prompts",
+  "topic": "web-testing",
+  "slug": "ai-prompt-server-sent-events-testing",
+  "title": "AI Prompts for Server-Sent Events Testing Scenarios",
+  "titleEs": "Prompts de IA para Testing de Server-Sent Events",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-server-sent-events-testing/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-server-sent-events-testing/",
+  "curl": "8.x",
+  "nginx": "1.25",
+  "type": "prompts",
+  "description": "Generate Server-Sent Events test scenarios with AI prompts covering connection lifecycle, reconnection, heartbeat, proxy and CORS edge cases."
+}

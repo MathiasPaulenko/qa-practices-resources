@@ -1,0 +1,5 @@
+Feature: Order lifecycle for an e-commerce backend.
+
+- States: Draft, Pending, Paid, PaymentFailed, Shipped, Delivered, ReturnRequested, Cancelled, Refunded.
+- Triggers: submit order, payment callback (success/failure), manual cancel, ship, deliver, return request, return received, payment retry.
+- Special concerns: cancel allowed only before ship; retry allowed from PaymentFailed.

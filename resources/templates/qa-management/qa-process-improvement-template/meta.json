@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "qa-management",
+  "slug": "qa-process-improvement-template",
+  "title": "QA Process Improvement Template",
+  "titleEs": "Plantilla de Mejora de Procesos QA",
+  "resourceUrl": "https://qapractices.com/templates/qa-process-improvement-template/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/qa-process-improvement-template/",
+  "description": "Companion files for the qa-process-improvement-template template.",
+  "type": "templates"
+}

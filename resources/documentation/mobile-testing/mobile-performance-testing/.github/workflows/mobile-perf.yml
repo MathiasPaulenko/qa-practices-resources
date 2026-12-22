@@ -1,0 +1,48 @@
+# mobile-perf.yml — gate CI on P95 cold start, not just "green".
+name: Mobile performance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm ci && npx playwright install --with-deps chromium
+
+      - name: Run cold start suite (20 iterations)
+        run: |
+          npx playwright test tests/cold-start.spec.ts --repeat-each=20 \
+            --reporter=json > cold-start-results.json
+
+      - name: Compute P95
+        id: p95
+        run: |
+          node -e "
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('cold-start-results.json'));
+            const times = data.suites.flatMap(s => s.tests)
+              .filter(t => t.title.includes('meaningful paint'))
+              .map(t => t.duration)
+              .sort((a,b) => a-b);
+            const p95 = times[Math.floor(times.length * 0.95)];
+            console.log('P95: ' + p95 + ' ms');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'P95_MS=' + p95 + '\n');
+          "
+
+      - name: Fail if P95 > 2000ms
+        if: steps.p95.outputs.P95_MS > 2000
+        run: |
+          echo "::error::Cold start P95 ${{ steps.p95.outputs.P95_MS }}ms exceeds 2000ms target"
+          exit 1
+
+      - name: Upload metrics
+        run: |
+          curl -X POST "${{ secrets.METRICS_ENDPOINT }}" \
+            -H "Content-Type: application/json" \
+            -d '{"cold_start_p95": ${{ steps.p95.outputs.P95_MS }}, "commit": "${{ github.sha }}"}'

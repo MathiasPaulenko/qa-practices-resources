@@ -1,0 +1,8 @@
+Server: Node.js 20 with Express 4
+Proxy: nginx 1.25
+Event types: notification, update, alert
+Event ID: Sequential
+Retry: 5s with exponential backoff
+Heartbeat: Comment every 15s
+Auth: Bearer token in header
+CORS: Specific origins

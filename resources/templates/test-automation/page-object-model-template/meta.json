@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "test-automation",
+  "slug": "page-object-model-template",
+  "title": "Page Object Model Template",
+  "titleEs": "Plantilla de Page Object Model",
+  "resourceUrl": "https://qapractices.com/templates/page-object-model-template/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/page-object-model-template/",
+  "description": "Companion files for the page-object-model-template template.",
+  "type": "templates"
+}

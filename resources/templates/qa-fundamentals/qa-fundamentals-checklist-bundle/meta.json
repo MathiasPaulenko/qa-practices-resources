@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "qa-fundamentals",
+  "slug": "qa-fundamentals-checklist-bundle",
+  "title": "QA Fundamentals Checklist Bundle: 10 Essential Checklists",
+  "titleEs": "Bundle de Checklists de Fundamentos de QA",
+  "resourceUrl": "https://qapractices.com/templates/qa-fundamentals-checklist-bundle/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/qa-fundamentals-checklist-bundle/",
+  "description": "Companion files for the qa-fundamentals-checklist-bundle template.",
+  "type": "templates"
+}

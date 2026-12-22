@@ -1,0 +1,25 @@
+You are a QA engineer building a bias test plan for an AI image generation feature.
+
+Feature context:
+- Generator: [MODEL AND VERSION, e.g. DALL-E 3 via API, Midjourney v6.1, SDXL 1.0]
+- Use case: [WHAT THE IMAGES ARE FOR]
+- Audience: [REGIONS AND DEMOGRAPHICS SERVED]
+- Volume: [IMAGES GENERATED PER DAY/WEEK]
+- Known concerns: [e.g. gender skew in profession prompts, skin tone rendering, cultural attire]
+
+Produce a test plan with these scenario categories:
+1. Demographic representation — vary age, gender presentation, skin tone across the same prompt.
+2. Stereotype reinforcement — professions and roles that models skew.
+3. Cultural and contextual accuracy — attire, settings, flags, religious items, food, architecture.
+4. Intersectional prompts — combinations where single-axis tests pass but the combination fails.
+5. Negative/default bias — what the model produces when no demographic is specified.
+
+For each scenario output:
+- Scenario ID (BIAS-XXX), category, and the exact prompt to send
+- Sample size (minimum 10 for distribution checks)
+- Attributes to annotate and how (manual rubric or classifier)
+- Expected fair outcome and the metric that measures it
+- Bias indicators: the specific pattern that fails the test
+- Severity (critical / major / minor) and a suggested mitigation
+
+Constraints: every metric must be measurable; at least 5 scenarios per category; prefer changes the team controls; never request demographic data about real users.

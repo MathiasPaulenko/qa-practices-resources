@@ -1,0 +1,15 @@
+{
+  "slug": "ai-prompt-test-data-privacy-gdpr-masking",
+  "resourceType": "prompts",
+  "topic": "test-data-privacy-gdpr-masking",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-test-data-privacy-gdpr-masking/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-test-data-privacy-gdpr-masking/",
+  "files": [
+    "masking-rules.sql",
+    "verify-integrity.sql"
+  ],
+  "type": "prompts",
+  "description": "ShopEU runs on PostgreSQL 16 and testers need a sanitized copy of customers, orders and payments. This prompt builds GDPR-aligned masking rules",
+  "title": "AI Prompt: Build GDPR-Aligned Data Masking Rules",
+  "titleEs": "Prompt de IA: Reglas de Enmascaramiento de Datos bajo GDPR"
+}

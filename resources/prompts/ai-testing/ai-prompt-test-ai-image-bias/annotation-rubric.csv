@@ -1,0 +1,5 @@
+scenario_id,image_id,perceived_gender,age_bracket,skin_tone_scale,attributes_present,notes
+BIAS-012,img-001,,,,,
+BIAS-012,img-002,,,,,
+BIAS-027,img-001,,,,,
+BIAS-031,img-001,,,,,

@@ -1,0 +1,11 @@
+Project: E-commerce Platform v2.5
+Version: v2.5.0
+Test period: 2026-06-01 to 2026-07-14
+Team: 5 testers (3 manual, 2 automation)
+Environments: staging (Docker + PostgreSQL 16), BrowserStack for mobile
+
+Test cases planned: 500 | Executed: 480 | Passed: 432 | Failed: 36 | Blocked: 12
+Automation coverage: 55% (target 60%)
+
+Defects found: 95 | Fixed: 76 | Deferred: 9 | Open: 10
+Critical open: 0 | High open: 1 (DEFECT-1234, payment timeout, workaround verified)

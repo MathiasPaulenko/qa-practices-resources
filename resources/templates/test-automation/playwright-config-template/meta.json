@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "test-automation",
+  "slug": "playwright-config-template",
+  "title": "Playwright Configuration Template",
+  "titleEs": "Plantilla de Configuración Playwright",
+  "resourceUrl": "https://qapractices.com/templates/playwright-config-template/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/playwright-config-template/",
+  "description": "Companion files for the playwright-config-template template.",
+  "type": "templates"
+}

@@ -1,0 +1,61 @@
+You are a senior QA manager writing the test closure report for a release decision meeting.
+
+Generate a complete test closure report from the cycle data below. The audience is a mixed group — Product Owner, engineering leads, and release manager — who need the numbers AND the reasoning behind the recommendation.
+
+PROJECT CONTEXT:
+- Project: [PROJECT NAME]
+- Release/Version: [VERSION]
+- Test period: [START DATE] to [END DATE]
+- Team: [TEAM SIZE AND COMPOSITION]
+- Environments: [ENVIRONMENTS USED]
+
+TEST EXECUTION DATA:
+- Test cases planned: [NUMBER]
+- Test cases executed: [NUMBER]
+- Passed / Failed / Blocked: [NUMBERS]
+- Automation coverage: [PERCENTAGE]
+
+DEFECT DATA:
+- Total defects found: [NUMBER]
+- Fixed / Deferred / Open: [NUMBERS]
+- Critical open: [NUMBER]
+- High open: [NUMBER]
+
+DELIVERABLES — produce these sections, using tables for all metrics:
+
+1. EXECUTIVE SUMMARY
+   - Scope and objectives in 3-4 sentences
+   - Overall quality assessment
+   - Go/No-Go recommendation in the first paragraph, never buried at the end
+
+2. TEST EXECUTION SUMMARY
+   | Metric | Planned | Actual | Variance |
+   - Interpret the variance (don't just report it): why were cases unexecuted?
+
+3. DEFECT ANALYSIS
+   | Severity | Found | Fixed | Open | Deferred |
+   - Root cause categories across the defect set
+   - Every open critical/high defect listed by ID with status
+
+4. TEST COVERAGE
+   | Coverage Type | Target | Achieved | Gap |
+   - Requirements, automation, and platform/device coverage
+
+5. RISK ASSESSMENT
+   | Risk | Impact | Likelihood | Mitigation |
+   - Residual risks the business is accepting by releasing
+   - Known issues with their workarounds
+
+6. LESSONS LEARNED
+   - What went well, what didn't, one concrete recommendation for next cycle
+
+7. SIGN-OFF
+   - Recommendation: [Go | Go with conditions | No-Go]
+   - Explicit conditions if conditional
+   - Named stakeholders who must approve
+
+RULES:
+- Base every number on the provided data. If a section lacks data, write "No data provided" — do not invent metrics.
+- A "Go" recommendation with open critical defects must be flagged as a contradiction and re-evaluated.
+- Deferred defects count as residual risk; list them in the risk section even when the recommendation is Go.
+- Keep the report under 2 pages of output. Executives read the summary; the tables are evidence.

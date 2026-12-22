@@ -1,0 +1,13 @@
+{
+  "resourceSlug": "security-test-strategy-template",
+  "resourceType": "templates",
+  "topic": "security-testing",
+  "title": "Security Test Strategy Template — Companion",
+  "description": "Fill-in security test strategy document in English and Spanish for the QAPractices template.",
+  "files": [
+    "security-test-strategy-template.md",
+    "security-test-strategy-template.es.md"
+  ],
+  "type": "templates",
+  "slug": "security-test-strategy-template"
+}

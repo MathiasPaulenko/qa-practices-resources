@@ -1,0 +1,15 @@
+# Semgrep 1.x custom rules: tuned for a Java Spring framework.
+# Detects SQL injection via string concatenation unless the input
+# passes through a known sanitizer.
+rules:
+  - id: securebank-sql-injection
+    patterns:
+      - pattern: |
+          String query = "SELECT * FROM users WHERE id = " + $INPUT;
+          Statement stmt = $CONN.createStatement();
+          stmt.executeQuery(query);
+      - pattern-not: |
+          String query = "SELECT * FROM users WHERE id = " + $SANITIZER.sanitize($INPUT);
+    message: "Potential SQL injection via string concatenation"
+    severity: ERROR
+    languages: [java]

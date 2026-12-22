@@ -1,0 +1,6 @@
+Entity: orders(id, customer_email, status, total_cents, currency, created_at)
+Application type: REST API (Node.js 20 + PostgreSQL 16)
+Existing data sources: hand-written fixtures in JSON, drifting from the real schema
+Privacy constraints: GDPR — customer_email is PII
+Environments: local dev, CI pipeline, staging, load test env (needs 50k rows)
+Format requested: SQL INSERT statements

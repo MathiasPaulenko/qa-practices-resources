@@ -1,0 +1,20 @@
+{
+  "type": "documentation",
+  "resourceType": "documentation",
+  "slug": "zero-trust-architecture-testing-guide",
+  "title": "Zero Trust Architecture Testing Guide",
+  "titleEs": "Guía de Testing de Arquitecturas Zero Trust",
+  "description": "Runnable test suite for zero trust architecture validation: policy enforcement, mTLS and identity-aware proxy checks.",
+  "topic": "security-testing",
+  "files": [
+    "package.json",
+    "tests/break-glass.spec.ts",
+    "tests/posture-check.spec.ts",
+    "tests/privilege-escalation.spec.ts",
+    "tests/segmentation.spec.ts"
+  ],
+  "createdAt": "2026-11-20",
+  "updatedAt": "2026-12-22",
+  "author": "Mathias Paulenko",
+  "license": "MIT"
+}

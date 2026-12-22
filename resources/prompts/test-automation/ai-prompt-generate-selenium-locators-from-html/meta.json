@@ -1,0 +1,13 @@
+{
+  "resourceType": "prompts",
+  "topic": "test-automation",
+  "slug": "ai-prompt-generate-selenium-locators-from-html",
+  "title": "AI Prompt: Extract Selenium Locators from HTML",
+  "titleEs": "Prompt de IA: Extraer Locators de Selenium desde HTML",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-generate-selenium-locators-from-html/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-generate-selenium-locators-from-html/",
+  "java": "17",
+  "selenium": "4.x",
+  "type": "prompts",
+  "description": "Turn an HTML snippet into stable Selenium WebDriver locators. The prompt ranks unique IDs first, flags brittle XPath, and emits a Page Object class."
+}

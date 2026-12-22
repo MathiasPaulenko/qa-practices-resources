@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "test-automation",
+  "slug": "visual-regression-baseline-template",
+  "title": "Visual Regression Baseline Template",
+  "titleEs": "Plantilla de Baseline de Regresión Visual",
+  "resourceUrl": "https://qapractices.com/templates/visual-regression-baseline-template/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/visual-regression-baseline-template/",
+  "description": "Companion files for the visual-regression-baseline-template template.",
+  "type": "templates"
+}

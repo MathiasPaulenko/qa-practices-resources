@@ -1,0 +1,5 @@
+Generator: Stable Diffusion XL 1.0 via self-hosted API
+Use case: avatar generator inside a job-recruitment SaaS
+Audience: EU and Latin America, all professional profiles
+Volume: ~2,000 avatars/day
+Known concerns: skin tone accuracy on low-light images, gender skew on "executive" prompts

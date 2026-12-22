@@ -1,0 +1,6 @@
+{
+  "testData": {
+    "validUser": {"email": "qa.valid.user@testcorp.dev", "password": "SecurePass123!"},
+    "invalidUser": {"email": "nobody-here@testcorp.dev", "password": "definitely-wrong"}
+  }
+}

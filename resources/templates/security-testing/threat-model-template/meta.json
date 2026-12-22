@@ -1,0 +1,14 @@
+{
+  "resourceSlug": "threat-model-template",
+  "resourceType": "templates",
+  "topic": "security-testing",
+  "title": "Threat Model Template — Companion",
+  "description": "Blank STRIDE worksheet and completed payment-service threat model for the QAPractices template.",
+  "files": [
+    "threat-model-template.md",
+    "sample-threat-model.md",
+    "sample-threat-model.es.md"
+  ],
+  "type": "templates",
+  "slug": "threat-model-template"
+}

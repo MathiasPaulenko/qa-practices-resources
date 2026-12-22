@@ -1,0 +1,6 @@
+Feature: Customer loyalty discount — tiered percentage off by account level
+Acceptance criteria: bronze 5%, silver 10%, gold 15%; applies to orders > $50; not combinable with coupons
+Stack: Node.js 20 order service, Java 17 payment service, PostgreSQL 15
+Pipeline: GitHub Actions → build → unit tests → staging → smoke suite → production
+Team: 3 backend devs, 1 QA, 1 PO, shared SRE
+Risk areas: tier boundary rounding, concurrent coupon check, payment timeout

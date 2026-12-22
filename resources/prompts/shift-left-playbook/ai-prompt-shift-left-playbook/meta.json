@@ -1,0 +1,13 @@
+{
+  "resourceType": "prompts",
+  "topic": "shift-left-playbook",
+  "slug": "ai-prompt-shift-left-playbook",
+  "title": "AI Prompt: Shift-Left Testing Playbook",
+  "titleEs": "Prompt de IA: Playbook de Shift-Left Testing",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-shift-left-playbook/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-shift-left-playbook/",
+  "sonarqube": "10.x",
+  "pact": "4.x",
+  "type": "prompts",
+  "description": "Generate a shift-left testing playbook that assigns checks, artifacts and quality gates to every stage from requirements to pre-release."
+}

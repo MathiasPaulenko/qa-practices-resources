@@ -1,0 +1,18 @@
+# GitHub Actions — Selenium 4.22 legacy regression on the existing Grid.
+# Runs as a nightly gate while the Playwright migration is in progress.
+name: selenium-legacy
+on: [push]
+jobs:
+  selenium:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet test MedFlow.Selenium.Tests --filter Category=Legacy
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: selenium-screenshots
+          path: MedFlow.Selenium.Tests/Screenshots/

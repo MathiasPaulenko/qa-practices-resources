@@ -1,0 +1,31 @@
+{
+  "resourceSlug": "security-testing-checklist-bundle",
+  "resourceType": "templates",
+  "topic": "security-testing",
+  "title": "Security Testing Checklist Bundle — Companion",
+  "description": "Ten standalone security testing checklists in English and Spanish for the QAPractices bundle.",
+  "files": [
+    "api-security-testing-checklist.es.md",
+    "api-security-testing-checklist.md",
+    "authentication-authorization-testing-checklist.es.md",
+    "authentication-authorization-testing-checklist.md",
+    "data-encryption-privacy-testing-checklist.es.md",
+    "data-encryption-privacy-testing-checklist.md",
+    "infrastructure-security-testing-checklist.es.md",
+    "infrastructure-security-testing-checklist.md",
+    "input-validation-injection-testing-checklist.es.md",
+    "input-validation-injection-testing-checklist.md",
+    "mobile-app-security-testing-checklist.es.md",
+    "mobile-app-security-testing-checklist.md",
+    "owasp-top-10-testing-checklist.es.md",
+    "owasp-top-10-testing-checklist.md",
+    "penetration-testing-preparation-checklist.es.md",
+    "penetration-testing-preparation-checklist.md",
+    "security-regression-testing-checklist.es.md",
+    "security-regression-testing-checklist.md",
+    "session-management-testing-checklist.es.md",
+    "session-management-testing-checklist.md"
+  ],
+  "type": "templates",
+  "slug": "security-testing-checklist-bundle"
+}

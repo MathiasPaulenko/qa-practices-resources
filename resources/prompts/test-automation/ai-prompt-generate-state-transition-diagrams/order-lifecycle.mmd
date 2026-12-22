@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Pending : Submit order
+    Pending --> Paid : Payment received
+    Pending --> PaymentFailed : Payment failed
+    Pending --> Cancelled : Cancel
+    PaymentFailed --> Pending : Retry payment
+    PaymentFailed --> Cancelled : Cancel
+    Paid --> Shipped : Ship order
+    Paid --> Refunded : Cancel (before shipping)
+    Shipped --> Delivered : Deliver
+    Shipped --> ReturnRequested : Return request
+    Delivered --> ReturnRequested : Return request
+    ReturnRequested --> Refunded : Return received
+    Cancelled --> [*]
+    Refunded --> [*]
+    Delivered --> [*]

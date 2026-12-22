@@ -1,0 +1,11 @@
+Project: Checkout Redesign Q3
+Requirements: 8 user stories — payment integration, shipping options, promo
+engine, order confirmation. Promo-engine story still changing weekly.
+Deadline: 2026-08-15
+Budget ceiling: USD 25 000
+Parallel development: yes — backend lands 2 weeks into the sprint
+
+Team: 1 senior QA (40 h/week), 1 mid-level (35 h/week), 1 junior (30 h/week)
+Automation: new Playwright 1.41 suite, CI fixtures not yet stable
+Environments: staging ready 2026-08-01, test data partial
+Historical hint: integration testing usually runs 20% over initial estimates

@@ -1,0 +1,11 @@
+{
+  "resourceType": "prompts",
+  "topic": "test-planning",
+  "slug": "ai-prompt-generate-test-data",
+  "title": "AI Prompt: Generate Test Data Strategies",
+  "titleEs": "Prompt de IA: Generar Estrategias de Datos de Prueba",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-generate-test-data/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-generate-test-data/",
+  "type": "prompts",
+  "description": "Generate a test data strategy with realistic datasets, boundary values, masking rules, and environment-specific provisioning for your application."
+}

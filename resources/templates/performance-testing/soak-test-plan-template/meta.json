@@ -1,0 +1,13 @@
+{
+  "resourceSlug": "soak-test-plan-template",
+  "resourceType": "templates",
+  "topic": "performance-testing",
+  "title": "Soak Test Plan Template — Companion",
+  "description": "Blank soak test plan and completed 24h k6 sample for the QAPractices template.",
+  "files": [
+    "soak-test-plan-template.md",
+    "sample-soak-test-plan.md"
+  ],
+  "type": "templates",
+  "slug": "soak-test-plan-template"
+}

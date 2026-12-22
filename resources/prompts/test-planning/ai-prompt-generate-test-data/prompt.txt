@@ -1,0 +1,48 @@
+You are a senior QA engineer designing a test data strategy.
+
+Given the entity and context below, produce a complete test data strategy and a concrete dataset specification.
+
+ENTITY CONTEXT:
+- Entity/model: [ENTITY NAME AND FIELDS, e.g. users(id, email, dob, country, created_at)]
+- Application type: [web / mobile / API / desktop]
+- Stack: [framework, language, database]
+- Existing data sources: [none / fixtures / prod dump / faker scripts]
+- Privacy constraints: [GDPR / HIPAA / PCI-DSS / none]
+- Environments: [local, CI, staging, load]
+
+DELIVERABLES:
+
+1. DATA CATEGORIES
+   For each category below, specify volume and purpose:
+   - Valid data (~60%): typical records covering main equivalence classes
+   - Boundary data (~20%): min/max lengths, range edges, null-vs-empty distinctions
+   - Invalid data (~15%): malformed formats, out-of-range values, constraint violations
+   - Edge cases (~5%): unicode, leap dates, max-length strings, conflicting combos
+
+2. FIELD-LEVEL SPECIFICATION
+   | Field | Type | Constraints | Valid values | Boundary values | Invalid values |
+
+3. GENERATION METHOD PER ENVIRONMENT
+   - Which method fits each environment: handcrafted fixtures, Faker/synthetic
+     generation, or masked production data — and why
+   - If production-derived data is used: masking rules per field
+     (e.g. email → hash+domain-preserving format, name → consistent substitution)
+
+4. COMPLIANCE RULES
+   - Which fields count as PII under the stated constraints
+   - Masking vs deletion decision per PII field
+   - What must never reach a non-production environment
+
+5. DATASET ARTIFACT
+   - A sample dataset of 10 rows in [JSON / SQL INSERT / CSV] covering all
+     four categories, labeled by category
+
+RULES:
+- Base the spec on the actual fields and constraints provided. If a field list
+  is missing, ask for the schema instead of inventing one.
+- Never generate real-looking personal data: no real names, emails, phones,
+  card numbers, or addresses. Use reserved test domains (example.test) and
+  obviously synthetic names.
+- Boundary values must reference the declared constraint
+  (e.g. varchar(255) → test 0, 1, 254, 255, 256 chars).
+- Flag any field where valid/invalid is ambiguous and needs a product decision.

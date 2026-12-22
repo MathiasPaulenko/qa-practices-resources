@@ -1,0 +1,12 @@
+{
+  "resourceType": "prompts",
+  "topic": "test-automation",
+  "slug": "ai-prompt-generate-state-transition-diagrams",
+  "title": "AI Prompt: Generate State Transition Diagrams",
+  "titleEs": "Prompt de IA: Generar Diagramas de Transición de Estados",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-generate-state-transition-diagrams/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-generate-state-transition-diagrams/",
+  "mermaid": "stateDiagram-v2",
+  "type": "prompts",
+  "description": "Turn a feature description into a state transition model: state table, Mermaid stateDiagram-v2, valid and invalid transition tests, plus coverage analysis."
+}

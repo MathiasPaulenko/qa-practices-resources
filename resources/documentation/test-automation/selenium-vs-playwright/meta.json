@@ -1,0 +1,19 @@
+{
+  "type": "documentation",
+  "resourceType": "documentation",
+  "slug": "selenium-vs-playwright",
+  "title": "Selenium vs Playwright: MedFlow Health Team Decision Guide",
+  "titleEs": "Selenium vs Playwright: Guía de Decisión de MedFlow Health",
+  "description": "Same patient login flow implemented in Selenium and Playwright (C#) plus CI workflow examples for both, for side-by-side comparison.",
+  "topic": "test-automation",
+  "files": [
+    "PatientLoginPlaywright.cs",
+    "PatientLoginSelenium.cs",
+    "playwright-modern.yml",
+    "selenium-legacy.yml"
+  ],
+  "createdAt": "2026-11-20",
+  "updatedAt": "2026-12-22",
+  "author": "Mathias Paulenko",
+  "license": "MIT"
+}

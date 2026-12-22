@@ -1,0 +1,14 @@
+{
+  "resourceSlug": "test-case-review-and-approval-template",
+  "resourceType": "templates",
+  "topic": "test-planning",
+  "title": "Test Case Review and Approval Template — Companion",
+  "description": "Blank review-and-approval document EN/ES plus a completed checkout review sample for the QAPractices template.",
+  "files": [
+    "test-case-review-and-approval-template.md",
+    "test-case-review-and-approval-template.es.md",
+    "sample-test-case-review.md"
+  ],
+  "type": "templates",
+  "slug": "test-case-review-and-approval-template"
+}

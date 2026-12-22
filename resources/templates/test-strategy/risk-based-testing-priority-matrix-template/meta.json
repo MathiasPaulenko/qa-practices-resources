@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "test-strategy",
+  "slug": "risk-based-testing-priority-matrix-template",
+  "title": "Risk-Based Testing Priority Matrix Template",
+  "titleEs": "Plantilla de Matriz de Prioridad de Pruebas por Riesgo",
+  "resourceUrl": "https://qapractices.com/templates/risk-based-testing-priority-matrix-template/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/risk-based-testing-priority-matrix-template/",
+  "description": "Companion files for the risk-based-testing-priority-matrix-template template.",
+  "type": "templates"
+}

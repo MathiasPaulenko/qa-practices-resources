@@ -1,0 +1,11 @@
+{
+  "resourceType": "prompts",
+  "topic": "qa-process",
+  "slug": "ai-prompt-generate-test-closure-report",
+  "title": "AI Prompt: Generate Test Closure Report",
+  "titleEs": "Prompt de IA: Generar Reporte de Cierre de Pruebas",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-generate-test-closure-report/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-generate-test-closure-report/",
+  "type": "prompts",
+  "description": "Generate a structured test closure report with execution metrics, defect analysis, risk assessment, and a defensible go/no-go release recommendation."
+}

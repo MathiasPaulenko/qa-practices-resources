@@ -1,0 +1,21 @@
+# GitHub Actions — Playwright 1.45 regression with built-in sharding.
+# The `pwsh install --with-deps` step is baked into the runner image:
+# self-hosted runners on an isolated network cannot reach public mirrors.
+name: playwright-modern
+on: [push]
+jobs:
+  playwright:
+    runs-on: self-hosted
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build MedFlow.Playwright.Tests
+      - run: pwsh MedFlow.Playwright.Tests/bin/Debug/net8.0/playwright.ps1 install --with-deps
+      - run: dotnet test MedFlow.Playwright.Tests -- NUnit.NumberOfTestWorkers=4
+        env:
+          PWTEST_BLOB_NAME: shard-${{ matrix.shard }}

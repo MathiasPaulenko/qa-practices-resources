@@ -1,0 +1,24 @@
+version: "3.9"
+# Test environment for order management SaaS — ports offset +1000 vs defaults
+services:
+  postgres:
+    image: postgres:15.4-alpine
+    environment:
+      POSTGRES_USER: qa
+      POSTGRES_PASSWORD: qa
+      POSTGRES_DB: orders_test
+    ports: ["5433:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qa -d orders_test"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7.2-alpine
+    ports: ["6380:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports: ["1025:1025", "8025:8025"]

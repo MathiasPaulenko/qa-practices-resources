@@ -1,0 +1,16 @@
+{
+  "type": "documentation",
+  "resourceType": "documentation",
+  "slug": "selenium-webdriver-commands-cheat-sheet",
+  "title": "Selenium WebDriver Commands Cheat Sheet",
+  "titleEs": "Guía Rápida de Comandos de Selenium WebDriver",
+  "description": "Java reference of the Selenium WebDriver commands used daily, organized by category with examples.",
+  "topic": "test-automation",
+  "files": [
+    "WebDriverCommandsReference.java"
+  ],
+  "createdAt": "2026-11-20",
+  "updatedAt": "2026-12-22",
+  "author": "Mathias Paulenko",
+  "license": "MIT"
+}

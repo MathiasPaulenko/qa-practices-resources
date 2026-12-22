@@ -1,0 +1,16 @@
+{
+  "type": "documentation",
+  "resourceType": "documentation",
+  "slug": "synthetic-test-data-generation",
+  "title": "Synthetic Test Data Generation",
+  "titleEs": "Generación de Datos de Prueba Sintéticos",
+  "description": "Python generator for synthetic test users with realistic distributions, companion to the Synthetic Test Data Generation guide.",
+  "topic": "qa-fundamentals",
+  "files": [
+    "generate_users.py"
+  ],
+  "createdAt": "2026-11-20",
+  "updatedAt": "2026-12-22",
+  "author": "Mathias Paulenko",
+  "license": "MIT"
+}

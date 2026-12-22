@@ -1,0 +1,101 @@
+checklist,item
+Checklist 1,"Define the test strategy and testing types (functional, regression, performance, security)."
+Checklist 1,Document in-scope and out-of-scope features with clear boundaries.
+Checklist 1,Identify required test environments and their availability.
+Checklist 1,"Estimate resource needs (QA engineers, environments, tools, licenses)."
+Checklist 1,Create a test schedule with milestones aligned to the release plan.
+Checklist 1,Identify and document key risks with mitigation strategies.
+Checklist 1,Define entry and exit criteria for each test phase.
+Checklist 1,Plan test data requirements and acquisition strategy.
+Checklist 1,Define defect management workflow and severity/priority levels.
+Checklist 1,Obtain stakeholder sign-off on the test plan before execution begins.
+Checklist 2,"Verify each defect report includes reproducible steps, expected vs. actual results, and environment details."
+Checklist 2,Confirm severity and priority are assigned using a consistent rubric.
+Checklist 2,"Attach screenshots, logs, or video recordings that demonstrate the defect."
+Checklist 2,"Triage new defects within the agreed SLA (e.g., 24 hours for high severity)."
+Checklist 2,Assign each triaged defect to an owner and target release.
+Checklist 2,"Track defect status transitions (new, assigned, in-progress, fixed, ready-for-test, closed)."
+Checklist 2,Verify fixed defects in the same environment where they were reported.
+Checklist 2,Confirm regression coverage was added or updated for each resolved defect.
+Checklist 2,Close duplicate or rejected defects with a clear rationale.
+Checklist 2,Generate a defect summary report for the release with trends and root-cause categories.
+Checklist 3,Identify the regression test scope based on changed modules and risk analysis.
+Checklist 3,Select test cases from the regression suite using impact analysis and historical defect data.
+Checklist 3,Confirm the automated regression suite is up to date with the latest application changes.
+Checklist 3,Verify the test environment matches production configuration as closely as possible.
+Checklist 3,Execute the automated regression suite and review failures for real defects vs. flaky tests.
+Checklist 3,Run manual regression tests for areas not covered by automation.
+Checklist 3,Compare regression results against the baseline to detect new failures.
+Checklist 3,Investigate and log any newly discovered defects with full context.
+Checklist 3,Confirm all critical and high-priority regression tests pass before sign-off.
+Checklist 3,Document regression test results and coverage metrics in the release report.
+Checklist 4,"Identify all data entities required by the test cases (users, orders, products, etc.)."
+Checklist 4,"Create or source representative test data that covers positive, negative, and edge cases."
+Checklist 4,Ensure no real production PII is used without masking or anonymization.
+Checklist 4,Verify test data is fresh and not stale from previous test cycles.
+Checklist 4,"Confirm data coverage includes boundary values, nulls, and invalid formats."
+Checklist 4,Document how to reset or reload test data between runs.
+Checklist 4,Store test data in version control or a shared fixture repository.
+Checklist 4,Validate that data dependencies between tests are managed to avoid ordering issues.
+Checklist 4,Plan data cleanup to prevent accumulation that degrades environment performance.
+Checklist 4,"Review data privacy and compliance requirements (GDPR, CCPA) before generating datasets."
+Checklist 5,"Provision the environment with the correct OS, runtime, and dependency versions."
+Checklist 5,"Configure application settings, feature flags, and environment variables per the test plan."
+Checklist 5,Confirm database schema and migrations match the build under test.
+Checklist 5,Verify network access to required internal and external services.
+Checklist 5,Set up monitoring and logging so failures can be diagnosed quickly.
+Checklist 5,Ensure environment isolation so concurrent test runs do not interfere.
+Checklist 5,Validate that third-party integrations and mocks are configured correctly.
+Checklist 5,Document the environment setup steps so it can be reproduced reliably.
+Checklist 5,Run a smoke test to confirm the environment is healthy before full execution.
+Checklist 5,Plan teardown and cleanup procedures to release resources after testing.
+Checklist 6,Confirm the code exposes clear test hooks or entry points for automated tests.
+Checklist 6,Verify external dependencies are injected so they can be mocked or stubbed.
+Checklist 6,"Check that side effects (file I/O, network, time) are isolated behind injectable interfaces."
+Checklist 6,Ensure business logic is separated from UI and infrastructure code.
+Checklist 6,"Validate that functions are small, pure where possible, and have single responsibilities."
+Checklist 6,Confirm configuration values are parameterized rather than hardcoded.
+Checklist 6,Check that logging and observability hooks are present for debugging test failures.
+Checklist 6,Verify new code has corresponding unit tests with meaningful assertions.
+Checklist 6,Confirm code coverage thresholds are met or exceeded for the changed files.
+Checklist 6,"Review that error paths are explicit and testable, not silently swallowed."
+Checklist 7,Confirm all critical and high-severity defects are resolved or have approved waivers.
+Checklist 7,Verify the smoke test suite passes on the release candidate build.
+Checklist 7,Confirm the full regression suite has passed in the staging environment.
+Checklist 7,Review performance test results against agreed baselines and SLAs.
+Checklist 7,"Confirm security scans (SAST, DAST, dependency checks) are complete with no critical findings."
+Checklist 7,Verify release notes and changelog are updated and reviewed.
+Checklist 7,Confirm rollback plan is documented and tested.
+Checklist 7,"Obtain sign-off from QA lead, product owner, and engineering manager."
+Checklist 7,Confirm deployment runbook and on-call escalation contacts are current.
+Checklist 7,Schedule the release window and notify stakeholders of the planned downtime or rollout.
+Checklist 8,Verify the application starts and the landing page loads without errors.
+Checklist 8,Confirm the login flow works for at least one valid user account.
+Checklist 8,Verify primary navigation links route to the correct pages.
+Checklist 8,"Confirm the core business flow (e.g., create, read, update, delete) completes end-to-end."
+Checklist 8,Validate that key data displays correctly on the main dashboard or list views.
+Checklist 8,Verify search or filtering returns expected results on a known dataset.
+Checklist 8,Confirm critical API endpoints respond with expected status codes.
+Checklist 8,Check that no critical errors appear in browser console or application logs.
+Checklist 8,Verify session timeout and logout behave as expected.
+Checklist 8,Confirm the smoke test suite runs in under 10 minutes so it fits CI pipelines.
+Checklist 9,Verify each endpoint is documented with request and response schemas.
+Checklist 9,"Confirm successful requests return the expected HTTP status codes (200, 201, 204)."
+Checklist 9,Validate authentication and authorization for protected endpoints.
+Checklist 9,"Test input validation for required fields, formats, and boundary values."
+Checklist 9,"Verify error responses return correct status codes (400, 401, 403, 404, 500) with clear messages."
+Checklist 9,Confirm rate limiting and throttling behave as documented.
+Checklist 9,"Validate response payloads match the contract (field names, types, nesting)."
+Checklist 9,"Test pagination, sorting, and filtering parameters return correct result sets."
+Checklist 9,Verify idempotency for endpoints that must be safe to retry.
+Checklist 9,Confirm API performance meets baseline latency under expected load.
+Checklist 10,Verify the application meets WCAG 2.2 Level AA success criteria.
+Checklist 10,Confirm all interactive elements are reachable and operable via keyboard only.
+Checklist 10,"Test with at least one screen reader (NVDA, VoiceOver, or JAWS) on key flows."
+Checklist 10,Verify color contrast ratios meet the minimum 4.5:1 for normal text.
+Checklist 10,"Confirm ARIA roles, labels, and landmarks are applied correctly."
+Checklist 10,Validate that form fields have associated labels and error messages are announced.
+Checklist 10,Verify focus order is logical and visible focus indicators are present.
+Checklist 10,Test page zoom at 200% to confirm content remains readable and usable.
+Checklist 10,Confirm images have meaningful alt text or are marked decorative appropriately.
+Checklist 10,Validate that dynamic content changes are announced to assistive technologies.

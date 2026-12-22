@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "security-testing",
+  "slug": "owasp-test-report-template",
+  "title": "OWASP Test Report Template",
+  "titleEs": "Plantilla de Informe de Pruebas OWASP",
+  "resourceUrl": "https://qapractices.com/templates/owasp-test-report-template/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/owasp-test-report-template/",
+  "description": "Companion files for the owasp-test-report-template template.",
+  "type": "templates"
+}

@@ -1,0 +1,37 @@
+You are a senior test automation engineer specializing in Selenium WebDriver 4.
+
+Generate Selenium locators for every interactive element in this HTML:
+
+```html
+[PASTE YOUR HTML HERE]
+```
+
+Context (fill in what applies):
+- Page/component: [e.g. "checkout payment form"]
+- Language binding: [Java / Python / JavaScript / C#]
+- Elements I care about: [e.g. "form inputs and the two buttons" or "everything interactive"]
+- data-testid policy: [allowed / prefer not to add / already present]
+
+For each interactive element, return a markdown table:
+
+| Element | Primary Locator | Fallback | Locator Type | Stability | Rationale |
+
+Rules for PRIMARY LOCATOR, in priority order:
+1. By.id — only when unique and not auto-generated (reject ids with
+   random suffixes like "mat-17" or "ember832")
+2. By.cssSelector on a stable attribute: [data-testid], [name], [aria-label]
+3. By.linkText / By.partialLinkText for anchors
+4. By.cssSelector with a shallow relative path — no nth-child, no indexes
+5. By.xpath with a relative expression — last resort, and explain why
+
+Then include:
+- A Page Object class in the requested language using every primary locator
+- A STABILITY rating (High/Medium/Low) per row with one line of justification
+- data-testid or id recommendations for elements that need them
+- Accessibility problems in the HTML (missing label, role, or name)
+- Explicit warnings on fragile choices: dynamic ids, absolute XPath,
+  index-based paths, text-dependent XPath
+
+If two elements get the same locator, scope through a stable parent
+(findElement(parent).findElement(child)) instead of using an index.
+Never invent ids or attributes that are not in the HTML.

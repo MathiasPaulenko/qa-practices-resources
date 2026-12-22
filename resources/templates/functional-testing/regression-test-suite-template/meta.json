@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "functional-testing",
+  "slug": "regression-test-suite-template",
+  "title": "Regression Test Suite Template",
+  "titleEs": "Plantilla de Suite de Pruebas de Regresión",
+  "resourceUrl": "https://qapractices.com/templates/regression-test-suite-template/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/regression-test-suite-template/",
+  "description": "Companion files for the regression-test-suite-template template.",
+  "type": "templates"
+}

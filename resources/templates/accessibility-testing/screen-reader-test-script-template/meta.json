@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "accessibility-testing",
+  "slug": "screen-reader-test-script-template",
+  "title": "Screen Reader Test Script Template",
+  "titleEs": "Plantilla de Script de Prueba con Lector de Pantalla",
+  "resourceUrl": "https://qapractices.com/templates/screen-reader-test-script-template/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/screen-reader-test-script-template/",
+  "description": "Companion files for the screen-reader-test-script-template template.",
+  "type": "templates"
+}

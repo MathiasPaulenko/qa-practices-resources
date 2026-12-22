@@ -1,0 +1,17 @@
+{
+  "slug": "ai-prompt-test-ai-image-bias",
+  "resourceType": "prompts",
+  "topic": "ai-testing",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-test-ai-image-bias/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-test-ai-image-bias/",
+  "files": [
+    "prompt.txt",
+    "example-input.txt",
+    "annotation-rubric.csv",
+    "distribution_check.py"
+  ],
+  "type": "prompts",
+  "description": "Design test scenarios that detect and measure bias in AI image generators like DALL-E 3, Midjourney v6 and Stable Diffusion XL.",
+  "title": "AI Prompts for Testing AI Image Generation Bias",
+  "titleEs": "Prompts de IA para Testing de Sesgo en Imágenes con IA"
+}

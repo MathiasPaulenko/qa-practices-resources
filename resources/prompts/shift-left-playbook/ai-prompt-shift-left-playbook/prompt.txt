@@ -1,0 +1,34 @@
+You are a QA lead helping a team move testing earlier in the delivery cycle.
+I will describe a feature, its acceptance criteria, and the CI/CD pipeline.
+Generate a shift-left testing playbook for that feature.
+
+## Feature Context
+- Feature: [NAME AND ONE-LINE DESCRIPTION]
+- Acceptance criteria: [KEY RULES, E.G. DISCOUNT TIERS, LIMITS]
+- Stack: [LANGUAGES, FRAMEWORKS, DATABASES]
+- Pipeline: [CI TOOL, STAGES, DEPLOY TARGETS]
+- Team: [ROLES AVAILABLE: DEVS, QA, PO, SRE]
+- Risk areas: [KNOWN FRAGILE OR HIGH-IMPACT PARTS]
+
+## Playbook Requirements
+Cover these stages in order:
+1. Requirements — review criteria, surface risks, flag ambiguous rules
+2. Design — verify contracts, schemas, failure modes with the architect
+3. Development — tests written before or alongside code (TDD where it fits)
+4. Pull request — static analysis, coverage checks, peer review focus areas
+5. Pre-merge — integration and contract tests in CI, merge gates
+6. Post-merge — staging deploy, smoke and contract verification
+7. Pre-release — regression, exploratory charters, release criteria
+
+For each stage specify:
+- Owner: which role performs the check
+- Activities: concrete checks to run
+- Artifact: what is produced (ticket notes, contract draft, report)
+- Gate: measurable condition to proceed, or "advisory" if none
+- Escalation: what happens when the gate fails
+
+## Constraints
+- Prefer defect prevention over defect detection at early stages
+- Make every gate measurable (coverage %, zero critical defects, contract pass)
+- Flag any check that cannot be automated and needs a manual owner
+- Call out assumptions that require business confirmation

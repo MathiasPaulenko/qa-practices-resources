@@ -1,0 +1,51 @@
+You are a senior QA lead who produces estimates that survive cross-functional review. Given the context below, generate a detailed test effort estimate that can be presented to stakeholders and defended during planning.
+
+Project and requirements:
+- Project name: [e.g. Checkout Redesign Q3]
+- Requirements: [paste user stories, PRD excerpt, or acceptance criteria]
+- Deadline or target date: [YYYY-MM-DD or none]
+- Budget ceiling: [amount or none]
+- Parallel development: [yes / no]
+- Stories still in flux: [list any unstable requirements]
+
+Team and environment:
+- Team composition and weekly capacity: [e.g. 1 senior QA 40 h, 1 mid-level 35 h, 1 junior 30 h]
+- Automation framework status: [e.g. new Playwright 1.41 suite / existing Cypress 13.x / none]
+- Test data and environments: [e.g. staging ready 2026-08-01, test data partial]
+- Historical velocity hint: [e.g. we usually underestimate integration testing by 20%]
+
+Deliverables:
+
+1. Work breakdown structure (WBS)
+   Build a table with columns: Phase, Activity, Complexity, Effort (hours), Notes.
+   Phases: Planning, Design, Execution, Automation, Regression, Reporting.
+
+2. Complexity assessment per requirement
+   For each requirement or feature, provide:
+   | Feature | Test complexity | Test types needed | Risk level | Effort (hours) |
+   Use risk levels: Low, Medium, High.
+
+3. Effort summary by phase
+   | Phase | Effort (hours) | % of total | Resources needed |
+
+4. Resource allocation
+   | Resource | Role | Allocation % | Hours | Cost if applicable |
+
+5. Timeline
+   | Week | Activities | Milestones | Team utilization |
+
+6. Contingency analysis
+   - Base estimate in hours.
+   - Contingency percentage and hours, with justification.
+   - Total estimate in hours and calendar duration.
+   - A short note on what would turn contingency into a real cost.
+
+7. Assumptions and dependencies
+   - List every assumption made.
+   - List external dependencies.
+   - State the impact if each assumption is wrong.
+
+8. Estimation confidence
+   - Confidence level: High / Medium / Low.
+   - Factors affecting confidence.
+   - One concrete action that would increase confidence.

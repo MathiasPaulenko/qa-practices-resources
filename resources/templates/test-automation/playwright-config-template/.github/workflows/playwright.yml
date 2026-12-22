@@ -1,0 +1,31 @@
+name: Playwright E2E
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1/4, 2/4, 3/4, 4/4]   # split the suite across 4 runners
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps   # browsers + system libs
+      - run: npx playwright test --shard=${{ matrix.shard }}
+        env:
+          CI: true
+          BASE_URL: ${{ vars.E2E_BASE_URL || 'http://localhost:3000' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report/
+          retention-days: 14

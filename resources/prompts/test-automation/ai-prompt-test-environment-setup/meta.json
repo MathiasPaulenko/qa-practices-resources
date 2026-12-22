@@ -1,0 +1,16 @@
+{
+  "slug": "ai-prompt-test-environment-setup",
+  "resourceType": "prompts",
+  "topic": "test-automation",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-test-environment-setup/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-test-environment-setup/",
+  "files": [
+    "docker-compose.yml",
+    "seed.sh",
+    "verify.sh"
+  ],
+  "type": "prompts",
+  "description": "Generate test environment setup documentation covering provisioning, configuration, data seeding, parity checks and teardown.",
+  "title": "AI Prompt: Test Environment Setup Documentation",
+  "titleEs": "Prompt de IA: Documentación de Entornos de Testing"
+}

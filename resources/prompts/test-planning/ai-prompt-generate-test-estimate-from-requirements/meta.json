@@ -1,0 +1,11 @@
+{
+  "resourceType": "prompts",
+  "topic": "test-planning",
+  "slug": "ai-prompt-generate-test-estimate-from-requirements",
+  "title": "AI Prompt: Build a Defensible Test Estimate",
+  "titleEs": "Prompt de IA: Crear una Estimación de Testing Defendible",
+  "resourceUrl": "https://qapractices.com/prompts/ai-prompt-generate-test-estimate-from-requirements/",
+  "resourceUrlEs": "https://qapractices.com/es/prompts/ai-prompt-generate-test-estimate-from-requirements/",
+  "type": "prompts",
+  "description": "Build a test estimate that survives planning review — WBS, per-requirement complexity, risk-based contingency, and a stated confidence level."
+}
