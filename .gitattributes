@@ -1,0 +1,95 @@
+# Normalize text files in the repository while letting Git detect unknown types.
+* text=auto
+
+# Keep scripts, source and structured text as LF in every working tree.
+*.c text eol=lf
+*.cfg text eol=lf
+*.cjs text eol=lf
+*.conf text eol=lf
+*.context text eol=lf
+*.css text eol=lf
+*.csv text eol=lf
+*.dart text eol=lf
+*.feature text eol=lf
+*.go text eol=lf
+*.groovy text eol=lf
+*.h text eol=lf
+*.hcl text eol=lf
+*.html text eol=lf
+*.http text eol=lf
+*.ini text eol=lf
+*.java text eol=lf
+*.jmx text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.jsx text eol=lf
+*.kt text eol=lf
+*.kts text eol=lf
+*.log text eol=lf
+*.m3u8 text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.output text eol=lf
+*.properties text eol=lf
+*.proto text eol=lf
+*.py text eol=lf
+*.rego text eol=lf
+*.robot text eol=lf
+*.scala text eol=lf
+*.sh text eol=lf
+*.sol text eol=lf
+*.sql text eol=lf
+*.svg text eol=lf
+*.test text eol=lf
+*.tf text eol=lf
+*.toml text eol=lf
+*.ts text eol=lf
+*.tsv text eol=lf
+*.tsx text eol=lf
+*.txt text eol=lf
+*.url text eol=lf
+*.vue text eol=lf
+*.wat text eol=lf
+*.xml text eol=lf
+*.xsd text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.bru text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.gitkeep text eol=lf
+.trivyignore text eol=lf
+.env.example text eol=lf
+Dockerfile text eol=lf
+Dockerfile.test text eol=lf
+Containerfile text eol=lf
+Jenkinsfile text eol=lf
+Fastfile text eol=lf
+LICENSE text eol=lf
+
+# Binary fixtures and media must never be line-ending converted.
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.gif -text
+*.webp -text
+*.mp4 -text
+*.webm -text
+*.zip -text
+*.tar -text
+*.gz -text
+*.xz -text
+*.ico -text
+*.exe -text
+*.dll -text
+*.so -text
+*.dylib -text
+*.pdf -text
+*.sqlite -text
+*.jar -text
+*.class -text
+*.woff -text
+*.woff2 -text
+*.ttf -text
+*.eot -text
