@@ -1,0 +1,52 @@
+Running your collection...
+postman
+
+PayFuse Checkout Contract Tests
+
+Root Create Cart
+
+  POST http://127.0.0.1:4021/carts [201 Created, 221 B, 5 ms]
+  Pass  status is 201
+  Pass  cartId is present
+  Pass  responds in under 400ms
+
+Root Add Item
+
+  POST http://127.0.0.1:4021/carts/cart-contract-001/items [200 OK, 265 B, 1 ms]
+  Pass  status is 200
+  Pass  stock is available
+  Pass  responds in under 400ms
+
+Root Checkout
+
+  POST http://127.0.0.1:4021/checkout [201 Created, 276 B, 1 ms]
+  Pass  status is 201
+  Pass  transactionId is present
+  Pass  responds in under 400ms
+
+Root Partial Refund
+
+  POST http://127.0.0.1:4021/refunds [201 Created, 277 B, 986 us]
+  Pass  status is 201
+  Pass  refund is accepted
+  Pass  responds in under 600ms
+
+--------------------------------------------------------------------
+|                         |           executed |            failed |
+--------------------------+--------------------+--------------------
+|              iterations |                  1 |                 0 |
+--------------------------+--------------------+--------------------
+|                requests |                  4 |                 0 |
+--------------------------+--------------------+--------------------
+|            test-scripts |                  4 |                 0 |
+--------------------------+--------------------+--------------------
+|      prerequest-scripts |                  0 |                 0 |
+--------------------------+--------------------+--------------------
+|              assertions |                 12 |                 0 |
+--------------------------------------------------------------------
+| total run duration: 204 ms                                       |
+--------------------------------------------------------------------
+| total data received: 342 B (approx)                              |
+--------------------------------------------------------------------
+| average response time: 2 ms [min: 986 us, max: 5 ms, s.d.: 1 ms] |
+--------------------------------------------------------------------

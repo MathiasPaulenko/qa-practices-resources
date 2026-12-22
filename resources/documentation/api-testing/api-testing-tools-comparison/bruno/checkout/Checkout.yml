@@ -1,0 +1,57 @@
+info:
+  name: Checkout
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/checkout"
+  headers:
+    - name: Authorization
+      value: Bearer {{authToken}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "cartId": "{{cartId}}",
+        "paymentMethodId": "pm_card_visa"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test('status is 201', () => {\r
+
+        \  expect(res.getStatus()).to.equal(201);\r
+
+        });\r
+
+        \r
+
+        test('transactionId is present', () => {\r
+
+        \  const json = res.getBody();\r
+
+        \  expect(json).to.have.property('transactionId');\r
+
+        \  bru.setEnvVar('transactionId', json.transactionId);\r
+
+        });\r
+
+        \r
+
+        test('responds in under 400ms', () => {\r
+
+        \  expect(res.getResponseTime()).to.be.below(400);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "api-client-runner-matrix",
+  "capturedAt": "2026-12-22T09:57:00.337Z",
+  "api": {
+    "baseUrl": "http://127.0.0.1:4021",
+    "flow": "create cart → add item → checkout → partial refund",
+    "resetBeforeEachRunner": true
+  },
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "tools": {
+      "postmanCli": "1.102.0",
+      "newman": "6.2.3",
+      "brunoCli": "4.4.0",
+      "inso": "13.5.0"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "postman-v3",
+      "label": "Postman CLI on Collection v3 YAML",
+      "format": "Postman Collection v3 YAML directory",
+      "command": "postman collection run postman/checkout-v3 -e environments/local.postman_environment.json",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "durationMs": 2709,
+      "outputFile": "postman-v3-output.txt",
+      "outputSha256": "6b2f6e60833a7cccbf68edaeaaa61d4ad31c08fe38113434d39551c4d7981ef8",
+      "requests": {
+        "executed": 4,
+        "failed": 0
+      },
+      "assertions": {
+        "executed": 12,
+        "failed": 0
+      }
+    },
+    {
+      "id": "bruno-opencollection",
+      "label": "Bruno CLI on OpenCollection YAML",
+      "format": "Bruno OpenCollection YAML",
+      "command": "bru run -r --env local --reporter-junit results/bruno-junit.raw.xml",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "durationMs": 1382,
+      "outputFile": "bruno-opencollection-output.txt",
+      "outputSha256": "24085718a762ff814d016119219168a6ac61c880a3ea048e798f9f07038d5486",
+      "requests": {
+        "executed": 4,
+        "failed": 0
+      },
+      "assertions": {
+        "executed": 12,
+        "failed": 0
+      }
+    },
+    {
+      "id": "insomnia-v5",
+      "label": "Inso on Insomnia collection v5 YAML",
+      "format": "Insomnia collection.insomnia.rest/5.0 YAML",
+      "command": "inso run collection wrk_payfuse_checkout_contract_tests -w insomnia/payfuse-checkout.collection.yaml --env env_payfuse_base --output results/inso-run.raw.json --includeFullData redact --acceptRisk",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "durationMs": 2103,
+      "outputFile": "insomnia-v5-output.txt",
+      "outputSha256": "be9c3328fe87fc92f9f47843237081b294c7acf871756be65cf6204928675c24",
+      "requests": {
+        "executed": 4,
+        "failed": 0
+      },
+      "assertions": {
+        "executed": 12,
+        "failed": 0
+      }
+    },
+    {
+      "id": "newman-v3-negative-control",
+      "label": "Newman negative control on Collection v3 directory",
+      "format": "Postman Collection v3 YAML directory read by Newman 6",
+      "command": "newman run postman/checkout-v3 -e environments/local.postman_environment.json",
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "durationMs": 688,
+      "outputFile": "newman-v3-negative-control-output.txt",
+      "outputSha256": "8251946961aca84cb5d0802f828094ebf41c5052be52218a3f299683f63b82f9",
+      "failureSignature": "EISDIR"
+    }
+  ]
+}

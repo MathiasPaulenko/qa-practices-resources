@@ -1,0 +1,48 @@
+info:
+  name: Create Cart
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/carts"
+  headers:
+    - name: Authorization
+      value: Bearer {{authToken}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test('status is 201', () => {\r
+
+        \  expect(res.getStatus()).to.equal(201);\r
+
+        });\r
+
+        \r
+
+        test('cartId is present', () => {\r
+
+        \  const json = res.getBody();\r
+
+        \  expect(json).to.have.property('cartId');\r
+
+        \  bru.setEnvVar('cartId', json.cartId);\r
+
+        });\r
+
+        \r
+
+        test('responds in under 400ms', () => {\r
+
+        \  expect(res.getResponseTime()).to.be.below(400);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

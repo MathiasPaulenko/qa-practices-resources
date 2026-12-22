@@ -1,0 +1,36 @@
+Create Cart (201 Created) - 6 ms
+Post-Response Tests
+   ✓ status is 201
+   ✓ cartId is present
+   ✓ responds in under 400ms
+Add Item (200 OK) - 2 ms
+Post-Response Tests
+   ✓ status is 200
+   ✓ stock is available
+   ✓ responds in under 400ms
+Checkout (201 Created) - 1 ms
+Post-Response Tests
+   ✓ status is 201
+   ✓ transactionId is present
+   ✓ responds in under 400ms
+Partial Refund (201 Created) - 1 ms
+Post-Response Tests
+   ✓ status is 201
+   ✓ refund is accepted
+   ✓ responds in under 600ms
+
+📊 Execution Summary
+┌───────────────┬──────────────┐
+│ Metric        │    Result    │
+├───────────────┼──────────────┤
+│ Status        │    ✓ PASS    │
+├───────────────┼──────────────┤
+│ Requests      │ 4 (4 Passed) │
+├───────────────┼──────────────┤
+│ Tests         │     0/0      │
+├───────────────┼──────────────┤
+│ Assertions    │     0/0      │
+├───────────────┼──────────────┤
+│ Duration (ms) │     290      │
+└───────────────┴──────────────┘
+Wrote junit results to <pack>\results\bruno-junit.raw.xml

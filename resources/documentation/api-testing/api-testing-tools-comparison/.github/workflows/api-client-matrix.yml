@@ -1,0 +1,40 @@
+name: API client migration matrix
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  runner-matrix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install pinned Node runners
+        run: npm ci
+
+      - name: Install pinned Inso 13.5.0
+        run: |
+          curl -fL "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/inso-linux-x64-13.5.0.tar.xz" -o /tmp/inso-linux-x64-13.5.0.tar.xz
+          echo "08d58d30b7fe046ff6a41f60bace308df71a2532e193c5a165dc4557fca5d5e2  /tmp/inso-linux-x64-13.5.0.tar.xz" | sha256sum -c -
+          mkdir -p tools/inso-13.5.0
+          tar -xJf /tmp/inso-linux-x64-13.5.0.tar.xz -C tools/inso-13.5.0
+          chmod +x tools/inso-13.5.0/inso
+
+      - name: Rebuild the Postman v3 migration artifact
+        run: npm run build:postman-v3
+
+      - name: Check migration output drift
+        run: npm run measure:migration
+
+      - name: Measure Git diff noise
+        run: npm run measure:diff
+
+      - name: Run the cross-tool verification matrix
+        run: npm run verify

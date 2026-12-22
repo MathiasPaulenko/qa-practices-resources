@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/checkout"
+method: POST
+headers:
+  Authorization: Bearer {{authToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "cartId": "{{cartId}}",
+      "paymentMethodId": "pm_card_visa"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status is 201', () => {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test('transactionId is present', () => {
+        const json = pm.response.json();
+        pm.expect(json).to.have.property('transactionId');
+        pm.environment.set('transactionId', json.transactionId);
+      });
+
+      pm.test('responds in under 400ms', () => {
+        pm.expect(pm.response.responseTime).to.be.below(400);
+      });
+    language: text/javascript
+order: 3000

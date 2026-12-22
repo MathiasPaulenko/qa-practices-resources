@@ -1,0 +1,5 @@
+$kind: collection
+name: PayFuse Checkout Contract Tests
+description: Source v2.1 export for the migration measurement. The runnable Postman artifact in this pack is the migrated v3 directory under postman/checkout-v3.
+variables:
+  baseUrl: https://staging.payfuse.internal/api/v1

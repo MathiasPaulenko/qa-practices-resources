@@ -1,0 +1,51 @@
+Running request: Create Cart req_payfuse_create_cart
+[plugin] Loading bundled plugin @kong/insomnia-plugin-external-vault from C:\snapshot\insomnia\node_modules\@kong\insomnia-plugin-external-vault\dist\index.js
+[plugin] Loading bundled plugin @kong/insomnia-plugin-ai from C:\snapshot\insomnia\node_modules\@kong\insomnia-plugin-ai\dist\index.js
+[network] Response succeeded req=req_payfuse_create_cart status=201
+
+Test results:
+✅ status is 201
+✅ cartId is present
+✅ responds in under 400ms
+
+Test: 3 passed, 3 total
+
+
+Running request: Add Item req_payfuse_add_item
+[network] Response succeeded req=req_payfuse_add_item status=200
+
+Test results:
+✅ status is 200
+✅ stock is available
+✅ responds in under 400ms
+
+Test: 3 passed, 3 total
+
+
+Running request: Checkout req_payfuse_checkout
+[network] Response succeeded req=req_payfuse_checkout status=201
+
+Test results:
+✅ status is 201
+✅ transactionId is present
+✅ responds in under 400ms
+
+Test: 3 passed, 3 total
+
+
+Running request: Partial Refund req_payfuse_partial_refund
+[network] Response succeeded req=req_payfuse_partial_refund status=201
+
+Test results:
+✅ status is 201
+✅ refund is accepted
+✅ responds in under 600ms
+
+Test: 3 passed, 3 total
+
+
+
+Test Requests: 4 passed, 4 total
+Tests:         12 passed, 12 total
+
+Result report saved to: <pack>\results\inso-run.raw.json

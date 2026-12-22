@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "insomnia-run-summary",
+  "source": "inso --output with --includeFullData redact; this file keeps only result metadata",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "failed": 0
+    },
+    "requests": {
+      "total": 4,
+      "failed": 0
+    },
+    "tests": {
+      "total": 12,
+      "failed": 0
+    }
+  },
+  "timing": {
+    "started": 1797933417964,
+    "completed": 1797933418460,
+    "responseAverage": 0.81825,
+    "responseMin": 0.656,
+    "responseMax": 1.0679999999999998
+  },
+  "executions": [
+    {
+      "request": "Create Cart",
+      "statusCode": 201,
+      "responseTimeMs": 1.0679999999999998,
+      "tests": [
+        {
+          "name": "status is 201",
+          "status": "passed"
+        },
+        {
+          "name": "cartId is present",
+          "status": "passed"
+        },
+        {
+          "name": "responds in under 400ms",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Add Item",
+      "statusCode": 200,
+      "responseTimeMs": 0.864,
+      "tests": [
+        {
+          "name": "status is 200",
+          "status": "passed"
+        },
+        {
+          "name": "stock is available",
+          "status": "passed"
+        },
+        {
+          "name": "responds in under 400ms",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Checkout",
+      "statusCode": 201,
+      "responseTimeMs": 0.656,
+      "tests": [
+        {
+          "name": "status is 201",
+          "status": "passed"
+        },
+        {
+          "name": "transactionId is present",
+          "status": "passed"
+        },
+        {
+          "name": "responds in under 400ms",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "request": "Partial Refund",
+      "statusCode": 201,
+      "responseTimeMs": 0.6849999999999999,
+      "tests": [
+        {
+          "name": "status is 201",
+          "status": "passed"
+        },
+        {
+          "name": "refund is accepted",
+          "status": "passed"
+        },
+        {
+          "name": "responds in under 600ms",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

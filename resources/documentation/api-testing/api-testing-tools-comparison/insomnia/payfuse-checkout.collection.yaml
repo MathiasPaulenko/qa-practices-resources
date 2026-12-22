@@ -1,0 +1,197 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: PayFuse Checkout Contract Tests
+meta:
+  id: wrk_payfuse_checkout_contract_tests
+  created: 1767225600000
+  modified: 1767225600000
+collection:
+  - url: "{{baseUrl}}/carts"
+    name: Create Cart
+    meta:
+      id: req_payfuse_create_cart
+      created: 1767225600000
+      modified: 1767225600000
+      isPrivate: false
+      sortKey: -1767225600004
+    method: POST
+    headers:
+      - name: Authorization
+        value: Bearer {{authToken}}
+    scripts:
+      afterResponse: |-
+        insomnia.test('status is 201', () => {
+          insomnia.expect(insomnia.response.code).to.eql(201);
+        });
+
+        insomnia.test('cartId is present', () => {
+          const json = insomnia.response.json();
+          insomnia.expect(json).to.have.property('cartId');
+          insomnia.environment.set('cartId', json.cartId);
+        });
+
+        insomnia.test('responds in under 400ms', () => {
+          insomnia.expect(insomnia.response.responseTime).to.be.below(400);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{baseUrl}}/carts/{{cartId}}/items"
+    name: Add Item
+    meta:
+      id: req_payfuse_add_item
+      created: 1767225600000
+      modified: 1767225600000
+      isPrivate: false
+      sortKey: -1767225600003
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "productId": 42,
+          "quantity": 1
+        }
+    headers:
+      - name: Authorization
+        value: Bearer {{authToken}}
+      - name: Content-Type
+        value: application/json
+    scripts:
+      afterResponse: |-
+        insomnia.test('status is 200', () => {
+          insomnia.expect(insomnia.response.code).to.eql(200);
+        });
+
+        insomnia.test('stock is available', () => {
+          insomnia.expect(insomnia.response.json().stockSufficient).to.eql(true);
+        });
+
+        insomnia.test('responds in under 400ms', () => {
+          insomnia.expect(insomnia.response.responseTime).to.be.below(400);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{baseUrl}}/checkout"
+    name: Checkout
+    meta:
+      id: req_payfuse_checkout
+      created: 1767225600000
+      modified: 1767225600000
+      isPrivate: false
+      sortKey: -1767225600002
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "cartId": "{{cartId}}",
+          "paymentMethodId": "pm_card_visa"
+        }
+    headers:
+      - name: Authorization
+        value: Bearer {{authToken}}
+      - name: Content-Type
+        value: application/json
+    scripts:
+      afterResponse: |-
+        insomnia.test('status is 201', () => {
+          insomnia.expect(insomnia.response.code).to.eql(201);
+        });
+
+        insomnia.test('transactionId is present', () => {
+          const json = insomnia.response.json();
+          insomnia.expect(json).to.have.property('transactionId');
+          insomnia.environment.set('transactionId', json.transactionId);
+        });
+
+        insomnia.test('responds in under 400ms', () => {
+          insomnia.expect(insomnia.response.responseTime).to.be.below(400);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{baseUrl}}/refunds"
+    name: Partial Refund
+    meta:
+      id: req_payfuse_partial_refund
+      created: 1767225600000
+      modified: 1767225600000
+      isPrivate: false
+      sortKey: -1767225600001
+    method: POST
+    body:
+      mimeType: application/json
+      text: |-
+        {
+          "transactionId": "{{transactionId}}",
+          "amount": 500,
+          "reason": "requested_by_customer"
+        }
+    headers:
+      - name: Authorization
+        value: Bearer {{authToken}}
+      - name: Content-Type
+        value: application/json
+    scripts:
+      afterResponse: |-
+        insomnia.test('status is 201', () => {
+          insomnia.expect(insomnia.response.code).to.eql(201);
+        });
+
+        insomnia.test('refund is accepted', () => {
+          insomnia.expect(insomnia.response.json().status).to.eql('succeeded');
+        });
+
+        insomnia.test('responds in under 600ms', () => {
+          insomnia.expect(insomnia.response.responseTime).to.be.below(600);
+        });
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_payfuse_checkout_contract_tests
+    created: 1767225600000
+    modified: 1767225600000
+environments:
+  name: Base Environment
+  meta:
+    id: env_payfuse_base
+    created: 1767225600000
+    modified: 1767225600000
+    isPrivate: false
+  data:
+    baseUrl: http://127.0.0.1:4021
+    authToken: practice-token
+  subEnvironments:
+    - name: local
+      meta:
+        id: env_payfuse_local
+        created: 1767225600000
+        modified: 1767225600000
+        isPrivate: false
+        sortKey: 1767225600000
+      data: {}

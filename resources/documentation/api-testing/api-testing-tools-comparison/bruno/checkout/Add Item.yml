@@ -1,0 +1,53 @@
+info:
+  name: Add Item
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/carts/{{cartId}}/items"
+  headers:
+    - name: Authorization
+      value: Bearer {{authToken}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "productId": 42,
+        "quantity": 1
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test('status is 200', () => {\r
+
+        \  expect(res.getStatus()).to.equal(200);\r
+
+        });\r
+
+        \r
+
+        test('stock is available', () => {\r
+
+        \  expect(res.getBody().stockSufficient).to.eql(true);\r
+
+        });\r
+
+        \r
+
+        test('responds in under 400ms', () => {\r
+
+        \  expect(res.getResponseTime()).to.be.below(400);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

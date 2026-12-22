@@ -1,0 +1,54 @@
+info:
+  name: Partial Refund
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/refunds"
+  headers:
+    - name: Authorization
+      value: Bearer {{authToken}}
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "transactionId": "{{transactionId}}",
+        "amount": 500,
+        "reason": "requested_by_customer"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test('status is 201', () => {\r
+
+        \  expect(res.getStatus()).to.equal(201);\r
+
+        });\r
+
+        \r
+
+        test('refund is accepted', () => {\r
+
+        \  expect(res.getBody().status).to.eql('succeeded');\r
+
+        });\r
+
+        \r
+
+        test('responds in under 600ms', () => {\r
+
+        \  expect(res.getResponseTime()).to.be.below(600);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

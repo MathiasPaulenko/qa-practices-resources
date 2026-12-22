@@ -1,0 +1,10 @@
+name: local
+variables:
+  - name: baseUrl
+    value: http://127.0.0.1:4021
+  - name: authToken
+    value: practice-token
+  - name: cartId
+    value: cart-contract-001
+  - name: transactionId
+    value: txn-contract-001

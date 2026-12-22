@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "api-client-migration-measurement",
+  "generatedAt": "2026-12-22T09:25:25.632Z",
+  "source": {
+    "format": "Postman Collection v2.1 JSON",
+    "path": "legacy/postman-v2.1/checkout-contract.postman_collection.json",
+    "requests": 4
+  },
+  "migrations": {
+    "postmanV3": {
+      "tool": "Postman CLI 1.102.0",
+      "command": "postman collection migrate legacy/postman-v2.1/checkout-contract.postman_collection.json -o <temp>/postman-v3",
+      "exitCode": 0,
+      "generatedArtifact": {
+        "files": 5,
+        "bytes": 3042,
+        "lines": 118,
+        "fileHashes": [
+          ".resources/definition.yaml:492e6dfd95a7",
+          "Add Item.request.yaml:71bef7c4de12",
+          "Checkout.request.yaml:c0057147c13c",
+          "Create Cart.request.yaml:44d401fbfea8",
+          "Partial Refund.request.yaml:f2d14f4d9588"
+        ]
+      },
+      "matchesCommittedV3": true,
+      "mismatches": []
+    },
+    "brunoOpenCollection": {
+      "tool": "Bruno CLI 4.4.0",
+      "command": "bru import postman -s legacy/postman-v2.1/checkout-contract.postman_collection.json -o <temp>/bruno-import",
+      "exitCode": 0,
+      "generatedArtifact": {
+        "files": 5,
+        "bytes": 4185,
+        "lines": 232,
+        "fileHashes": [
+          "Add Item.yml:059d7432fe47",
+          "Checkout.yml:39d71e9dafbd",
+          "Create Cart.yml:fc4e001079bc",
+          "Partial Refund.yml:e88d991fb01b",
+          "opencollection.yml:1034e0706e9f"
+        ]
+      },
+      "requestFilesMatchCommitted": true,
+      "requestMismatches": [],
+      "openCollectionMatchesAfterLocalBaseUrlAdaptation": true
+    },
+    "insomniaV5": {
+      "tool": "Inso 13.5.0",
+      "cliImportCommand": null,
+      "note": "Inso 13.5.0 exposes run commands but no Postman-to-Insomnia CLI import command; the v5 YAML in this pack is the checked-in canonical artifact.",
+      "canonicalArtifact": {
+        "files": 1,
+        "bytes": 5355,
+        "lines": 197,
+        "fileHashes": [
+          "payfuse-checkout.collection.yaml:311c0798c270"
+        ]
+      }
+    }
+  },
+  "canonicalArtifacts": {
+    "postmanV3": {
+      "files": 5,
+      "bytes": 3042,
+      "lines": 118,
+      "fileHashes": [
+        ".resources/definition.yaml:492e6dfd95a7",
+        "Add Item.request.yaml:71bef7c4de12",
+        "Checkout.request.yaml:c0057147c13c",
+        "Create Cart.request.yaml:44d401fbfea8",
+        "Partial Refund.request.yaml:f2d14f4d9588"
+      ]
+    },
+    "brunoOpenCollection": {
+      "files": 6,
+      "bytes": 4385,
+      "lines": 242,
+      "fileHashes": [
+        "Add Item.yml:059d7432fe47",
+        "Checkout.yml:39d71e9dafbd",
+        "Create Cart.yml:fc4e001079bc",
+        "Partial Refund.yml:e88d991fb01b",
+        "environments/local.yml:1c57adef5b02",
+        "opencollection.yml:fc0fbacd005a"
+      ]
+    },
+    "insomniaV5": {
+      "files": 1,
+      "bytes": 5355,
+      "lines": 197,
+      "fileHashes": [
+        "payfuse-checkout.collection.yaml:311c0798c270"
+      ]
+    },
+    "legacyPostmanV21": {
+      "files": 1,
+      "bytes": 5934,
+      "lines": 213,
+      "fileHashes": [
+        "checkout-contract.postman_collection.json:fd0c60aae08b"
+      ]
+    }
+  }
+}

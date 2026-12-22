@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "PayFuse Checkout Contract Tests",
-    "description": "Equivalent Postman collection for the checkout contract-test flow: create cart, add item, checkout, partial refund. Compare with the .bru files in api-tests/checkout to see the Git-diff trade-off.",
+    "description": "Source v2.1 export for the migration measurement. The runnable Postman artifact in this pack is the migrated v3 directory under postman/checkout-v3.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -10,12 +10,19 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "Authorization", "value": "Bearer {{authToken}}" }
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
         ],
         "url": {
           "raw": "{{baseUrl}}/carts",
-          "host": ["{{baseUrl}}"],
-          "path": ["carts"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carts"
+          ]
         }
       },
       "event": [
@@ -32,6 +39,10 @@
               "  const json = pm.response.json();",
               "  pm.expect(json).to.have.property('cartId');",
               "  pm.environment.set('cartId', json.cartId);",
+              "});",
+              "",
+              "pm.test('responds in under 400ms', () => {",
+              "  pm.expect(pm.response.responseTime).to.be.below(400);",
               "});"
             ]
           }
@@ -43,13 +54,25 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "Authorization", "value": "Bearer {{authToken}}" },
-          { "key": "Content-Type", "value": "application/json" }
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "url": {
           "raw": "{{baseUrl}}/carts/{{cartId}}/items",
-          "host": ["{{baseUrl}}"],
-          "path": ["carts", "{{cartId}}", "items"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "carts",
+            "{{cartId}}",
+            "items"
+          ]
         },
         "body": {
           "mode": "raw",
@@ -62,8 +85,16 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "pm.test('status is 200', () => {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
               "pm.test('stock is available', () => {",
               "  pm.expect(pm.response.json().stockSufficient).to.eql(true);",
+              "});",
+              "",
+              "pm.test('responds in under 400ms', () => {",
+              "  pm.expect(pm.response.responseTime).to.be.below(400);",
               "});"
             ]
           }
@@ -75,13 +106,23 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "Authorization", "value": "Bearer {{authToken}}" },
-          { "key": "Content-Type", "value": "application/json" }
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "url": {
           "raw": "{{baseUrl}}/checkout",
-          "host": ["{{baseUrl}}"],
-          "path": ["checkout"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "checkout"
+          ]
         },
         "body": {
           "mode": "raw",
@@ -102,6 +143,10 @@
               "  const json = pm.response.json();",
               "  pm.expect(json).to.have.property('transactionId');",
               "  pm.environment.set('transactionId', json.transactionId);",
+              "});",
+              "",
+              "pm.test('responds in under 400ms', () => {",
+              "  pm.expect(pm.response.responseTime).to.be.below(400);",
               "});"
             ]
           }
@@ -113,13 +158,23 @@
       "request": {
         "method": "POST",
         "header": [
-          { "key": "Authorization", "value": "Bearer {{authToken}}" },
-          { "key": "Content-Type", "value": "application/json" }
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "url": {
           "raw": "{{baseUrl}}/refunds",
-          "host": ["{{baseUrl}}"],
-          "path": ["refunds"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "refunds"
+          ]
         },
         "body": {
           "mode": "raw",
@@ -138,6 +193,10 @@
               "",
               "pm.test('refund is accepted', () => {",
               "  pm.expect(pm.response.json().status).to.eql('succeeded');",
+              "});",
+              "",
+              "pm.test('responds in under 600ms', () => {",
+              "  pm.expect(pm.response.responseTime).to.be.below(600);",
               "});"
             ]
           }

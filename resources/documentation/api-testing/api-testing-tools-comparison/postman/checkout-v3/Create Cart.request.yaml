@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/carts"
+method: POST
+headers:
+  Authorization: Bearer {{authToken}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status is 201', () => {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test('cartId is present', () => {
+        const json = pm.response.json();
+        pm.expect(json).to.have.property('cartId');
+        pm.environment.set('cartId', json.cartId);
+      });
+
+      pm.test('responds in under 400ms', () => {
+        pm.expect(pm.response.responseTime).to.be.below(400);
+      });
+    language: text/javascript
+order: 1000

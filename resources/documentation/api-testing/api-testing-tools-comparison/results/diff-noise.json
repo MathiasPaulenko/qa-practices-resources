@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "api-client-diff-noise-measurement",
+  "generatedAt": "2026-12-22T09:25:26.863Z",
+  "method": "copy each canonical artifact into a temporary git repository, commit it, apply the same semantic header addition to all four requests, then parse git diff --numstat",
+  "semanticChange": "add X-Client-Version: 2026.1 to Create Cart, Add Item, Checkout and Partial Refund",
+  "rows": [
+    {
+      "format": "postman-v3",
+      "semanticChange": "add X-Client-Version: 2026.1 to all four requests",
+      "filesChanged": 4,
+      "linesAdded": 4,
+      "linesDeleted": 0,
+      "totalLinesChanged": 4,
+      "changedFiles": [
+        "Add Item.request.yaml",
+        "Checkout.request.yaml",
+        "Create Cart.request.yaml",
+        "Partial Refund.request.yaml"
+      ],
+      "numstat": "1\t0\tAdd Item.request.yaml\n1\t0\tCheckout.request.yaml\n1\t0\tCreate Cart.request.yaml\n1\t0\tPartial Refund.request.yaml"
+    },
+    {
+      "format": "bruno-opencollection",
+      "semanticChange": "add X-Client-Version: 2026.1 to all four requests",
+      "filesChanged": 4,
+      "linesAdded": 8,
+      "linesDeleted": 0,
+      "totalLinesChanged": 8,
+      "changedFiles": [
+        "Add Item.yml",
+        "Checkout.yml",
+        "Create Cart.yml",
+        "Partial Refund.yml"
+      ],
+      "numstat": "2\t0\tAdd Item.yml\n2\t0\tCheckout.yml\n2\t0\tCreate Cart.yml\n2\t0\tPartial Refund.yml"
+    },
+    {
+      "format": "insomnia-v5",
+      "semanticChange": "add X-Client-Version: 2026.1 to all four requests",
+      "filesChanged": 1,
+      "linesAdded": 8,
+      "linesDeleted": 0,
+      "totalLinesChanged": 8,
+      "changedFiles": [
+        "payfuse-checkout.collection.yaml"
+      ],
+      "numstat": "8\t0\tpayfuse-checkout.collection.yaml"
+    },
+    {
+      "format": "postman-v2-1-legacy",
+      "semanticChange": "add X-Client-Version: 2026.1 to all four requests",
+      "filesChanged": 1,
+      "linesAdded": 16,
+      "linesDeleted": 0,
+      "totalLinesChanged": 16,
+      "changedFiles": [
+        "checkout-contract.postman_collection.json"
+      ],
+      "numstat": "16\t0\tcheckout-contract.postman_collection.json"
+    }
+  ]
+}

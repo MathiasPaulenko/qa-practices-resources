@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/refunds"
+method: POST
+headers:
+  Authorization: Bearer {{authToken}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "transactionId": "{{transactionId}}",
+      "amount": 500,
+      "reason": "requested_by_customer"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('status is 201', () => {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test('refund is accepted', () => {
+        pm.expect(pm.response.json().status).to.eql('succeeded');
+      });
+
+      pm.test('responds in under 600ms', () => {
+        pm.expect(pm.response.responseTime).to.be.below(600);
+      });
+    language: text/javascript
+order: 4000

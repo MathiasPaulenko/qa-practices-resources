@@ -1,0 +1,4 @@
+error: collection could not be loaded
+  unable to read data from file "postman/checkout-v3"
+  EISDIR: illegal operation on a directory, read '<pack>\postman\checkout-v3'
+

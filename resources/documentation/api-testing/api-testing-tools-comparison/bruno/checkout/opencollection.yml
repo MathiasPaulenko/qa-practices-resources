@@ -1,0 +1,20 @@
+opencollection: 1.0.0
+
+info:
+  name: PayFuse Checkout Contract Tests
+  version: "1"
+
+request:
+  variables:
+    - name: baseUrl
+      value: http://127.0.0.1:4021
+
+docs:
+  content: Source v2.1 export for the migration measurement. The runnable Postman artifact in this pack is the migrated v3 directory under postman/checkout-v3.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
