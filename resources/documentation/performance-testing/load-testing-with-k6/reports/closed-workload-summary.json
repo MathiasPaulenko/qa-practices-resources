@@ -1,0 +1,207 @@
+{
+    "metrics": {
+        "checks": {
+            "passes": 2396,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_reqs": {
+            "count": 1199,
+            "rate": 34.201494945415774
+        },
+        "http_req_duration": {
+            "avg": 87.49853554295237,
+            "min": 0.834096,
+            "med": 46.114297,
+            "max": 217.694799,
+            "p(90)": 202.4526568,
+            "p(95)": 202.9233127
+        },
+        "http_req_receiving": {
+            "min": 0.015631,
+            "med": 0.046151,
+            "max": 0.829026,
+            "p(90)": 0.11039600000000001,
+            "p(95)": 0.1260799,
+            "avg": 0.06338876146789003
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "http_req_waiting": {
+            "p(90)": 202.3722388,
+            "p(95)": 202.8356937,
+            "avg": 87.41874323769805,
+            "min": 0.69797,
+            "med": 46.055066,
+            "max": 217.64626
+        },
+        "data_sent": {
+            "count": 284378,
+            "rate": 8111.887180640073
+        },
+        "http_req_sending": {
+            "med": 0.01234,
+            "max": 0.602878,
+            "p(90)": 0.029340200000000007,
+            "p(95)": 0.03759309999999999,
+            "avg": 0.016403543786488752,
+            "min": 0.00405
+        },
+        "vus_max": {
+            "value": 3,
+            "min": 3,
+            "max": 3
+        },
+        "data_received": {
+            "count": 420297,
+            "rate": 11988.978916658394
+        },
+        "iteration_duration": {
+            "p(95)": 450.3261165,
+            "avg": 263.3707759273185,
+            "min": 76.586649,
+            "med": 434.645928,
+            "max": 451.709362,
+            "p(90)": 437.046846
+        },
+        "iterations": {
+            "count": 399,
+            "rate": 11.381481637381897
+        },
+        "vus": {
+            "value": 3,
+            "min": 3,
+            "max": 3
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0.834096,
+            "med": 46.114297,
+            "max": 217.694799,
+            "p(90)": 202.4526568,
+            "p(95)": 202.9233127,
+            "avg": 87.49853554295237
+        },
+        "order_journey_duration": {
+            "min": 76,
+            "med": 434,
+            "max": 452,
+            "p(90)": 437,
+            "p(95)": 450,
+            "avg": 263.3383458646617
+        },
+        "http_req_blocked": {
+            "med": 0.00349,
+            "max": 4.982334,
+            "p(90)": 0.00477,
+            "p(95)": 0.0054039999999999965,
+            "avg": 0.013905261884904088,
+            "min": 0.00106
+        },
+        "order_write_rejected": {
+            "passes": 0,
+            "fails": 399,
+            "value": 0
+        },
+        "http_req_failed": {
+            "fails": 1199,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_connecting": {
+            "med": 0,
+            "max": 1.881158,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.007050030859049208,
+            "min": 0
+        }
+    },
+    "setup_data": {
+        "token": "load-test-token"
+    },
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                    "token endpoint returns 200": {
+                        "name": "token endpoint returns 200",
+                        "path": "::setup::token endpoint returns 200",
+                        "id": "8857e773972759ec7e2719e661d2ece9",
+                        "passes": 1,
+                        "fails": 0
+                    },
+                    "token endpoint returns a bearer token": {
+                        "path": "::setup::token endpoint returns a bearer token",
+                        "id": "75a97e86672385a09b8a16540c88b281",
+                        "passes": 1,
+                        "fails": 0,
+                        "name": "token endpoint returns a bearer token"
+                    }
+                }
+            }
+        },
+        "checks": {
+            "orders list returns 200": {
+                "name": "orders list returns 200",
+                "path": "::orders list returns 200",
+                "id": "edc6920ec876e0571d7357fabcffc695",
+                "passes": 399,
+                "fails": 0
+            },
+            "orders list keeps the seeded shape": {
+                "path": "::orders list keeps the seeded shape",
+                "id": "4169fbbc79972412225daf17a7074355",
+                "passes": 399,
+                "fails": 0,
+                "name": "orders list keeps the seeded shape"
+            },
+            "product read returns 200": {
+                "name": "product read returns 200",
+                "path": "::product read returns 200",
+                "id": "5735717e5188704bcc7785898bfa3bec",
+                "passes": 399,
+                "fails": 0
+            },
+            "product keeps the seeded sku": {
+                "passes": 399,
+                "fails": 0,
+                "name": "product keeps the seeded sku",
+                "path": "::product keeps the seeded sku",
+                "id": "332ea5e2453e1808d2b8b10d2f9d5e43"
+            },
+            "order creation returns 201": {
+                "id": "ee2efa92400dcd9fa9943e8a9aede30b",
+                "passes": 399,
+                "fails": 0,
+                "name": "order creation returns 201",
+                "path": "::order creation returns 201"
+            },
+            "order creation accepts the payload": {
+                "passes": 399,
+                "fails": 0,
+                "name": "order creation accepts the payload",
+                "path": "::order creation accepts the payload",
+                "id": "760dcd1c3343d95687d0b1dc66fc3754"
+            }
+        },
+        "name": "",
+        "path": ""
+    }
+}

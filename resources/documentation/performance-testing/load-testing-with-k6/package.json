@@ -1,0 +1,14 @@
+{
+  "name": "qapractices-k6-load-testing-companion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start:api": "node mock-api.mjs",
+    "verify": "node scripts/verify-pack.mjs",
+    "capture:evidence": "node scripts/capture-evidence.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,23 +1,79 @@
-# .github/workflows/k6-load.yml
-name: k6 load test
+name: k6 SLA gate
+
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: '0 5 * * 1-5'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  load:
+  k6:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run k6 smoke test
-        uses: grafana/k6-action@v0.3.1
+
+      - uses: actions/setup-node@v4
         with:
-          filename: smoke-test.js
-          flags: --env BASE_URL=https://staging.qapractices.com/api/v1
-      - name: Upload results
+          node-version: 24
+
+      - name: Start the deterministic practice API
+        run: |
+          node mock-api.mjs > practice-api.log 2>&1 &
+          echo $! > practice-api.pid
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4010/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "practice API did not become healthy" >&2
+          exit 1
+
+      - name: Run the load gate and export the summary
+        run: |
+          mkdir -p reports-ci
+          docker run --rm --network host \
+            -v "${{ github.workspace }}:/work" \
+            -w /work \
+            grafana/k6:2.4.0 \
+            run --quiet \
+            -e BASE_URL=http://127.0.0.1:4010 \
+            --summary-export reports-ci/load-summary.json \
+            scenarios/load-test.js
+
+      - name: Prove that a crossed threshold exits 99
+        run: |
+          mkdir -p reports-ci
+          set +e
+          docker run --rm --network host \
+            -v "${{ github.workspace }}:/work" \
+            -w /work \
+            grafana/k6:2.4.0 \
+            run --quiet \
+            -e BASE_URL=http://127.0.0.1:4010 \
+            scenarios/threshold-fail-smoke.js > reports-ci/threshold-fail-output.txt 2>&1
+          code=$?
+          set -e
+          echo "k6 threshold probe exit code: $code" | tee reports-ci/threshold-fail-exit.txt
+          if [ "$code" -ne 99 ]; then
+            echo "expected k6 to exit 99 when the impossible latency threshold is crossed" >&2
+            exit 1
+          fi
+
+      - name: Stop the practice API
+        if: always()
+        run: |
+          if [ -f practice-api.pid ]; then
+            kill "$(cat practice-api.pid)" 2>/dev/null || true
+          fi
+
+      - name: Upload k6 evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: k6-results
-          path: results.json
+          name: k6-load-evidence
+          path: |
+            reports-ci/
+            practice-api.log
+          if-no-files-found: error

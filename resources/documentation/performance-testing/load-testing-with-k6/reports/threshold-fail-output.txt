@@ -1,0 +1,59 @@
+# evidence-capture: load-testing-with-k6
+# scenario: threshold-fail
+# command: docker run --rm -i -v <companion>:/work -w /work grafana/k6:2.4.0 run --quiet -e BASE_URL=http://host.docker.internal:4010 --summary-export reports/threshold-fail-summary.json scenarios/threshold-fail-smoke.js
+# k6-version: k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)
+# target: local deterministic practice API on port 4010
+# configured-duration: 5s
+# measured-wall-time: 6.86s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    http_req_duration
+    ✗ 'p(95)<1' p(95)=32.79ms
+
+    http_req_failed
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 110     21.796218/s
+    checks_succeeded...: 100.00% 110 out of 110
+    checks_failed......: 0.00%   0 out of 110
+
+    ✓ token endpoint returns 200
+    ✓ token endpoint returns a bearer token
+    ✓ orders list returns 200
+    ✓ orders list keeps the seeded shape
+    ✓ product read returns 200
+    ✓ product keeps the seeded sku
+    ✓ order creation returns 201
+    ✓ order creation accepts the payload
+
+    CUSTOM
+    order_journey_duration.........: avg=78.277778 min=76       med=78       max=80       p(90)=80       p(95)=80      
+    order_write_rejected...........: 0.00% 0 out of 18
+
+    HTTP
+    http_req_duration..............: avg=25.32ms   min=927.47µs med=30.65ms  max=33.28ms  p(90)=32.37ms  p(95)=32.79ms 
+      { expected_response:true }...: avg=25.32ms   min=927.47µs med=30.65ms  max=33.28ms  p(90)=32.37ms  p(95)=32.79ms 
+    http_req_failed................: 0.00% 0 out of 56
+    http_reqs......................: 56    11.096256/s
+
+    EXECUTION
+    iteration_duration.............: avg=278.79ms  min=275.81ms med=278.98ms max=280.58ms p(90)=280.22ms p(95)=280.52ms
+    iterations.....................: 18    3.566654/s
+    vus............................: 1     min=1       max=1
+    vus_max........................: 1     min=1       max=1
+
+    NETWORK
+    data_received..................: 20 kB 3.9 kB/s
+    data_sent......................: 13 kB 2.7 kB/s
+
+
+
+time="<captured-utc>" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"

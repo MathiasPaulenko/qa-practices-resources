@@ -1,0 +1,17 @@
+{
+  "counters": {
+    "totalRequests": 4057,
+    "authRequests": 1,
+    "orderReads": 1351,
+    "orderCreates": 1351,
+    "productReads": 1351,
+    "unauthorized": 0,
+    "validationErrors": 0
+  },
+  "retainedPayloads": 4053,
+  "retainedBytes": 4150272,
+  "profileKeys": [
+    "leak:soak",
+    "normal:default"
+  ]
+}

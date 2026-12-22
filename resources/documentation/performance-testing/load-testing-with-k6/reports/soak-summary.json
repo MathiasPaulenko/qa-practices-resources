@@ -1,0 +1,210 @@
+{
+    "metrics": {
+        "http_req_blocked": {
+            "p(95)": 0.00764,
+            "avg": 0.010302386189889032,
+            "min": 0.00161,
+            "med": 0.00441,
+            "max": 3.443926,
+            "p(90)": 0.00676
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "data_received": {
+            "count": 1421801,
+            "rate": 15746.443085505894
+        },
+        "http_reqs": {
+            "count": 4055,
+            "rate": 44.9091164739133
+        },
+        "http_req_receiving": {
+            "avg": 0.08558528236744752,
+            "min": 0.01359,
+            "med": 0.085701,
+            "max": 0.454179,
+            "p(90)": 0.1267546,
+            "p(95)": 0.14042999999999986
+        },
+        "iteration_duration": {
+            "avg": 163.44597124944494,
+            "min": 67.068453,
+            "med": 167.387788,
+            "max": 267.34488,
+            "p(90)": 238.662655,
+            "p(95)": 250.5567415
+        },
+        "http_req_duration{expected_response:true}": {
+            "avg": 54.26005018002461,
+            "min": 1.151124,
+            "med": 53.868093,
+            "max": 98.043016,
+            "p(90)": 79.6827284,
+            "p(95)": 90.55946269999998
+        },
+        "iterations": {
+            "count": 1351,
+            "rate": 14.96232215937284
+        },
+        "data_sent": {
+            "count": 933831,
+            "rate": 10342.176361516875
+        },
+        "order_write_rejected": {
+            "fails": 1351,
+            "passes": 0,
+            "value": 0
+        },
+        "checks": {
+            "passes": 8108,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_waiting": {
+            "avg": 54.15026961923545,
+            "min": 0.980342,
+            "med": 53.763038,
+            "max": 97.941524,
+            "p(90)": 79.5506326,
+            "p(95)": 90.38923399999999
+        },
+        "vus": {
+            "value": 4,
+            "min": 1,
+            "max": 4
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 4055,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_sending": {
+            "avg": 0.024195278421701584,
+            "min": 0.00518,
+            "med": 0.017261,
+            "max": 0.241515,
+            "p(90)": 0.042251,
+            "p(95)": 0.046034
+        },
+        "http_req_duration": {
+            "p(95)": 90.55946269999998,
+            "avg": 54.26005018002461,
+            "min": 1.151124,
+            "med": 53.868093,
+            "max": 98.043016,
+            "p(90)": 79.6827284,
+            "thresholds": {
+                "p(95)<450": false
+            }
+        },
+        "http_req_connecting": {
+            "avg": 0.0045400310727496925,
+            "min": 0,
+            "med": 0,
+            "max": 1.770521,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "order_journey_duration": {
+            "med": 167,
+            "max": 267,
+            "p(90)": 239,
+            "p(95)": 251,
+            "avg": 163.41450777202073,
+            "min": 67
+        }
+    },
+    "setup_data": {
+        "token": "load-test-token"
+    },
+    "root_group": {
+        "checks": {
+            "orders list returns 200": {
+                "name": "orders list returns 200",
+                "path": "::orders list returns 200",
+                "id": "edc6920ec876e0571d7357fabcffc695",
+                "passes": 1351,
+                "fails": 0
+            },
+            "orders list keeps the seeded shape": {
+                "id": "4169fbbc79972412225daf17a7074355",
+                "passes": 1351,
+                "fails": 0,
+                "name": "orders list keeps the seeded shape",
+                "path": "::orders list keeps the seeded shape"
+            },
+            "product read returns 200": {
+                "name": "product read returns 200",
+                "path": "::product read returns 200",
+                "id": "5735717e5188704bcc7785898bfa3bec",
+                "passes": 1351,
+                "fails": 0
+            },
+            "product keeps the seeded sku": {
+                "id": "332ea5e2453e1808d2b8b10d2f9d5e43",
+                "passes": 1351,
+                "fails": 0,
+                "name": "product keeps the seeded sku",
+                "path": "::product keeps the seeded sku"
+            },
+            "order creation returns 201": {
+                "name": "order creation returns 201",
+                "path": "::order creation returns 201",
+                "id": "ee2efa92400dcd9fa9943e8a9aede30b",
+                "passes": 1351,
+                "fails": 0
+            },
+            "order creation accepts the payload": {
+                "id": "760dcd1c3343d95687d0b1dc66fc3754",
+                "passes": 1351,
+                "fails": 0,
+                "name": "order creation accepts the payload",
+                "path": "::order creation accepts the payload"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "setup": {
+                "name": "setup",
+                "path": "::setup",
+                "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+                "groups": {},
+                "checks": {
+                    "token endpoint returns 200": {
+                        "name": "token endpoint returns 200",
+                        "path": "::setup::token endpoint returns 200",
+                        "id": "8857e773972759ec7e2719e661d2ece9",
+                        "passes": 1,
+                        "fails": 0
+                    },
+                    "token endpoint returns a bearer token": {
+                        "name": "token endpoint returns a bearer token",
+                        "path": "::setup::token endpoint returns a bearer token",
+                        "id": "75a97e86672385a09b8a16540c88b281",
+                        "passes": 1,
+                        "fails": 0
+                    }
+                }
+            }
+        }
+    }
+}

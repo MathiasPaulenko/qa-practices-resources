@@ -1,0 +1,69 @@
+# evidence-capture: load-testing-with-k6
+# scenario: load
+# command: docker run --rm -i -v <companion>:/work -w /work grafana/k6:2.4.0 run --quiet -e BASE_URL=http://host.docker.internal:4010 --summary-export reports/load-summary.json scenarios/load-test.js
+# k6-version: k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)
+# target: local deterministic practice API on port 4010
+# configured-duration: 45s plus ramp-down
+# measured-wall-time: 46.79s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{endpoint:create-order}
+    ✓ 'p(95)<300' p(95)=31.8ms
+
+    http_req_duration{endpoint:orders}
+    ✓ 'p(95)<250' p(95)=32.63ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+    order_journey_duration
+    ✓ 'p(95)<500' p(95)=79
+
+    order_write_rejected
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 23576   523.209359/s
+    checks_succeeded...: 100.00% 23576 out of 23576
+    checks_failed......: 0.00%   0 out of 23576
+
+    ✓ token endpoint returns 200
+    ✓ token endpoint returns a bearer token
+    ✓ orders list returns 200
+    ✓ orders list keeps the seeded shape
+    ✓ product read returns 200
+    ✓ product keeps the seeded sku
+    ✓ order creation returns 201
+    ✓ order creation accepts the payload
+
+    CUSTOM
+    order_journey_duration.........: avg=77.820565 min=61       med=78      max=85       p(90)=79       p(95)=79      
+    order_write_rejected...........: 0.00%  0 out of 3929
+
+    HTTP
+    http_req_duration..............: avg=25.83ms   min=907.02µs med=30.76ms max=41.21ms  p(90)=31.78ms  p(95)=32.13ms 
+      { endpoint:create-order }....: avg=31.02ms   min=24.73ms  med=30.97ms max=41.21ms  p(90)=31.58ms  p(95)=31.8ms  
+      { endpoint:orders }..........: avg=31.16ms   min=19.98ms  med=31.22ms max=36.7ms   p(90)=32.21ms  p(95)=32.63ms 
+      { expected_response:true }...: avg=25.83ms   min=907.02µs med=30.76ms max=41.21ms  p(90)=31.78ms  p(95)=32.13ms 
+    http_req_failed................: 0.00%  0 out of 11789
+    http_reqs......................: 11789  261.626872/s
+
+    EXECUTION
+    iteration_duration.............: avg=278.44ms  min=261.72ms med=278.6ms max=285.22ms p(90)=279.74ms p(95)=280.13ms
+    iterations.....................: 3929   87.194162/s
+    vus............................: 2      min=1          max=49
+    vus_max........................: 50     min=50         max=50
+
+    NETWORK
+    data_received..................: 4.1 MB 92 kB/s
+    data_sent......................: 2.7 MB 61 kB/s
+
+
+

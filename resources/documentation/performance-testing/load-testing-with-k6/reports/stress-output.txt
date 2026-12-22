@@ -1,0 +1,58 @@
+# evidence-capture: load-testing-with-k6
+# scenario: stress
+# command: docker run --rm -i -v <companion>:/work -w /work grafana/k6:2.4.0 run --quiet -e BASE_URL=http://host.docker.internal:4010 --summary-export reports/stress-summary.json scenarios/stress-test.js
+# k6-version: k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)
+# target: local deterministic practice API on port 4010
+# configured-duration: 50s plus ramp-down
+# measured-wall-time: 51.74s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.98' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<800' p(95)=32.25ms
+
+    http_req_failed
+    ✓ 'rate<0.05' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 61850   1232.375998/s
+    checks_succeeded...: 100.00% 61850 out of 61850
+    checks_failed......: 0.00%   0 out of 61850
+
+    ✓ token endpoint returns 200
+    ✓ token endpoint returns a bearer token
+    ✓ orders list returns 200
+    ✓ orders list keeps the seeded shape
+    ✓ product read returns 200
+    ✓ product keeps the seeded sku
+    ✓ order creation returns 201
+    ✓ order creation accepts the payload
+
+    CUSTOM
+    order_journey_duration.........: avg=77.713232 min=60       med=78       max=102      p(90)=79       p(95)=79      
+    order_write_rejected...........: 0.00%  0 out of 10308
+
+    HTTP
+    http_req_duration..............: avg=25.81ms   min=950.47µs med=30.75ms  max=41.09ms  p(90)=31.9ms   p(95)=32.25ms 
+      { expected_response:true }...: avg=25.81ms   min=950.47µs med=30.75ms  max=41.09ms  p(90)=31.9ms   p(95)=32.25ms 
+    http_req_failed................: 0.00%  0 out of 30926
+    http_reqs......................: 30926  616.207924/s
+
+    EXECUTION
+    iteration_duration.............: avg=278.27ms  min=261.22ms med=278.62ms max=301.71ms p(90)=279.77ms p(95)=280.05ms
+    iterations.....................: 10308  205.389358/s
+    vus............................: 3      min=3          max=99 
+    vus_max........................: 100    min=100        max=100
+
+    NETWORK
+    data_received..................: 11 MB  216 kB/s
+    data_sent......................: 7.2 MB 144 kB/s
+
+
+

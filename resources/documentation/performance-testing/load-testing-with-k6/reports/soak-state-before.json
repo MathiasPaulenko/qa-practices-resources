@@ -1,0 +1,14 @@
+{
+  "counters": {
+    "totalRequests": 1,
+    "authRequests": 0,
+    "orderReads": 0,
+    "orderCreates": 0,
+    "productReads": 0,
+    "unauthorized": 0,
+    "validationErrors": 0
+  },
+  "retainedPayloads": 0,
+  "retainedBytes": 0,
+  "profileKeys": []
+}

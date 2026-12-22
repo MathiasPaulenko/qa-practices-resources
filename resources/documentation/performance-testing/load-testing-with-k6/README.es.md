@@ -1,63 +1,93 @@
-# Companion de Load Testing con k6
+# Pack de evidencia de load testing con k6
 
-Scripts de load testing ejecutables con k6 v0.56 para la [guía de Load Testing con k6](https://qapractices.com/es/documentation/load-testing-with-k6/).
+Pack ejecutable de evidencia para la guía de QAPractices [Load testing con k6: qué demuestra cada escenario](https://qapractices.com/es/documentation/load-testing-with-k6/). Usa k6 v2.4.0 contra una API localhost determinista para mostrar qué demuestran realmente las corridas smoke, load, stress, spike y soak.
+
+**No apuntes estos scripts a producción ni a un staging compartido.** Cada iteración escribe una orden. Ejecuta la API incluida en local y después adapta la forma de carga a un entorno de performance dedicado.
+
+## Contenido
+
+| Ruta | Propósito |
+| --- | --- |
+| `mock-api.mjs` | API de práctica Node sin dependencias en el puerto 4010, con órdenes sembradas, auth por token, errores de validación, perfiles de degradación e inspección de estado. |
+| `lib/common.js` | Autenticación compartida, carga de usuarios con `SharedArray`, journey de órdenes de tres pasos, checks y métricas de negocio. |
+| `scenarios/smoke-test.js` | Canario de dos VUs para verificar harness y forma de respuestas. |
+| `scenarios/load-test.js` | Rampa orientada a SLA hasta 50 VUs con thresholds por endpoint, journey y rechazo de escritura. |
+| `scenarios/stress-test.js` | Rampa diagnóstica de concurrencia de 50 a 100 VUs. |
+| `scenarios/spike-test.js` | Salto repentino de 5 a 100 VUs, sostenimiento y descenso. |
+| `scenarios/soak-test.js` | Canario de leak de noventa segundos a 15 iteraciones/s; no reemplaza un soak de horas. |
+| `scenarios/closed-workload.js` | Sonda de comparación closed con tres VUs fijos. |
+| `scenarios/open-workload.js` | Sonda de comparación open a 30 iteraciones/s con guarda de dropped iterations. |
+| `scenarios/threshold-fail-smoke.js` | Threshold imposible `p(95)<1` usado para demostrar el exit code 99. |
+| `scenarios/auth-per-iteration-probe.js` | Mide el costo de autenticar dentro de cada iteración. |
+| `reports/` | Salidas de terminal versionadas, resúmenes crudos de k6, estado del servidor en soak y resumen agregado de evidencia. |
+| `.github/workflows/k6-load.yml` | Gate de CI para pull request/manual con Docker, artifact real de summary y sonda negativa de exit code. |
 
 ## Requisitos
 
-- [k6 v0.56](https://k6.io/docs/get-started/installation/) o superior
-- Node.js 18+ (para scripts de pre-procesamiento)
-- Una API de staging contra la que testear
+- Node.js 20 o superior. La evidencia se capturó localmente con Node v26.13.1.
+- Docker. La evidencia se capturó con Docker 29.10.1 y la imagen `grafana/k6:2.4.0`.
+- No hacen falta dependencias npm.
 
-## Archivos
-
-| Archivo | Descripción |
-| --- | --- |
-| `api-load.js` | Script principal de load test con flujo de login + búsqueda de órdenes, métricas custom y thresholds |
-| `smoke-test.js` | Smoke test corto y con poca carga (5 VUs, 1 min) |
-| `stress-test.js` | Ramp 0 a 400 VUs para encontrar el punto de ruptura |
-| `spike-test.js` | Salto a 1000 VUs en 10s, sostener 1 min, bajar |
-| `soak-test.js` | 100 rps por 4 horas para detectar memory leaks |
-| `data/users.json` | Datos de ejemplo de usuarios para requests parametrizados |
-| `.github/workflows/k6-load.yml` | Workflow de GitHub Actions para integración CI |
+Las credenciales de práctica son `load@qapractices.dev` y `load2@qapractices.dev`, ambas con password `correct-horse`. Solo existen en la API localhost.
 
 ## Inicio rápido
 
+Levanta la API en una terminal:
+
 ```bash
-# Instalar k6 (macOS)
-brew install k6
-
-# Instalar k6 (Windows)
-choco install k6
-
-# Ejecutar el load test principal
-k6 run api-load.js
-
-# Ejecutar contra otro entorno
-BASE_URL=https://staging-02.qapractices.com/api/v1 k6 run api-load.js
-
-# Ejecutar smoke test
-k6 run smoke-test.js
-
-# Ejecutar en Docker
-docker run --rm -v $(pwd):/scripts -w /scripts grafana/k6:2.2.0 run api-load.js
-
-# Ejecutar en k6 Cloud
-k6 cloud run api-load.js
+node mock-api.mjs
 ```
 
-## Variables de entorno
+Ejecuta un smoke test en otra terminal. En Windows y macOS:
 
-| Variable | Default | Descripción |
-| --- | --- | --- |
-| `BASE_URL` | `https://staging.qapractices.com/api/v1` | URL base de la API target |
-| `USER` | `qa-load@qapractices.com` | Email de login |
-| `PASS` | `Str0ngP@ss!` | Password de login |
-| `API_TOKEN` | (none) | Token pre-generado para el script de métricas custom |
+```bash
+docker run --rm -i -v "${PWD}:/work" -w /work grafana/k6:2.4.0 run --quiet -e BASE_URL=http://host.docker.internal:4010 --summary-export reports/smoke-summary.json scenarios/smoke-test.js
+```
 
-## CI/CD
+En Linux usa la red del host:
 
-El workflow de GitHub Actions incluido corre un smoke test en cada push a `main` y los días hábiles a las 5 AM UTC. Ver `.github/workflows/k6-load.yml`.
+```bash
+docker run --rm -i --network host -v "${PWD}:/work" -w /work grafana/k6:2.4.0 run --quiet -e BASE_URL=http://127.0.0.1:4010 --summary-export reports/smoke-summary.json scenarios/smoke-test.js
+```
 
-## Origen
+Ejecuta las comprobaciones estructurales sin Docker:
 
-Este companion es parte del recurso de [QAPractices](https://qapractices.com): [Load Testing con k6: Escenarios, Métricas y k6 Cloud](https://qapractices.com/es/documentation/load-testing-with-k6/).
+```bash
+npm run verify
+```
+
+## Evidencia medida
+
+La evidencia versionada se capturó el 2026-12-23 con `npm run capture:evidence`, que resetea la API antes de cada escenario y guarda tanto la salida de terminal como el JSON de `--summary-export`. Los números son mediciones, no promesas universales de performance; pequeñas variaciones son esperables en otra máquina.
+
+| Sonda | Exit | Resultado medido |
+| --- | ---: | --- |
+| Smoke | 0 | 258 iteraciones, 776 requests, p95 HTTP de 31,7 ms, 100% checks. |
+| Auth por iteración | 0 | 214 iteraciones y 857 requests en la misma forma de 10 segundos donde smoke hizo 258 iteraciones y 776 requests. |
+| Load | 0 | 3.929 iteraciones; p95 de orders 32,6 ms; p95 de create-order 31,8 ms; todos los thresholds de SLA pasaron. |
+| Stress | 0 | 10.308 iteraciones, p95 HTTP de 32,3 ms, sin requests HTTP fallidos; la corrida no alcanzó un punto de ruptura del servidor. |
+| Spike | 0 | 7.374 iteraciones, p95 HTTP de 33,3 ms después de saltar de 5 a 100 VUs. |
+| Soak canary | 0 | 1.351 iteraciones; p95 del journey de 251 ms; el servidor retuvo 4.053 payloads / 4.150.272 bytes. |
+| Workload closed | 0 | 399 iteraciones a 11,4 iteraciones/s cuando el perfil degradado enlenteció el pool fijo de tres VUs. |
+| Workload open | 0 | 1.050 iteraciones a 29,6 iteraciones/s con 0 dropped iterations. |
+| Fallo de threshold | 99 | El threshold imposible `p(95)<1` se cruzó y k6 salió con 99 como se esperaba. |
+
+La observación importante de closed vs open es la forma del throughput, no que una latencia sea universalmente mejor. El pool closed reduce presión cuando las respuestas se enlentecen; el modelo open sigue inyectando la arrival rate configurada y expone fallos del generador mediante `dropped_iterations`.
+
+## Refrescar la evidencia
+
+Con la API corriendo en el puerto 4010:
+
+```bash
+npm run capture:evidence
+```
+
+El script ejecuta todos los escenarios, espera que la sonda de threshold salga con 99, escribe `reports/evidence-summary.json` y guarda el estado del soak antes y después del canario de leak. Los JSON no tienen un campo volátil `generatedAt`, así que los diffs se concentran en datos medidos y no en timestamps de captura.
+
+## Comprobaciones discriminables
+
+`npm run verify` está diseñado para fallar cuando se sabotea el oracle de práctica. Los casos negativos son los 401 por autenticación inválida o ausente, el error exacto `ORDER_ITEMS_INVALID` y la comprobación temporal de degradación. Si uno de esos comportamientos se elimina o se debilita, la verificación debería ponerse en rojo; una corrida verde con un oracle roto no es evidencia válida.
+
+## Comportamiento en CI
+
+`.github/workflows/k6-load.yml` corre solo en pull requests y ejecución manual. Levanta la API de práctica, ejecuta el gate de load de SLA, demuestra que la sonda negativa sale con 99 y sube únicamente artifacts generados en el mismo job. No hay schedule habilitado, así que copiar el companion no genera uso inesperado de GitHub Actions.

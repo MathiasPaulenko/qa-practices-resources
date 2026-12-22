@@ -1,0 +1,58 @@
+# evidence-capture: load-testing-with-k6
+# scenario: soak
+# command: docker run --rm -i -v <companion>:/work -w /work grafana/k6:2.4.0 run --quiet -e BASE_URL=http://host.docker.internal:4010 --summary-export reports/soak-summary.json scenarios/soak-test.js
+# k6-version: k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)
+# target: local deterministic practice API on port 4010
+# configured-duration: 90s
+# measured-wall-time: 92.25s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration
+    ✓ 'p(95)<450' p(95)=90.55ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 8108    89.796083/s
+    checks_succeeded...: 100.00% 8108 out of 8108
+    checks_failed......: 0.00%   0 out of 8108
+
+    ✓ token endpoint returns 200
+    ✓ token endpoint returns a bearer token
+    ✓ orders list returns 200
+    ✓ orders list keeps the seeded shape
+    ✓ product read returns 200
+    ✓ product keeps the seeded sku
+    ✓ order creation returns 201
+    ✓ order creation accepts the payload
+
+    CUSTOM
+    order_journey_duration.........: avg=163.414508 min=67      med=167      max=267      p(90)=239      p(95)=251     
+    order_write_rejected...........: 0.00%  0 out of 1351
+
+    HTTP
+    http_req_duration..............: avg=54.26ms    min=1.15ms  med=53.86ms  max=98.04ms  p(90)=79.68ms  p(95)=90.55ms 
+      { expected_response:true }...: avg=54.26ms    min=1.15ms  med=53.86ms  max=98.04ms  p(90)=79.68ms  p(95)=90.55ms 
+    http_req_failed................: 0.00%  0 out of 4055
+    http_reqs......................: 4055   44.909116/s
+
+    EXECUTION
+    iteration_duration.............: avg=163.44ms   min=67.06ms med=167.38ms max=267.34ms p(90)=238.66ms p(95)=250.55ms
+    iterations.....................: 1351   14.962322/s
+    vus............................: 4      min=1         max=4 
+    vus_max........................: 10     min=10        max=10
+
+    NETWORK
+    data_received..................: 1.4 MB 16 kB/s
+    data_sent......................: 934 kB 10 kB/s
+
+
+

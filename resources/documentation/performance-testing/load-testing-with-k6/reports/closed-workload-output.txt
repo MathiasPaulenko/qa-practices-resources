@@ -1,0 +1,55 @@
+# evidence-capture: load-testing-with-k6
+# scenario: closed-workload
+# command: docker run --rm -i -v <companion>:/work -w /work grafana/k6:2.4.0 run --quiet -e BASE_URL=http://host.docker.internal:4010 --summary-export reports/closed-workload-summary.json scenarios/closed-workload.js
+# k6-version: k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)
+# target: local deterministic practice API on port 4010
+# configured-duration: 35s
+# measured-wall-time: 36.67s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 2396    68.34594/s
+    checks_succeeded...: 100.00% 2396 out of 2396
+    checks_failed......: 0.00%   0 out of 2396
+
+    ✓ token endpoint returns 200
+    ✓ token endpoint returns a bearer token
+    ✓ orders list returns 200
+    ✓ orders list keeps the seeded shape
+    ✓ product read returns 200
+    ✓ product keeps the seeded sku
+    ✓ order creation returns 201
+    ✓ order creation accepts the payload
+
+    CUSTOM
+    order_journey_duration.........: avg=263.338346 min=76       med=434      max=452      p(90)=437      p(95)=450     
+    order_write_rejected...........: 0.00%  0 out of 399
+
+    HTTP
+    http_req_duration..............: avg=87.49ms    min=834.09µs med=46.11ms  max=217.69ms p(90)=202.45ms p(95)=202.92ms
+      { expected_response:true }...: avg=87.49ms    min=834.09µs med=46.11ms  max=217.69ms p(90)=202.45ms p(95)=202.92ms
+    http_req_failed................: 0.00%  0 out of 1199
+    http_reqs......................: 1199   34.201495/s
+
+    EXECUTION
+    iteration_duration.............: avg=263.37ms   min=76.58ms  med=434.64ms max=451.7ms  p(90)=437.04ms p(95)=450.32ms
+    iterations.....................: 399    11.381482/s
+    vus............................: 3      min=3         max=3
+    vus_max........................: 3      min=3         max=3
+
+    NETWORK
+    data_received..................: 420 kB 12 kB/s
+    data_sent......................: 284 kB 8.1 kB/s
+
+
+
