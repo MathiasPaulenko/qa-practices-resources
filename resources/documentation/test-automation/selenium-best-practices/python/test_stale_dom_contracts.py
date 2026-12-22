@@ -14,6 +14,11 @@ def test_cached_reference_dies_but_refinding_completes(driver):
     cached = WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.ID, "flaky-stale")))
     cached.click()
 
+    # Count updates in the same render pass that replaces the button.
+    WebDriverWait(driver, 5).until(
+        EC.text_to_be_present_in_element((By.ID, "flaky-stale-count"), "1")
+    )
+
     with pytest.raises(StaleElementReferenceException):
         cached.click()
 
