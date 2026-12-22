@@ -10,7 +10,7 @@
   "lastUpdated": "2026-12-22",
   "tools": {
     "postman": "v12",
-    "postmanCli": "1.97.2",
+    "postmanCli": "1.102.0",
     "newman": "6.2.3",
     "node": "20+ (verified locally with v26.13.1)"
   },

@@ -3,7 +3,7 @@
   "api": "server.mjs",
   "runners": {
     "newman": "6.2.3",
-    "postmanCli": "1.97.2"
+    "postmanCli": "1.102.0"
   },
   "scenarios": {
     "scope-no-data": {

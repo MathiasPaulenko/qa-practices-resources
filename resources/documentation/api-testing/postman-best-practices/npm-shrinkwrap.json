@@ -9,7 +9,7 @@
       "version": "1.0.0",
       "devDependencies": {
         "newman": "6.2.3",
-        "postman-cli": "1.97.2"
+        "postman-cli": "1.102.0"
       },
       "engines": {
         "node": ">=20"
@@ -50,9 +50,9 @@
       }
     },
     "node_modules/@postman/pm-bin-linux-arm64": {
-      "version": "1.97.2",
-      "resolved": "https://registry.npmjs.org/@postman/pm-bin-linux-arm64/-/pm-bin-linux-arm64-1.97.2.tgz",
-      "integrity": "sha512-qvzMDkxUP6+5X896W40U3LvkjYpsI0mNVq8nKfEC+rPpEvWudHPPgzlTmtyekNTjnIhr/Utk+Q8SuHMIDLVVrg==",
+      "version": "1.102.0",
+      "resolved": "https://registry.npmjs.org/@postman/pm-bin-linux-arm64/-/pm-bin-linux-arm64-1.102.0.tgz",
+      "integrity": "sha512-WbZhrmLLYfkiiBWHxiQB1r6Jdw/VZkHftkrke9uNIKtE0W0DUJla2qMb2TEVEd1VTK4HgqWQv0VqdqXpausXaA==",
       "cpu": [
         "arm64"
       ],
@@ -63,9 +63,9 @@
       ]
     },
     "node_modules/@postman/pm-bin-linux-x64": {
-      "version": "1.97.2",
-      "resolved": "https://registry.npmjs.org/@postman/pm-bin-linux-x64/-/pm-bin-linux-x64-1.97.2.tgz",
-      "integrity": "sha512-N0ZKQCV/60WzgLFCYO2gMGkKW8KkSjpxHGIT/eM11qV4L6nx/QHMY56r1IF1CWC3t6TogI4cqHCD5iknLNld6w==",
+      "version": "1.102.0",
+      "resolved": "https://registry.npmjs.org/@postman/pm-bin-linux-x64/-/pm-bin-linux-x64-1.102.0.tgz",
+      "integrity": "sha512-zZ1isDvG5mjZG6xVqgOKysrlHRiqt5lxWJ9NXZu5bkvDPwepPlplIQrBUlNyM6vcZUc48fZydMGCXNyWKY7bAA==",
       "cpu": [
         "x64"
       ],
@@ -76,9 +76,9 @@
       ]
     },
     "node_modules/@postman/pm-bin-macos-arm64": {
-      "version": "1.97.2",
-      "resolved": "https://registry.npmjs.org/@postman/pm-bin-macos-arm64/-/pm-bin-macos-arm64-1.97.2.tgz",
-      "integrity": "sha512-zd6/xxp0Tic47MCL5UBzc0PRQHGHVQvRCyGoAGX1HEAawUf4l34cYA7zyQiYTKkNt021GQ/JsJkYT1GgYO4Pww==",
+      "version": "1.102.0",
+      "resolved": "https://registry.npmjs.org/@postman/pm-bin-macos-arm64/-/pm-bin-macos-arm64-1.102.0.tgz",
+      "integrity": "sha512-W491SxKlJTOXXK9aubcWIUGdjp3bN/MCx+elSiAANmR2DI1NBtcSzPc+gZyOzgiQFAwbYW/gQ4R/25WXp2lcRA==",
       "cpu": [
         "arm64"
       ],
@@ -89,9 +89,9 @@
       ]
     },
     "node_modules/@postman/pm-bin-macos-x64": {
-      "version": "1.97.2",
-      "resolved": "https://registry.npmjs.org/@postman/pm-bin-macos-x64/-/pm-bin-macos-x64-1.97.2.tgz",
-      "integrity": "sha512-+YH6miVj/zqb8Eo2AHiaRUlL9+i66cvmKyAv/xX7lpb2co5rv0QsaBefCcQrjYMwbcm0na3FTFdVWJBJcyOOUg==",
+      "version": "1.102.0",
+      "resolved": "https://registry.npmjs.org/@postman/pm-bin-macos-x64/-/pm-bin-macos-x64-1.102.0.tgz",
+      "integrity": "sha512-0I70GJABGwcwnq3TeE5LKkINj8wmdKR9wImGYwiKleC+JQ+azIymR4TYdVDgp29B4GgPgw8qAIa5j2HXu9MqMw==",
       "cpu": [
         "x64"
       ],
@@ -102,9 +102,9 @@
       ]
     },
     "node_modules/@postman/pm-bin-windows-x64": {
-      "version": "1.97.2",
-      "resolved": "https://registry.npmjs.org/@postman/pm-bin-windows-x64/-/pm-bin-windows-x64-1.97.2.tgz",
-      "integrity": "sha512-5yHgsZDhSf5FLFuSJvmQDIuM8LXh7HZ4wGSOdyGWLlVX6UJ0VEyriA3ZCY9h9MCjNnOIkuhYhtYkRQsJpulJ7w==",
+      "version": "1.102.0",
+      "resolved": "https://registry.npmjs.org/@postman/pm-bin-windows-x64/-/pm-bin-windows-x64-1.102.0.tgz",
+      "integrity": "sha512-a32El/XAJuVmfsdFnsA0KLoME11RlXpRkFTHIIVJHryfr0ml6MDK9M47ExuC0q5/JcgOHwhY27f9EdmcE/gjIQ==",
       "cpu": [
         "x64"
       ],
@@ -1144,20 +1144,20 @@
       "license": "MIT"
     },
     "node_modules/postman-cli": {
-      "version": "1.97.2",
-      "resolved": "https://registry.npmjs.org/postman-cli/-/postman-cli-1.97.2.tgz",
-      "integrity": "sha512-aa1c5O/V3IFob3pqRdQIun5bur3COOrw5GZv7pW/daACMp4yHYM4xc+EIVXUDZGnmIBkZkKZvPvyndfT2c2ToQ==",
+      "version": "1.102.0",
+      "resolved": "https://registry.npmjs.org/postman-cli/-/postman-cli-1.102.0.tgz",
+      "integrity": "sha512-WkUoHs1K17Tu6sH+bRd24Ye9qKKUAhCHT2FagxUPASdV1Fh9Gjl/x498dd4k7eVLG0+2e5SRCf/UroducvmF1Q==",
       "dev": true,
       "hasInstallScript": true,
       "bin": {
         "postman": "bin/postman.js"
       },
       "optionalDependencies": {
-        "@postman/pm-bin-linux-arm64": "1.97.2",
-        "@postman/pm-bin-linux-x64": "1.97.2",
-        "@postman/pm-bin-macos-arm64": "1.97.2",
-        "@postman/pm-bin-macos-x64": "1.97.2",
-        "@postman/pm-bin-windows-x64": "1.97.2"
+        "@postman/pm-bin-linux-arm64": "1.102.0",
+        "@postman/pm-bin-linux-x64": "1.102.0",
+        "@postman/pm-bin-macos-arm64": "1.102.0",
+        "@postman/pm-bin-macos-x64": "1.102.0",
+        "@postman/pm-bin-windows-x64": "1.102.0"
       }
     },
     "node_modules/postman-collection": {

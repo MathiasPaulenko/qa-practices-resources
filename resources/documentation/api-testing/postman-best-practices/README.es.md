@@ -32,7 +32,7 @@ Este pack no es un tutorial para enviar el primer request. Es un laboratorio peq
 ## Requisitos
 
 - Node.js 20 o superior. El pack se verificó localmente con Node.js `v26.13.1` y npm `11.20.0`.
-- Newman `6.2.3` y Postman CLI `1.97.2`, pineados en `npm-shrinkwrap.json`.
+- Newman `6.2.3` y Postman CLI `1.102.0`, pineados en `npm-shrinkwrap.json`.
 - Postman v12 si quieres inspeccionar la migración v3 en la GUI.
 
 ## Inicio rápido
@@ -121,7 +121,7 @@ El fallo capturado está en `reports/hidden-folder-output.txt`: la lectura del i
 node node_modules/postman-cli/bin/postman.js collection migrate collections/legacy-v21.postman_collection.json -o collections/native-v3
 ```
 
-Newman 6.2.3 no puede cargar el directorio resultante. `reports/newman-v3-output.txt` termina en el error real: `EISDIR: illegal operation on a directory`. Postman CLI 1.97.2 ejecuta ese mismo directorio correctamente en `reports/postman-cli-v3-output.txt`.
+Newman 6.2.3 no puede cargar el directorio resultante. `reports/newman-v3-output.txt` termina en el error real: `EISDIR: illegal operation on a directory`. Postman CLI 1.102.0 ejecuta ese mismo directorio correctamente en `reports/postman-cli-v3-output.txt`.
 
 El directorio v3 está versionado para reproducir el fallo y la corrida exitosa sin cuenta de Postman. Si cambias la fuente v2.1, regenéralo con `npm run build:v3`; el verificador compara una migración nueva contra el directorio versionado.
 
