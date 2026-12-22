@@ -1,0 +1,30 @@
+$ git bisect start
+status: waiting for both 'good' and 'bad' commits
+
+$ git bisect bad v2.0.0
+status: waiting for 'good' commit(s), 'bad' commit known
+
+$ git bisect good v1.0.0
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[602bb5a011ff932819f0ae1c2ce176ab53ace048] Add coupon code fixtures
+
+$ git bisect run bash ./check.sh
+running 'bash' './check.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[79dffcc751748069b3a9e8310a9da6230356455c] Refactor total calculation into steps
+running 'bash' './check.sh'
+79dffcc751748069b3a9e8310a9da6230356455c is the first 'bad' commit
+commit 79dffcc751748069b3a9e8310a9da6230356455c
+Author: QA Fixture <qa-fixture@localhost>
+Date:   Wed Jan 1 05:00:00 2025 +0000
+
+    Refactor total calculation into steps
+
+ src/calc.sh | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+bisect found first 'bad' commit
+
+$ git bisect reset
+Previous HEAD position was 79dffcc Refactor total calculation into steps
+Switched to branch 'main'
+

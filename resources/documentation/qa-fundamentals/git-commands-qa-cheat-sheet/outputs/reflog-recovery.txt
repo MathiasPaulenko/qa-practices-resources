@@ -1,0 +1,25 @@
+# test-notes.md is created with exploratory session notes and staged
+
+$ git commit -m 'Add exploratory test notes'
+[main 416a55f] Add exploratory test notes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test-notes.md
+
+$ git reset --hard HEAD~1
+HEAD is now at 4437499 Document the checkout flow in the README
+
+$ ls test-notes.md
+ls: cannot access 'test-notes.md': No such file or directory
+
+$ git reflog -4
+4437499 HEAD@{0}: reset: moving to HEAD~1
+416a55f HEAD@{1}: commit: Add exploratory test notes
+4437499 HEAD@{2}: commit: Document the checkout flow in the README
+6b641fa HEAD@{3}: commit: Tiered shipping rates
+
+$ git reset --hard 416a55f04e0d40f05c69dfbdeee5268dd65ed2e7
+HEAD is now at 416a55f Add exploratory test notes
+
+$ ls test-notes.md
+test-notes.md
+

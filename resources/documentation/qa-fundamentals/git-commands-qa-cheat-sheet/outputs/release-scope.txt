@@ -1,0 +1,23 @@
+$ git log v1.0.0..v2.0.0 --oneline --no-merges
+4437499 Document the checkout flow in the README
+6b641fa Tiered shipping rates
+602bb5a Add coupon code fixtures
+79dffcc Refactor total calculation into steps
+
+$ git diff --name-only v1.0.0..v2.0.0
+README.md
+data/coupons.txt
+src/calc.sh
+src/coupons.sh
+src/shipping.sh
+tests/run.sh
+
+$ git diff --stat v1.0.0..v2.0.0
+ README.md        | 5 +++++
+ data/coupons.txt | 3 +++
+ src/calc.sh      | 8 +++++---
+ src/coupons.sh   | 4 ++++
+ src/shipping.sh  | 9 +++++++--
+ tests/run.sh     | 3 ++-
+ 6 files changed, 26 insertions(+), 6 deletions(-)
+

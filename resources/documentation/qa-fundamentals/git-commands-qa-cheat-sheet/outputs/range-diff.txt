@@ -1,0 +1,18 @@
+$ git range-diff pr-42...pr-42-v2
+-:  ------- > 1:  79dffcc Refactor total calculation into steps
+-:  ------- > 2:  602bb5a Add coupon code fixtures
+-:  ------- > 3:  6b641fa Tiered shipping rates
+-:  ------- > 4:  4437499 Document the checkout flow in the README
+1:  dfcbeb8 = 5:  989a86d Add gift wrap pricing
+2:  d0184d8 ! 6:  efa1a67 Add gift wrap fixtures
+    @@ data/giftwrap.txt (new)
+     +# gift wrap pricing matrix — cents per box size
+     +# reviewed by the checkout team in the v2.0 cycle
+     +small-box       250
+    -+medium-box      350
+    ++medium-box      399
+     +large-box       450
+     +oversize        600
+     +ribbon          50
+3:  ca58534 = 7:  4501ece Cover gift wrap edge cases
+

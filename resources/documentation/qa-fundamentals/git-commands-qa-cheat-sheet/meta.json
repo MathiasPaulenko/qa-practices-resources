@@ -1,0 +1,27 @@
+{
+  "slug": "git-commands-qa-cheat-sheet",
+  "type": "documentation",
+  "topic": "qa-fundamentals",
+  "title": "Git Commands Cheat Sheet for QA: PRs, Bisect, Releases",
+  "titleEs": "Comandos Git para QA: PRs, bisect y releases",
+  "description": "Runnable companion for the Git Commands Cheat Sheet for QA: a deterministic fixture repo script that seeds a regression between two releases, plus captured transcripts of git bisect run hunting it, release diff scoping and reflog recovery.",
+  "descriptionEs": "Companion ejecutable del cheat sheet de comandos Git para QA: un script que genera un repo fixture determinista con una regresión entre dos releases, más los transcripts capturados de git bisect run cazándola, el diff de releases y la recuperación con reflog.",
+  "author": "Mathias Paulenko",
+  "lastUpdated": "2026-12-22",
+  "tools": {
+    "git": "2.23+",
+    "bash": "5+"
+  },
+  "files": [
+    "build-fixture-repo.sh",
+    "check.sh",
+    "run-demo.sh",
+    "verify-outputs.sh",
+    "outputs/release-scope.txt",
+    "outputs/bisect-run-transcript.txt",
+    "outputs/reflog-recovery.txt",
+    "outputs/range-diff.txt",
+    "README.md",
+    "README.es.md"
+  ]
+}
