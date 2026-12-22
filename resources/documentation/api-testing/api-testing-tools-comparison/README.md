@@ -24,6 +24,7 @@ It also measures migration fidelity and Git diff noise for one controlled semant
 | `scripts/build-postman-v3.mjs` | Rebuilds the committed Postman v3 migration output from the v2.1 export. |
 | `scripts/measure-migration.mjs` | Reruns the Postman and Bruno conversions in a temporary directory and compares them with the committed artifacts. |
 | `scripts/measure-diff-noise.mjs` | Applies the same header addition inside temporary Git repositories and records `git diff --numstat`. |
+| `scripts/setup-inso.mjs` | Downloads the correct Inso 13.5.0 release asset, verifies pinned SHA-256 digests and installs the local binary. |
 | `scripts/verify-pack.js` | Starts the API, resets state before each runner, executes the matrix and validates expected outcomes. |
 | `results/` | Committed measured outputs: run summary, normalized stdout, JUnit output, migration measurements and diff-noise rows. |
 | `.github/workflows/api-client-matrix.yml` | GitHub Actions workflow that reproduces migration, diff measurement and the runner matrix. |
@@ -32,7 +33,7 @@ It also measures migration fidelity and Git diff noise for one controlled semant
 
 - Node.js 20 or newer. This pack was verified locally with Node.js `v26.13.1` on Windows.
 - Postman CLI `1.102.0`, Newman `6.2.3` and Bruno CLI `4.4.0`, pinned in `npm-shrinkwrap.json`.
-- Inso `13.5.0`. The binary is not committed. Either set `INSO_BIN` to the executable or place it under `tools/inso-13.5.0/` as `inso` on Linux/macOS or `inso.exe` on Windows.
+- Inso `13.5.0`. The binary is not committed. `npm run setup:inso` downloads the correct official asset, verifies the pinned SHA-256 digests of the archive and extracted binary, and installs it under `tools/inso-13.5.0/`.
 - Git, used by the diff-noise measurement in temporary repositories.
 
 The official Inso release assets are published in the [Kong Insomnia `core@13.5.0` release](https://github.com/Kong/insomnia/releases/tag/core%4013.5.0). The CI workflow downloads `inso-linux-x64-13.5.0.tar.xz` and verifies its SHA-256 digest before running it.
@@ -41,10 +42,13 @@ The official Inso release assets are published in the [Kong Insomnia `core@13.5.
 
 ```bash
 npm ci
+npm run setup:inso
 npm run verify
 ```
 
-If Inso is not on the expected path:
+The setup step supports the official x64 assets for Windows, Linux and macOS. It is idempotent: when the installed binary already matches the pinned digest it does not download the asset again.
+
+Manual alternative: download the asset for your platform from the release page, verify its SHA-256 digest yourself, extract it under `tools/inso-13.5.0/` as `inso` on Linux/macOS or `inso.exe` on Windows, or set `INSO_BIN` to the executable:
 
 ```bash
 INSO_BIN=/path/to/inso npm run verify

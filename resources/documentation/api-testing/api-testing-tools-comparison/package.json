@@ -8,6 +8,7 @@
     "build:postman-v3": "node scripts/build-postman-v3.mjs",
     "measure:migration": "node scripts/measure-migration.mjs",
     "measure:diff": "node scripts/measure-diff-noise.mjs",
+    "setup:inso": "node scripts/setup-inso.mjs",
     "verify": "node scripts/verify-pack.js"
   },
   "devDependencies": {

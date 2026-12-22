@@ -72,7 +72,7 @@ function insoBinary() {
   const executable = process.platform === 'win32' ? 'inso.exe' : 'inso';
   const local = path.join(ROOT, 'tools', 'inso-13.5.0', executable);
   if (fs.existsSync(local)) return local;
-  throw new Error('Inso 13.5.0 not found. Set INSO_BIN or place the official binary under tools/inso-13.5.0/.');
+  throw new Error('Inso 13.5.0 not found. Run npm run setup:inso first. Alternatively, set INSO_BIN or place the official binary in tools/inso-13.5.0 before running verification.');
 }
 
 function runCommand(spec) {
