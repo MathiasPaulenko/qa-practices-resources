@@ -1,0 +1,3 @@
+# Transcripts in outputs/ are byte-compared against a fresh regeneration.
+# LF checkout everywhere, or a Windows clone with autocrlf diffs every line.
+* text=auto eol=lf
