@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "Postman Governance Audit - Scope Precedence",
+    "description": "Executable probe for global, collection, environment, data and local variable precedence. Owner: qa-platform.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Scope probes",
+      "description": "Owner: qa-platform. Requests that resolve the same key from competing scopes.",
+      "item": [
+        {
+          "name": "GET Resolve Without Local Override",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/echo?probe={{scopeProbe}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "echo"
+              ],
+              "query": [
+                {
+                  "key": "probe",
+                  "value": "{{scopeProbe}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"probe resolves to the narrowest active non-local scope\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const expected = pm.iterationData.get(\"scopeProbe\") || \"environment-value\";",
+                  "    pm.expect(body.query.probe).to.eql(expected);",
+                  "    pm.expect(pm.variables.get(\"scopeProbe\")).to.eql(expected);",
+                  "});",
+                  "",
+                  "pm.test(\"shadowed scope values stay readable through scope-specific APIs\", function () {",
+                  "    pm.expect(pm.globals.get(\"scopeProbe\")).to.eql(\"global-value\");",
+                  "    pm.expect(pm.collectionVariables.get(\"scopeProbe\")).to.eql(\"collection-value\");",
+                  "    pm.expect(pm.environment.get(\"scopeProbe\")).to.eql(\"environment-value\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Resolve With Local Override",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/echo?probe={{scopeProbe}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "echo"
+              ],
+              "query": [
+                {
+                  "key": "probe",
+                  "value": "{{scopeProbe}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"scopeProbe\", \"local-value\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"local scopeProbe resolves to local-value\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.query.probe).to.eql(\"local-value\");",
+                  "    pm.expect(pm.variables.get(\"scopeProbe\")).to.eql(\"local-value\");",
+                  "});",
+                  "",
+                  "pm.test(\"data and environment remain visible in their own scopes\", function () {",
+                  "    if (pm.iterationData.get(\"scopeProbe\")) {",
+                  "        pm.expect(pm.iterationData.get(\"scopeProbe\")).to.eql(\"data-value\");",
+                  "    }",
+                  "    pm.expect(pm.environment.get(\"scopeProbe\")).to.eql(\"environment-value\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "scopeProbe",
+      "value": "collection-value"
+    }
+  ]
+}

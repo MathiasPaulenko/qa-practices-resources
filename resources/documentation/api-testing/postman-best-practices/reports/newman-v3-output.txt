@@ -1,0 +1,4 @@
+error: collection could not be loaded
+  unable to read data from file "collections/native-v3"
+  EISDIR: illegal operation on a directory, read '<pack>/collections/native-v3'
+

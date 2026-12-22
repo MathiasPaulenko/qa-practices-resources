@@ -1,0 +1,36 @@
+{
+  "name": "Postman audit staging sanitized",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:4010",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "scopeProbe",
+      "value": "environment-value",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "auditEmail",
+      "value": "audit@qapractices.test",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "auditPassword",
+      "value": "practice-password",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}

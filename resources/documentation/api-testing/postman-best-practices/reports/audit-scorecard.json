@@ -1,0 +1,38 @@
+{
+  "schema": "postman-collection-audit/v1",
+  "target": "collections/hidden-dependency-fixed.postman_collection.json",
+  "overall": "pass",
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "requests": 3,
+    "folders": 2
+  },
+  "checks": [
+    {
+      "id": "no-hardcoded-urls",
+      "status": "pass",
+      "detail": "3/3 request URLs resolve through variables"
+    },
+    {
+      "id": "requests-have-tests",
+      "status": "pass",
+      "detail": "3/3 requests define post-response tests"
+    },
+    {
+      "id": "no-secret-shaped-strings",
+      "status": "pass",
+      "detail": "0 high-confidence secret-shaped strings"
+    },
+    {
+      "id": "folders-have-owners",
+      "status": "pass",
+      "detail": "2/2 folders declare Owner:"
+    },
+    {
+      "id": "base-url-variable-coverage",
+      "status": "pass",
+      "detail": "100% of request URLs use {{baseUrl}}"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{baseUrl}}/echo?probe=migration"
+method: GET
+queryParams:
+  probe: migration
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("migration echo returns 200", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("migration probe survives the runner", function () {
+          pm.expect(pm.response.json().query.probe).to.eql("migration");
+      });
+    language: text/javascript
+order: 1000

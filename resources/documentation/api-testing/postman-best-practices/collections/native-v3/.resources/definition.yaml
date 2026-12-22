@@ -1,0 +1,3 @@
+$kind: collection
+name: Postman Governance Audit - Legacy v2.1 Smoke
+description: Minimal v2.1 collection used to compare Newman and Postman CLI behavior before migration.

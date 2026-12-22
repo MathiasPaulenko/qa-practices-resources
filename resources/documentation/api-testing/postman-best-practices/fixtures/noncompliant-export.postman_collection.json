@@ -1,0 +1,29 @@
+{
+  "info": {
+    "name": "Noncompliant Export Fixture",
+    "description": "Intentionally poor export used to prove that the audit scorecard can fail.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Unowned regression dump",
+      "description": "",
+      "item": [
+        {
+          "name": "GET Hardcoded Echo With Token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJmYWtlIn0.fakefakefakefakefake",
+                "type": "text"
+              }
+            ],
+            "url": "http://127.0.0.1:4010/echo?probe=hardcoded"
+          }
+        }
+      ]
+    }
+  ]
+}

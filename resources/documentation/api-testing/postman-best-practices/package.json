@@ -1,0 +1,20 @@
+{
+  "name": "postman-governance-audit-pack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic evidence pack for Postman v12 governance, variable precedence, hidden dependencies and Newman/Postman CLI migration.",
+  "scripts": {
+    "api": "node server.mjs",
+    "build:v3": "node scripts/build-native-v3.mjs",
+    "verify": "node scripts/verify-pack.js",
+    "evidence": "node scripts/verify-pack.js --write-reports",
+    "audit": "node scripts/audit-collection.mjs collections/hidden-dependency-fixed.postman_collection.json --out reports/audit-scorecard.json"
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "postman-cli": "1.97.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

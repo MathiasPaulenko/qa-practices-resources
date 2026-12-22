@@ -1,0 +1,12 @@
+{
+  "name": "Postman audit globals sanitized",
+  "values": [
+    {
+      "key": "scopeProbe",
+      "value": "global-value",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "globals"
+}

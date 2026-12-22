@@ -1,0 +1,9 @@
+newman
+
+Postman Governance Audit - Legacy v2.1 Smoke
+
+□ 01 Migration smoke
+  GET http://127.0.0.1:4010/echo?probe=migration [200 OK, 222B, N ms]
+  √  migration echo returns 200
+  √  migration probe survives the runner
+

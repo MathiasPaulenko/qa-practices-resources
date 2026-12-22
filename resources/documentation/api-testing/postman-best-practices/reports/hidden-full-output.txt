@@ -1,0 +1,21 @@
+Running your collection...
+postman
+
+Postman Governance Audit - Hidden Dependency Broken
+
+Folder 01 Setup - acquires shared auth
+Sub-folder POST Login Once for Later Folders
+
+  POST http://127.0.0.1:4010/auth/login [200 OK, 266 B, N ms]
+  Pass  login returns the practice token
+
+Folder 02 Items - dependent reads
+Sub-folder GET Seeded Item Requires Token
+
+  GET http://127.0.0.1:4010/items/1 [200 OK, 232 B, N ms]
+  Pass  authenticated item read returns 200
+  Pass  the seeded item shape is stable
+Generating run report [json]...
+Saving run report [json]...
+Report created successfully! Saved to: <pack>/.tmp-verify/hidden-full.json
+

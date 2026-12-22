@@ -1,0 +1,12 @@
+Running your collection...
+postman
+
+Postman Governance Audit - Legacy v2.1 Smoke
+
+Folder 01 Migration smoke
+Sub-folder GET Migration Echo
+
+  GET http://127.0.0.1:4010/echo?probe=migration [200 OK, 222 B, N ms]
+  Pass  migration echo returns 200
+  Pass  migration probe survives the runner
+

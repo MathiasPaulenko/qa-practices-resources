@@ -1,0 +1,38 @@
+{
+  "schema": "postman-collection-audit/v1",
+  "target": "fixtures/noncompliant-export.postman_collection.json",
+  "overall": "fail",
+  "summary": {
+    "passed": 0,
+    "failed": 5,
+    "requests": 1,
+    "folders": 1
+  },
+  "checks": [
+    {
+      "id": "no-hardcoded-urls",
+      "status": "fail",
+      "detail": "hardcoded URL in: GET Hardcoded Echo With Token"
+    },
+    {
+      "id": "requests-have-tests",
+      "status": "fail",
+      "detail": "missing tests in: GET Hardcoded Echo With Token"
+    },
+    {
+      "id": "no-secret-shaped-strings",
+      "status": "fail",
+      "detail": "2 high-confidence finding(s): jwt-like-token at line 19; long-bearer-token at line 19"
+    },
+    {
+      "id": "folders-have-owners",
+      "status": "fail",
+      "detail": "missing Owner: in folder(s): Unowned regression dump"
+    },
+    {
+      "id": "base-url-variable-coverage",
+      "status": "fail",
+      "detail": "0% of request URLs use {{baseUrl}}"
+    }
+  ]
+}

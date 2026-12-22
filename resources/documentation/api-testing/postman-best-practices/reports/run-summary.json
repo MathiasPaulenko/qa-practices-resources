@@ -1,0 +1,127 @@
+{
+  "schema": "postman-governance-pack-runs/v1",
+  "api": "server.mjs",
+  "runners": {
+    "newman": "6.2.3",
+    "postmanCli": "1.97.2"
+  },
+  "scenarios": {
+    "scope-no-data": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": 2,
+      "assertionsExecuted": 4,
+      "assertionsFailed": 0
+    },
+    "scope-with-data": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": 2,
+      "assertionsExecuted": 4,
+      "assertionsFailed": 0
+    },
+    "hidden-full": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": 2,
+      "assertionsExecuted": 3,
+      "assertionsFailed": 0
+    },
+    "hidden-folder": {
+      "expected": "fail",
+      "exitCode": 1,
+      "evidenceMet": true,
+      "requests": 1,
+      "assertionsExecuted": 2,
+      "assertionsFailed": 2
+    },
+    "hidden-fixed-folder": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": 2,
+      "assertionsExecuted": 3,
+      "assertionsFailed": 0
+    },
+    "newman-v21": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": 1,
+      "assertionsExecuted": 2,
+      "assertionsFailed": 0
+    },
+    "postman-cli-v21": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": 1,
+      "assertionsExecuted": 2,
+      "assertionsFailed": 0
+    },
+    "newman-v3": {
+      "expected": "fail",
+      "exitCode": 1,
+      "evidenceMet": true,
+      "requests": null,
+      "assertionsExecuted": null,
+      "assertionsFailed": null
+    },
+    "postman-cli-v3": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": null,
+      "assertionsExecuted": null,
+      "assertionsFailed": null
+    },
+    "audit-fixed-scorecard": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": null,
+      "assertionsExecuted": null,
+      "assertionsFailed": null
+    },
+    "audit-noncompliant-scorecard": {
+      "expected": "fail",
+      "exitCode": 1,
+      "evidenceMet": true,
+      "requests": null,
+      "assertionsExecuted": null,
+      "assertionsFailed": null
+    },
+    "secret-scan-clean": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": null,
+      "assertionsExecuted": null,
+      "assertionsFailed": null
+    },
+    "secret-scan-noncompliant": {
+      "expected": "fail",
+      "exitCode": 1,
+      "evidenceMet": true,
+      "requests": null,
+      "assertionsExecuted": null,
+      "assertionsFailed": null
+    },
+    "migration-v21-to-v3": {
+      "expected": "pass",
+      "exitCode": 0,
+      "evidenceMet": true,
+      "requests": null,
+      "assertionsExecuted": null,
+      "assertionsFailed": null
+    }
+  },
+  "discriminatingCases": [
+    "hidden-folder must fail isolated with 401 while hidden-full passes",
+    "newman-v3 must fail to load the v3 directory while postman-cli-v3 passes",
+    "audit-noncompliant-scorecard and secret-scan-noncompliant must fail their checks"
+  ]
+}

@@ -1,0 +1,21 @@
+Running your collection...
+postman
+
+Postman Governance Audit - Scope Precedence
+
+Folder 01 Scope probes
+Sub-folder GET Resolve Without Local Override
+
+  GET http://127.0.0.1:4010/echo?probe=environment-value [200 OK, 230 B, N ms]
+  Pass  probe resolves to the narrowest active non-local scope
+  Pass  shadowed scope values stay readable through scope-specific APIs
+
+Sub-folder GET Resolve With Local Override
+
+  GET http://127.0.0.1:4010/echo?probe=local-value [200 OK, 224 B, N ms]
+  Pass  local scopeProbe resolves to local-value
+  Pass  data and environment remain visible in their own scopes
+Generating run report [json]...
+Saving run report [json]...
+Report created successfully! Saved to: <pack>/.tmp-verify/scope-no-data.json
+
