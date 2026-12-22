@@ -1,8 +1,0 @@
-{
-  "id": "staging-env",
-  "name": "staging",
-  "values": [
-    { "key": "baseUrl", "value": "https://staging.shopnext.example", "enabled": true },
-    { "key": "orderId", "value": "", "enabled": true }
-  ]
-}
