@@ -1,0 +1,26 @@
+{
+  "name": "frontrow-appium-benchmark",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Appium 4 + WebdriverIO implementation of the FrontRow native-demo benchmark flow.",
+  "scripts": {
+    "android": "wdio run wdio.android.conf.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "@wdio/appium-service": "10.2.0",
+    "@wdio/cli": "10.2.0",
+    "@wdio/local-runner": "10.2.0",
+    "@wdio/mocha-framework": "10.2.0",
+    "@wdio/spec-reporter": "10.2.0",
+    "@wdio/types": "10.2.0",
+    "appium": "4.1.0",
+    "appium-uiautomator2-driver": "10.4.3",
+    "appium-xcuitest-driver": "13.8.6",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3",
+    "webdriverio": "10.2.0",
+    "expect-webdriverio": "8.1.0"
+  }
+}

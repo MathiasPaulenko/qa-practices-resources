@@ -1,0 +1,34 @@
+{
+  "repository": "majdukovic/frontrow",
+  "schemaVersion": 1,
+  "workflows": {
+    "browserstack-appium": {
+      "classifications": {
+        "credential-gate-green-skip": 30
+      },
+      "firstCreatedAt": "2026-09-06T07:22:47Z",
+      "framework": "Appium",
+      "lastCreatedAt": "2026-10-05T09:45:17Z",
+      "medianWorkflowSeconds": 6,
+      "sampledRuns": 30,
+      "testCommandRuns": 0,
+      "testCommandSkipped": 30,
+      "workflowFailures": 0,
+      "workflowSuccesses": 30
+    },
+    "maestro-android": {
+      "classifications": {
+        "build-gate-failure-before-tests": 30
+      },
+      "firstCreatedAt": "2026-09-06T07:38:59Z",
+      "framework": "Maestro",
+      "lastCreatedAt": "2026-10-05T10:01:48Z",
+      "medianWorkflowSeconds": 1030.5,
+      "sampledRuns": 30,
+      "testCommandRuns": 0,
+      "testCommandSkipped": 30,
+      "workflowFailures": 30,
+      "workflowSuccesses": 0
+    }
+  }
+}

@@ -1,0 +1,6 @@
+BUILD SUCCESSFUL in 14m 55s
+471 actionable tasks: 471 executed
+[command]/usr/bin/sh -c adb install -r app/build/outputs/apk/release/app-release.apk
+Performing Streamed Install
+adb: failed to stat app/build/outputs/apk/release/app-release.apk: No such file or directory
+##[error]The process '/usr/bin/sh' failed with exit code 1

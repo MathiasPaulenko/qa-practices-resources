@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "checked": "2026-12-23",
+  "currency": "USD",
+  "notes": [
+    "Public entry prices only; enterprise contracts, taxes and regional pricing are excluded.",
+    "Subscription prices use annual billing when the vendor publishes both annual and monthly rates.",
+    "The model compares automation minutes, not manual live-testing seats."
+  ],
+  "githubActions": {
+    "source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+    "billing": "minutes are rounded up per job; public repositories are free on standard hosted runners",
+    "ratesPerMinute": {
+      "linux2CoreX64": 0.006,
+      "macos3Or4Core": 0.062,
+      "windows2CoreX64": 0.01
+    }
+  },
+  "firebaseTestLab": {
+    "source": "https://firebase.google.com/docs/test-lab/usage-quotas-pricing",
+    "deprecated": true,
+    "shutdownDate": "2027-09-30",
+    "billing": "Blaze testing time rounded up to the nearest minute after daily no-cost allowances",
+    "freeMinutesPerDay": {
+      "androidVirtual": 60,
+      "physical": 30
+    },
+    "ratesPerDeviceHour": {
+      "androidVirtual": 1.0,
+      "physical": 5.0
+    }
+  },
+  "awsDeviceFarm": {
+    "source": "https://aws.amazon.com/device-farm/pricing/",
+    "meteredRatePerDeviceMinute": 0.17,
+    "freeTrialDeviceMinutesOnce": 1000,
+    "unmeteredSlotPerMonth": 250.0,
+    "billing": "Metered device minutes include install, execution and uninstall time; unmetered slots are per OS family and usage type."
+  },
+  "browserStackAppAutomate": {
+    "source": "https://www.browserstack.com/pricing",
+    "deviceCloudPerParallelPerMonthAnnualBilling": 199.0,
+    "deviceCloudProPerParallelPerMonthAnnualBilling": 249.0,
+    "billing": "Subscription per parallel test with unlimited users and testing minutes on the public plan page."
+  }
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="452" viewBox="0 0 380 452" role="img" aria-labelledby="title desc">
+  <title id="title">Device cloud break-even: metered minutes versus flat subscriptions</title>
+  <desc id="desc">AWS Device Farm metered at 0.17 dollars per device-minute crosses the 199 dollar BrowserStack parallel at 1,171 device-minutes per month and the 250 dollar AWS unmetered slot at 1,471 device-minutes per month.</desc>
+  <style>
+    text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
+    .title { font-size: 22px; font-weight: 700; }
+    .subtitle { font-size: 13px; fill: #526071; }
+    .tick { font-size: 12px; fill: #526071; }
+    .cross { font-size: 12px; font-weight: 600; fill: #172033; }
+    .series { font-size: 12px; font-weight: 600; }
+    .note { font-size: 11px; fill: #526071; }
+  </style>
+  <rect width="380" height="452" fill="#ffffff"/>
+  <text x="20" y="34" class="title">Where metered device minutes</text>
+  <text x="20" y="58" class="title">stop being cheap</text>
+  <text x="20" y="84" class="subtitle">Monthly cost vs device-minutes · AWS metered</text>
+  <text x="20" y="103" class="subtitle">$0.17/min vs flat subscriptions, 1 parallel</text>
+  <line x1="46" y1="370.0" x2="364" y2="370.0" stroke="#e8edf3" stroke-width="1"/>
+<text x="38" y="374.0" class="tick" text-anchor="end">$0</text>
+<line x1="46" y1="325.2" x2="364" y2="325.2" stroke="#e8edf3" stroke-width="1"/>
+<text x="38" y="329.2" class="tick" text-anchor="end">$100</text>
+<line x1="46" y1="280.4" x2="364" y2="280.4" stroke="#e8edf3" stroke-width="1"/>
+<text x="38" y="284.4" class="tick" text-anchor="end">$200</text>
+<line x1="46" y1="235.6" x2="364" y2="235.6" stroke="#e8edf3" stroke-width="1"/>
+<text x="38" y="239.6" class="tick" text-anchor="end">$300</text>
+<line x1="46" y1="190.7" x2="364" y2="190.7" stroke="#e8edf3" stroke-width="1"/>
+<text x="38" y="194.7" class="tick" text-anchor="end">$400</text>
+<line x1="46" y1="145.9" x2="364" y2="145.9" stroke="#e8edf3" stroke-width="1"/>
+<text x="38" y="149.9" class="tick" text-anchor="end">$500</text>
+<text x="46.0" y="390" class="tick" text-anchor="middle">0</text>
+<text x="99.0" y="390" class="tick" text-anchor="middle">500</text>
+<text x="152.0" y="390" class="tick" text-anchor="middle">1,000</text>
+<text x="205.0" y="390" class="tick" text-anchor="middle">1,500</text>
+<text x="258.0" y="390" class="tick" text-anchor="middle">2,000</text>
+<text x="311.0" y="390" class="tick" text-anchor="middle">2,500</text>
+<text x="364.0" y="390" class="tick" text-anchor="middle">3,000</text>
+  <line x1="46" y1="370" x2="364.0" y2="141.4" stroke="#b45309" stroke-width="3"/>
+  <line x1="46" y1="280.8" x2="364.0" y2="280.8" stroke="#2563eb" stroke-width="3"/>
+  <line x1="46" y1="258.0" x2="364.0" y2="258.0" stroke="#7c3aed" stroke-width="3"/>
+  
+  <line x1="170.1" y1="280.8" x2="170.1" y2="370" stroke="#b45309" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="170.1" cy="280.8" r="5" fill="#b45309"/>
+  <text x="164.1" y="408" class="cross" text-anchor="end">1,171 device-min</text>
+  <line x1="201.9" y1="258.0" x2="201.9" y2="370" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4 4"/>
+  <circle cx="201.9" cy="258.0" r="5" fill="#7c3aed"/>
+  <text x="207.9" y="408" class="cross" text-anchor="start">1,471 device-min</text>
+  
+  <text x="360.0" y="133.44444444444443" class="series" fill="#b45309" text-anchor="end">AWS metered</text>
+  <text x="50" y="274.8" class="series" fill="#2563eb">BrowserStack</text>
+  <text x="50" y="252.0" class="series" fill="#7c3aed">AWS unmetered</text>
+  <text x="20" y="440" class="note">Crossovers from data/device-cloud-pricing.json</text>
+</svg>

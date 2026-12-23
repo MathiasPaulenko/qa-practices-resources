@@ -1,0 +1,8 @@
+Monthly mobile-test infrastructure estimate
+Input: Android 300 device-min, iOS 120 device-min, parallel 1
+$     0.00  Firebase Test Lab Blaze  (device minute after daily allowances)
+$     9.24  GitHub-hosted emulator/simulator runners  (runner minute)
+$    71.40  AWS Device Farm metered  (device minute)
+$   199.00  BrowserStack App Automate Device Cloud  (parallel test per month, annual billing)
+$   500.00  AWS Device Farm unmetered  (device slot per OS family per month)
+Cheapest modeled option: Firebase Test Lab Blaze
