@@ -4,8 +4,8 @@ Companion resource for [7 Testing Principles ISTQB Explained](https://qapractice
 
 ## Contents
 
-- `src/equivalence_classes.py` — Age validation split into equivalence classes (Principle 4: exhaustive testing is impossible)
-- `src/risk_score.py` — Risk scoring matrix: likelihood × impact for feature prioritization (Principle 3: risk-based testing)
+- `src/equivalence_classes.py` — Age validation split into equivalence classes (application of Principle 2: exhaustive testing is impossible)
+- `src/risk_score.py` — Risk scoring matrix: likelihood × impact for feature prioritization (application of Principle 2: exhaustive testing is impossible)
 
 ## Requirements
 

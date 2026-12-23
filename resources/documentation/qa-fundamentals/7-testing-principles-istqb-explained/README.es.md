@@ -4,8 +4,8 @@ Recurso companion para [7 Principios de Testing ISTQB Explicados](https://qaprac
 
 ## Contenido
 
-- `src/equivalence_classes.py` — Validación de edad dividida en clases de equivalencia (Principio 4: testing exhaustivo es imposible)
-- `src/risk_score.py` — Matriz de riesgo: probabilidad × impacto para priorización de features (Principio 3: testing basado en riesgo)
+- `src/equivalence_classes.py` — Validación de edad dividida en clases de equivalencia (aplicación del Principio 2: el testing exhaustivo es imposible)
+- `src/risk_score.py` — Matriz de riesgo: probabilidad × impacto para priorización de features (aplicación del Principio 2: el testing exhaustivo es imposible)
 
 ## Requisitos
 
