@@ -4,31 +4,33 @@ Recurso companion para [Comparativa de Frameworks de Unit Testing](https://qapra
 
 ## Contenido
 
-- `src/math.js` — Módulo bajo test (ESM)
-- `src/math.test.js` — Test en Jest 30.5 con `jest.mock` para mockear módulos
-- `src/math.test.ts` — Test en Vitest 2.x con `vi.mock` para mockear módulos
-- `src/math.test.mocha.js` — Test en Mocha + Chai + Sinon (CJS)
+- `src/math.js` — Módulo bajo test (ESM nativo)
+- `src/api.js` — Dependencia async mockeada por los ejemplos de Jest y Vitest
+- `src/math.test.js` — Test en Jest 30.5.x con ESM nativo y `jest.unstable_mockModule`
+- `src/math.test.ts` — Test en Vitest 5.x con `vi.mock` para mockear módulos
+- `src/math.test.mocha.js` — Test en Mocha 12.x + Chai 6.x + Sinon 22.x
+- `package.json` — Dependencias de desarrollo pineadas y scripts de verificación
 
 ## Requisitos
 
-- Node.js 20+
-- Jest 30.5+ (para `.test.js`)
-- Vitest 2.x (para `.test.ts`)
-- Mocha 10.x + Chai 5.x + Sinon 18.x (para `.test.mocha.js`)
+- Node.js 22.12+ (requerido por Vitest 5.x)
+- npm
+
+Verificado con Jest 30.5.2, Vitest 5.1.2, Mocha 12.0.3, Chai 6.3.0 y Sinon 22.1.0.
 
 ## Uso
 
-Cada archivo es un ejemplo standalone del mismo test en un framework diferente. Copia el que coincida con tu stack.
-
 ```bash
-# Jest
-npx jest src/math.test.js
-
-# Vitest
-npx vitest run src/math.test.ts
-
-# Mocha
-npx mocha src/math.test.mocha.js
+npm install
+npm run verify
 ```
 
-Consulta la guía comparativa para los trade-offs entre frameworks.
+Ejecuta un framework cada vez:
+
+```bash
+npm run test:jest
+npm run test:vitest
+npm run test:mocha
+```
+
+El archivo de Jest usa `unstable_mockModule` porque el companion corre como ESM nativo; esa es la forma ejecutable del ejemplo conceptual `jest.mock` de la guía. Consulta la guía comparativa para los trade-offs entre frameworks.

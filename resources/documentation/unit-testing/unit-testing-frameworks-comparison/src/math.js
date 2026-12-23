@@ -4,6 +4,6 @@ export function sum(a, b) {
 }
 
 export async function asyncFetch() {
-  const { fetchData } = await import('./api');
+  const { fetchData } = await import('./api.js');
   return fetchData();
 }
