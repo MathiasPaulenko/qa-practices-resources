@@ -11,7 +11,8 @@ Companion resource for the [PWA Testing Guide](https://qapractices.com/documenta
 | `manifest.json` | Valid web app manifest with 192x192 and 512x512 icons |
 | `playwright.config.ts` | Playwright config pinned to Chromium with `serviceWorkers: 'allow'` |
 | `tests/offline.spec.ts` | Offline smoke test — verifies app shell loads when network is cut |
-| `tests/installability.spec.ts` | Installability test — verifies `beforeinstallprompt` fires |
+| `tests/installability.spec.ts` | Installability test — asserts `Page.getInstallabilityErrors` is clean via CDP (deterministic; `beforeinstallprompt` needs user engagement and flakes under automation) |
+| `lighthouse-ci-config.json` | Lighthouse CI budgets for performance, accessibility, best practices and SEO (no `pwa` category — removed in Lighthouse 12) |
 | `.github/workflows/pwa-tests.yml` | CI workflow that builds, generates SW, starts HTTPS tunnel, and runs Playwright |
 
 ## Quick Start

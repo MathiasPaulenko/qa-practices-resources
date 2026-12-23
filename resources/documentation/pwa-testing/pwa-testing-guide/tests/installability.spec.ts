@@ -1,19 +1,18 @@
 import { test, expect } from '@playwright/test'
 
-test('install prompt is eligible', async ({ page }) => {
+test('install prompt is eligible', async ({ page, context }) => {
   await page.goto('/')
   await page.waitForLoadState('networkidle')
 
-  const beforeInstall = await page.evaluate(() => {
-    return new Promise((resolve) => {
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault()
-        resolve(true)
-      })
-      setTimeout(() => resolve(false), 5000)
-    })
-  })
-  expect(beforeInstall).toBe(true)
+  // beforeinstallprompt needs engagement heuristics and won't fire reliably
+  // under automation — the deterministic oracle is the installability
+  // error list that Chrome itself reports via CDP.
+  const client = await context.newCDPSession(page)
+  const { installabilityErrors } = await client.send('Page.getInstallabilityErrors')
+  // Playwright contexts are always off-the-record, so Chrome reports
+  // 'in-incognito' — an environment artifact, not a PWA defect.
+  const appErrors = installabilityErrors.filter((e) => e.errorId !== 'in-incognito')
+  expect(appErrors).toEqual([])
 })
 
 test('manifest is valid and served with correct MIME type', async ({ page }) => {
@@ -35,9 +34,11 @@ test('manifest is valid and served with correct MIME type', async ({ page }) => 
 })
 
 test('service worker is activated and running', async ({ page, context }) => {
+  // Attach the listener before navigating — the event fires once at
+  // registration, so waiting after goto can miss it and time out.
+  const swPromise = context.waitForEvent('serviceworker')
   await page.goto('/')
-  await page.waitForLoadState('networkidle')
 
-  const sw = await context.waitForEvent('serviceworker')
+  const sw = await swPromise
   expect(sw.url()).toContain('sw.js')
 })

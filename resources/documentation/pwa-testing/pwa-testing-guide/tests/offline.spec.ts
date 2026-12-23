@@ -1,11 +1,14 @@
 import { test, expect } from '@playwright/test'
 
 test('app shell loads when offline', async ({ page, context }) => {
+  const swPromise = context.waitForEvent('serviceworker')
   await page.goto('/')
-  await page.waitForLoadState('networkidle')
 
-  const sw = await context.waitForEvent('serviceworker')
+  const sw = await swPromise
   expect(sw.url()).toContain('sw.js')
+  // The event fires at SW creation — wait until the worker actually
+  // controls the page before dropping the network.
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
 
   await context.setOffline(true)
   await page.reload()
@@ -14,10 +17,11 @@ test('app shell loads when offline', async ({ page, context }) => {
 })
 
 test('offline fallback page renders', async ({ page, context }) => {
+  const swPromise = context.waitForEvent('serviceworker')
   await page.goto('/')
-  await page.waitForLoadState('networkidle')
 
-  await context.waitForEvent('serviceworker')
+  await swPromise
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await context.setOffline(true)
 
   await page.goto('/nonexistent-page', { waitUntil: 'domcontentloaded' })
@@ -27,10 +31,11 @@ test('offline fallback page renders', async ({ page, context }) => {
 })
 
 test('cache updates when network returns', async ({ page, context }) => {
+  const swPromise = context.waitForEvent('serviceworker')
   await page.goto('/')
-  await page.waitForLoadState('networkidle')
 
-  await context.waitForEvent('serviceworker')
+  await swPromise
+  await page.waitForFunction(() => !!navigator.serviceWorker.controller)
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByTestId('app-shell')).toBeVisible()
