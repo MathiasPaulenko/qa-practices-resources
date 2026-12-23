@@ -1,11 +1,14 @@
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 
 const root = process.cwd();
 const reportsDir = path.join(root, 'reports');
-mkdirSync(reportsDir, { recursive: true });
+const timeSeriesDir = path.join(reportsDir, 'timeseries');
+mkdirSync(timeSeriesDir, { recursive: true });
+
+const seriesScenarios = new Set(['closed-workload', 'open-workload', 'soak']);
 
 const scenarios = [
   ['smoke', 'scenarios/smoke-test.js', 0, '10s'],
@@ -31,7 +34,30 @@ function runDocker(args) {
   };
 }
 
-function dockerArgs(script, summaryPath) {
+function runDockerAsync(args) {
+  return new Promise((resolve) => {
+    const child = spawn('docker', args, { stdio: ['ignore', 'pipe', 'pipe'] });
+    let output = '';
+    child.stdout.on('data', (chunk) => {
+      output += chunk;
+    });
+    child.stderr.on('data', (chunk) => {
+      output += chunk;
+    });
+    child.on('error', (error) => {
+      resolve({ code: 1, output: `${output}${error.message}` });
+    });
+    child.on('close', (code) => {
+      resolve({ code: code ?? 1, output });
+    });
+  });
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function dockerArgs(script, summaryPath, rawSeriesPath = null) {
   const args = ['run', '--rm', '-i'];
   if (process.platform === 'linux') {
     args.push('--network', 'host');
@@ -43,8 +69,11 @@ function dockerArgs(script, summaryPath) {
     'run', '--quiet',
     '-e', `BASE_URL=${baseUrl}`,
     '--summary-export', summaryPath,
-    script,
   );
+  if (rawSeriesPath) {
+    args.push('--out', `json=${rawSeriesPath}`);
+  }
+  args.push(script);
   return args;
 }
 
@@ -71,8 +100,8 @@ async function resetApi() {
   await fetchPracticeApi('/reset', { method: 'POST' });
 }
 
-async function apiState() {
-  const response = await fetchPracticeApi('/__state');
+async function apiState(attempts = 5) {
+  const response = await fetchPracticeApi('/__state', {}, attempts);
   const state = await response.json();
   delete state.uptimeMs;
   return state;
@@ -122,6 +151,101 @@ function parseSummary(name, code, wallSeconds) {
   };
 }
 
+function parseK6Time(value) {
+  return Date.parse(value.replace(/(\.\d{3})\d*Z$/, '$1Z'));
+}
+
+function percentile(values, percentileRank) {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const index = Math.max(0, Math.min(sorted.length - 1, Math.ceil((percentileRank / 100) * sorted.length) - 1));
+  return sorted[index];
+}
+
+function rounded(value) {
+  return Number(value.toFixed(2));
+}
+
+function writeTimeSeriesCsv(rawSeriesPath, outputPath, configuredDuration) {
+  const targetMetrics = new Set(['iterations', 'http_reqs', 'http_req_duration', 'order_journey_duration', 'vus']);
+  const journeyEndpoints = new Set(['orders', 'product', 'create-order']);
+  const points = [];
+  for (const line of readFileSync(path.join(root, rawSeriesPath), 'utf8').split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    const event = JSON.parse(line);
+    if (event.type !== 'Point' || !targetMetrics.has(event.metric)) continue;
+    const time = parseK6Time(event.data.time);
+    if (!Number.isFinite(time)) continue;
+    points.push({
+      time,
+      metric: event.metric,
+      value: event.data.value,
+      endpoint: event.data.tags?.endpoint || '',
+    });
+  }
+
+  const firstJourneyRequest = points
+    .filter((point) => point.metric === 'http_reqs' && journeyEndpoints.has(point.endpoint))
+    .reduce((earliest, point) => Math.min(earliest, point.time), Infinity);
+  if (!Number.isFinite(firstJourneyRequest)) {
+    throw new Error(`no journey requests found in ${rawSeriesPath}`);
+  }
+
+  const bins = new Map();
+  const binFor = (second) => {
+    if (!bins.has(second)) {
+      bins.set(second, {
+        iterations: 0,
+        httpReqs: 0,
+        httpDurations: [],
+        journeyDurations: [],
+        vusMax: 0,
+      });
+    }
+    return bins.get(second);
+  };
+
+  for (const point of points) {
+    if (point.time < firstJourneyRequest) continue;
+    if ((point.metric === 'http_reqs' || point.metric === 'http_req_duration') && !journeyEndpoints.has(point.endpoint)) continue;
+    const second = Math.floor((point.time - firstJourneyRequest) / 1000);
+    const bin = binFor(second);
+    if (point.metric === 'iterations') bin.iterations += point.value;
+    if (point.metric === 'http_reqs') bin.httpReqs += point.value;
+    if (point.metric === 'http_req_duration') bin.httpDurations.push(point.value);
+    if (point.metric === 'order_journey_duration') bin.journeyDurations.push(point.value);
+    if (point.metric === 'vus') bin.vusMax = Math.max(bin.vusMax, point.value);
+  }
+
+  const durationSeconds = Number.parseInt(configuredDuration, 10);
+  const observedMaxSecond = Math.max(...bins.keys());
+  const maxSecond = Number.isFinite(durationSeconds) ? Math.min(observedMaxSecond, durationSeconds - 1) : observedMaxSecond;
+  const rows = [];
+  for (let second = 0; second <= maxSecond; second += 1) {
+    const bin = bins.get(second) || {
+      iterations: 0,
+      httpReqs: 0,
+      httpDurations: [],
+      journeyDurations: [],
+      vusMax: 0,
+    };
+    const httpAvg = bin.httpDurations.length ? bin.httpDurations.reduce((sum, value) => sum + value, 0) / bin.httpDurations.length : 0;
+    const journeyAvg = bin.journeyDurations.length ? bin.journeyDurations.reduce((sum, value) => sum + value, 0) / bin.journeyDurations.length : 0;
+    rows.push([
+      second,
+      rounded(bin.iterations),
+      rounded(bin.httpReqs),
+      rounded(httpAvg),
+      rounded(percentile(bin.httpDurations, 95)),
+      rounded(journeyAvg),
+      rounded(percentile(bin.journeyDurations, 95)),
+      rounded(bin.vusMax),
+    ].join(','));
+  }
+
+  writeFileSync(outputPath, `second,iterations,http_reqs,http_duration_avg_ms,http_duration_p95_ms,journey_duration_avg_ms,journey_duration_p95_ms,vus_max\n${rows.join('\n')}\n`);
+}
+
 function evidenceHeader({ name, script, configuredDuration, wallSeconds, versionLine }) {
   const dockerCommand = [
     'docker run --rm -i',
@@ -151,8 +275,39 @@ for (const [name, script, expectedCode, configuredDuration] of scenarios) {
   await resetApi();
   rmSync(path.join(reportsDir, `${name}-summary.json`), { force: true });
   const before = name === 'soak' ? await apiState() : null;
+  const captureSeries = seriesScenarios.has(name);
+  const rawSeriesPath = captureSeries ? `reports/.raw-${name}.ndjson` : null;
+  if (rawSeriesPath) {
+    rmSync(path.join(root, rawSeriesPath), { force: true });
+  }
+  const args = dockerArgs(script, `reports/${name}-summary.json`, rawSeriesPath);
   const start = performance.now();
-  const result = runDocker(dockerArgs(script, `reports/${name}-summary.json`));
+  const soakSamples = [];
+  let result;
+  if (name === 'soak') {
+    const dockerResult = runDockerAsync(args);
+    let dockerFinished = false;
+    dockerResult.then(() => {
+      dockerFinished = true;
+    });
+    while (!dockerFinished) {
+      const elapsedSeconds = (performance.now() - start) / 1000;
+      try {
+        const state = await apiState(1);
+        soakSamples.push({
+          second: Number(elapsedSeconds.toFixed(2)),
+          retainedPayloads: state.retainedPayloads,
+          retainedBytes: state.retainedBytes,
+        });
+      } catch {
+        // A missed sample must not turn the measurement harness into the system under test.
+      }
+      await sleep(1000);
+    }
+    result = await dockerResult;
+  } else {
+    result = runDocker(args);
+  }
   const wallSeconds = (performance.now() - start) / 1000;
   const after = name === 'soak' ? await apiState() : null;
   const output = evidenceHeader({ name, script, configuredDuration, wallSeconds, versionLine }) + cleanOutput(result.output);
@@ -162,6 +317,11 @@ for (const [name, script, expectedCode, configuredDuration] of scenarios) {
   }
   if (after) {
     writeFileSync(path.join(reportsDir, 'soak-state-after.json'), `${JSON.stringify(after, null, 2)}\n`);
+    writeFileSync(path.join(reportsDir, 'soak-state-series.json'), `${JSON.stringify({ sampleIntervalMs: 1000, samples: soakSamples }, null, 2)}\n`);
+  }
+  if (captureSeries) {
+    writeTimeSeriesCsv(rawSeriesPath, path.join(timeSeriesDir, `${name}.csv`), configuredDuration);
+    rmSync(path.join(root, rawSeriesPath), { force: true });
   }
   summaries.push(parseSummary(name, result.code, wallSeconds));
   console.log(`${name}: exit=${result.code} expected=${expectedCode}`);
@@ -179,3 +339,13 @@ writeFileSync(
     scenarios: summaries,
   }, null, 2)}\n`,
 );
+
+const chartBuild = spawnSync(process.execPath, [path.join(root, 'scripts/build-evidence-charts.mjs')], {
+  cwd: root,
+  encoding: 'utf8',
+});
+if (chartBuild.stdout) process.stdout.write(chartBuild.stdout);
+if (chartBuild.stderr) process.stderr.write(chartBuild.stderr);
+if (chartBuild.status !== 0) {
+  throw new Error(`evidence chart build exited ${chartBuild.status ?? 1}`);
+}

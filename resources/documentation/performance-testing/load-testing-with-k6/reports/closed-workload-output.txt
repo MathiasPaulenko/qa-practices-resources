@@ -4,7 +4,7 @@
 # k6-version: k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)
 # target: local deterministic practice API on port 4010
 # configured-duration: 35s
-# measured-wall-time: 36.67s
+# measured-wall-time: 36.96s
 
 
   █ THRESHOLDS 
@@ -18,7 +18,7 @@
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 2396    68.34594/s
+    checks_total.......: 2396    68.329453/s
     checks_succeeded...: 100.00% 2396 out of 2396
     checks_failed......: 0.00%   0 out of 2396
 
@@ -32,18 +32,18 @@
     ✓ order creation accepts the payload
 
     CUSTOM
-    order_journey_duration.........: avg=263.338346 min=76       med=434      max=452      p(90)=437      p(95)=450     
+    order_journey_duration.........: avg=263.411028 min=76       med=433      max=451      p(90)=448      p(95)=449     
     order_write_rejected...........: 0.00%  0 out of 399
 
     HTTP
-    http_req_duration..............: avg=87.49ms    min=834.09µs med=46.11ms  max=217.69ms p(90)=202.45ms p(95)=202.92ms
-      { expected_response:true }...: avg=87.49ms    min=834.09µs med=46.11ms  max=217.69ms p(90)=202.45ms p(95)=202.92ms
+    http_req_duration..............: avg=87.56ms    min=702.38µs med=45.73ms  max=217.04ms p(90)=202.56ms p(95)=215.98ms
+      { expected_response:true }...: avg=87.56ms    min=702.38µs med=45.73ms  max=217.04ms p(90)=202.56ms p(95)=215.98ms
     http_req_failed................: 0.00%  0 out of 1199
-    http_reqs......................: 1199   34.201495/s
+    http_reqs......................: 1199   34.193245/s
 
     EXECUTION
-    iteration_duration.............: avg=263.37ms   min=76.58ms  med=434.64ms max=451.7ms  p(90)=437.04ms p(95)=450.32ms
-    iterations.....................: 399    11.381482/s
+    iteration_duration.............: avg=263.42ms   min=76.53ms  med=432.74ms max=450.47ms p(90)=448.19ms p(95)=448.68ms
+    iterations.....................: 399    11.378736/s
     vus............................: 3      min=3         max=3
     vus_max........................: 3      min=3         max=3
 

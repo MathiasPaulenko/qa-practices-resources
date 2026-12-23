@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" role="img" aria-labelledby="chart-title chart-desc" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="chart-title">Closed versus open k6 workload measured under API degradation</title>
+<desc id="chart-desc">Two measured panels compare completed iterations per second and concurrent virtual users. The closed model loses throughput after degradation starts, while the open model keeps arrival pressure by using more VUs.</desc>
+<rect width="760" height="460" fill="#ffffff"/>
+<text x="64" y="30" font-size="19" font-weight="750" fill="#111827">Closed vs open workload under the same degrading API</text>
+<text x="64" y="51" font-size="12.5" fill="#6b7280">Measured per second from k6 v2.4.0 JSON output; the degradation profile starts at second 5.</text>
+<line x1="64" y1="72" x2="88" y2="72" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+<text x="94" y="76" font-size="12" fill="#111827">Closed model</text>
+<line x1="206" y1="72" x2="230" y2="72" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="236" y="76" font-size="12" fill="#111827">Open model</text>
+<text x="64" y="90" font-size="14" font-weight="700" fill="#111827">Iterations completed per second</text>
+<line x1="64" y1="226.00" x2="732" y2="226.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="230.00" text-anchor="end" font-size="11.5" fill="#6b7280">0</text>
+<line x1="64" y1="201.20" x2="732" y2="201.20" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="205.20" text-anchor="end" font-size="11.5" fill="#6b7280">10</text>
+<line x1="64" y1="176.40" x2="732" y2="176.40" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="180.40" text-anchor="end" font-size="11.5" fill="#6b7280">20</text>
+<line x1="64" y1="151.60" x2="732" y2="151.60" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="155.60" text-anchor="end" font-size="11.5" fill="#6b7280">30</text>
+<line x1="64" y1="126.80" x2="732" y2="126.80" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="130.80" text-anchor="end" font-size="11.5" fill="#6b7280">40</text>
+<line x1="64" y1="102.00" x2="732" y2="102.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="106.00" text-anchor="end" font-size="11.5" fill="#6b7280">50</text>
+<line x1="64" y1="102" x2="64" y2="226" stroke="#9ca3af"/>
+<line x1="64" y1="226" x2="732" y2="226" stroke="#9ca3af"/>
+<line x1="162.24" y1="102" x2="162.24" y2="226" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
+<path d="M64.00,129.28 L83.65,129.28 L103.29,129.28 L122.94,129.28 L142.59,129.28 L162.24,211.12 L181.88,211.12 L201.53,211.12 L221.18,211.12 L240.82,203.68 L260.47,211.12 L280.12,211.12 L299.76,211.12 L319.41,203.68 L339.06,211.12 L358.71,211.12 L378.35,203.68 L398.00,211.12 L417.65,211.12 L437.29,211.12 L456.94,203.68 L476.59,211.12 L496.24,211.12 L515.88,203.68 L535.53,211.12 L555.18,211.12 L574.82,211.12 L594.47,203.68 L614.12,211.12 L633.76,211.12 L653.41,211.12 L673.06,203.68 L692.71,211.12 L712.35,211.12 L732.00,211.12" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.00,154.08 L83.65,151.60 L103.29,151.60 L122.94,151.60 L142.59,151.60 L162.24,178.88 L181.88,151.60 L201.53,151.60 L221.18,151.60 L240.82,151.60 L260.47,151.60 L280.12,151.60 L299.76,151.60 L319.41,151.60 L339.06,151.60 L358.71,151.60 L378.35,151.60 L398.00,151.60 L417.65,151.60 L437.29,151.60 L456.94,151.60 L476.59,151.60 L496.24,149.12 L515.88,154.08 L535.53,151.60 L555.18,151.60 L574.82,151.60 L594.47,151.60 L614.12,151.60 L633.76,151.60 L653.41,151.60 L673.06,151.60 L692.71,151.60 L712.35,151.60 L732.00,151.60" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="732" y="90" text-anchor="end" font-size="11.5" fill="#6b7280">iterations/s</text>
+<text x="64" y="266" font-size="14" font-weight="700" fill="#111827">Concurrent VUs observed</text>
+<line x1="64" y1="402.00" x2="732" y2="402.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="406.00" text-anchor="end" font-size="11.5" fill="#6b7280">0</text>
+<line x1="64" y1="371.00" x2="732" y2="371.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="375.00" text-anchor="end" font-size="11.5" fill="#6b7280">5</text>
+<line x1="64" y1="340.00" x2="732" y2="340.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="344.00" text-anchor="end" font-size="11.5" fill="#6b7280">10</text>
+<line x1="64" y1="309.00" x2="732" y2="309.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="313.00" text-anchor="end" font-size="11.5" fill="#6b7280">15</text>
+<line x1="64" y1="278.00" x2="732" y2="278.00" stroke="#e5e7eb" stroke-width="1"/>
+<text x="56" y="282.00" text-anchor="end" font-size="11.5" fill="#6b7280">20</text>
+<line x1="64" y1="278" x2="64" y2="402" stroke="#9ca3af"/>
+<line x1="64" y1="402" x2="732" y2="402" stroke="#9ca3af"/>
+<line x1="162.24" y1="278" x2="162.24" y2="402" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
+<path d="M64.00,383.40 L83.65,383.40 L103.29,383.40 L122.94,383.40 L142.59,383.40 L162.24,383.40 L181.88,383.40 L201.53,383.40 L221.18,383.40 L240.82,383.40 L260.47,383.40 L280.12,383.40 L299.76,383.40 L319.41,383.40 L339.06,383.40 L358.71,383.40 L378.35,383.40 L398.00,383.40 L417.65,383.40 L437.29,383.40 L456.94,383.40 L476.59,383.40 L496.24,383.40 L515.88,383.40 L535.53,383.40 L555.18,383.40 L574.82,383.40 L594.47,383.40 L614.12,383.40 L633.76,383.40 L653.41,383.40 L673.06,383.40 L692.71,383.40 L712.35,383.40 L732.00,383.40" fill="none" stroke="#d97706" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.00,389.60 L83.65,383.40 L103.29,383.40 L122.94,389.60 L142.59,383.40 L162.24,321.40 L181.88,315.20 L201.53,321.40 L221.18,321.40 L240.82,321.40 L260.47,315.20 L280.12,321.40 L299.76,315.20 L319.41,321.40 L339.06,315.20 L358.71,321.40 L378.35,321.40 L398.00,321.40 L417.65,321.40 L437.29,315.20 L456.94,321.40 L476.59,315.20 L496.24,321.40 L515.88,315.20 L535.53,321.40 L555.18,321.40 L574.82,321.40 L594.47,315.20 L614.12,315.20 L633.76,321.40 L653.41,315.20 L673.06,321.40 L692.71,321.40 L712.35,321.40 L732.00,321.40" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="732" y="266" text-anchor="end" font-size="11.5" fill="#6b7280">VUs</text>
+<line x1="64.00" y1="402" x2="64.00" y2="407" stroke="#9ca3af"/>
+<text x="64.00" y="422" text-anchor="middle" font-size="11.5" fill="#6b7280">0</text>
+<line x1="162.24" y1="402" x2="162.24" y2="407" stroke="#9ca3af"/>
+<text x="162.24" y="422" text-anchor="middle" font-size="11.5" fill="#6b7280">5</text>
+<line x1="260.47" y1="402" x2="260.47" y2="407" stroke="#9ca3af"/>
+<text x="260.47" y="422" text-anchor="middle" font-size="11.5" fill="#6b7280">10</text>
+<line x1="358.71" y1="402" x2="358.71" y2="407" stroke="#9ca3af"/>
+<text x="358.71" y="422" text-anchor="middle" font-size="11.5" fill="#6b7280">15</text>
+<line x1="456.94" y1="402" x2="456.94" y2="407" stroke="#9ca3af"/>
+<text x="456.94" y="422" text-anchor="middle" font-size="11.5" fill="#6b7280">20</text>
+<line x1="555.18" y1="402" x2="555.18" y2="407" stroke="#9ca3af"/>
+<text x="555.18" y="422" text-anchor="middle" font-size="11.5" fill="#6b7280">25</text>
+<line x1="653.41" y1="402" x2="653.41" y2="407" stroke="#9ca3af"/>
+<text x="653.41" y="422" text-anchor="middle" font-size="11.5" fill="#6b7280">30</text>
+<text x="398" y="440" text-anchor="middle" font-size="12" fill="#6b7280">seconds after the first measured journey request</text>
+<text x="64" y="450" font-size="10.5" fill="#6b7280">Source: reports/timeseries/closed-workload.csv and open-workload.csv. The closed pool cannot add VUs; the open model does.</text>
+</svg>

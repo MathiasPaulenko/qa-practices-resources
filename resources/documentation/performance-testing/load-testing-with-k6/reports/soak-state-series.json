@@ -1,0 +1,465 @@
+{
+  "sampleIntervalMs": 1000,
+  "samples": [
+    {
+      "second": 0.01,
+      "retainedPayloads": 0,
+      "retainedBytes": 0
+    },
+    {
+      "second": 1.01,
+      "retainedPayloads": 28,
+      "retainedBytes": 28672
+    },
+    {
+      "second": 2.02,
+      "retainedPayloads": 73,
+      "retainedBytes": 74752
+    },
+    {
+      "second": 3.03,
+      "retainedPayloads": 118,
+      "retainedBytes": 120832
+    },
+    {
+      "second": 4.04,
+      "retainedPayloads": 164,
+      "retainedBytes": 167936
+    },
+    {
+      "second": 5.04,
+      "retainedPayloads": 209,
+      "retainedBytes": 214016
+    },
+    {
+      "second": 6.05,
+      "retainedPayloads": 254,
+      "retainedBytes": 260096
+    },
+    {
+      "second": 7.06,
+      "retainedPayloads": 300,
+      "retainedBytes": 307200
+    },
+    {
+      "second": 8.06,
+      "retainedPayloads": 345,
+      "retainedBytes": 353280
+    },
+    {
+      "second": 9.07,
+      "retainedPayloads": 391,
+      "retainedBytes": 400384
+    },
+    {
+      "second": 10.07,
+      "retainedPayloads": 436,
+      "retainedBytes": 446464
+    },
+    {
+      "second": 11.08,
+      "retainedPayloads": 481,
+      "retainedBytes": 492544
+    },
+    {
+      "second": 12.08,
+      "retainedPayloads": 526,
+      "retainedBytes": 538624
+    },
+    {
+      "second": 13.09,
+      "retainedPayloads": 571,
+      "retainedBytes": 584704
+    },
+    {
+      "second": 14.09,
+      "retainedPayloads": 616,
+      "retainedBytes": 630784
+    },
+    {
+      "second": 15.1,
+      "retainedPayloads": 661,
+      "retainedBytes": 676864
+    },
+    {
+      "second": 16.1,
+      "retainedPayloads": 706,
+      "retainedBytes": 722944
+    },
+    {
+      "second": 17.11,
+      "retainedPayloads": 751,
+      "retainedBytes": 769024
+    },
+    {
+      "second": 18.12,
+      "retainedPayloads": 797,
+      "retainedBytes": 816128
+    },
+    {
+      "second": 19.12,
+      "retainedPayloads": 842,
+      "retainedBytes": 862208
+    },
+    {
+      "second": 20.13,
+      "retainedPayloads": 888,
+      "retainedBytes": 909312
+    },
+    {
+      "second": 21.13,
+      "retainedPayloads": 934,
+      "retainedBytes": 956416
+    },
+    {
+      "second": 22.14,
+      "retainedPayloads": 979,
+      "retainedBytes": 1002496
+    },
+    {
+      "second": 23.14,
+      "retainedPayloads": 1023,
+      "retainedBytes": 1047552
+    },
+    {
+      "second": 24.15,
+      "retainedPayloads": 1069,
+      "retainedBytes": 1094656
+    },
+    {
+      "second": 25.15,
+      "retainedPayloads": 1114,
+      "retainedBytes": 1140736
+    },
+    {
+      "second": 26.16,
+      "retainedPayloads": 1159,
+      "retainedBytes": 1186816
+    },
+    {
+      "second": 27.17,
+      "retainedPayloads": 1204,
+      "retainedBytes": 1232896
+    },
+    {
+      "second": 28.17,
+      "retainedPayloads": 1249,
+      "retainedBytes": 1278976
+    },
+    {
+      "second": 29.18,
+      "retainedPayloads": 1294,
+      "retainedBytes": 1325056
+    },
+    {
+      "second": 30.19,
+      "retainedPayloads": 1340,
+      "retainedBytes": 1372160
+    },
+    {
+      "second": 31.19,
+      "retainedPayloads": 1385,
+      "retainedBytes": 1418240
+    },
+    {
+      "second": 32.2,
+      "retainedPayloads": 1431,
+      "retainedBytes": 1465344
+    },
+    {
+      "second": 33.2,
+      "retainedPayloads": 1476,
+      "retainedBytes": 1511424
+    },
+    {
+      "second": 34.21,
+      "retainedPayloads": 1521,
+      "retainedBytes": 1557504
+    },
+    {
+      "second": 35.21,
+      "retainedPayloads": 1566,
+      "retainedBytes": 1603584
+    },
+    {
+      "second": 36.22,
+      "retainedPayloads": 1612,
+      "retainedBytes": 1650688
+    },
+    {
+      "second": 37.22,
+      "retainedPayloads": 1657,
+      "retainedBytes": 1696768
+    },
+    {
+      "second": 38.23,
+      "retainedPayloads": 1702,
+      "retainedBytes": 1742848
+    },
+    {
+      "second": 39.24,
+      "retainedPayloads": 1747,
+      "retainedBytes": 1788928
+    },
+    {
+      "second": 40.24,
+      "retainedPayloads": 1792,
+      "retainedBytes": 1835008
+    },
+    {
+      "second": 41.25,
+      "retainedPayloads": 1837,
+      "retainedBytes": 1881088
+    },
+    {
+      "second": 42.25,
+      "retainedPayloads": 1882,
+      "retainedBytes": 1927168
+    },
+    {
+      "second": 43.26,
+      "retainedPayloads": 1927,
+      "retainedBytes": 1973248
+    },
+    {
+      "second": 44.26,
+      "retainedPayloads": 1973,
+      "retainedBytes": 2020352
+    },
+    {
+      "second": 45.26,
+      "retainedPayloads": 2019,
+      "retainedBytes": 2067456
+    },
+    {
+      "second": 46.27,
+      "retainedPayloads": 2064,
+      "retainedBytes": 2113536
+    },
+    {
+      "second": 47.27,
+      "retainedPayloads": 2109,
+      "retainedBytes": 2159616
+    },
+    {
+      "second": 48.28,
+      "retainedPayloads": 2154,
+      "retainedBytes": 2205696
+    },
+    {
+      "second": 49.29,
+      "retainedPayloads": 2199,
+      "retainedBytes": 2251776
+    },
+    {
+      "second": 50.29,
+      "retainedPayloads": 2244,
+      "retainedBytes": 2297856
+    },
+    {
+      "second": 51.29,
+      "retainedPayloads": 2289,
+      "retainedBytes": 2343936
+    },
+    {
+      "second": 52.3,
+      "retainedPayloads": 2334,
+      "retainedBytes": 2390016
+    },
+    {
+      "second": 53.31,
+      "retainedPayloads": 2379,
+      "retainedBytes": 2436096
+    },
+    {
+      "second": 54.31,
+      "retainedPayloads": 2425,
+      "retainedBytes": 2483200
+    },
+    {
+      "second": 55.32,
+      "retainedPayloads": 2470,
+      "retainedBytes": 2529280
+    },
+    {
+      "second": 56.32,
+      "retainedPayloads": 2515,
+      "retainedBytes": 2575360
+    },
+    {
+      "second": 57.33,
+      "retainedPayloads": 2560,
+      "retainedBytes": 2621440
+    },
+    {
+      "second": 58.33,
+      "retainedPayloads": 2607,
+      "retainedBytes": 2669568
+    },
+    {
+      "second": 59.33,
+      "retainedPayloads": 2652,
+      "retainedBytes": 2715648
+    },
+    {
+      "second": 60.34,
+      "retainedPayloads": 2697,
+      "retainedBytes": 2761728
+    },
+    {
+      "second": 61.34,
+      "retainedPayloads": 2742,
+      "retainedBytes": 2807808
+    },
+    {
+      "second": 62.35,
+      "retainedPayloads": 2787,
+      "retainedBytes": 2853888
+    },
+    {
+      "second": 63.35,
+      "retainedPayloads": 2832,
+      "retainedBytes": 2899968
+    },
+    {
+      "second": 64.36,
+      "retainedPayloads": 2877,
+      "retainedBytes": 2946048
+    },
+    {
+      "second": 65.36,
+      "retainedPayloads": 2922,
+      "retainedBytes": 2992128
+    },
+    {
+      "second": 66.37,
+      "retainedPayloads": 2967,
+      "retainedBytes": 3038208
+    },
+    {
+      "second": 67.38,
+      "retainedPayloads": 3012,
+      "retainedBytes": 3084288
+    },
+    {
+      "second": 68.38,
+      "retainedPayloads": 3057,
+      "retainedBytes": 3130368
+    },
+    {
+      "second": 69.39,
+      "retainedPayloads": 3102,
+      "retainedBytes": 3176448
+    },
+    {
+      "second": 70.39,
+      "retainedPayloads": 3147,
+      "retainedBytes": 3222528
+    },
+    {
+      "second": 71.4,
+      "retainedPayloads": 3195,
+      "retainedBytes": 3271680
+    },
+    {
+      "second": 72.41,
+      "retainedPayloads": 3238,
+      "retainedBytes": 3315712
+    },
+    {
+      "second": 73.41,
+      "retainedPayloads": 3285,
+      "retainedBytes": 3363840
+    },
+    {
+      "second": 74.42,
+      "retainedPayloads": 3330,
+      "retainedBytes": 3409920
+    },
+    {
+      "second": 75.42,
+      "retainedPayloads": 3375,
+      "retainedBytes": 3456000
+    },
+    {
+      "second": 76.43,
+      "retainedPayloads": 3420,
+      "retainedBytes": 3502080
+    },
+    {
+      "second": 77.43,
+      "retainedPayloads": 3465,
+      "retainedBytes": 3548160
+    },
+    {
+      "second": 78.44,
+      "retainedPayloads": 3510,
+      "retainedBytes": 3594240
+    },
+    {
+      "second": 79.45,
+      "retainedPayloads": 3555,
+      "retainedBytes": 3640320
+    },
+    {
+      "second": 80.45,
+      "retainedPayloads": 3600,
+      "retainedBytes": 3686400
+    },
+    {
+      "second": 81.46,
+      "retainedPayloads": 3645,
+      "retainedBytes": 3732480
+    },
+    {
+      "second": 82.46,
+      "retainedPayloads": 3691,
+      "retainedBytes": 3779584
+    },
+    {
+      "second": 83.47,
+      "retainedPayloads": 3736,
+      "retainedBytes": 3825664
+    },
+    {
+      "second": 84.48,
+      "retainedPayloads": 3781,
+      "retainedBytes": 3871744
+    },
+    {
+      "second": 85.49,
+      "retainedPayloads": 3826,
+      "retainedBytes": 3917824
+    },
+    {
+      "second": 86.49,
+      "retainedPayloads": 3872,
+      "retainedBytes": 3964928
+    },
+    {
+      "second": 87.49,
+      "retainedPayloads": 3918,
+      "retainedBytes": 4012032
+    },
+    {
+      "second": 88.5,
+      "retainedPayloads": 3963,
+      "retainedBytes": 4058112
+    },
+    {
+      "second": 89.51,
+      "retainedPayloads": 4008,
+      "retainedBytes": 4104192
+    },
+    {
+      "second": 90.51,
+      "retainedPayloads": 4050,
+      "retainedBytes": 4147200
+    },
+    {
+      "second": 91.52,
+      "retainedPayloads": 4050,
+      "retainedBytes": 4147200
+    }
+  ]
+}

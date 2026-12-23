@@ -4,7 +4,7 @@
 # k6-version: k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)
 # target: local deterministic practice API on port 4010
 # configured-duration: 45s plus ramp-down
-# measured-wall-time: 46.79s
+# measured-wall-time: 47.41s
 
 
   █ THRESHOLDS 
@@ -13,10 +13,10 @@
     ✓ 'rate>0.99' rate=100.00%
 
     http_req_duration{endpoint:create-order}
-    ✓ 'p(95)<300' p(95)=31.8ms
+    ✓ 'p(95)<300' p(95)=31.66ms
 
     http_req_duration{endpoint:orders}
-    ✓ 'p(95)<250' p(95)=32.63ms
+    ✓ 'p(95)<250' p(95)=32.36ms
 
     http_req_failed
     ✓ 'rate<0.01' rate=0.00%
@@ -30,9 +30,9 @@
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 23576   523.209359/s
-    checks_succeeded...: 100.00% 23576 out of 23576
-    checks_failed......: 0.00%   0 out of 23576
+    checks_total.......: 23600   521.002889/s
+    checks_succeeded...: 100.00% 23600 out of 23600
+    checks_failed......: 0.00%   0 out of 23600
 
     ✓ token endpoint returns 200
     ✓ token endpoint returns a bearer token
@@ -44,25 +44,25 @@
     ✓ order creation accepts the payload
 
     CUSTOM
-    order_journey_duration.........: avg=77.820565 min=61       med=78      max=85       p(90)=79       p(95)=79      
-    order_write_rejected...........: 0.00%  0 out of 3929
+    order_journey_duration.........: avg=77.710399 min=61       med=78       max=83       p(90)=79       p(95)=79      
+    order_write_rejected...........: 0.00%  0 out of 3933
 
     HTTP
-    http_req_duration..............: avg=25.83ms   min=907.02µs med=30.76ms max=41.21ms  p(90)=31.78ms  p(95)=32.13ms 
-      { endpoint:create-order }....: avg=31.02ms   min=24.73ms  med=30.97ms max=41.21ms  p(90)=31.58ms  p(95)=31.8ms  
-      { endpoint:orders }..........: avg=31.16ms   min=19.98ms  med=31.22ms max=36.7ms   p(90)=32.21ms  p(95)=32.63ms 
-      { expected_response:true }...: avg=25.83ms   min=907.02µs med=30.76ms max=41.21ms  p(90)=31.78ms  p(95)=32.13ms 
-    http_req_failed................: 0.00%  0 out of 11789
-    http_reqs......................: 11789  261.626872/s
+    http_req_duration..............: avg=25.79ms   min=854.79µs med=30.78ms  max=41.17ms  p(90)=31.68ms  p(95)=31.99ms 
+      { endpoint:create-order }....: avg=31.04ms   min=24.73ms  med=30.98ms  max=41.17ms  p(90)=31.49ms  p(95)=31.66ms 
+      { endpoint:orders }..........: avg=31.09ms   min=20.09ms  med=31.2ms   max=34.6ms   p(90)=32.11ms  p(95)=32.36ms 
+      { expected_response:true }...: avg=25.79ms   min=854.79µs med=30.78ms  max=41.17ms  p(90)=31.68ms  p(95)=31.99ms 
+    http_req_failed................: 0.00%  0 out of 11801
+    http_reqs......................: 11801  260.523521/s
 
     EXECUTION
-    iteration_duration.............: avg=278.44ms  min=261.72ms med=278.6ms max=285.22ms p(90)=279.74ms p(95)=280.13ms
-    iterations.....................: 3929   87.194162/s
-    vus............................: 2      min=1          max=49
+    iteration_duration.............: avg=278.27ms  min=261.43ms med=278.53ms max=282.74ms p(90)=279.54ms p(95)=279.82ms
+    iterations.....................: 3933   86.826456/s
+    vus............................: 1      min=1          max=49
     vus_max........................: 50     min=50         max=50
 
     NETWORK
-    data_received..................: 4.1 MB 92 kB/s
+    data_received..................: 4.1 MB 91 kB/s
     data_sent......................: 2.7 MB 61 kB/s
 
 

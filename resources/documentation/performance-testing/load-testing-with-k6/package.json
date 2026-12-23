@@ -6,7 +6,8 @@
   "scripts": {
     "start:api": "node mock-api.mjs",
     "verify": "node scripts/verify-pack.mjs",
-    "capture:evidence": "node scripts/capture-evidence.mjs"
+    "capture:evidence": "node scripts/capture-evidence.mjs",
+    "build:charts": "node scripts/build-evidence-charts.mjs"
   },
   "engines": {
     "node": ">=20"

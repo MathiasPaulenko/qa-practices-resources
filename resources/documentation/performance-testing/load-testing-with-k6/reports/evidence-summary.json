@@ -6,255 +6,255 @@
     {
       "scenario": "smoke",
       "exitCode": 0,
-      "wallSeconds": 11.57,
+      "wallSeconds": 12.15,
       "checks": {
-        "passes": 1550,
+        "passes": 1562,
         "fails": 0,
         "value": 1
       },
       "httpReqDuration": {
-        "avg": 25.73810844716495,
-        "min": 0.815081,
-        "med": 30.7884685,
-        "max": 33.230975,
-        "p90": 31.525703999999998,
-        "p95": 31.655159249999997
+        "avg": 25.609718546035786,
+        "min": 0.847313,
+        "med": 30.5796515,
+        "max": 32.048052,
+        "p90": 31.214544999999998,
+        "p95": 31.38343955
       },
       "httpReqs": {
-        "count": 776,
-        "rate": 77.1085820102128
+        "count": 782,
+        "rate": 77.6133686588351
       },
       "iterations": {
-        "count": 258,
-        "rate": 25.636616183807863
+        "count": 260,
+        "rate": 25.804956331582
       },
       "droppedIterations": null,
       "orderJourneyDuration": {
-        "avg": 77.74806201550388,
-        "p95": 79,
+        "avg": 77.30384615384615,
+        "p95": 78,
         "max": 79
       },
       "orderWriteRejected": {
         "value": 0,
         "passes": 0,
-        "fails": 258
+        "fails": 260
       }
     },
     {
       "scenario": "auth-per-iteration",
       "exitCode": 0,
-      "wallSeconds": 11.56,
+      "wallSeconds": 11.92,
       "checks": {
-        "passes": 1712,
+        "passes": 1728,
         "fails": 0,
         "value": 1
       },
       "httpReqDuration": {
-        "avg": 23.29383964644109,
-        "min": 0.999165,
-        "med": 28.76426,
-        "max": 77.107893,
-        "p90": 31.4530748,
-        "p95": 31.7197992
+        "avg": 23.062340184971085,
+        "min": 0.731384,
+        "med": 16.914312,
+        "max": 32.213853,
+        "p90": 31.2931298,
+        "p95": 31.4703384
       },
       "httpReqs": {
-        "count": 857,
-        "rate": 85.27140685100741
+        "count": 865,
+        "rate": 86.19630647557226
       },
       "iterations": {
-        "count": 214,
-        "rate": 21.292976739924836
+        "count": 216,
+        "rate": 21.524164391587984
       },
       "droppedIterations": null,
       "orderJourneyDuration": {
-        "avg": 78.55140186915888,
-        "p95": 79,
-        "max": 140
+        "avg": 77.55092592592592,
+        "p95": 78.25,
+        "max": 79
       },
       "orderWriteRejected": {
         "value": 0,
         "passes": 0,
-        "fails": 214
+        "fails": 216
       }
     },
     {
       "scenario": "load",
       "exitCode": 0,
-      "wallSeconds": 46.79,
+      "wallSeconds": 47.41,
       "checks": {
-        "passes": 23576,
+        "passes": 23600,
         "fails": 0,
         "value": 1
       },
       "httpReqDuration": {
-        "avg": 25.83681591492062,
-        "min": 0.907028,
-        "med": 30.768696,
-        "max": 41.219676,
-        "p90": 31.782871999999998,
-        "p95": 32.1310136
+        "avg": 25.79138851021092,
+        "min": 0.854793,
+        "med": 30.786094,
+        "max": 41.177201,
+        "p90": 31.680524,
+        "p95": 31.998278
       },
       "httpReqs": {
-        "count": 11789,
-        "rate": 261.6268717302517
+        "count": 11801,
+        "rate": 260.523520740679
       },
       "iterations": {
-        "count": 3929,
-        "rate": 87.1941622723012
+        "count": 3933,
+        "rate": 86.8264559845005
       },
       "droppedIterations": null,
       "orderJourneyDuration": {
-        "avg": 77.82056502926953,
+        "avg": 77.71039918637173,
         "p95": 79,
-        "max": 85
+        "max": 83
       },
       "orderWriteRejected": {
         "value": 0,
         "passes": 0,
-        "fails": 3929
+        "fails": 3933
       }
     },
     {
       "scenario": "stress",
       "exitCode": 0,
-      "wallSeconds": 51.74,
+      "wallSeconds": 52.19,
       "checks": {
-        "passes": 61850,
+        "passes": 61868,
         "fails": 0,
         "value": 1
       },
       "httpReqDuration": {
-        "avg": 25.8169986328009,
-        "min": 0.950473,
-        "med": 30.751474,
-        "max": 41.091592,
-        "p90": 31.9000445,
-        "p95": 32.2595425
+        "avg": 25.791648709519897,
+        "min": 0.802866,
+        "med": 30.722851,
+        "max": 40.304685,
+        "p90": 31.875947,
+        "p95": 32.2900348
       },
       "httpReqs": {
-        "count": 30926,
-        "rate": 616.2079241035675
+        "count": 30935,
+        "rate": 616.8532124201336
       },
       "iterations": {
-        "count": 10308,
-        "rate": 205.38935787556017
+        "count": 10311,
+        "rate": 205.6044439393566
       },
       "droppedIterations": null,
       "orderJourneyDuration": {
-        "avg": 77.71323244082267,
-        "p95": 79,
-        "max": 102
+        "avg": 77.65027640384056,
+        "p95": 80,
+        "max": 105
       },
       "orderWriteRejected": {
         "value": 0,
         "passes": 0,
-        "fails": 10308
+        "fails": 10311
       }
     },
     {
       "scenario": "spike",
       "exitCode": 0,
-      "wallSeconds": 31.61,
+      "wallSeconds": 32.32,
       "checks": {
-        "passes": 44246,
+        "passes": 44318,
         "fails": 0,
         "value": 1
       },
       "httpReqDuration": {
-        "avg": 25.853185760350705,
-        "min": 1.114242,
-        "med": 30.78459,
-        "max": 47.22641,
-        "p90": 32.8333198,
-        "p95": 33.337124749999994
+        "avg": 25.621835267508995,
+        "min": 0.734373,
+        "med": 30.745221,
+        "max": 41.241734,
+        "p90": 32.0880725,
+        "p95": 32.4745951
       },
       "httpReqs": {
-        "count": 22124,
-        "rate": 735.0878733028006
+        "count": 22160,
+        "rate": 733.7472436699115
       },
       "iterations": {
-        "count": 7374,
-        "rate": 245.0071405593406
+        "count": 7386,
+        "rate": 244.56034033149672
       },
       "droppedIterations": null,
       "orderJourneyDuration": {
-        "avg": 77.8726606997559,
-        "p95": 81,
+        "avg": 77.19672353100461,
+        "p95": 80,
         "max": 107
       },
       "orderWriteRejected": {
         "value": 0,
         "passes": 0,
-        "fails": 7374
+        "fails": 7386
       }
     },
     {
       "scenario": "soak",
       "exitCode": 0,
-      "wallSeconds": 92.25,
+      "wallSeconds": 92.52,
       "checks": {
-        "passes": 8108,
+        "passes": 8102,
         "fails": 0,
         "value": 1
       },
       "httpReqDuration": {
-        "avg": 54.26005018002461,
-        "min": 1.151124,
-        "med": 53.868093,
-        "max": 98.043016,
-        "p90": 79.6827284,
-        "p95": 90.55946269999998
+        "avg": 54.04466769817371,
+        "min": 0.740903,
+        "med": 53.549542,
+        "max": 95.813654,
+        "p90": 79.4681558,
+        "p95": 89.99592999999996
       },
       "httpReqs": {
-        "count": 4055,
-        "rate": 44.9091164739133
+        "count": 4052,
+        "rate": 44.90847453505881
       },
       "iterations": {
-        "count": 1351,
-        "rate": 14.96232215937284
+        "count": 1350,
+        "rate": 14.962102818936179
       },
       "droppedIterations": null,
       "orderJourneyDuration": {
-        "avg": 163.41450777202073,
-        "p95": 251,
+        "avg": 162.63703703703703,
+        "p95": 250,
         "max": 267
       },
       "orderWriteRejected": {
         "value": 0,
         "passes": 0,
-        "fails": 1351
+        "fails": 1350
       }
     },
     {
       "scenario": "closed-workload",
       "exitCode": 0,
-      "wallSeconds": 36.67,
+      "wallSeconds": 36.96,
       "checks": {
         "passes": 2396,
         "fails": 0,
         "value": 1
       },
       "httpReqDuration": {
-        "avg": 87.49853554295237,
-        "min": 0.834096,
-        "med": 46.114297,
-        "max": 217.694799,
-        "p90": 202.4526568,
-        "p95": 202.9233127
+        "avg": 87.56751851209336,
+        "min": 0.702387,
+        "med": 45.733044,
+        "max": 217.042014,
+        "p90": 202.565968,
+        "p95": 215.9862923
       },
       "httpReqs": {
         "count": 1199,
-        "rate": 34.201494945415774
+        "rate": 34.19324451769671
       },
       "iterations": {
         "count": 399,
-        "rate": 11.381481637381897
+        "rate": 11.378736082202659
       },
       "droppedIterations": null,
       "orderJourneyDuration": {
-        "avg": 263.3383458646617,
-        "p95": 450,
-        "max": 452
+        "avg": 263.4110275689223,
+        "p95": 449,
+        "max": 451
       },
       "orderWriteRejected": {
         "value": 0,
@@ -265,73 +265,73 @@
     {
       "scenario": "open-workload",
       "exitCode": 0,
-      "wallSeconds": 37.16,
+      "wallSeconds": 37.53,
       "checks": {
-        "passes": 6302,
+        "passes": 6308,
         "fails": 0,
         "value": 1
       },
       "httpReqDuration": {
-        "avg": 128.14227736706846,
-        "min": 0.735344,
-        "med": 184.7696085,
-        "max": 217.911761,
-        "p90": 201.9931762,
-        "p95": 202.81352555
+        "avg": 127.85098597717904,
+        "min": 0.681301,
+        "med": 184.602588,
+        "max": 217.473686,
+        "p90": 201.4968664,
+        "p95": 202.192075
       },
       "httpReqs": {
-        "count": 3152,
-        "rate": 88.92724045160324
+        "count": 3155,
+        "rate": 88.96997461538406
       },
       "iterations": {
-        "count": 1050,
-        "rate": 29.62360484587037
+        "count": 1051,
+        "rate": 29.637858421796718
       },
       "droppedIterations": {
         "count": 0,
         "rate": 0
       },
       "orderJourneyDuration": {
-        "avg": 385.19619047619045,
-        "p95": 445,
-        "max": 462
+        "avg": 384.2245480494767,
+        "p95": 444,
+        "max": 460
       },
       "orderWriteRejected": {
         "value": 0,
         "passes": 0,
-        "fails": 1050
+        "fails": 1051
       }
     },
     {
       "scenario": "threshold-fail",
       "exitCode": 99,
-      "wallSeconds": 6.86,
+      "wallSeconds": 7.11,
       "checks": {
         "passes": 110,
         "fails": 0,
         "value": 1
       },
       "httpReqDuration": {
-        "avg": 25.320235625000002,
-        "min": 0.927479,
-        "med": 30.6522005,
-        "max": 33.28523,
-        "p90": 32.376327,
-        "p95": 32.795891
+        "avg": 25.203372125000005,
+        "min": 0.745588,
+        "med": 30.533989,
+        "max": 33.533139,
+        "p90": 31.574851,
+        "p95": 31.95705525
       },
       "httpReqs": {
         "count": 56,
-        "rate": 11.09625625344184
+        "rate": 11.114316716010716
       },
       "iterations": {
         "count": 18,
-        "rate": 3.566653795749163
+        "rate": 3.572458944432016
       },
       "droppedIterations": null,
       "orderJourneyDuration": {
-        "avg": 78.27777777777777,
-        "p95": 80,
-        "max": 80
+        "avg": 77.66666666666667,
+        "p95": 79.3,
+        "max": 81
       },
       "orderWriteRejected": {
         "value": 0,

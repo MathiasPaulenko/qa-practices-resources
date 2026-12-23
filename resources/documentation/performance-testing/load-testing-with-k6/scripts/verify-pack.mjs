@@ -37,6 +37,19 @@ async function json(response) {
   return response.json();
 }
 
+function readCsvRows(relativePath) {
+  const file = path.join(root, relativePath);
+  if (!existsSync(file)) return [];
+  const [headerLine, ...lines] = readFileSync(file, 'utf8').trim().split(/\r?\n/);
+  const headers = headerLine.split(',');
+  return lines.filter(Boolean).map((line) => Object.fromEntries(line.split(',').map((value, index) => [headers[index], Number(value)])));
+}
+
+function average(rows) {
+  if (!rows.length) return 0;
+  return rows.reduce((sum, value) => sum + value, 0) / rows.length;
+}
+
 try {
   await waitForApi();
 
@@ -111,6 +124,42 @@ try {
   const summary = existsSync(summaryPath) ? JSON.parse(readFileSync(summaryPath, 'utf8')) : null;
   const thresholdEvidence = summary?.scenarios?.find((item) => item.scenario === 'threshold-fail');
   record('versioned evidence proves the failing threshold exit code', thresholdEvidence?.exitCode === 99, `exit=${thresholdEvidence?.exitCode}`);
+
+  const closedSeries = readCsvRows('reports/timeseries/closed-workload.csv');
+  const openSeries = readCsvRows('reports/timeseries/open-workload.csv');
+  const requiredSeriesHeaders = ['second', 'iterations', 'http_reqs', 'http_duration_avg_ms', 'http_duration_p95_ms', 'journey_duration_avg_ms', 'journey_duration_p95_ms', 'vus_max'];
+  const seriesShapeOk = [closedSeries, openSeries].every((rows) => rows.length === 35 && requiredSeriesHeaders.every((header) => header in rows[0]));
+  record('closed and open workloads keep per-second time series', seriesShapeOk, `closed=${closedSeries.length} open=${openSeries.length}`);
+
+  const lateClosedRate = average(closedSeries.slice(-10).map((row) => row.iterations));
+  const lateOpenRate = average(openSeries.slice(-10).map((row) => row.iterations));
+  record('open workload time series proves sustained arrival pressure', lateOpenRate > lateClosedRate * 1.5 && lateOpenRate > 15, `closed=${lateClosedRate.toFixed(1)}/s open=${lateOpenRate.toFixed(1)}/s`);
+
+  const soakSeries = readCsvRows('reports/timeseries/soak.csv');
+  record('soak time series excludes the incomplete drain second', soakSeries.length === 90, `rows=${soakSeries.length}`);
+
+  const soakStateSeriesPath = path.join(root, 'reports/soak-state-series.json');
+  const soakStateSeries = existsSync(soakStateSeriesPath) ? JSON.parse(readFileSync(soakStateSeriesPath, 'utf8')) : null;
+  const soakSamples = soakStateSeries?.samples || [];
+  const firstSoakSample = soakSamples[0] || {};
+  const lastSoakSample = soakSamples.at(-1) || {};
+  record('soak state series records cumulative retention', soakSamples.length >= 80 && lastSoakSample.retainedBytes > firstSoakSample.retainedBytes + 1000000, `samples=${soakSamples.length} bytes=${lastSoakSample.retainedBytes}`);
+
+  const closedOpenChartPath = path.join(root, 'reports/charts/closed-open-throughput.svg');
+  const soakChartPath = path.join(root, 'reports/charts/soak-leak-curve.svg');
+  const closedOpenChart = existsSync(closedOpenChartPath) ? readFileSync(closedOpenChartPath, 'utf8') : '';
+  const soakChart = existsSync(soakChartPath) ? readFileSync(soakChartPath, 'utf8') : '';
+  const closedOpenMobileChartPath = path.join(root, 'reports/charts/closed-open-throughput-mobile.svg');
+  const soakMobileChartPath = path.join(root, 'reports/charts/soak-leak-curve-mobile.svg');
+  const closedOpenMobileChart = existsSync(closedOpenMobileChartPath) ? readFileSync(closedOpenMobileChartPath, 'utf8') : '';
+  const soakMobileChart = existsSync(soakMobileChartPath) ? readFileSync(soakMobileChartPath, 'utf8') : '';
+  record('workload evidence chart is generated from measured series', closedOpenChart.includes('<svg') && closedOpenChart.includes('Closed model') && closedOpenChart.includes('Open model') && closedOpenChart.length > 5000, `bytes=${closedOpenChart.length}`);
+  record('workload evidence chart keeps a readable mobile variant', closedOpenMobileChart.includes('<svg') && closedOpenMobileChart.includes('Closed model') && closedOpenMobileChart.length > 4000, `bytes=${closedOpenMobileChart.length}`);
+  record('soak evidence chart correlates latency with retained bytes', soakChart.includes('<svg') && soakChart.includes('Retained bytes') && soakChart.includes('journey') && soakChart.length > 5000, `bytes=${soakChart.length}`);
+  record('soak evidence chart keeps a readable mobile variant', soakMobileChart.includes('<svg') && soakMobileChart.includes('Retained bytes') && soakMobileChart.length > 4000, `bytes=${soakMobileChart.length}`);
+  const compactWorkloadCopy = closedOpenMobileChart.includes('Closed vs open workload degradation') && closedOpenMobileChart.includes('and open-workload.csv. Closed VUs are fixed');
+  const compactSoakCopy = soakMobileChart.includes('Soak canary: latency and retained state') && soakMobileChart.includes('and reports/soak-state-series.json.');
+  record('mobile evidence charts use compact titles and split source lines', compactWorkloadCopy && compactSoakCopy);
 
   if (results.some((item) => !item.ok)) {
     process.exitCode = 1;

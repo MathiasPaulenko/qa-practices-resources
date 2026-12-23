@@ -4,7 +4,7 @@
 # k6-version: k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)
 # target: local deterministic practice API on port 4010
 # configured-duration: 35s
-# measured-wall-time: 37.16s
+# measured-wall-time: 37.53s
 
 
   █ THRESHOLDS 
@@ -21,9 +21,9 @@
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 6302    177.798055/s
-    checks_succeeded...: 100.00% 6302 out of 6302
-    checks_failed......: 0.00%   0 out of 6302
+    checks_total.......: 6308    177.88355/s
+    checks_succeeded...: 100.00% 6308 out of 6308
+    checks_failed......: 0.00%   0 out of 6308
 
     ✓ token endpoint returns 200
     ✓ token endpoint returns a bearer token
@@ -35,20 +35,20 @@
     ✓ order creation accepts the payload
 
     CUSTOM
-    order_journey_duration.........: avg=385.19619 min=60       med=435      max=462      p(90)=444      p(95)=445     
-    order_write_rejected...........: 0.00%  0 out of 1050
+    order_journey_duration.........: avg=384.224548 min=58      med=434      max=460      p(90)=442      p(95)=444     
+    order_write_rejected...........: 0.00%  0 out of 1051
 
     HTTP
-    http_req_duration..............: avg=128.14ms  min=735.34µs med=184.76ms max=217.91ms p(90)=201.99ms p(95)=202.81ms
-      { expected_response:true }...: avg=128.14ms  min=735.34µs med=184.76ms max=217.91ms p(90)=201.99ms p(95)=202.81ms
-    http_req_failed................: 0.00%  0 out of 3152
-    http_reqs......................: 3152   88.92724/s
+    http_req_duration..............: avg=127.85ms   min=681.3µs med=184.6ms  max=217.47ms p(90)=201.49ms p(95)=202.19ms
+      { expected_response:true }...: avg=127.85ms   min=681.3µs med=184.6ms  max=217.47ms p(90)=201.49ms p(95)=202.19ms
+    http_req_failed................: 0.00%  0 out of 3155
+    http_reqs......................: 3155   88.969975/s
 
     EXECUTION
     dropped_iterations.............: 0      0/s
-    iteration_duration.............: avg=385.21ms  min=60.1ms   med=435.03ms max=461.26ms p(90)=443.68ms p(95)=444.63ms
-    iterations.....................: 1050   29.623605/s
-    vus............................: 14     min=3         max=14
+    iteration_duration.............: avg=384.23ms   min=58.68ms med=434.44ms max=460.36ms p(90)=442.53ms p(95)=443.79ms
+    iterations.....................: 1051   29.637858/s
+    vus............................: 13     min=2         max=14
     vus_max........................: 30     min=30        max=30
 
     NETWORK
