@@ -30,7 +30,7 @@ BASE_URL=https://staging.example.com npx playwright test
 
 ```bash
 cd jest-axe
-npm install --save-dev jest @testing-library/react jest-axe@9
+npm install
 npx jest login-form.test.jsx
 ```
 

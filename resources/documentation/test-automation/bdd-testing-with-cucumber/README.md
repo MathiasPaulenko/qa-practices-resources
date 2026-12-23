@@ -18,7 +18,7 @@ Feature files, step definitions in JavaScript and Java, hooks, page objects and 
 
 ```bash
 # Install dependencies
-npm install @cucumber/cucumber @playwright/test axios
+npm install
 
 # Install Playwright browsers
 npx playwright install chromium

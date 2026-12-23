@@ -3,11 +3,13 @@
 Requires a local Chrome/Chromium install — Selenium 4 manages the driver
 automatically. Run: pytest -v
 """
+from urllib.parse import quote
+
 from selenium import webdriver
 from axe_selenium_python import Axe
 
 ACCESSIBLE_PAGE = """
-<html lang="en"><body><main>
+<html lang="en"><head><title>Login</title></head><body><main>
   <h1>Login</h1>
   <form><label for="email">Email</label>
   <input id="email" type="email"><button type="submit">Sign in</button></form>
@@ -32,7 +34,7 @@ def _driver():
 def test_accessible_page_has_no_violations():
     driver = _driver()
     try:
-        driver.get("data:text/html," + ACCESSIBLE_PAGE)
+        driver.get("data:text/html," + quote(ACCESSIBLE_PAGE))
         axe = Axe(driver)
         axe.inject()
         results = axe.run()
@@ -44,7 +46,7 @@ def test_accessible_page_has_no_violations():
 def test_broken_page_reports_image_alt_and_contrast():
     driver = _driver()
     try:
-        driver.get("data:text/html," + PAGE_WITH_VIOLATIONS)
+        driver.get("data:text/html," + quote(PAGE_WITH_VIOLATIONS))
         axe = Axe(driver)
         axe.inject()
         results = axe.run()

@@ -34,6 +34,12 @@
   </form>
   <script>
     const form = document.getElementById('registration');
+    // Explicit lookups: `name`/`email`/`password`/`attachment` as bare globals are
+    // unreliable — window.name is the window's name, not the input element.
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const attachment = document.getElementById('attachment');
     const mark = (input, ok) => {
       input.setAttribute('aria-invalid', String(!ok));
       document.getElementById(input.id + '-error').hidden = ok;

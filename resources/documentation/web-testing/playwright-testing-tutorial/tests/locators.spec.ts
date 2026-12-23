@@ -8,5 +8,5 @@ test('get started link navigates to the intro docs', async ({ page }) => {
   await expect(page).toHaveURL(/docs\/intro/);
 
   // Text locators for content, test-id for app-specific hooks
-  await expect(page.getByText('Playwright Test was created')).toBeVisible();
+  await expect(page.getByText('Playwright Test is an end-to-end test framework')).toBeVisible();
 });

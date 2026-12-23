@@ -7,7 +7,10 @@ do, but keeps you in control of the fallback chain.
 
 from selenium import webdriver
 from selenium.webdriver.common.by import By
-from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import (
+    InvalidSelectorException,
+    NoSuchElementException,
+)
 
 
 def find_with_fallback(driver, primary: str, fallbacks: list[str]):
@@ -27,7 +30,7 @@ def find_with_fallback(driver, primary: str, fallbacks: list[str]):
     for selector in [primary] + fallbacks:
         try:
             return driver.find_element(By.CSS_SELECTOR, selector)
-        except NoSuchElementException:
+        except (NoSuchElementException, InvalidSelectorException):
             continue
     raise NoSuchElementException(f"Could not find {primary} or any fallback")
 
@@ -35,7 +38,7 @@ def find_with_fallback(driver, primary: str, fallbacks: list[str]):
 if __name__ == "__main__":
     driver = webdriver.Chrome()
     try:
-        driver.get("https://qapractices.com")
+        driver.get("data:text/html,<button type='submit'>Send</button>")
         element = find_with_fallback(
             driver,
             primary="#submit-button",

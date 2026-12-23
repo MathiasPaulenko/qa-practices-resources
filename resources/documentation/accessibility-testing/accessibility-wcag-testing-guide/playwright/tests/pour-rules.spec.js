@@ -7,7 +7,7 @@ const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
 // tells you which WCAG principle broke instead of dumping a mixed list.
 const rulesByPrinciple = {
   perceivable: ['color-contrast', 'image-alt'],
-  operable: ['keyboard', 'focus-order-semantics'],
+  operable: ['focus-order-semantics', 'scrollable-region-focusable'],
   understandable: ['label'],
   robust: ['aria-roles', 'aria-required-attr'],
 };

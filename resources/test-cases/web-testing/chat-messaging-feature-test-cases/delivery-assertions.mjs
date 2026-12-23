@@ -36,7 +36,7 @@ async function main() {
   // TC025: reconnect → no duplicate delivery
   let dup = 0;
   bob.on('message', (raw) => { const e = JSON.parse(raw.toString()); if (e.type === 'message' && e.id === msgId) dup++; });
-  await send(bob, { type: 'reconnect' }).catch(() => {});
+  send(bob, { type: 'reconnect' });
   await new Promise((r) => setTimeout(r, 2000));
   check('TC025 no duplicate after reconnect', dup === 0, `dups=${dup}`);
 

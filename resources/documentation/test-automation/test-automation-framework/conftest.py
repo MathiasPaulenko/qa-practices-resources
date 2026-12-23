@@ -1,0 +1,5 @@
+# Puts tests/ on sys.path so `from core.config` / `from ui.pages` resolve.
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tests"))
