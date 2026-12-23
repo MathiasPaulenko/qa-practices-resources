@@ -1,0 +1,4 @@
+mode,expected,counter_actual,lost_updates,oversells,oversell_rounds
+unsafe,400000,103201,296799,24,20000
+inventory-safe,400000,105376,294624,0,20000
+safe,400000,400000,0,0,20000

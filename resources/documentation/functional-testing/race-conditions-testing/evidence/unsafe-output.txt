@@ -1,0 +1,4 @@
+Mode: unsafe
+Counter: expected 400000, got 103201 -> 296799 lost updates
+Oversell: 24 rounds out of 20000 sold the same unit twice
+The invariants failed without any exception: wrong state is the only signal.

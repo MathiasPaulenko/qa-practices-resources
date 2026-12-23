@@ -1,1 +1,44 @@
-{"title": "Race Conditions Testing — Runnable Java Stress Harness", "title_es": "Testing de Condiciones de Carrera — Harness de Estrés Java Ejecutable", "description": "Self-contained Java stress harness that forces real race-condition interleavings: a lost-update counter and a two-buyer oversell against an unsynchronized inventory, plus the AtomicInteger-based fix.", "description_es": "Harness de estrés Java autocontenido que fuerza entrelazados reales de condición de carrera: un contador con actualización perdida y una sobreventa de dos compradores sobre un inventario sin sincronizar, más el arreglo con AtomicInteger.", "type": "documentation", "topic": "functional-testing", "slug": "race-conditions-testing", "source_urls": ["https://qapractices.com/documentation/race-conditions-testing/", "https://qapractices.com/es/documentation/race-conditions-testing/"], "language": "java", "tags": ["race-conditions", "concurrency", "thread-safety", "lost-update", "check-then-act", "atomic-operations", "java"], "files": ["README.md", "README.es.md", "java/UnsafeInventory.java", "java/SafeInventory.java", "java/RaceDemo.java"]}
+{
+  "title": "Race Conditions Testing — Runnable Java Reproduction Pack",
+  "title_es": "Testing de Condiciones de Carrera — Pack Java Ejecutable de Reproducción",
+  "description": "Self-contained Java reproduction pack that forces real race-condition interleavings: lost updates, inventory oversell, safe-vs-unsafe runs, regression checks and versioned variability evidence.",
+  "description_es": "Pack Java autocontenido que fuerza entrelazados reales de condición de carrera: actualizaciones perdidas, sobreventa de inventario, corridas safe-vs-unsafe, comprobaciones de regresión y evidencia versionada de variabilidad.",
+  "type": "documentation",
+  "topic": "functional-testing",
+  "slug": "race-conditions-testing",
+  "source_urls": [
+    "https://qapractices.com/documentation/race-conditions-testing/",
+    "https://qapractices.com/es/documentation/race-conditions-testing/"
+  ],
+  "language": "java",
+  "tags": [
+    "race-conditions",
+    "concurrency",
+    "thread-safety",
+    "lost-update",
+    "check-then-act",
+    "atomic-operations",
+    "java"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "java/Inventory.java",
+    "java/UnsafeInventory.java",
+    "java/SafeInventory.java",
+    "java/RaceDemo.java",
+    "java/RaceDemoTest.java",
+    "scripts/generate-evidence.py",
+    "evidence/unsafe-output.txt",
+    "evidence/inventory-safe-output.txt",
+    "evidence/safe-output.txt",
+    "evidence/variability-runs.csv",
+    "evidence/mode-comparison.csv",
+    "evidence/race-mode-comparison.svg",
+    "evidence/race-mode-comparison-mobile.svg",
+    "evidence/lost-update-variability.svg",
+    "evidence/lost-update-variability-mobile.svg"
+  ],
+  "companionVersion": "2.1.0",
+  "lastUpdated": "2026-12-23"
+}

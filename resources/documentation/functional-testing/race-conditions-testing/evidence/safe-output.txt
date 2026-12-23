@@ -1,0 +1,4 @@
+Mode: safe
+Counter: expected 400000, got 400000 -> 0 lost updates
+Oversell: 0 rounds out of 20000 sold the same unit twice
+Both invariants held: atomic counter plus atomic inventory.

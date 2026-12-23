@@ -2,9 +2,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Same contract as UnsafeInventory, but check-and-decrement is atomic.
- * Run the same stress harness against this class to see the race disappear.
  */
-public class SafeInventory {
+public class SafeInventory implements Inventory {
 
     private final AtomicInteger stock;
 
@@ -12,6 +11,7 @@ public class SafeInventory {
         this.stock = new AtomicInteger(stock);
     }
 
+    @Override
     public boolean tryBuy() {
         while (true) {
             int current = stock.get();
@@ -24,6 +24,7 @@ public class SafeInventory {
         }
     }
 
+    @Override
     public int stock() {
         return stock.get();
     }
