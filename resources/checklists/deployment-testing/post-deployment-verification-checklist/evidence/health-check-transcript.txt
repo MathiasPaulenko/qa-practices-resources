@@ -1,0 +1,19 @@
+$ BASE_URL=http://127.0.0.1:4173 ./health-check.sh
+Checking http://127.0.0.1:4173/health ...
+{
+  "status": "healthy",
+  "database": "up",
+  "cache": "up",
+  "version": "2026.12.23-demo"
+}
+PASS: health endpoint healthy, database and cache up.
+
+$ BASE_URL=http://127.0.0.1:4173 ./health-check.sh
+Checking http://127.0.0.1:4173/health ...
+{
+  "status": "healthy",
+  "database": "up",
+  "cache": "down",
+  "version": "2026.12.23-demo"
+}
+FAIL: component 'cache' is 'down'

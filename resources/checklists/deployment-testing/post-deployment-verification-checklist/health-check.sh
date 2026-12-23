@@ -5,28 +5,44 @@
 # Usage:
 #   BASE_URL=https://api.yourdomain.com ./health-check.sh
 #
-# Requires: curl, jq
+# Requires: bash, curl, node
 set -euo pipefail
 
 BASE_URL="${BASE_URL:?Set BASE_URL to your API host, e.g. https://api.yourdomain.com}"
 
-echo "Checking $BASE_URL/health ..."
+read -r -d '' CHECK_HEALTH <<'NODE' || true
+let input = '';
+process.stdin.on('data', (chunk) => {
+  input += chunk;
+});
+process.stdin.on('end', () => {
+  let body;
+  try {
+    body = JSON.parse(input);
+  } catch {
+    console.log('FAIL: health response is not valid JSON');
+    process.exit(1);
+  }
+
+  console.log(JSON.stringify(body, null, 2));
+
+  if (body.status !== 'healthy') {
+    console.log(`FAIL: status is '${body.status}', expected 'healthy'`);
+    process.exit(1);
+  }
+
+  for (const component of ['database', 'cache']) {
+    const value = body[component] ?? 'missing';
+    if (value !== 'up') {
+      console.log(`FAIL: component '${component}' is '${value}'`);
+      process.exit(1);
+    }
+  }
+
+  console.log('PASS: health endpoint healthy, database and cache up.');
+});
+NODE
+
+printf 'Checking %s/health ...\n' "$BASE_URL"
 response=$(curl -fsS "$BASE_URL/health" -H "Accept: application/json")
-echo "$response" | jq .
-
-status=$(echo "$response" | jq -r '.status')
-if [ "$status" != "healthy" ]; then
-  echo "FAIL: status is '$status', expected 'healthy'"
-  exit 1
-fi
-
-# Verify each required component is up
-for component in database cache; do
-  value=$(echo "$response" | jq -r ".$component // \"missing\"")
-  if [ "$value" != "up" ]; then
-    echo "FAIL: component '$component' is '$value'"
-    exit 1
-  fi
-done
-
-echo "PASS: health endpoint healthy, all components up."
+printf '%s' "$response" | node -e "$CHECK_HEALTH"

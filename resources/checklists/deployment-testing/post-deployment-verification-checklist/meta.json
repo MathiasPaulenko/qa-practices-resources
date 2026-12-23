@@ -1,13 +1,13 @@
 {
   "resourceType": "checklists",
   "slug": "post-deployment-verification-checklist",
-  "title": "Post-Deployment Verification Checklist",
-  "title_es": "Checklist de Verificación Post-Deploy",
-  "description": "Runnable companion for the Post-Deployment Verification Checklist: curl+jq health check script, k6 smoke test and Playwright spec for the 0-2h post-deploy window.",
-  "description_es": "Companion ejecutable del Checklist de Verificación Post-Deploy: script de health check con curl+jq, smoke test con k6 y spec de Playwright para la ventana 0-2h post-deploy.",
+  "title": "Post-Deployment Verification Checklist: First 2 Hours",
+  "title_es": "Checklist de Verificación Post-Deploy: Primeras 2 Horas",
+  "description": "Runnable companion for the first two hours after deployment: release health check, k6 smoke pass, Playwright starter spec, deterministic evidence and an importable 68-item CSV.",
+  "description_es": "Companion ejecutable para las primeras dos horas post-deploy: health check del release, pasada smoke con k6, spec inicial de Playwright, evidencia determinista y CSV importable de 68 ítems.",
   "type": "checklists",
   "topic": "deployment-testing",
-  "companionVersion": "1.0.0",
+  "companionVersion": "1.1.0",
   "source_urls": [
     "https://qapractices.com/checklists/post-deployment-verification-checklist/",
     "https://qapractices.com/es/checklists/post-deployment-verification-checklist/"
@@ -20,15 +20,25 @@
     "smoke-test",
     "k6",
     "playwright",
-    "rollback"
+    "rollback",
+    "release-identity",
+    "evidence",
+    "csv"
   ],
   "files": [
     "README.md",
     "README.es.md",
+    "checklist-items.csv",
     "health-check.sh",
     "smoke-test.js",
-    "post-deployment-verification.spec.ts"
+    "post-deployment-verification.spec.ts",
+    "package.json",
+    "mock-health-server.mjs",
+    "verify-health-check.sh",
+    "evidence/health-check-pass.txt",
+    "evidence/health-check-fail.txt",
+    "evidence/health-check-transcript.txt"
   ],
   "difficulty": "intermediate",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-12-23"
 }

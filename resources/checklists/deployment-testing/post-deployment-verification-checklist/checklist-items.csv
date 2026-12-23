@@ -1,0 +1,69 @@
+area,item,risk
+Release Identity and Rollout State,Production artifact version or digest matches the exact pipeline deploy record,High
+Release Identity and Rollout State,"Version endpoint, build metadata or response header shows the expected release tag or commit SHA",High
+Release Identity and Rollout State,"Every serving instance reports the same version; compare per-instance state, not only the load balancer view",High
+Release Identity and Rollout State,"No old replica, pod, node or serverless revision still receives traffic",High
+Release Identity and Rollout State,"Schema or migration version matches the plan, with no pending, failed or partial step",High
+Release Identity and Rollout State,"Feature flags and configuration checksum match the release plan, including production defaults",High
+Release Identity and Rollout State,"Rollback target artifact, previous configuration and schema compatibility window are identified before the watch starts",High
+Release Identity and Rollout State,"Pipeline URL, deploy timestamp, release owner and rollback owner are recorded in the ticket",Medium
+Health and Dependency Probes,Health endpoint returns 200 with expected status and required components; `health-check.sh` fails when any component is not `up`,High
+Health and Dependency Probes,"Readiness and liveness probes pass across the fleet, with no restart, CrashLoopBackOff or startup-probe failure since rollout",High
+Health and Dependency Probes,"Database connectivity works for the real access pattern, including read and write paths touched by the release",High
+Health and Dependency Probes,"Cache, queue and session-store connections are healthy, with connection-error counters flat against baseline",Medium
+Health and Dependency Probes,Critical external dependencies respond within timeout from the production network path,Medium
+Health and Dependency Probes,"Load balancer targets are healthy; none remain draining, terminating or out of service",High
+Release-Specific Smoke and Reproduction,"For a bug fix, re-run the exact reproduction from the ticket or incident safely in production",High
+Release-Specific Smoke and Reproduction,"For a feature, exercise the release-note acceptance path end to end with real authentication",High
+Release-Specific Smoke and Reproduction,"Exercise at least one adjacent path sharing the touched module, endpoint, table or queue",High
+Release-Specific Smoke and Reproduction,"The downstream consumer, report or job reading the touched data completes with the new data shape",High
+Release-Specific Smoke and Reproduction,The affected critical user journey completes with a clean session and production-like permissions,High
+Release-Specific Smoke and Reproduction,"New or changed API endpoints return expected status, schema fields and regression-critical values, not merely any 2xx",High
+Release-Specific Smoke and Reproduction,"Removed or deprecated endpoints return the planned 410 or 404, not a 500",Medium
+Release-Specific Smoke and Reproduction,"Verification is idempotent: a second run does not duplicate orders, emails, webhooks or migration effects",High
+Symptom Metrics and Baseline Delta,The symptom metric named before deployment is visible in a dashboard or query,High
+Symptom Metrics and Baseline Delta,Error and 5xx rates stay inside the written threshold against the same-week baseline,High
+Symptom Metrics and Baseline Delta,p95 latency on affected endpoints stays inside the written delta against the same-hour baseline,High
+Symptom Metrics and Baseline Delta,"Throughput, conversion or completion rate follows the expected time-of-day shape",Medium
+Symptom Metrics and Baseline Delta,"CPU, memory, connection-pool usage and saturation remain inside their normal band",Medium
+Symptom Metrics and Baseline Delta,"Queue depth, cache hit rate and slow-query count show no new upward drift",Medium
+Symptom Metrics and Baseline Delta,A second measurement pass at the first traffic peak has an owner and time,High
+"Logs, Events and Error Signatures",No new error signature or stack trace appears after the deploy compared with baseline,High
+"Logs, Events and Error Signatures","No deadlock, out-of-memory kill, panic or unexpected restart appears in application or platform events",High
+"Logs, Events and Error Signatures","Touched code paths produce no new null, undefined, timeout or serialization errors",Medium
+"Logs, Events and Error Signatures","Authentication failure volume matches normal noise, without a sudden spike or suspicious silence",High
+"Logs, Events and Error Signatures",Log volume is steady and structured logs still parse with trace IDs intact,Medium
+"Logs, Events and Error Signatures","Deployment, scaling and alert timestamps line up with the release timeline",Low
+Security and Configuration Drift,"`curl -I` confirms the expected TLS response and security headers, including CSP and HSTS where they are baseline",High
+Security and Configuration Drift,Protected endpoints reject unauthenticated and expired-token requests with the expected 401 or 403,High
+Security and Configuration Drift,Authorization still prevents one user or tenant from reading another object's data in the touched flow,High
+Security and Configuration Drift,"First-window logs and error responses contain no tokens, secrets or unmasked personal data",High
+Security and Configuration Drift,"Rate limiting and WAF rules remain active when the release touched edge, auth or infrastructure configuration",Medium
+Integrations and Async Work,One controlled production-safe path through each critical third party completes end to end,High
+Integrations and Async Work,"Inbound and outbound webhooks deliver exactly once where expected, and retries drain rather than accumulate",High
+Integrations and Async Work,"Queue producers publish, consumers process and backlog age stays flat",High
+Integrations and Async Work,Scheduled jobs fire at the correct time and timezone after the cutover,Medium
+Integrations and Async Work,SSO or OAuth completes the full round trip when authentication or callback configuration changed,High
+Integrations and Async Work,"CDN, browser cache and service workers serve the current asset manifest, not a mixed old/new combination",High
+Failure Scenarios and Edge Checks,A partial or aborted rollout leaves no mixed-version path visible to users,High
+Failure Scenarios and Edge Checks,A failed migration restored the previous schema state or has a data-repair owner and plan before sign-off,High
+Failure Scenarios and Edge Checks,Feature flags in an unintended state are detected before the affected cohort uses the unfinished path,High
+Failure Scenarios and Edge Checks,A canary abort or traffic rollback returns users to stable without a new error spike,High
+Failure Scenarios and Edge Checks,"Third-party API, SDK and dependency versions match what pre-release verification exercised",Medium
+Failure Scenarios and Edge Checks,"Data written during a suspected bad window is identified, contained and assigned a correction path",High
+Failure Scenarios and Edge Checks,The oldest supported client still parses critical API responses when compatibility is part of the contract,Medium
+Rollback Decision,"The rollback table names metric, threshold, measurement window, owner and action before deployment",High
+Rollback Decision,"A threshold breach is classified against the written table, not debated ad hoc",High
+Rollback Decision,"A failed reproduction, confirmed data corruption or security exposure triggers immediate rollback",High
+Rollback Decision,The rehearsed rollback execution time fits inside the accepted impact window,High
+Rollback Decision,"One named owner is reachable and has authority to keep, fix forward or roll back",High
+Rollback Decision,"The data and schema consequences of rollback are known, including what cannot reverse safely",High
+Rollback Decision,"If rollback fails, the escalation path and fix-forward owner are already named",High
+Evidence Closeout and Sign-off,"The ticket records artifact version, deploy window, owners and exact verification window",High
+Evidence Closeout and Sign-off,"Command outputs, dashboard links, query links and failed-check details are attached",High
+Evidence Closeout and Sign-off,"The decision — keep, fix forward or roll back — is recorded with timestamp, reason and decision owner",High
+Evidence Closeout and Sign-off,The second-pass measurement at the first traffic peak is attached before sign-off,High
+Evidence Closeout and Sign-off,Every unresolved low-risk finding has a follow-up owner and deadline,Medium
+Evidence Closeout and Sign-off,"Support and on-call know user-visible behavior, known symptoms and escalation path",Medium
+Evidence Closeout and Sign-off,"Status page or customer communication is updated only when required, with the link stored as evidence",Low
+Evidence Closeout and Sign-off,"Final QA and engineering sign-off happens after the watch window closes, not when the pipeline turns green",High

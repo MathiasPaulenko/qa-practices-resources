@@ -1,0 +1,11 @@
+{
+  "name": "post-deployment-verification-checklist-companion",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "test:playwright": "playwright test post-deployment-verification.spec.ts --reporter=list"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.48.0"
+  }
+}
