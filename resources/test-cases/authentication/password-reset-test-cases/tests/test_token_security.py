@@ -1,72 +1,131 @@
-"""TC-008, TC-009, TC-012, TC-014, TC-015: Token security tests."""
-import pytest
+"""Token lifecycle, binding, replay and guessing-resistance checks."""
+
+from __future__ import annotations
+
+import httpx
+
+from conftest import (
+    MFA_EMAIL,
+    NEW_PASSWORD,
+    SECOND_PASSWORD,
+    VALID_EMAIL,
+    confirm_reset,
+    issue_token,
+    record_evidence,
+)
 
 
-class TestTokenSecurity:
-    """Tests for token lifecycle and security boundaries."""
+def test_valid_token_is_single_use_and_replay_is_rejected(client: httpx.Client) -> None:
+    token = issue_token(client, VALID_EMAIL)
+    first = confirm_reset(client, token, NEW_PASSWORD)
+    replay = confirm_reset(client, token, SECOND_PASSWORD)
 
-    def test_tc008_expired_token_rejected(self, api_session, base_url, expired_token, new_password):
-        """TC-008: Expired token returns 400 with 'Token expired' message."""
-        response = api_session.post(
-            f"{base_url}/auth/reset-confirm",
-            json={"token": expired_token, "newPassword": new_password},
-        )
-        assert response.status_code == 400
-        data = response.json()
-        assert "expired" in data.get("message", "").lower() or "invalid_token" in data.get("error", "").lower()
+    assert first.status_code == 200
+    assert replay.status_code == 400
+    assert replay.json()["error"] == "invalid_token"
 
-    def test_tc009_reused_token_rejected(self, api_session, base_url, reset_token, new_password):
-        """TC-009: A token that was already used returns 400."""
-        # First use should succeed
-        first = api_session.post(
-            f"{base_url}/auth/reset-confirm",
-            json={"token": reset_token, "newPassword": new_password},
-        )
-        # Second use with same token should fail
-        second = api_session.post(
-            f"{base_url}/auth/reset-confirm",
-            json={"token": reset_token, "newPassword": "AnotherPass789#"},
-        )
-        assert second.status_code == 400
-        data = second.json()
-        assert "used" in data.get("message", "").lower() or "invalid_token" in data.get("error", "").lower()
+    record_evidence(
+        "test_valid_token_is_single_use_and_replay_is_rejected",
+        "a valid reset token is consumed on success and cannot be replayed",
+        f"first use {first.status_code}; replay {replay.status_code} invalid_token",
+    )
 
-    def test_tc012_consecutive_tokens_differ(self, api_session, base_url, test_email):
-        """TC-012: Two consecutive reset requests generate different tokens."""
-        first = api_session.post(
-            f"{base_url}/auth/reset-request",
-            json={"email": test_email},
-        )
-        second = api_session.post(
-            f"{base_url}/auth/reset-request",
-            json={"email": test_email},
-        )
-        assert first.status_code == 200
-        assert second.status_code == 200
-        # Tokens would be extracted from MailHog in a real staging env.
-        # This test validates that both requests succeed without error.
 
-    def test_tc014_email_expiration_matches_config(self, api_session, base_url, test_email):
-        """TC-014: Email states the correct expiration time."""
-        # In a real staging env, capture the email via MailHog and parse the
-        # expiration text. This test validates the request succeeds.
-        response = api_session.post(
-            f"{base_url}/auth/reset-request",
-            json={"email": test_email},
-        )
-        assert response.status_code == 200
+def test_newer_reset_request_supersedes_the_older_token(client: httpx.Client) -> None:
+    older = issue_token(client, VALID_EMAIL)
+    newer = issue_token(client, VALID_EMAIL)
 
-    def test_tc015_referer_header_no_token_leak(self, api_session, base_url, test_email):
-        """TC-015: Reset link does not leak token in Referer header.
+    assert older != newer
+    older_response = confirm_reset(client, older, NEW_PASSWORD)
+    newer_response = confirm_reset(client, newer, NEW_PASSWORD)
 
-        This is a manual test in practice (requires opening the email with
-        external images and inspecting the Referer header at the image server).
-        The automated version validates the request endpoint works.
-        """
-        response = api_session.post(
-            f"{base_url}/auth/reset-request",
-            json={"email": test_email},
-        )
-        assert response.status_code == 200
-        # Full Referer leak test requires Burp Suite 2024.x or OWASP ZAP 2.15
-        # to intercept image requests from the email client.
+    assert older_response.status_code == 400
+    assert newer_response.status_code == 200
+
+    record_evidence(
+        "test_newer_reset_request_supersedes_the_older_token",
+        "only the newest mailbox token remains valid after a repeated request",
+        f"older {older_response.status_code}; newest {newer_response.status_code}; tokens differ",
+    )
+
+
+def test_tampered_or_cross_account_tokens_are_rejected_uniformly(client: httpx.Client) -> None:
+    token = issue_token(client, VALID_EMAIL)
+    tampered = token[:-1] + ("0" if token[-1] != "0" else "1")
+
+    tampered_response = confirm_reset(client, tampered, NEW_PASSWORD, email=VALID_EMAIL)
+    cross_account_response = confirm_reset(client, token, NEW_PASSWORD, email=MFA_EMAIL)
+    correct_response = confirm_reset(client, token, NEW_PASSWORD, email=VALID_EMAIL)
+
+    assert tampered_response.status_code == 400
+    assert cross_account_response.status_code == 400
+    assert tampered_response.json() == cross_account_response.json() == {"error": "invalid_token"}
+    assert correct_response.status_code == 200
+
+    record_evidence(
+        "test_tampered_or_cross_account_tokens_are_rejected_uniformly",
+        "tampered and cross-account token use is rejected with the same oracle",
+        "tampered 400; cross-account 400; correct token/account 200",
+    )
+
+
+def test_token_guessing_is_throttled_before_online_bruteforce_is_useful(client: httpx.Client) -> None:
+    statuses = []
+    for index in range(11):
+        response = confirm_reset(client, f"guess-{index:064x}", NEW_PASSWORD)
+        statuses.append(response.status_code)
+
+    assert statuses[:10] == [400] * 10
+    assert statuses[10] == 429
+
+    record_evidence(
+        "test_token_guessing_is_throttled_before_online_bruteforce_is_useful",
+        "repeated invalid token guesses produce 429 before a brute-force script can continue",
+        f"first ten guesses 400; eleventh {statuses[10]}",
+    )
+
+
+def test_reset_page_has_a_referrer_policy_that_protects_the_token(client: httpx.Client) -> None:
+    token = issue_token(client, VALID_EMAIL)
+    response = client.get("/reset", params={"token": token})
+
+    assert response.status_code == 200
+    assert response.headers.get("referrer-policy") in {"no-referrer", "same-origin", "strict-origin"}
+
+    record_evidence(
+        "test_reset_page_has_a_referrer_policy_that_protects_the_token",
+        "the reset page sends a Referrer-Policy that prevents full-token leakage to third-party subresources",
+        f"Referrer-Policy {response.headers.get('referrer-policy')}",
+    )
+
+
+def test_reset_link_is_not_bound_to_the_requesting_browser_session(reset_base_url: str) -> None:
+    with httpx.Client(base_url=reset_base_url, timeout=5) as requesting_client:
+        token = issue_token(requesting_client, VALID_EMAIL)
+
+    with httpx.Client(base_url=reset_base_url, timeout=5) as opening_client:
+        response = confirm_reset(opening_client, token, NEW_PASSWORD, email=VALID_EMAIL)
+
+    assert response.status_code == 200
+
+    record_evidence(
+        "test_reset_link_is_not_bound_to_the_requesting_browser_session",
+        "the token can be opened from another device or browser session",
+        f"cross-client confirm status {response.status_code}",
+    )
+
+
+def test_tokens_are_opaque_high_entropy_and_unique(client: httpx.Client) -> None:
+    first = issue_token(client, VALID_EMAIL)
+    second = issue_token(client, VALID_EMAIL)
+
+    assert first != second
+    for token in (first, second):
+        assert len(token) == 64
+        int(token, 16)
+
+    record_evidence(
+        "test_tokens_are_opaque_high_entropy_and_unique",
+        "tokens are unique opaque 256-bit hex values rather than sequential ids",
+        "two consecutive tokens differ; both are 64 hex characters",
+    )

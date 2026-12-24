@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "password-reset-host-header-evidence",
+  "target": "embedded-mock",
+  "secure": {
+    "request": {
+      "method": "POST",
+      "path": "/auth/reset-request",
+      "host": "attacker-controlled.invalid",
+      "xForwardedHost": "attacker-controlled.invalid",
+      "email": "qa-tester@qapractices.test"
+    },
+    "responseStatus": 200,
+    "generatedLink": "https://auth.qapractices.test/reset?token=512d3678d288effdbd6d3d80c06f60061f028fb1d64acd3c52c69422a06d4d5a"
+  },
+  "vulnerable": {
+    "request": {
+      "method": "POST",
+      "path": "/auth/reset-request",
+      "host": "attacker-controlled.invalid",
+      "xForwardedHost": "attacker-controlled.invalid",
+      "email": "qa-tester@qapractices.test"
+    },
+    "responseStatus": 200,
+    "generatedLink": "https://attacker-controlled.invalid/reset?token=618be3c1ab5a7bc092cb5e7877c0d922fe1f007c0be74b4ca6deba4e6b29167d"
+  }
+}

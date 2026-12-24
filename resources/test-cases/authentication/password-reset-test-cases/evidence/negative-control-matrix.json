@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "negative-control-matrix",
+  "target": "embedded-mock",
+  "sourceFiles": {
+    "secureEvidence": "evidence/backend-evidence.json",
+    "vulnerableEvidence": "evidence/backend-evidence-vulnerable.json",
+    "vulnerableOutput": "evidence/backend-evidence-vulnerable-output.txt"
+  },
+  "counts": {
+    "tests": 24,
+    "securePass": 24,
+    "vulnerablePass": 11,
+    "vulnerableFail": 13,
+    "vulnerableMissing": 0
+  },
+  "reading": "A red vulnerable cell is the intended negative-control detection: the same contract passes against the secure fixture and fails when the fixture weakens that control.",
+  "rows": [
+    {
+      "position": 1,
+      "file": "test_audit_log.py",
+      "test": "test_audit_log_records_reset_lifecycle_without_raw_secrets",
+      "oracle": "request, rejection, success and notification events are auditable without raw tokens, passwords or email addresses",
+      "secureObserved": "7 events; lifecycle complete; raw token/password/email absent",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "assert 'ceb5ad0d73f...ff9b11cd1446' not in '[{\"accountE...ce_queued\"}]'"
+    },
+    {
+      "position": 2,
+      "file": "test_audit_log.py",
+      "test": "test_invalid_token_rejection_is_logged_with_a_reason_but_no_raw_token",
+      "oracle": "invalid token use is visible to defenders without storing the attacker-supplied secret material",
+      "secureObserved": "status 400; reason unknown; raw guess absent",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 3,
+      "file": "test_password_policy.py",
+      "test": "test_weak_password_is_rejected_without_consuming_the_token",
+      "oracle": "a policy failure is atomic: the password is unchanged and the token remains usable",
+      "secureObserved": "weak attempt 400 password_policy; corrected submit 200",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 4,
+      "file": "test_password_policy.py",
+      "test": "test_current_and_recent_passwords_are_rejected",
+      "oracle": "the reset flow rejects the current password and passwords inside the recent-history window",
+      "secureObserved": "current password 400 password_reuse; previous password after rotation 400; fresh password 200",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 5,
+      "file": "test_rate_limiting.py",
+      "test": "test_reset_request_rate_limit_engages_on_the_sixth_attempt",
+      "oracle": "the sixth reset request for the same account inside one minute is throttled",
+      "secureObserved": "status sequence [200, 200, 200, 200, 200, 429]",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "assert 200 == 429"
+    },
+    {
+      "position": 6,
+      "file": "test_reset_confirm.py",
+      "test": "test_valid_token_completes_reset_without_auto_login_and_notifies_owner",
+      "oracle": "successful reset returns success, creates no authenticated session and queues an owner notification without the token",
+      "secureObserved": "status 200; no Set-Cookie; password_changed notice has token=null",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "AssertionError: assert 'set-cookie' not in Headers({'server': 'BaseHTTP Python/3.15.2', 'date': 'Thu, 24 Dec 2026 04:12:16 GMT', 'content-type': 'application/jso...ntrol': 'no-stor"
+    },
+    {
+      "position": 7,
+      "file": "test_reset_confirm.py",
+      "test": "test_confirmation_mismatch_is_rejected_and_the_token_remains_usable",
+      "oracle": "a confirmation mismatch does not consume the token or partially change the password",
+      "secureObserved": "mismatch 400; corrected submit 200",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 8,
+      "file": "test_reset_confirm.py",
+      "test": "test_new_password_signs_in_and_old_password_is_rejected_after_reset",
+      "oracle": "the credential change is atomic: new password works and old password dies",
+      "secureObserved": "old password 401; new password 200",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 9,
+      "file": "test_reset_confirm.py",
+      "test": "test_existing_sessions_remembered_devices_and_api_tokens_are_invalidated",
+      "oracle": "reset invalidates existing browser/session credentials and bearer API tokens",
+      "secureObserved": "old session 401; old API token 401; fresh login 200",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "assert 200 == 401"
+    },
+    {
+      "position": 10,
+      "file": "test_reset_confirm.py",
+      "test": "test_reset_does_not_bypass_mfa_enrollment",
+      "oracle": "password reset does not convert first-factor knowledge into a full authenticated session for MFA accounts",
+      "secureObserved": "login without MFA 202; with MFA 200",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 11,
+      "file": "test_reset_request.py",
+      "test": "test_registered_and_unknown_email_do_not_enumerate_by_body_status_or_timing",
+      "oracle": "registered and unknown reset requests expose the same status/body and bounded timing",
+      "secureObserved": "20 paired samples; median delta 0.11 ms within the 25 ms budget",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "assert {200} == {404}"
+    },
+    {
+      "position": 12,
+      "file": "test_reset_request.py",
+      "test": "test_invalid_email_format_is_rejected_before_a_token_is_created",
+      "oracle": "malformed email input is rejected with HTTP 400 before token creation",
+      "secureObserved": "status 400, error invalid_email, no mailbox row",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 13,
+      "file": "test_reset_request.py",
+      "test": "test_hostile_host_headers_cannot_poison_the_reset_link",
+      "oracle": "Host and X-Forwarded-Host cannot influence the reset-link origin",
+      "secureObserved": "hostile host attacker-controlled.invalid; generated link uses the canonical auth origin",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "AssertionError: assert 'attacker-co...lled.invalid' not in 'https://att...cac9ea75328c'"
+    },
+    {
+      "position": 14,
+      "file": "test_reset_request.py",
+      "test": "test_reset_email_states_expiry_and_does_not_include_the_password",
+      "oracle": "the reset email carries a canonical expiring link and never echoes the password",
+      "secureObserved": "link canonical; body states 15 minutes; password absent",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "AssertionError: assert '15 minutes' in 'Use this link to reset your password: https://127.0.0.1:60451/reset?token=1162b328fe40276731a0c865521654a2b21905af03c55bf295a201b2867a9761\\n"
+    },
+    {
+      "position": 15,
+      "file": "test_reset_request.py",
+      "test": "test_external_return_to_is_not_reflected_into_the_reset_link",
+      "oracle": "an attacker-controlled returnTo/next parameter is not reflected into the reset link",
+      "secureObserved": "canonical link has no next parameter and no external target",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "AssertionError: assert 'next=' not in 'https://127...unt-takeover'"
+    },
+    {
+      "position": 16,
+      "file": "test_reset_request.py",
+      "test": "test_email_provider_failure_keeps_the_response_generic_and_schedules_retry",
+      "oracle": "provider failure does not change the user-facing response and is retryable/audited",
+      "secureObserved": "generic HTTP 200; no reset email queued; retryScheduled=true in audit",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "AssertionError: assert 'Reset link s...ractices.test' == 'If an accoun...as been sent.'"
+    },
+    {
+      "position": 17,
+      "file": "test_reset_request.py",
+      "test": "test_sso_only_account_does_not_create_a_local_password_reset_token",
+      "oracle": "an SSO-only account is routed by policy instead of creating a parallel local password",
+      "secureObserved": "generic HTTP 200; no reset token/email; sso_only policy event present",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 18,
+      "file": "test_token_security.py",
+      "test": "test_valid_token_is_single_use_and_replay_is_rejected",
+      "oracle": "a valid reset token is consumed on success and cannot be replayed",
+      "secureObserved": "first use 200; replay 400 invalid_token",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "assert 200 == 400"
+    },
+    {
+      "position": 19,
+      "file": "test_token_security.py",
+      "test": "test_newer_reset_request_supersedes_the_older_token",
+      "oracle": "only the newest mailbox token remains valid after a repeated request",
+      "secureObserved": "older 400; newest 200; tokens differ",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 20,
+      "file": "test_token_security.py",
+      "test": "test_tampered_or_cross_account_tokens_are_rejected_uniformly",
+      "oracle": "tampered and cross-account token use is rejected with the same oracle",
+      "secureObserved": "tampered 400; cross-account 400; correct token/account 200",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "assert 200 == 400"
+    },
+    {
+      "position": 21,
+      "file": "test_token_security.py",
+      "test": "test_token_guessing_is_throttled_before_online_bruteforce_is_useful",
+      "oracle": "repeated invalid token guesses produce 429 before a brute-force script can continue",
+      "secureObserved": "first ten guesses 400; eleventh 429",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "assert 400 == 429"
+    },
+    {
+      "position": 22,
+      "file": "test_token_security.py",
+      "test": "test_reset_page_has_a_referrer_policy_that_protects_the_token",
+      "oracle": "the reset page sends a Referrer-Policy that prevents full-token leakage to third-party subresources",
+      "secureObserved": "Referrer-Policy no-referrer",
+      "secureResult": "pass",
+      "vulnerableResult": "fail",
+      "vulnerableFailureSignal": "AssertionError: assert None in {'no-referrer', 'same-origin', 'strict-origin'}"
+    },
+    {
+      "position": 23,
+      "file": "test_token_security.py",
+      "test": "test_reset_link_is_not_bound_to_the_requesting_browser_session",
+      "oracle": "the token can be opened from another device or browser session",
+      "secureObserved": "cross-client confirm status 200",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    },
+    {
+      "position": 24,
+      "file": "test_token_security.py",
+      "test": "test_tokens_are_opaque_high_entropy_and_unique",
+      "oracle": "tokens are unique opaque 256-bit hex values rather than sequential ids",
+      "secureObserved": "two consecutive tokens differ; both are 64 hex characters",
+      "secureResult": "pass",
+      "vulnerableResult": "pass",
+      "vulnerableFailureSignal": null
+    }
+  ]
+}

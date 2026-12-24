@@ -1,0 +1,71 @@
+newman
+
+Password Reset Test Cases — executable contract
+
+→ 00 Reset mock state
+  POST http://127.0.0.1:8766/test/reset [200 OK, 216B, 33ms]
+  √  mock state reset returns 200
+
+→ 01 Request reset — registered email
+  POST http://127.0.0.1:8766/auth/reset-request [200 OK, 261B, 29ms]
+  √  registered email receives the generic 200 response
+
+→ 02 Request reset — unknown email
+  POST http://127.0.0.1:8766/auth/reset-request [200 OK, 261B, 27ms]
+  √  unknown email exposes the same status and body
+
+→ 03 Request reset — invalid email format
+  POST http://127.0.0.1:8766/auth/reset-request [400 Bad Request, 232B, 2ms]
+  √  malformed email is rejected before token creation
+
+→ 04 Read mailbox — capture newest reset token
+  GET http://127.0.0.1:8766/test/mailbox?email=qa-tester@qapractices.test [200 OK, 718B, 2ms]
+  √  mailbox contains a password reset message
+
+→ 05 Confirm reset — valid token
+  POST http://127.0.0.1:8766/auth/reset-confirm [200 OK, 218B, 3ms]
+  √  valid token completes the reset without auto-login
+
+→ 06 Confirm reset — replay consumed token
+  POST http://127.0.0.1:8766/auth/reset-confirm [400 Bad Request, 232B, 2ms]
+  √  consumed token replay is rejected
+
+→ 07 Login — old password rejected
+  POST http://127.0.0.1:8766/auth/login [401 Unauthorized, 239B, 2ms]
+  √  old password no longer signs in
+
+→ 08 Login — new password accepted
+  POST http://127.0.0.1:8766/auth/login [200 OK, 300B, 4ms]
+  √  new password signs in and issues an API token
+
+→ 09 Request reset — hostile Host and forwarded host
+  POST http://127.0.0.1:8766/auth/reset-request [200 OK, 261B, 29ms]
+  √  hostile host request still receives generic 200
+
+→ 10 Read mailbox — hostile host did not poison link
+  GET http://127.0.0.1:8766/test/mailbox?email=qa-tester@qapractices.test [200 OK, 1.44kB, 2ms]
+  √  newest reset link still uses the canonical origin
+
+→ 11 Audit log — lifecycle without raw secrets
+  GET http://127.0.0.1:8766/test/audit [200 OK, 1.13kB, 2ms]
+  √  audit records lifecycle events without raw token or password
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               12 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               12 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               12 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1145ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 3.04kB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 11ms [min: 2ms, max: 33ms, s.d.: 12ms] │
+└───────────────────────────────────────────────────────────────┘

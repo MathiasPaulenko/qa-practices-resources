@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "password-reset-newman-run",
+  "target": "embedded-mock",
+  "date": "2026-12-24",
+  "newmanVersion": "6.2.3",
+  "requests": 12,
+  "assertions": 12,
+  "failed": 0,
+  "durationMilliseconds": 1145,
+  "outputFile": "postman-output.txt"
+}

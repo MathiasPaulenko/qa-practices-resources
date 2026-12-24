@@ -1,0 +1,266 @@
+F...FF..F.F.FFFF.F.FFF..                                                 [100%]
+================================== FAILURES ===================================
+_________ test_audit_log_records_reset_lifecycle_without_raw_secrets __________
+
+client = <httpx.Client object at 0x000002550D568980>
+
+    def test_audit_log_records_reset_lifecycle_without_raw_secrets(client: httpx.Client) -> None:
+        request_reset(client, VALID_EMAIL)
+        token = issue_token(client, VALID_EMAIL)
+        rejected = confirm_reset(client, "0" * 64, NEW_PASSWORD)
+        success = confirm_reset(client, token, NEW_PASSWORD, email=VALID_EMAIL)
+        assert rejected.status_code == 400
+        assert success.status_code == 200
+    
+        events = audit_events(client)
+        names = [str(event["event"]) for event in events]
+        for expected in (
+            "reset_request",
+            "reset_email_queued",
+            "reset_confirm_rejected",
+            "reset_confirm_success",
+            "password_change_notice_queued",
+        ):
+            assert expected in names
+    
+        serialized = json.dumps(events, sort_keys=True)
+>       assert token not in serialized
+E       assert 'ceb5ad0d73f...ff9b11cd1446' not in '[{"accountE...ce_queued"}]'
+E         
+E         'ceb5ad0d73f29a6c21...5fc2bc0ff9b11cd1446' is contained here:
+E         ?           ^^
+E           gToken": "ceb5ad0d73f29a6c21678a2d6c073f09d2dbed8117ca75fc2bc0ff9b11cd1446", "emailHash": "73b8eda69904f64b", "event": "reset_confirm_success", "rawEmail": "qa-tester@qapractices.test", "tokenHash": "a405580bd7b5"}, {"at": 1798085534.2946572, "emailHash": "73b8eda69904f64b", "event": "password_change_notice_queued"}]
+E         ?           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_audit_log.py:41: AssertionError
+_________ test_reset_request_rate_limit_engages_on_the_sixth_attempt __________
+
+client = <httpx.Client object at 0x000002550D413360>
+
+    def test_reset_request_rate_limit_engages_on_the_sixth_attempt(client: httpx.Client) -> None:
+        statuses = []
+        for _ in range(6):
+            response = request_reset(client, VALID_EMAIL, bypass_rate_limit=False)
+            statuses.append(response.status_code)
+    
+        assert statuses[:5] == [200] * 5
+>       assert statuses[5] == 429
+E       assert 200 == 429
+
+tests\test_rate_limiting.py:17: AssertionError
+___ test_valid_token_completes_reset_without_auto_login_and_notifies_owner ____
+
+client = <httpx.Client object at 0x000002550D67D130>
+
+    def test_valid_token_completes_reset_without_auto_login_and_notifies_owner(client: httpx.Client) -> None:
+        token = issue_token(client, VALID_EMAIL)
+        response = confirm_reset(client, token, NEW_PASSWORD, email=VALID_EMAIL)
+    
+        assert response.status_code == 200
+        assert response.json()["status"] == "success"
+>       assert "set-cookie" not in response.headers
+E       AssertionError: assert 'set-cookie' not in Headers({'server': 'BaseHTTP Python/3.15.2', 'date': 'Thu, 24 Dec 2026 04:12:16 GMT', 'content-type': 'application/jso...ntrol': 'no-store', 'x-content-type-options': 'nosniff', 'set-cookie': 'session_id=sess-1-589b9026; HttpOnly; Path=/'})
+E        +  where Headers({'server': 'BaseHTTP Python/3.15.2', 'date': 'Thu, 24 Dec 2026 04:12:16 GMT', 'content-type': 'application/jso...ntrol': 'no-store', 'x-content-type-options': 'nosniff', 'set-cookie': 'session_id=sess-1-589b9026; HttpOnly; Path=/'}) = <Response [200 OK]>.headers
+
+tests\test_reset_confirm.py:26: AssertionError
+__ test_existing_sessions_remembered_devices_and_api_tokens_are_invalidated ___
+
+client = <httpx.Client object at 0x000002550D663150>
+
+    def test_existing_sessions_remembered_devices_and_api_tokens_are_invalidated(client: httpx.Client) -> None:
+        initial_login = login(client, VALID_EMAIL, OLD_PASSWORD)
+        assert initial_login.status_code == 200
+        api_token = initial_login.json()["api_token"]
+        session_cookie = client.cookies.get("session_id")
+        assert session_cookie
+    
+        assert client.get("/protected").status_code == 200
+        assert client.get("/protected", headers={"Authorization": f"Bearer {api_token}"}).status_code == 200
+    
+        token = issue_token(client, VALID_EMAIL)
+        reset_response = confirm_reset(client, token, NEW_PASSWORD, email=VALID_EMAIL)
+        assert reset_response.status_code == 200
+    
+        old_session_response = client.get("/protected")
+        old_api_response = client.get("/protected", headers={"Authorization": f"Bearer {api_token}"})
+        fresh_login = login(client, VALID_EMAIL, NEW_PASSWORD)
+    
+>       assert old_session_response.status_code == 401
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_reset_confirm.py:104: AssertionError
+_ test_registered_and_unknown_email_do_not_enumerate_by_body_status_or_timing _
+
+client = <httpx.Client object at 0x000002550D679040>
+
+    def test_registered_and_unknown_email_do_not_enumerate_by_body_status_or_timing(client: httpx.Client) -> None:
+        registered: list[tuple[httpx.Response, float]] = []
+        unknown: list[tuple[httpx.Response, float]] = []
+        for _ in range(TIMING_SAMPLES):
+            registered.append(timed_request(client, VALID_EMAIL))
+            unknown.append(timed_request(client, UNKNOWN_EMAIL))
+    
+>       assert {response.status_code for response, _ in registered} == {response.status_code for response, _ in unknown}
+E       assert {200} == {404}
+E         
+E         Extra items in the left set:
+E         200
+E         Extra items in the right set:
+E         404
+E         Use -v to get more diff
+
+tests\test_reset_request.py:41: AssertionError
+___________ test_hostile_host_headers_cannot_poison_the_reset_link ____________
+
+client = <httpx.Client object at 0x000002550D70D550>
+
+    def test_hostile_host_headers_cannot_poison_the_reset_link(client: httpx.Client) -> None:
+        hostile = "attacker-controlled.invalid"
+        response = request_reset(
+            client,
+            VALID_EMAIL,
+            headers={"Host": hostile, "X-Forwarded-Host": hostile},
+        )
+        assert response.status_code == 200
+    
+        message = latest_reset_message(client, VALID_EMAIL)
+        link = str(message["link"])
+>       assert hostile not in link
+E       AssertionError: assert 'attacker-co...lled.invalid' not in 'https://att...cac9ea75328c'
+E         
+E         'attacker-controlled.invalid' is contained here:
+E           https://attacker-controlled.invalid/reset?token=bf700a0e5e8dd293eafa18f9f26451c5ececb9563ddf9c709804cac9ea75328c
+E         ?         +++++++++++++++++++++++++++
+
+tests\test_reset_request.py:81: AssertionError
+______ test_reset_email_states_expiry_and_does_not_include_the_password _______
+
+client = <httpx.Client object at 0x000002550D70D470>
+
+    def test_reset_email_states_expiry_and_does_not_include_the_password(client: httpx.Client) -> None:
+        token = issue_token(client, VALID_EMAIL)
+        message = latest_reset_message(client, VALID_EMAIL)
+        body = str(message["body"])
+    
+        assert token in str(message["link"])
+>       assert "15 minutes" in body
+E       AssertionError: assert '15 minutes' in 'Use this link to reset your password: https://127.0.0.1:60451/reset?token=1162b328fe40276731a0c865521654a2b21905af03c55bf295a201b2867a9761\nUse this link soon.'
+
+tests\test_reset_request.py:97: AssertionError
+________ test_external_return_to_is_not_reflected_into_the_reset_link _________
+
+client = <httpx.Client object at 0x000002550D6EA1A0>
+
+    def test_external_return_to_is_not_reflected_into_the_reset_link(client: httpx.Client) -> None:
+        evil_target = "https://evil.invalid/account-takeover"
+        response = client.post(
+            "/auth/reset-request",
+            json={"email": VALID_EMAIL, "returnTo": evil_target},
+            headers={"X-Test-Bypass-RateLimit": "true"},
+        )
+        assert response.status_code == 200
+    
+        link = str(latest_reset_message(client, VALID_EMAIL)["link"])
+        assert evil_target not in link
+>       assert "next=" not in link
+E       AssertionError: assert 'next=' not in 'https://127...unt-takeover'
+E         
+E         'next=' is contained here:
+E           af2b24dc8&next=https%3A%2F%2Fevil.invalid%2Faccount-takeover
+E         ?           +++++
+
+tests\test_reset_request.py:120: AssertionError
+_ test_email_provider_failure_keeps_the_response_generic_and_schedules_retry __
+
+client = <httpx.Client object at 0x000002550D466750>
+
+    def test_email_provider_failure_keeps_the_response_generic_and_schedules_retry(client: httpx.Client) -> None:
+        response = request_reset(client, MAILFAIL_EMAIL)
+    
+        assert response.status_code == 200
+>       assert response.json()["message"] == "If an account exists, a reset link has been sent."
+E       AssertionError: assert 'Reset link s...ractices.test' == 'If an accoun...as been sent.'
+E         
+E         - If an account exists, a reset link has been sent.
+E         + Reset link sent to mailfail@qapractices.test
+
+tests\test_reset_request.py:134: AssertionError
+____________ test_valid_token_is_single_use_and_replay_is_rejected ____________
+
+client = <httpx.Client object at 0x000002550D4671D0>
+
+    def test_valid_token_is_single_use_and_replay_is_rejected(client: httpx.Client) -> None:
+        token = issue_token(client, VALID_EMAIL)
+        first = confirm_reset(client, token, NEW_PASSWORD)
+        replay = confirm_reset(client, token, SECOND_PASSWORD)
+    
+        assert first.status_code == 200
+>       assert replay.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_token_security.py:24: AssertionError
+________ test_tampered_or_cross_account_tokens_are_rejected_uniformly _________
+
+client = <httpx.Client object at 0x000002550D465490>
+
+    def test_tampered_or_cross_account_tokens_are_rejected_uniformly(client: httpx.Client) -> None:
+        token = issue_token(client, VALID_EMAIL)
+        tampered = token[:-1] + ("0" if token[-1] != "0" else "1")
+    
+        tampered_response = confirm_reset(client, tampered, NEW_PASSWORD, email=VALID_EMAIL)
+        cross_account_response = confirm_reset(client, token, NEW_PASSWORD, email=MFA_EMAIL)
+        correct_response = confirm_reset(client, token, NEW_PASSWORD, email=VALID_EMAIL)
+    
+>       assert tampered_response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_token_security.py:60: AssertionError
+_____ test_token_guessing_is_throttled_before_online_bruteforce_is_useful _____
+
+client = <httpx.Client object at 0x000002550D467A10>
+
+    def test_token_guessing_is_throttled_before_online_bruteforce_is_useful(client: httpx.Client) -> None:
+        statuses = []
+        for index in range(11):
+            response = confirm_reset(client, f"guess-{index:064x}", NEW_PASSWORD)
+            statuses.append(response.status_code)
+    
+        assert statuses[:10] == [400] * 10
+>       assert statuses[10] == 429
+E       assert 400 == 429
+
+tests\test_token_security.py:79: AssertionError
+________ test_reset_page_has_a_referrer_policy_that_protects_the_token ________
+
+client = <httpx.Client object at 0x000002550D467290>
+
+    def test_reset_page_has_a_referrer_policy_that_protects_the_token(client: httpx.Client) -> None:
+        token = issue_token(client, VALID_EMAIL)
+        response = client.get("/reset", params={"token": token})
+    
+        assert response.status_code == 200
+>       assert response.headers.get("referrer-policy") in {"no-referrer", "same-origin", "strict-origin"}
+E       AssertionError: assert None in {'no-referrer', 'same-origin', 'strict-origin'}
+E        +  where None = get('referrer-policy')
+E        +    where get = Headers({'server': 'BaseHTTP Python/3.15.2', 'date': 'Thu, 24 Dec 2026 04:12:25 GMT', 'content-type': 'text/html; charset=utf-8', 'content-length': '234', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff'}).get
+E        +      where Headers({'server': 'BaseHTTP Python/3.15.2', 'date': 'Thu, 24 Dec 2026 04:12:25 GMT', 'content-type': 'text/html; charset=utf-8', 'content-length': '234', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff'}) = <Response [200 OK]>.headers
+
+tests\test_token_security.py:93: AssertionError
+=========================== short test summary info ===========================
+FAILED tests\test_audit_log.py::test_audit_log_records_reset_lifecycle_without_raw_secrets
+FAILED tests\test_rate_limiting.py::test_reset_request_rate_limit_engages_on_the_sixth_attempt
+FAILED tests\test_reset_confirm.py::test_valid_token_completes_reset_without_auto_login_and_notifies_owner
+FAILED tests\test_reset_confirm.py::test_existing_sessions_remembered_devices_and_api_tokens_are_invalidated
+FAILED tests\test_reset_request.py::test_registered_and_unknown_email_do_not_enumerate_by_body_status_or_timing
+FAILED tests\test_reset_request.py::test_hostile_host_headers_cannot_poison_the_reset_link
+FAILED tests\test_reset_request.py::test_reset_email_states_expiry_and_does_not_include_the_password
+FAILED tests\test_reset_request.py::test_external_return_to_is_not_reflected_into_the_reset_link
+FAILED tests\test_reset_request.py::test_email_provider_failure_keeps_the_response_generic_and_schedules_retry
+FAILED tests\test_token_security.py::test_valid_token_is_single_use_and_replay_is_rejected
+FAILED tests\test_token_security.py::test_tampered_or_cross_account_tokens_are_rejected_uniformly
+FAILED tests\test_token_security.py::test_token_guessing_is_throttled_before_online_bruteforce_is_useful
+FAILED tests\test_token_security.py::test_reset_page_has_a_referrer_policy_that_protects_the_token
+13 failed, 11 passed in 13.12s

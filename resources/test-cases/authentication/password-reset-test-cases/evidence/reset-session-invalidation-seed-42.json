@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "browser-state-sequence",
+  "capturedAt": "2026-12-24T04:04:55.224401Z",
+  "captureMethod": "Python Playwright 1.65.3 Chromium 159.0.8154.6 against https://qapractices.com; one browser page, 1024x1000 viewport; state frames cropped and composed with ffmpeg",
+  "sourceScript": "resources/test-cases/authentication/password-reset-test-cases/tests/capture_reset_session_invalidation_evidence.py",
+  "flow": "existing session remains active until the reset completes, then discovers invalidation on the next interaction",
+  "coversTestCases": [
+    "TC-017"
+  ],
+  "seed": "42",
+  "url": "https://qapractices.com/playground/auth/password-reset/?seed=42",
+  "fixture": {
+    "username": "reset_user",
+    "initialPassword": "qaplayground",
+    "newPassword": "Newpass1!"
+  },
+  "environment": {
+    "python": "3.15.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "captureEdits": {
+    "crop": "680x720 from x=320, y=50 of the 1024x1000 viewport",
+    "labels": "A fixed evidence label was added above each frame; no application action or observed state was edited."
+  },
+  "sequence": [
+    {
+      "tMs": 1984,
+      "action": "existing-session-active-before-reset",
+      "observed": {
+        "resetState": "none",
+        "sessionState": "active",
+        "tokenResult": null,
+        "passwordVersion": "1",
+        "tokenCount": "0",
+        "mailCount": "0",
+        "requestResult": null,
+        "firstMailToken": null,
+        "firstMailStatus": null,
+        "tokenErrorKind": null,
+        "passwordErrorKind": null,
+        "loginErrorKind": null,
+        "passwordFormVisible": false,
+        "completedVisible": false,
+        "sessionControlsVisible": true,
+        "resetQueryParam": null
+      }
+    },
+    {
+      "tMs": 3674,
+      "action": "reset-completed-existing-session-still-active",
+      "observed": {
+        "resetState": "completed",
+        "sessionState": "active",
+        "tokenResult": null,
+        "passwordVersion": "2",
+        "tokenCount": "1",
+        "mailCount": "1",
+        "requestResult": "issued",
+        "firstMailToken": "rst_bcaebf52bd",
+        "firstMailStatus": "consumed",
+        "tokenErrorKind": null,
+        "passwordErrorKind": null,
+        "loginErrorKind": null,
+        "passwordFormVisible": false,
+        "completedVisible": true,
+        "sessionControlsVisible": true,
+        "resetQueryParam": null
+      }
+    },
+    {
+      "tMs": 4694,
+      "action": "next-interaction-reveals-session-invalidation",
+      "observed": {
+        "resetState": "completed",
+        "sessionState": "invalidated",
+        "tokenResult": null,
+        "passwordVersion": "2",
+        "tokenCount": "1",
+        "mailCount": "1",
+        "requestResult": "issued",
+        "firstMailToken": "rst_bcaebf52bd",
+        "firstMailStatus": "consumed",
+        "tokenErrorKind": null,
+        "passwordErrorKind": null,
+        "loginErrorKind": null,
+        "passwordFormVisible": false,
+        "completedVisible": true,
+        "sessionControlsVisible": false,
+        "resetQueryParam": null
+      }
+    }
+  ],
+  "frameDigests": [
+    {
+      "file": "01-session-active-before-reset.png",
+      "label": "1 session active",
+      "sha256": "e50fb5d66490ef069703edb55d554636d2664ee36463bf79bb0b76312fdee5e6",
+      "sizeBytes": 80822
+    },
+    {
+      "file": "02-reset-completed-session-survives.png",
+      "label": "2 reset done, still active",
+      "sha256": "e5c53f61f9f24bd931d4aac30a777cde4ab1b7740836e84cbdd47e37dd88eff9",
+      "sizeBytes": 74980
+    },
+    {
+      "file": "03-session-invalidated-on-sync.png",
+      "label": "3 invalidated on sync",
+      "sha256": "7eac320da00fa6cd9a720482c8f1d4072b689337e13a04b5b940492f5d67d8b9",
+      "sizeBytes": 73765
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/assets/images/evidence/password-reset-test-cases/reset-session-invalidation-keyframes-seed-42.webp",
+      "type": "image/webp",
+      "sizeBytes": 34808,
+      "dimensions": "1020x388",
+      "codec": "webp",
+      "sha256": "07cad3b2c256c9e89efbf4c86717f9ff1c56d332c3dc3c20def7a3910b5caad5",
+      "avgFrameRate": "25/1"
+    }
+  ]
+}

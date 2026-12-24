@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "password-reset-playwright-run",
+  "target": "https://qapractices.com/playground/auth/password-reset?seed=42",
+  "date": "2026-12-24",
+  "playwrightVersion": "1.61.1",
+  "browser": "chromium",
+  "tests": 9,
+  "passed": 9,
+  "failed": 0,
+  "durationSeconds": 45.7,
+  "outputFile": "playwright-output.txt"
+}

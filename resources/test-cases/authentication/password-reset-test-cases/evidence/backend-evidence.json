@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "target": "embedded-mock",
+  "mockMode": "secure",
+  "results": [
+    {
+      "test": "test_audit_log_records_reset_lifecycle_without_raw_secrets",
+      "oracle": "request, rejection, success and notification events are auditable without raw tokens, passwords or email addresses",
+      "observed": "7 events; lifecycle complete; raw token/password/email absent",
+      "result": "pass"
+    },
+    {
+      "test": "test_invalid_token_rejection_is_logged_with_a_reason_but_no_raw_token",
+      "oracle": "invalid token use is visible to defenders without storing the attacker-supplied secret material",
+      "observed": "status 400; reason unknown; raw guess absent",
+      "result": "pass"
+    },
+    {
+      "test": "test_weak_password_is_rejected_without_consuming_the_token",
+      "oracle": "a policy failure is atomic: the password is unchanged and the token remains usable",
+      "observed": "weak attempt 400 password_policy; corrected submit 200",
+      "result": "pass"
+    },
+    {
+      "test": "test_current_and_recent_passwords_are_rejected",
+      "oracle": "the reset flow rejects the current password and passwords inside the recent-history window",
+      "observed": "current password 400 password_reuse; previous password after rotation 400; fresh password 200",
+      "result": "pass"
+    },
+    {
+      "test": "test_reset_request_rate_limit_engages_on_the_sixth_attempt",
+      "oracle": "the sixth reset request for the same account inside one minute is throttled",
+      "observed": "status sequence [200, 200, 200, 200, 200, 429]",
+      "result": "pass"
+    },
+    {
+      "test": "test_valid_token_completes_reset_without_auto_login_and_notifies_owner",
+      "oracle": "successful reset returns success, creates no authenticated session and queues an owner notification without the token",
+      "observed": "status 200; no Set-Cookie; password_changed notice has token=null",
+      "result": "pass"
+    },
+    {
+      "test": "test_confirmation_mismatch_is_rejected_and_the_token_remains_usable",
+      "oracle": "a confirmation mismatch does not consume the token or partially change the password",
+      "observed": "mismatch 400; corrected submit 200",
+      "result": "pass"
+    },
+    {
+      "test": "test_new_password_signs_in_and_old_password_is_rejected_after_reset",
+      "oracle": "the credential change is atomic: new password works and old password dies",
+      "observed": "old password 401; new password 200",
+      "result": "pass"
+    },
+    {
+      "test": "test_existing_sessions_remembered_devices_and_api_tokens_are_invalidated",
+      "oracle": "reset invalidates existing browser/session credentials and bearer API tokens",
+      "observed": "old session 401; old API token 401; fresh login 200",
+      "result": "pass"
+    },
+    {
+      "test": "test_reset_does_not_bypass_mfa_enrollment",
+      "oracle": "password reset does not convert first-factor knowledge into a full authenticated session for MFA accounts",
+      "observed": "login without MFA 202; with MFA 200",
+      "result": "pass"
+    },
+    {
+      "test": "test_registered_and_unknown_email_do_not_enumerate_by_body_status_or_timing",
+      "oracle": "registered and unknown reset requests expose the same status/body and bounded timing",
+      "observed": "20 paired samples; median delta 0.07 ms within the 25 ms budget",
+      "result": "pass"
+    },
+    {
+      "test": "test_invalid_email_format_is_rejected_before_a_token_is_created",
+      "oracle": "malformed email input is rejected with HTTP 400 before token creation",
+      "observed": "status 400, error invalid_email, no mailbox row",
+      "result": "pass"
+    },
+    {
+      "test": "test_hostile_host_headers_cannot_poison_the_reset_link",
+      "oracle": "Host and X-Forwarded-Host cannot influence the reset-link origin",
+      "observed": "hostile host attacker-controlled.invalid; generated link uses the canonical auth origin",
+      "result": "pass"
+    },
+    {
+      "test": "test_reset_email_states_expiry_and_does_not_include_the_password",
+      "oracle": "the reset email carries a canonical expiring link and never echoes the password",
+      "observed": "link canonical; body states 15 minutes; password absent",
+      "result": "pass"
+    },
+    {
+      "test": "test_external_return_to_is_not_reflected_into_the_reset_link",
+      "oracle": "an attacker-controlled returnTo/next parameter is not reflected into the reset link",
+      "observed": "canonical link has no next parameter and no external target",
+      "result": "pass"
+    },
+    {
+      "test": "test_email_provider_failure_keeps_the_response_generic_and_schedules_retry",
+      "oracle": "provider failure does not change the user-facing response and is retryable/audited",
+      "observed": "generic HTTP 200; no reset email queued; retryScheduled=true in audit",
+      "result": "pass"
+    },
+    {
+      "test": "test_sso_only_account_does_not_create_a_local_password_reset_token",
+      "oracle": "an SSO-only account is routed by policy instead of creating a parallel local password",
+      "observed": "generic HTTP 200; no reset token/email; sso_only policy event present",
+      "result": "pass"
+    },
+    {
+      "test": "test_valid_token_is_single_use_and_replay_is_rejected",
+      "oracle": "a valid reset token is consumed on success and cannot be replayed",
+      "observed": "first use 200; replay 400 invalid_token",
+      "result": "pass"
+    },
+    {
+      "test": "test_newer_reset_request_supersedes_the_older_token",
+      "oracle": "only the newest mailbox token remains valid after a repeated request",
+      "observed": "older 400; newest 200; tokens differ",
+      "result": "pass"
+    },
+    {
+      "test": "test_tampered_or_cross_account_tokens_are_rejected_uniformly",
+      "oracle": "tampered and cross-account token use is rejected with the same oracle",
+      "observed": "tampered 400; cross-account 400; correct token/account 200",
+      "result": "pass"
+    },
+    {
+      "test": "test_token_guessing_is_throttled_before_online_bruteforce_is_useful",
+      "oracle": "repeated invalid token guesses produce 429 before a brute-force script can continue",
+      "observed": "first ten guesses 400; eleventh 429",
+      "result": "pass"
+    },
+    {
+      "test": "test_reset_page_has_a_referrer_policy_that_protects_the_token",
+      "oracle": "the reset page sends a Referrer-Policy that prevents full-token leakage to third-party subresources",
+      "observed": "Referrer-Policy no-referrer",
+      "result": "pass"
+    },
+    {
+      "test": "test_reset_link_is_not_bound_to_the_requesting_browser_session",
+      "oracle": "the token can be opened from another device or browser session",
+      "observed": "cross-client confirm status 200",
+      "result": "pass"
+    },
+    {
+      "test": "test_tokens_are_opaque_high_entropy_and_unique",
+      "oracle": "tokens are unique opaque 256-bit hex values rather than sequential ids",
+      "observed": "two consecutive tokens differ; both are 64 hex characters",
+      "result": "pass"
+    }
+  ]
+}

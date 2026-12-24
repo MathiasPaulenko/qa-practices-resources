@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "browser-session-capture",
+  "capturedAt": "2026-12-24T03:22:30.603527Z",
+  "captureMethod": "Python Playwright 1.65.3 Chromium 159.0.8154.6 against https://qapractices.com; one browser page, 1024x1000 viewport; raw recording cropped, trimmed and encoded with ffmpeg",
+  "sourceScript": "resources/test-cases/authentication/password-reset-test-cases/tests/capture_reset_browser_evidence.py",
+  "flow": "password reset request, weak-password rejection, valid completion without auto-login, consumed replay rejection and old/new credential transition",
+  "coversTestCases": [
+    "TC-005",
+    "TC-007",
+    "TC-012",
+    "TC-016"
+  ],
+  "seed": "42",
+  "url": "https://qapractices.com/playground/auth/password-reset/?seed=42",
+  "fixture": {
+    "username": "reset_user",
+    "initialPassword": "qaplayground",
+    "newPassword": "Newpass1!"
+  },
+  "environment": {
+    "python": "3.15.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "captureEdits": {
+    "trimStartSeconds": 7.67,
+    "trimReason": "Initial navigation, hydration, cookie consent and exact scroll positioning were removed; every reset, validation, replay and login state transition remains.",
+    "crop": "680x720 from x=320, y=50 of the 1024x1000 recording",
+    "fps": 15,
+    "encoding": "h264 baseline, yuv420p, crf 28, +faststart",
+    "labels": "A fixed evidence label was added in a 28px header; no application action or observed state was edited."
+  },
+  "sequence": [
+    {
+      "tMs": 553,
+      "action": "reset-lab-ready",
+      "observed": {
+        "resetState": "none",
+        "sessionState": "none",
+        "tokenResult": null,
+        "passwordVersion": "1",
+        "tokenCount": "0",
+        "mailCount": "0",
+        "requestResult": null,
+        "firstMailToken": null,
+        "firstMailStatus": null,
+        "tokenErrorKind": null,
+        "passwordErrorKind": null,
+        "loginErrorKind": null,
+        "passwordFormVisible": false,
+        "completedVisible": false,
+        "sessionControlsVisible": false,
+        "resetQueryParam": null
+      },
+      "captureFrame": "01-reset-lab-ready.png"
+    },
+    {
+      "tMs": 1706,
+      "action": "reset-requested-active-token",
+      "observed": {
+        "resetState": "pending",
+        "sessionState": "none",
+        "tokenResult": null,
+        "passwordVersion": "1",
+        "tokenCount": "1",
+        "mailCount": "1",
+        "requestResult": "issued",
+        "firstMailToken": "rst_bcaebf52bd",
+        "firstMailStatus": "active",
+        "tokenErrorKind": null,
+        "passwordErrorKind": null,
+        "loginErrorKind": null,
+        "passwordFormVisible": false,
+        "completedVisible": false,
+        "sessionControlsVisible": false,
+        "resetQueryParam": null
+      },
+      "captureFrame": "02-reset-requested.png"
+    },
+    {
+      "tMs": 2465,
+      "action": "valid-token-opened",
+      "observed": {
+        "resetState": "ready",
+        "sessionState": "none",
+        "tokenResult": "valid",
+        "passwordVersion": "1",
+        "tokenCount": "1",
+        "mailCount": "1",
+        "requestResult": "issued",
+        "firstMailToken": "rst_bcaebf52bd",
+        "firstMailStatus": "active",
+        "tokenErrorKind": null,
+        "passwordErrorKind": null,
+        "loginErrorKind": null,
+        "passwordFormVisible": true,
+        "completedVisible": false,
+        "sessionControlsVisible": false,
+        "resetQueryParam": null
+      },
+      "captureFrame": "03-valid-token-opened.png"
+    },
+    {
+      "tMs": 3482,
+      "action": "weak-password-rejected-token-usable",
+      "observed": {
+        "resetState": "ready",
+        "sessionState": "none",
+        "tokenResult": "valid",
+        "passwordVersion": "1",
+        "tokenCount": "1",
+        "mailCount": "1",
+        "requestResult": "issued",
+        "firstMailToken": "rst_bcaebf52bd",
+        "firstMailStatus": "active",
+        "tokenErrorKind": null,
+        "passwordErrorKind": "password-rules",
+        "loginErrorKind": null,
+        "passwordFormVisible": true,
+        "completedVisible": false,
+        "sessionControlsVisible": false,
+        "resetQueryParam": null
+      },
+      "captureFrame": "04-weak-password-rejected.png"
+    },
+    {
+      "tMs": 4772,
+      "action": "reset-completed-without-auto-login",
+      "observed": {
+        "resetState": "completed",
+        "sessionState": "none",
+        "tokenResult": null,
+        "passwordVersion": "2",
+        "tokenCount": "1",
+        "mailCount": "1",
+        "requestResult": "issued",
+        "firstMailToken": "rst_bcaebf52bd",
+        "firstMailStatus": "consumed",
+        "tokenErrorKind": null,
+        "passwordErrorKind": null,
+        "loginErrorKind": null,
+        "passwordFormVisible": false,
+        "completedVisible": true,
+        "sessionControlsVisible": false,
+        "resetQueryParam": null
+      },
+      "captureFrame": "05-reset-completed.png"
+    },
+    {
+      "tMs": 5689,
+      "action": "consumed-token-replay-rejected",
+      "observed": {
+        "resetState": "completed",
+        "sessionState": "none",
+        "tokenResult": "consumed",
+        "passwordVersion": "2",
+        "tokenCount": "1",
+        "mailCount": "1",
+        "requestResult": "issued",
+        "firstMailToken": "rst_bcaebf52bd",
+        "firstMailStatus": "consumed",
+        "tokenErrorKind": "token-consumed",
+        "passwordErrorKind": null,
+        "loginErrorKind": null,
+        "passwordFormVisible": false,
+        "completedVisible": true,
+        "sessionControlsVisible": false,
+        "resetQueryParam": null
+      },
+      "captureFrame": "06-replay-consumed.png"
+    },
+    {
+      "tMs": 7293,
+      "action": "old-password-rejected",
+      "observed": {
+        "resetState": "completed",
+        "sessionState": "none",
+        "tokenResult": "consumed",
+        "passwordVersion": "2",
+        "tokenCount": "1",
+        "mailCount": "1",
+        "requestResult": "issued",
+        "firstMailToken": "rst_bcaebf52bd",
+        "firstMailStatus": "consumed",
+        "tokenErrorKind": "token-consumed",
+        "passwordErrorKind": null,
+        "loginErrorKind": "invalid-credentials",
+        "passwordFormVisible": false,
+        "completedVisible": true,
+        "sessionControlsVisible": false,
+        "resetQueryParam": null
+      },
+      "captureFrame": "07-old-password-rejected.png"
+    },
+    {
+      "tMs": 9120,
+      "action": "new-password-signs-in",
+      "observed": {
+        "resetState": "completed",
+        "sessionState": "active",
+        "tokenResult": "consumed",
+        "passwordVersion": "2",
+        "tokenCount": "1",
+        "mailCount": "1",
+        "requestResult": "issued",
+        "firstMailToken": "rst_bcaebf52bd",
+        "firstMailStatus": "consumed",
+        "tokenErrorKind": "token-consumed",
+        "passwordErrorKind": null,
+        "loginErrorKind": null,
+        "passwordFormVisible": false,
+        "completedVisible": true,
+        "sessionControlsVisible": true,
+        "resetQueryParam": null
+      },
+      "captureFrame": "08-new-password-signs-in.png"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/assets/images/evidence/password-reset-test-cases/reset-lifecycle-seed-42.mp4",
+      "type": "video/mp4",
+      "sizeBytes": 121644,
+      "dimensions": "680x748",
+      "codec": "h264",
+      "sha256": "8b24b94b7cd646bd201218e961506ea9dd25ea3760d4bd1df6aa76d5063afc9c",
+      "durationSeconds": 10.13,
+      "avgFrameRate": "15/1",
+      "frameCount": 152
+    },
+    {
+      "path": "/assets/images/evidence/password-reset-test-cases/reset-lifecycle-keyframes-seed-42.webp",
+      "type": "image/webp",
+      "sizeBytes": 66740,
+      "dimensions": "1020x776",
+      "codec": "webp",
+      "sha256": "52f79ba29129aba91546502c2022446ea679eb2adc374771dfaacca9d46215e7",
+      "avgFrameRate": "25/1"
+    }
+  ],
+  "rawCaptureDigests": [
+    {
+      "sizeBytes": 2471823,
+      "dimensions": "1024x1000",
+      "codec": "vp9",
+      "sha256": "0c94cc856d247f7e1ddfb749027474e987223b5bd967ab2f472fb57776750e97",
+      "durationSeconds": 17.8,
+      "avgFrameRate": "25/1"
+    }
+  ]
+}

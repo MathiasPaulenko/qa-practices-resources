@@ -1,0 +1,18 @@
+
+> test
+> playwright test
+
+
+Running 9 tests using 1 worker
+
+  ok 1 playwright\password-reset-evidence.spec.ts:55:5 › unknown user gets the same visible acknowledgement but no mailbox token (6.0s)
+  ok 2 playwright\password-reset-evidence.spec.ts:73:5 › a valid request issues a seeded active token and enters pending state (4.2s)
+  ok 3 playwright\password-reset-evidence.spec.ts:84:5 › a valid token completes the reset, consumes itself and does not auto-login (4.4s)
+  ok 4 playwright\password-reset-evidence.spec.ts:97:5 › the old password dies and the new password signs in after reset (5.2s)
+  ok 5 playwright\password-reset-evidence.spec.ts:112:5 › an existing session discovers invalidation on the next interaction (5.2s)
+  ok 6 playwright\password-reset-evidence.spec.ts:127:5 › replaying a consumed token is rejected as consumed (4.6s)
+  ok 7 playwright\password-reset-evidence.spec.ts:140:5 › a newer request supersedes the older mailbox token (4.4s)
+  ok 8 playwright\password-reset-evidence.spec.ts:156:5 › aging the stored token beyond its TTL reproduces expiry (5.6s)
+  ok 9 playwright\password-reset-evidence.spec.ts:177:5 › weak and current passwords are rejected while the same token stays usable (5.2s)
+
+  9 passed (45.7s)

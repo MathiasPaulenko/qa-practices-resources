@@ -1,25 +1,24 @@
-"""TC-011: Brute force protection on reset requests."""
-import pytest
-import time
+"""Rate-limit checks for reset requests."""
+
+from __future__ import annotations
+
+import httpx
+
+from conftest import VALID_EMAIL, record_evidence, request_reset
 
 
-class TestRateLimiting:
-    """Tests for rate limiting on the reset request endpoint."""
+def test_reset_request_rate_limit_engages_on_the_sixth_attempt(client: httpx.Client) -> None:
+    statuses = []
+    for _ in range(6):
+        response = request_reset(client, VALID_EMAIL, bypass_rate_limit=False)
+        statuses.append(response.status_code)
 
-    def test_tc011_rapid_requests_trigger_rate_limit(self, api_session, base_url, test_email):
-        """TC-011: 6 rapid reset requests within 10 seconds return 429 on the 6th."""
-        responses = []
-        for i in range(6):
-            response = api_session.post(
-                f"{base_url}/auth/reset-request",
-                json={"email": test_email},
-            )
-            responses.append(response)
-            if i < 5:
-                time.sleep(0.5)
+    assert statuses[:5] == [200] * 5
+    assert statuses[5] == 429
+    assert "retry_after" in response.json() or "retryAfter" in response.json()
 
-        # The 6th request should be rate-limited
-        assert responses[-1].status_code == 429, (
-            f"Expected 429 on 6th request, got {responses[-1].status_code}. "
-            f"Status codes: {[r.status_code for r in responses]}"
-        )
+    record_evidence(
+        "test_reset_request_rate_limit_engages_on_the_sixth_attempt",
+        "the sixth reset request for the same account inside one minute is throttled",
+        f"status sequence {statuses}",
+    )

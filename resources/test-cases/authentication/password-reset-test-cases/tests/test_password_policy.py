@@ -1,31 +1,59 @@
-"""TC-003, TC-010: Password policy enforcement during reset."""
-import pytest
+"""Password policy and reuse checks during reset completion."""
+
+from __future__ import annotations
+
+import httpx
+
+from conftest import (
+    NEW_PASSWORD,
+    OLD_PASSWORD,
+    SECOND_PASSWORD,
+    VALID_EMAIL,
+    confirm_reset,
+    issue_token,
+    login,
+    record_evidence,
+)
 
 
-class TestPasswordPolicy:
-    """Tests for password policy validation during reset."""
+def test_weak_password_is_rejected_without_consuming_the_token(client: httpx.Client) -> None:
+    token = issue_token(client, VALID_EMAIL)
+    weak = confirm_reset(client, token, "weak", email=VALID_EMAIL)
+    corrected = confirm_reset(client, token, NEW_PASSWORD, email=VALID_EMAIL)
 
-    def test_tc003_weak_password_rejected(self, api_session, base_url, reset_token, weak_password):
-        """TC-003: Weak password returns 400 with policy error."""
-        response = api_session.post(
-            f"{base_url}/auth/reset-confirm",
-            json={"token": reset_token, "newPassword": weak_password},
-        )
-        assert response.status_code == 400
-        data = response.json()
-        message = data.get("message", "").lower()
-        assert "length" in message or "policy" in message or "weak" in message
+    assert weak.status_code == 400
+    assert weak.json()["error"] == "password_policy"
+    assert {"length", "uppercase", "number", "symbol"}.issubset(set(weak.json()["rules"]))
+    assert corrected.status_code == 200
 
-    def test_tc010_recently_used_password_rejected(self, api_session, base_url, reset_token):
-        """TC-010: A password matching one of the last 5 is rejected."""
-        # Use a password that should be in history (replace with a real
-        # historical password from your staging DB).
-        recent_password = "SecurePass123!"
-        response = api_session.post(
-            f"{base_url}/auth/reset-confirm",
-            json={"token": reset_token, "newPassword": recent_password},
-        )
-        assert response.status_code == 400
-        data = response.json()
-        message = data.get("message", "").lower()
-        assert "recently" in message or "history" in message or "used" in message
+    record_evidence(
+        "test_weak_password_is_rejected_without_consuming_the_token",
+        "a policy failure is atomic: the password is unchanged and the token remains usable",
+        f"weak attempt {weak.status_code} password_policy; corrected submit {corrected.status_code}",
+    )
+
+
+def test_current_and_recent_passwords_are_rejected(client: httpx.Client) -> None:
+    first_token = issue_token(client, VALID_EMAIL)
+    reused_current = confirm_reset(client, first_token, OLD_PASSWORD, email=VALID_EMAIL)
+
+    assert reused_current.status_code == 400
+    assert reused_current.json()["error"] == "password_reuse"
+
+    first_reset = confirm_reset(client, first_token, NEW_PASSWORD, email=VALID_EMAIL)
+    assert first_reset.status_code == 200
+    assert login(client, VALID_EMAIL, NEW_PASSWORD).status_code == 200
+
+    second_token = issue_token(client, VALID_EMAIL)
+    reused_recent = confirm_reset(client, second_token, OLD_PASSWORD, email=VALID_EMAIL)
+    rotated = confirm_reset(client, second_token, SECOND_PASSWORD, email=VALID_EMAIL)
+
+    assert reused_recent.status_code == 400
+    assert reused_recent.json()["error"] == "password_reuse"
+    assert rotated.status_code == 200
+
+    record_evidence(
+        "test_current_and_recent_passwords_are_rejected",
+        "the reset flow rejects the current password and passwords inside the recent-history window",
+        "current password 400 password_reuse; previous password after rotation 400; fresh password 200",
+    )
