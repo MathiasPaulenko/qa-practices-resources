@@ -1,0 +1,11 @@
+{
+  "resourceType": "templates",
+  "topic": "security-testing",
+  "slug": "penetration-test-report-template",
+  "title": "Penetration Test Report Template: Reproducible Sample",
+  "titleEs": "Plantilla de reporte de pentest con retest verificable",
+  "resourceUrl": "https://qapractices.com/templates/penetration-test-report-template/",
+  "resourceUrlEs": "https://qapractices.com/es/templates/penetration-test-report-template/",
+  "description": "Companion files for the penetration-test-report-template template, including executable password-reset retest evidence.",
+  "type": "templates"
+}

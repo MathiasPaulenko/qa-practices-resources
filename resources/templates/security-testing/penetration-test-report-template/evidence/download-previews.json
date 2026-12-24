@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "artifactType": "download-preview-provenance",
+  "sourceScript": "scripts/evidence/penetration-test-report-template/render-download-previews.py",
+  "inputs": {
+    "en": {
+      "path": "src/assets/downloads/templates/penetration-test-report-template/penetration-test-report-template.pdf",
+      "sha256": "791ec16608c59cd4f6c48921e1571670254a3cae91de850cc14a139c41f144df",
+      "bytes": 55290,
+      "pageCount": 2
+    },
+    "es": {
+      "path": "src/assets/downloads/templates/penetration-test-report-template/penetration-test-report-template.es.pdf",
+      "sha256": "b8a946a78bd5ad39010408c030242f50ba00503579ad87c06d4bc12c356d18f1",
+      "bytes": 57086,
+      "pageCount": 2
+    }
+  },
+  "outputs": {
+    "en": {
+      "desktop": {
+        "path": "src/assets/images/evidence/penetration-test-report-template/download-preview-pdf-en.webp",
+        "sha256": "b51e4e99f6a679d65d3d71c42ac2c96a60d7ce438b619a614c1c0206bbfa1808",
+        "bytes": 71052,
+        "width": 1084,
+        "height": 811
+      },
+      "mobile": {
+        "path": "src/assets/images/evidence/penetration-test-report-template/download-preview-pdf-en-mobile.webp",
+        "sha256": "59513dd4264e069021fda3e7aa093b395dc52f805a2d2ddad9ce475b0db17876",
+        "bytes": 37948,
+        "width": 370,
+        "height": 1058
+      }
+    },
+    "es": {
+      "desktop": {
+        "path": "src/assets/images/evidence/penetration-test-report-template/download-preview-pdf-es.webp",
+        "sha256": "7f00cd16c33183caa23225a6f072b42b7e256f3ac657658a6582c0d6457184cd",
+        "bytes": 77156,
+        "width": 1084,
+        "height": 811
+      },
+      "mobile": {
+        "path": "src/assets/images/evidence/penetration-test-report-template/download-preview-pdf-es-mobile.webp",
+        "sha256": "32a22a6d9788b3187b244bb6d9fb2d7141c39894a8f466dbeb3c2267e444b212",
+        "bytes": 41032,
+        "width": 370,
+        "height": 1058
+      }
+    }
+  }
+}
