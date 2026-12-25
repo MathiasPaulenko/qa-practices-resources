@@ -1,0 +1,20 @@
+{
+  "name": "browser-back-button-history-test-cases-companion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runnable fixture and Playwright contract tests for browser Back/Forward history test cases.",
+  "scripts": {
+    "start": "node fixture/server.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "matrix": "node generate-matrix.mjs",
+    "capture:playground": "node tests/capture-playground-evidence.mjs",
+    "capture:bfcache": "node tests/capture-bfcache-probe.mjs"
+  },
+  "dependencies": {
+    "@playwright/test": "1.66.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

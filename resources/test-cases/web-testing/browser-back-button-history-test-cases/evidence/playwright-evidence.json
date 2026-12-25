@@ -1,0 +1,46 @@
+{
+  "evidenceType": "playwright-contract-run",
+  "capturedOn": "2026-12-25",
+  "environment": {
+    "node": "26.13.1",
+    "playwright": "1.66.1",
+    "browser": "Chromium 161.0.8219.4",
+    "fixture": "fixture/server.mjs on http://localhost:4173"
+  },
+  "result": {
+    "tests": 13,
+    "passed": 13,
+    "failed": 0,
+    "durationSeconds": 3.5
+  },
+  "automatedCases": [
+    "TC-001",
+    "TC-002",
+    "TC-003",
+    "TC-004",
+    "TC-005",
+    "TC-006",
+    "TC-008",
+    "TC-010",
+    "TC-011",
+    "TC-012",
+    "TC-013",
+    "TC-015",
+    "TC-016"
+  ],
+  "discriminableNegativeControls": [
+    {
+      "case": "TC-006",
+      "defectUnderTest": "Fixture mode `broken` disables the router popstate render path.",
+      "discriminationMutation": "Repair that broken render path in a temporary fixture copy.",
+      "expectedSignalWhenRepaired": "TC-006 fails because URL and rendered view stop diverging."
+    },
+    {
+      "case": "TC-011",
+      "defectUnderTest": "Fixture mode `broken` lets an authenticated user view `/login` again.",
+      "discriminationMutation": "Redirect authenticated users away from `/login` in a temporary fixture copy.",
+      "expectedSignalWhenRepaired": "TC-011 fails because the login form never reappears after Back."
+    }
+  ],
+  "boundary": "These tests verify functional Back/Forward navigation. They do not claim BFCache restoration physics because stock Playwright launches Chromium with BFCache disabled."
+}

@@ -1,0 +1,81 @@
+# Browser Back Button and History Test Cases — Runnable Companion
+
+Executable companion for [Browser Back Button Test Cases With a Live BFCache Lab](https://qapractices.com/test-cases/browser-back-button-history-test-cases/).
+
+The companion has three pieces:
+
+1. `fixture/server.mjs` — a dependency-free TaskFlow-like SPA fixture with dashboard filters, board/task navigation, a query-string modal, hash tabs, a PRG settings form, login/logout, a 301 legacy route, a 404 document and an external-host link.
+2. `tests/history-contract.spec.ts` — 13 Playwright 1.66.1 tests covering the functional Back/Forward contract.
+3. `tests/capture-*.mjs` — evidence capture against the live QAPractices playground, including the unsupported BFCache probe.
+
+## Run the contract tests
+
+```bash
+npm install
+npm test
+```
+
+`playwright.config.ts` starts the fixture automatically on `http://localhost:4173`. The recorded run in `evidence/playwright-output.txt` passed 13/13 tests with Chromium 161.0.8219.4.
+
+Useful fixture controls:
+
+- `POST /__reset` resets the save counter.
+- `GET /__state` exposes fixture-side counters such as `settingsSaves`.
+- `/__mode/correct` and `/__mode/broken` switch the correct/broken router and login behaviors.
+- `/__cache/no-store` and `/__cache/unsafe` switch the cache header mode for authenticated HTML.
+
+## Matrix downloads
+
+`matrix-source.json` is the single source. Regenerate the public artifacts with:
+
+```bash
+npm run matrix
+```
+
+It writes:
+
+- `browser-back-button-history-test-cases.json`
+- `browser-back-button-history-test-cases.csv`
+- `generated/test-case-tables.en.md`
+
+The English markdown tables in the QAPractices resource are generated from the same 20 rows; the Spanish resource translates them row by row without changing IDs, test data or expected outcomes.
+
+## Playground evidence
+
+```bash
+npm run capture:playground
+```
+
+This probes the deterministic scenarios with seed `42` and writes `evidence/playground-spa-redirect-evidence.json`:
+
+- `/playground/edge-cases/spa-navigation?seed=42` — client-side navigation keeps the boot id and memory counter behavior distinct from a full reload.
+- `/playground/edge-cases/redirect-chain?seed=42` — a four-step `assign` chain goes back to `step=3`; the `replace` chain skips the chain and returns to the sentinel page.
+
+Run-specific `spaJump` and `navboot` identifiers are normalized in the JSON so repeated seed-42 captures can be compared byte for byte; the counters and boot-comparison booleans carry the oracle.
+
+## BFCache probe — unsupported by design
+
+```bash
+npm run capture:bfcache
+```
+
+This script runs three probes against `/playground/browser-state/history-restoration/`:
+
+1. stock Playwright launch;
+2. custom Chrome launch that removes Playwright's BFCache-disabling switches;
+3. the same custom launch with the playground's real `unload` veto armed.
+
+The measured Chrome 159 run is in `evidence/bfcache-probe-evidence.json`. Stock Playwright reloaded the document (`persisted=false`, second `load`, timer jump `0`). The custom probe restored it (`persisted=true`, form restored, no second `load`, timer jump about `1232 ms`). With the unload veto armed, Chrome 159 still reported `unloadFired=false` and restored the page.
+
+This is deliberately called an **unsupported probe**, not a regression test. Playwright disables BFCache by default and documents BFCache restoration testing as unsupported because restoration does not emit the navigation lifecycle its `Page` object relies on. Use the probe to learn browser physics; do not copy it into CI as a stability contract.
+
+The optimized capture is `evidence/bfcache-restoration-chrome-159.mp4` (h264, 1214×720, about 7.3 seconds). It needs `ffmpeg` on `PATH` when the capture script is re-run.
+
+## Discriminable negative controls
+
+The suite is not green-only theater:
+
+- **TC-006** depends on broken `popstate` handling. Mutating the fixture so `popstate` renders correctly makes the negative control fail because URL and view stop diverging.
+- **TC-011** depends on broken authenticated-login handling. Redirecting authenticated users away from `/login` in broken mode makes the control fail because the login form never reappears.
+
+Those two mutations are the fastest way to verify that the suite detects the defects it claims to detect.

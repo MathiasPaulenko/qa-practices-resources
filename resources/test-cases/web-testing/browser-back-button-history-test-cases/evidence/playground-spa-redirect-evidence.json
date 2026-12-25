@@ -1,0 +1,62 @@
+{
+  "evidenceType": "playground-spa-and-redirect-oracles",
+  "capturedOn": "2026-12-25",
+  "baseUrl": "https://qapractices.com",
+  "seed": "42",
+  "browser": "Chrome 159.0.8154.113",
+  "normalization": "Run-specific spaJump and navboot identifiers are normalized in SPA URLs because they are measurement noise; the counters and boot-comparison booleans remain the evidence oracle.",
+  "spa": {
+    "initial": {
+      "navType": "full-load",
+      "memory": 0,
+      "storage": 0,
+      "url": "https://qapractices.com/playground/edge-cases/spa-navigation/?seed=42"
+    },
+    "afterClientJump": {
+      "navType": "client-side",
+      "memory": 1,
+      "storage": 1,
+      "url": "https://qapractices.com/playground/edge-cases/spa-navigation/?seed=42&spaJump=client-dynamic&navboot=boot-dynamic"
+    },
+    "afterFullReload": {
+      "navType": "full-load",
+      "memory": 0,
+      "storage": 2,
+      "url": "https://qapractices.com/playground/edge-cases/spa-navigation/?seed=42&spaJump=full-dynamic"
+    },
+    "bootStableOnClientJump": true,
+    "bootChangedOnFullReload": true
+  },
+  "redirectAssign": {
+    "sentinelUrl": "https://qapractices.com/playground/edge-cases/spa-navigation/?seed=42",
+    "startUrl": "https://qapractices.com/playground/edge-cases/redirect-chain/?seed=42&mode=assign",
+    "complete": {
+      "state": "complete",
+      "step": "final",
+      "count": 4,
+      "chainLength": 4,
+      "mode": "assign",
+      "url": "https://qapractices.com/playground/edge-cases/redirect-chain/?seed=42&mode=assign&step=final&count=4"
+    },
+    "afterBack": {
+      "url": "https://qapractices.com/playground/edge-cases/redirect-chain/?seed=42&mode=assign&step=3&count=4",
+      "note": "Intermediate chain entry observed at history commit; the live chain may auto-advance after this point."
+    }
+  },
+  "redirectReplace": {
+    "sentinelUrl": "https://qapractices.com/playground/edge-cases/spa-navigation/?seed=42",
+    "startUrl": "https://qapractices.com/playground/edge-cases/redirect-chain/?seed=42&mode=replace",
+    "complete": {
+      "state": "complete",
+      "step": "final",
+      "count": 4,
+      "chainLength": 4,
+      "mode": "replace",
+      "url": "https://qapractices.com/playground/edge-cases/redirect-chain/?seed=42&mode=replace&step=final&count=4"
+    },
+    "afterBack": {
+      "url": "https://qapractices.com/playground/edge-cases/spa-navigation/?seed=42",
+      "note": "Back target is outside the redirect-chain scenario"
+    }
+  }
+}

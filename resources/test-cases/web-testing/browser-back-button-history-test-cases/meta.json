@@ -1,0 +1,47 @@
+{
+  "title": "Browser Back Button History Test Cases — Runnable Companion",
+  "title_es": "Casos de prueba del botón Atrás — Companion ejecutable",
+  "description": "Executable companion for the 20-case browser Back/History matrix: local TaskFlow-like SPA fixture, 13 Playwright contract tests, CSV/JSON matrix, redirect/SPA playground evidence and an unsupported real BFCache probe with video.",
+  "description_es": "Companion ejecutable de la matriz de 20 casos de Back/History: fixture SPA local tipo TaskFlow, 13 tests de contrato Playwright, matriz CSV/JSON, evidencia de redirect/SPA del playground y sonda BFCache real no soportada con vídeo.",
+  "type": "test-cases",
+  "topic": "web-testing",
+  "slug": "browser-back-button-history-test-cases",
+  "source_urls": [
+    "https://qapractices.com/test-cases/browser-back-button-history-test-cases/",
+    "https://qapractices.com/es/test-cases/browser-back-button-history-test-cases/"
+  ],
+  "language": "typescript",
+  "tags": [
+    "browser-back-button",
+    "browser-history",
+    "playwright",
+    "spa-router",
+    "post-redirect-get",
+    "bfcache",
+    "redirect-chain",
+    "test-fixture"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "meta.json",
+    "package.json",
+    "playwright.config.ts",
+    "matrix-source.json",
+    "browser-back-button-history-test-cases.csv",
+    "browser-back-button-history-test-cases.json",
+    "generate-matrix.mjs",
+    "generated/test-case-tables.en.md",
+    "fixture/server.mjs",
+    "fixture/app.js",
+    "fixture/style.css",
+    "tests/history-contract.spec.ts",
+    "tests/capture-playground-evidence.mjs",
+    "tests/capture-bfcache-probe.mjs",
+    "evidence/playwright-output.txt",
+    "evidence/playwright-evidence.json",
+    "evidence/playground-spa-redirect-evidence.json",
+    "evidence/bfcache-probe-evidence.json",
+    "evidence/bfcache-restoration-chrome-159.mp4"
+  ]
+}

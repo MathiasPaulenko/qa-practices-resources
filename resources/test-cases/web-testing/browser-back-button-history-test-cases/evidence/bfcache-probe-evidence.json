@@ -1,0 +1,155 @@
+{
+  "evidenceType": "unsupported-bfcache-probe",
+  "capturedOn": "2026-12-25",
+  "baseUrl": "https://qapractices.com",
+  "scenario": "/playground/browser-state/history-restoration/",
+  "methodology": {
+    "note": "browser-state-note-042",
+    "awayWaitMs": 1200,
+    "consent": "analytics and advertising declined before first page script",
+    "customLaunch": {
+      "channel": "chrome",
+      "ignoreDefaultArgs": [
+        "--disable-back-forward-cache",
+        "--disable-features=RenderDocument"
+      ],
+      "args": [
+        "--enable-features=BackForwardCache"
+      ]
+    },
+    "supportBoundary": "Playwright disables BFCache in its default Chromium launch and documents BFCache restoration testing as unsupported; this probe is evidence of browser physics, not a recommended regression suite."
+  },
+  "stock": {
+    "name": "stock-playwright-default",
+    "customBfcache": false,
+    "armVeto": false,
+    "chrome": "159.0.8154.113",
+    "before": {
+      "persisted": false,
+      "formRestored": false,
+      "pageshowCount": 1,
+      "pagehideCount": 0,
+      "timerJumpMs": 0,
+      "bfcacheEligible": true,
+      "unloadFired": false,
+      "lifecycleEvents": [
+        "load",
+        "pageshow:persisted=false"
+      ],
+      "secondLoadAfterPagehide": false
+    },
+    "awayUrl": "https://qapractices.com/assets/playground/browser-state/history-away.html?lang=en",
+    "goBack": "commit-ok",
+    "after": {
+      "persisted": false,
+      "formRestored": false,
+      "pageshowCount": 2,
+      "pagehideCount": 1,
+      "timerJumpMs": 0,
+      "bfcacheEligible": true,
+      "unloadFired": false,
+      "lifecycleEvents": [
+        "load",
+        "pageshow:persisted=false",
+        "pagehide:persisted=false",
+        "load",
+        "pageshow:persisted=false"
+      ],
+      "secondLoadAfterPagehide": true
+    },
+    "finalUrl": "https://qapractices.com/playground/browser-state/history-restoration/"
+  },
+  "custom": {
+    "name": "custom-bfcache-probe",
+    "customBfcache": true,
+    "armVeto": false,
+    "chrome": "159.0.8154.113",
+    "before": {
+      "persisted": false,
+      "formRestored": false,
+      "pageshowCount": 1,
+      "pagehideCount": 0,
+      "timerJumpMs": 0,
+      "bfcacheEligible": true,
+      "unloadFired": false,
+      "lifecycleEvents": [
+        "load",
+        "pageshow:persisted=false"
+      ],
+      "secondLoadAfterPagehide": false
+    },
+    "awayUrl": "https://qapractices.com/assets/playground/browser-state/history-away.html?lang=en",
+    "goBack": "commit-ok",
+    "after": {
+      "persisted": true,
+      "formRestored": true,
+      "pageshowCount": 2,
+      "pagehideCount": 1,
+      "timerJumpMs": 1232,
+      "bfcacheEligible": true,
+      "unloadFired": false,
+      "lifecycleEvents": [
+        "load",
+        "pageshow:persisted=false",
+        "pagehide:persisted=true",
+        "pageshow:persisted=true"
+      ],
+      "secondLoadAfterPagehide": false
+    },
+    "finalUrl": "https://qapractices.com/playground/browser-state/history-restoration/"
+  },
+  "unloadVeto": {
+    "name": "custom-unload-veto-probe",
+    "customBfcache": true,
+    "armVeto": true,
+    "chrome": "159.0.8154.113",
+    "before": {
+      "persisted": false,
+      "formRestored": false,
+      "pageshowCount": 1,
+      "pagehideCount": 0,
+      "timerJumpMs": 0,
+      "bfcacheEligible": false,
+      "unloadFired": false,
+      "lifecycleEvents": [
+        "load",
+        "pageshow:persisted=false"
+      ],
+      "secondLoadAfterPagehide": false
+    },
+    "awayUrl": "https://qapractices.com/assets/playground/browser-state/history-away.html?lang=en",
+    "goBack": "commit-ok",
+    "after": {
+      "persisted": true,
+      "formRestored": true,
+      "pageshowCount": 2,
+      "pagehideCount": 1,
+      "timerJumpMs": 1231,
+      "bfcacheEligible": false,
+      "unloadFired": false,
+      "lifecycleEvents": [
+        "load",
+        "pageshow:persisted=false",
+        "pagehide:persisted=true",
+        "pageshow:persisted=true"
+      ],
+      "secondLoadAfterPagehide": false
+    },
+    "finalUrl": "https://qapractices.com/playground/browser-state/history-restoration/"
+  },
+  "optimizedVideo": "evidence/bfcache-restoration-chrome-159.mp4",
+  "optimizedVideoSha256": "9d93ef84639edb5f23cdb8e032cefe289618eeaf1349a0dca8a521851f301fb8",
+  "environment": {
+    "platform": "Windows 11",
+    "chrome": "159.0.8154.113",
+    "ffmpeg": "9.1-full_build"
+  },
+  "captureEdits": {
+    "trimStartSeconds": 5.5,
+    "trimReason": "Initial navigation, hydration and scroll positioning were removed; the fill, away navigation, Back restoration and final oracle remain.",
+    "encoding": "h264 baseline, yuv420p, crf 28, +faststart, no audio",
+    "durationSeconds": 7.28,
+    "dimensions": "1214x720",
+    "crop": "1214x720+0+0; removes the captured vertical scrollbar column"
+  }
+}

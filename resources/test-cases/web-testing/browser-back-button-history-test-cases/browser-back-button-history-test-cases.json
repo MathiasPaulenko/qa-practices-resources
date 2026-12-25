@@ -1,0 +1,362 @@
+{
+  "matrixVersion": "2026-12-25",
+  "fixture": {
+    "baseUrl": "http://localhost:4173",
+    "credentials": {
+      "email": "qa@taskflow.local",
+      "password": "ValidPass123!"
+    }
+  },
+  "executionLabels": {
+    "companion-automated": "Executed by tests/history-contract.spec.ts against fixture/server.mjs with Playwright 1.66.1.",
+    "playground-verified": "Observed against the deterministic QAPractices playground scenario cited in the case.",
+    "manual-browser": "Requires a real browser because the observable is a native dialog, cache policy or engine-specific behavior.",
+    "manual-device": "Requires a physical phone or tablet gesture; emulation does not prove the system gesture.",
+    "unsupported-probe": "Exploratory probe only; stock Playwright intentionally disables BFCache and does not support restoration testing."
+  },
+  "cases": [
+    {
+      "id": "TC-001",
+      "layer": "SPA router and URL state",
+      "execution": "companion-automated",
+      "priority": "High",
+      "scenario": "Back and Forward restore board and task detail as one paired contract",
+      "preconditions": "Authenticated fixture session; user starts on `/projects/alpha?view=board`.",
+      "testData": "board=`/projects/alpha?view=board`; task=`/projects/alpha/tasks/301`",
+      "steps": [
+        "Open the Alpha board in board view.",
+        "Open task 301.",
+        "Press browser Back.",
+        "Press browser Forward."
+      ],
+      "expected": "Back returns to `/projects/alpha?view=board` with `view=board` rendered; Forward returns to task 301. The router never falls back to the list view.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-002",
+      "layer": "SPA router and URL state",
+      "execution": "companion-automated",
+      "priority": "High",
+      "scenario": "Back preserves dashboard filter query state",
+      "preconditions": "Authenticated fixture session; dashboard is available.",
+      "testData": "status=`open`; assignee=`me`; expected count=`1 visible task(s)`",
+      "steps": [
+        "Open `/dashboard`.",
+        "Select Status `open` and Assignee `me`.",
+        "Open task 301.",
+        "Press browser Back."
+      ],
+      "expected": "The URL is `/dashboard?status=open&assignee=me`; both selects keep those values and the list still shows exactly one visible task.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-003",
+      "layer": "SPA router and URL state",
+      "execution": "companion-automated",
+      "priority": "Medium",
+      "scenario": "Closing a modal replaces its URL so Back does not reopen it",
+      "preconditions": "Authenticated fixture session; Alpha board is open.",
+      "testData": "modal query=`modal=new-task`",
+      "steps": [
+        "Open `/projects/alpha?view=board`.",
+        "Open the New task modal.",
+        "Close the modal.",
+        "Press browser Back."
+      ],
+      "expected": "Closing removes `modal=new-task` with `replaceState`; Back never renders the New task dialog again.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-004",
+      "layer": "SPA router and URL state",
+      "execution": "companion-automated",
+      "priority": "Medium",
+      "scenario": "A cold deep link does not invent a parent route",
+      "preconditions": "Authenticated fixture session; task URL is opened as the first entry in a fresh tab.",
+      "testData": "deep link=`/projects/alpha/tasks/301`",
+      "steps": [
+        "Open the task deep link in a fresh browser context.",
+        "Press browser Back.",
+        "Inspect the URL and rendered route."
+      ],
+      "expected": "The browser leaves the fixture (`about:blank` in a fresh automation context) or does nothing in a real tab; it never fabricates `/projects/alpha` as a parent.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-005",
+      "layer": "SPA router and URL state",
+      "execution": "companion-automated",
+      "priority": "Low",
+      "scenario": "Intentional hash tabs use replaceState instead of flooding history",
+      "preconditions": "Authenticated fixture session; user reaches settings from the dashboard.",
+      "testData": "hashes=`#notifications`, `#security`",
+      "steps": [
+        "Open `/settings/account#notifications` from the dashboard.",
+        "Activate the Security tab.",
+        "Compare `history.length` before and after.",
+        "Press browser Back."
+      ],
+      "expected": "The tab switch updates the hash without increasing `history.length`; Back returns directly to the dashboard instead of replaying tab states.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-006",
+      "layer": "SPA router and URL state",
+      "execution": "companion-automated",
+      "priority": "High",
+      "scenario": "Broken popstate handling leaves URL and rendered route out of sync",
+      "preconditions": "Fixture mode cookie is `broken`; authenticated session.",
+      "testData": "mode=`broken`; board=`/projects/alpha?view=board`; task=`/projects/alpha/tasks/301`",
+      "steps": [
+        "Open the board.",
+        "Open task 301.",
+        "Press browser Back.",
+        "Compare the URL with the rendered view."
+      ],
+      "expected": "The URL returns to the board while the task detail remains rendered. This negative control proves the suite can detect router/history desynchronization.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-007",
+      "layer": "Forms and POST history",
+      "execution": "manual-browser",
+      "priority": "High",
+      "scenario": "Unsaved settings warn only while the form is dirty",
+      "preconditions": "Authenticated fixture session; account settings form is clean.",
+      "testData": "fullName=`Ada Byron`",
+      "steps": [
+        "Open `/settings/account`.",
+        "Try to navigate away before editing.",
+        "Return and change Full name to `Ada Byron`.",
+        "Press browser Back and cancel the native prompt.",
+        "Repeat and accept it."
+      ],
+      "expected": "A clean form navigates without prompting. A dirty form triggers the browser's native leave confirmation; cancel keeps the typed value, accept leaves without saving. The listener is conditional, not permanent.",
+      "automationNote": "manual-browser — native dialog in Chrome 159, Firefox and Safari"
+    },
+    {
+      "id": "TC-008",
+      "layer": "Forms and POST history",
+      "execution": "companion-automated",
+      "priority": "High",
+      "scenario": "PRG submit followed by Back does not repost the settings form",
+      "preconditions": "Authenticated fixture session; fixture save counter is reset.",
+      "testData": "fullName=`Ada Byron`; counter=`settingsSaves`",
+      "steps": [
+        "Open `/settings/account`.",
+        "Submit a changed Full name.",
+        "Wait for the 303 result `/settings/account?saved=true`.",
+        "Press browser Back.",
+        "Read `/__state`."
+      ],
+      "expected": "The browser returns to the GET form, no resubmission prompt appears, and `/__state` still reports `settingsSaves: 1`.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-009",
+      "layer": "Forms and POST history",
+      "execution": "manual-browser",
+      "priority": "High",
+      "scenario": "Non-PRG POST keeps a resubmission-risk document in history",
+      "preconditions": "Fixture mode is `broken`; authenticated session; settings form is open.",
+      "testData": "fullName=`Ada Byron`; mode=`broken`",
+      "steps": [
+        "Submit the settings form in broken mode.",
+        "Observe that the POST itself returns the success document.",
+        "Press Back, then Forward or reload the POST result.",
+        "Record the browser dialog and server count."
+      ],
+      "expected": "The POST result remains a history document. Chrome can show `Confirm Form Resubmission`/`ERR_CACHE_MISS`; another engine may ask before re-sending. A second accepted submission increments the counter, proving why PRG or idempotency is required.",
+      "automationNote": "manual-browser — native resubmission UI is engine-specific"
+    },
+    {
+      "id": "TC-010",
+      "layer": "Redirects and authentication boundaries",
+      "execution": "companion-automated",
+      "priority": "High",
+      "scenario": "Authenticated users cannot land back on the login form",
+      "preconditions": "No session cookie; correct fixture mode.",
+      "testData": "email=`qa@taskflow.local`; password=`ValidPass123!`",
+      "steps": [
+        "Open `/dashboard` while logged out.",
+        "Submit valid credentials on `/login`.",
+        "Wait for the dashboard.",
+        "Press browser Back."
+      ],
+      "expected": "The attempted login URL redirects authenticated users forward to `/dashboard`; the visible end state is the dashboard, not a reusable login form.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-011",
+      "layer": "Redirects and authentication boundaries",
+      "execution": "companion-automated",
+      "priority": "High",
+      "scenario": "Broken login handling exposes the login form again after Back",
+      "preconditions": "No session cookie; fixture mode is `broken`.",
+      "testData": "email=`qa@taskflow.local`; password=`ValidPass123!`; mode=`broken`",
+      "steps": [
+        "Open `/dashboard` while logged out.",
+        "Submit valid credentials.",
+        "Wait for the dashboard.",
+        "Press browser Back."
+      ],
+      "expected": "The login form becomes visible even though the session is valid. This negative control proves the login boundary test is discriminating.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-012",
+      "layer": "Redirects and authentication boundaries",
+      "execution": "companion-automated",
+      "priority": "High",
+      "scenario": "Back after logout cannot resurrect the authenticated dashboard",
+      "preconditions": "Authenticated fixture session; dashboard HTML is served with `Cache-Control: no-store`.",
+      "testData": "logout=`/logout`; protected=`/dashboard`",
+      "steps": [
+        "Open `/dashboard`.",
+        "Open `/logout`.",
+        "Wait for the login page.",
+        "Press browser Back."
+      ],
+      "expected": "The final URL is `/login`; no dashboard markup or authenticated task data is rendered. A restoration that bypasses this check is a security failure.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-013",
+      "layer": "Redirects and authentication boundaries",
+      "execution": "companion-automated",
+      "priority": "Medium",
+      "scenario": "A 301 legacy redirect does not become a Back stop",
+      "preconditions": "Authenticated fixture session; user starts on the dashboard.",
+      "testData": "legacy=`/projects/legacy`; target=`/projects/alpha?view=board`",
+      "steps": [
+        "Open `/dashboard`.",
+        "Navigate to `/projects/legacy`.",
+        "Wait for the 301 target.",
+        "Press browser Back."
+      ],
+      "expected": "Back returns to `/dashboard`; it does not stop on `/projects/legacy` or re-enter the redirect.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-014",
+      "layer": "Redirects and authentication boundaries",
+      "execution": "playground-verified",
+      "priority": "Medium",
+      "scenario": "`assign` and `replace` redirect chains leave different Back targets",
+      "preconditions": "Open the redirect-chain playground with `seed=42` after a sentinel page.",
+      "testData": "seed=`42`; chain length=`4`; modes=`assign`, `replace`",
+      "steps": [
+        "Open the sentinel SPA scenario, then the redirect-chain scenario.",
+        "Run the four-step chain in `assign` mode and press Back.",
+        "Repeat in `replace` mode and press Back.",
+        "Compare the immediate URL."
+      ],
+      "expected": "In `assign`, Back lands on intermediate `step=3`. In `replace`, the chain entries are replaced and Back returns to the sentinel URL.",
+      "automationNote": "playground-verified — `/playground/edge-cases/redirect-chain?seed=42`"
+    },
+    {
+      "id": "TC-015",
+      "layer": "Redirects and authentication boundaries",
+      "execution": "companion-automated",
+      "priority": "Medium",
+      "scenario": "Back recovers from a full 404 document to the dashboard",
+      "preconditions": "Authenticated fixture session; user starts on the dashboard.",
+      "testData": "missing=`/projects/alpha/tasks/999`",
+      "steps": [
+        "Open `/dashboard`.",
+        "Navigate to the deleted task URL.",
+        "Wait for the 404 document.",
+        "Press browser Back."
+      ],
+      "expected": "The dashboard renders again at `/dashboard`; the user is not trapped on the error page and no client-side error appears.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-016",
+      "layer": "Redirects and authentication boundaries",
+      "execution": "companion-automated",
+      "priority": "Medium",
+      "scenario": "Returning from an external host keeps the task session intact",
+      "preconditions": "Authenticated fixture session; task detail links to the external fixture host.",
+      "testData": "external=`http://127.0.0.1:4173/external`; task=`/projects/alpha/tasks/301`",
+      "steps": [
+        "Open task 301 on `localhost:4173`.",
+        "Follow the external documentation link on `127.0.0.1`.",
+        "Press browser Back."
+      ],
+      "expected": "The browser returns to the task on `localhost:4173`; the session is still valid and the detail renders without a login redirect.",
+      "automationNote": "companion-automated — Playwright 1.66.1"
+    },
+    {
+      "id": "TC-017",
+      "layer": "BFCache document restoration",
+      "execution": "unsupported-probe",
+      "priority": "High",
+      "scenario": "A BFCache restoration resurrects form state and freezes timers",
+      "preconditions": "History-restoration playground is open with optional trackers declined; custom Chrome probe re-enables BFCache.",
+      "testData": "note=`browser-state-note-042`; away wait≈`1200 ms`; Chrome=`159.0.8154.113`",
+      "steps": [
+        "Fill the deterministic note.",
+        "Navigate to the separate document.",
+        "Wait about 1.2 seconds.",
+        "Return with browser Back.",
+        "Inspect `data-persisted`, `data-form-restored`, the lifecycle log and `data-timer-jump-ms`."
+      ],
+      "expected": "`data-persisted=true`, `data-form-restored=true`, no second `load` appears between `pagehide` and the resumed `pageshow`, and the timer jump is approximately the away time rather than zero.",
+      "automationNote": "unsupported-probe — custom Chrome 159 launch; not a stable stock Playwright regression test"
+    },
+    {
+      "id": "TC-018",
+      "layer": "BFCache document restoration",
+      "execution": "unsupported-probe",
+      "priority": "Medium",
+      "scenario": "The unload veto is browser physics, not a portable contract",
+      "preconditions": "History-restoration playground is open in a browser that reports its unload behavior.",
+      "testData": "Chrome=`159.0.8154.113`; veto=`real unload listener`",
+      "steps": [
+        "Arm the unload veto.",
+        "Fill the note and navigate away.",
+        "Return with Back.",
+        "Read `data-unload-fired`, `data-persisted` and the veto report."
+      ],
+      "expected": "In the measured Chrome 159 probe, `data-unload-fired=false` while `data-persisted=true`: the deprecated handler did not run and did not veto restoration. Treat other engines as separate measurements.",
+      "automationNote": "unsupported-probe — engine-dependent, not a cross-browser assertion"
+    },
+    {
+      "id": "TC-019",
+      "layer": "BFCache document restoration",
+      "execution": "manual-browser",
+      "priority": "High",
+      "scenario": "`no-store` authenticated HTML must not expose stale content after logout",
+      "preconditions": "Real browser with normal cache behavior; protected HTML uses `Cache-Control: no-store`; user can log out.",
+      "testData": "header=`Cache-Control: no-store`; protected=`/dashboard`",
+      "steps": [
+        "Open the authenticated dashboard.",
+        "Log out in the same tab.",
+        "Press Back.",
+        "Inspect whether a document was restored and whether the app revalidates on `pageshow`.",
+        "Repeat in Chrome, Firefox and Safari."
+      ],
+      "expected": "The protected dashboard is not reusable after logout. If any engine restores a visual document, a `pageshow` guard must immediately redirect or blank sensitive content; server-side session validity is the deciding oracle.",
+      "automationNote": "manual-browser — real cache physics; stock Playwright is not evidence"
+    },
+    {
+      "id": "TC-020",
+      "layer": "Cross-browser and device gestures",
+      "execution": "manual-device",
+      "priority": "Medium",
+      "scenario": "Mobile swipe and system Back preserve the board contract",
+      "preconditions": "Physical Android phone and iPhone; authenticated test account; board and task routes reachable.",
+      "testData": "devices=`Android system Back`, `iOS Safari edge swipe`",
+      "steps": [
+        "Open the board on a physical device.",
+        "Open task 301.",
+        "Use Android system Back or iOS edge swipe.",
+        "Repeat after rotating the device.",
+        "Inspect URL, view mode, zoom and scroll."
+      ],
+      "expected": "The previous route renders without a blank panel, zoom jump or filter reset. Record browser, OS and gesture separately because gesture interception is device physics.",
+      "automationNote": "manual-device — physical gesture required"
+    }
+  ]
+}

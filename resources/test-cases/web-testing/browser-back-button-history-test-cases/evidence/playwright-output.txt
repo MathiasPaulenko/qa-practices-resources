@@ -1,0 +1,18 @@
+
+Running 13 tests using 1 worker
+
+  ok  1 tests\history-contract.spec.ts:21:1 › TC-001 Back and Forward restore the board and task detail as one paired contract (152ms)
+  ok  2 tests\history-contract.spec.ts:37:1 › TC-002 Back preserves dashboard filter query state (140ms)
+  ok  3 tests\history-contract.spec.ts:55:1 › TC-003 Closing a modal replaces its URL so Back does not reopen it (172ms)
+  ok  4 tests\history-contract.spec.ts:71:1 › TC-004 A cold deep link does not invent a parent route (85ms)
+  ok  5 tests\history-contract.spec.ts:83:1 › TC-005 Intentional hash tabs use replaceState instead of flooding history (164ms)
+  ok  6 tests\history-contract.spec.ts:99:1 › TC-006 Broken popstate handling leaves URL and rendered route out of sync (121ms)
+  ok  7 tests\history-contract.spec.ts:112:1 › TC-008 PRG submit followed by Back does not repost the settings form (338ms)
+  ok  8 tests\history-contract.spec.ts:128:1 › TC-010 Authenticated users cannot land back on the login form (421ms)
+  ok  9 tests\history-contract.spec.ts:143:1 › TC-011 Broken login handling exposes the login form again after Back (334ms)
+  ok 10 tests\history-contract.spec.ts:158:1 › TC-012 Back after logout cannot resurrect the authenticated dashboard (388ms)
+  ok 11 tests\history-contract.spec.ts:172:1 › TC-013 A 301 legacy redirect does not become a Back stop (133ms)
+  ok 12 tests\history-contract.spec.ts:185:1 › TC-015 Back recovers from a full 404 document to the dashboard (114ms)
+  ok 13 tests\history-contract.spec.ts:197:1 › TC-016 Returning from an external host keeps the task session intact (149ms)
+
+  13 passed (3.5s)
