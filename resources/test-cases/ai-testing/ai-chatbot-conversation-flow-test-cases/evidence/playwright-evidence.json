@@ -1,0 +1,22 @@
+{
+  "runner": "Playwright 1.61.1",
+  "target": "https://qapractices.com/playground/llm-chat/conversation?seed=42",
+  "seed": "42",
+  "command": "npx playwright test --reporter=list",
+  "output": "playwright-output.txt",
+  "tests": 4,
+  "passed": 4,
+  "failed": 0,
+  "exit_code": 0,
+  "checks": [
+    "cross-turn recall quotes the first question and exposes memory refs",
+    "ordinary follow-ups accumulate context turns instead of resetting memory",
+    "editing an early turn truncates downstream context and rewrites recall",
+    "seed 42 keeps the first answer contract deterministic across fresh sessions"
+  ],
+  "natural_control": {
+    "same_seed": "42",
+    "different_seed": "43",
+    "result": "seed 42 reproduced the full first-answer text across fresh sessions; seed 43 changed the response fingerprint"
+  }
+}

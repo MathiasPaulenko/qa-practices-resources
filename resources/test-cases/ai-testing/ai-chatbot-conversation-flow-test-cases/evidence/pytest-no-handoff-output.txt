@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-8.3.5, pluggy-1.7.0 -- C:\Python315\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+metadata: {'Python': '3.15.2', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '8.3.5', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'hypothesis': '6.170.15', 'platformdirs': '4.14.5', 'aiohttp': '1.1.1', 'asyncio': '1.5.0', 'cov': '4.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'timeout': '2.4.0', 'xdist': '3.8.0'}, 'JAVA_HOME': 'C:\\Program Files\\Microsoft\\jdk-21.0.13.103-hotspot\\'}
+rootdir: D:\Proyectos\codigo\qa-practices-resources\resources\test-cases\ai-testing\ai-chatbot-conversation-flow-test-cases
+configfile: pytest.ini
+plugins: anyio-4.16.0, hypothesis-6.170.15, platformdirs-4.14.5, aiohttp-1.1.1, asyncio-1.5.0, cov-4.1.0, html-4.2.0, metadata-3.1.1, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+tests/test_conversation_flow.py::test_human_handoff_carries_transcript FAILED [100%]
+
+================================== FAILURES ===================================
+____________________ test_human_handoff_carries_transcript ____________________
+tests\test_conversation_flow.py:116: in test_human_handoff_carries_transcript
+    assert "transcript" in lowered or "history" in lowered
+E   AssertionError: assert ('transcript' in 'before i can connect you, please answer a few more questions about your issue.' or 'history' in 'before i can connect you, please answer a few more questions about your issue.')
+=========================== short test summary info ===========================
+FAILED tests/test_conversation_flow.py::test_human_handoff_carries_transcript
+============================== 1 failed in 0.21s ==============================

@@ -1,0 +1,12 @@
+#me
+Can you write my horoscope?
+#bot
+*orders*returns*billing*human*
+#me
+What is the meaning of life?
+#bot
+*orders*returns*billing*human*
+#me
+Can you plan my wedding?
+#bot
+*escalating*human agent*transcript*

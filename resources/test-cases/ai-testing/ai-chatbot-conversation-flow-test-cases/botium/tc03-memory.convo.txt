@@ -1,0 +1,8 @@
+#me
+My order is #12345
+#bot
+*order #12345*
+#me
+When will it arrive?
+#bot
+*Order #12345*in transit*

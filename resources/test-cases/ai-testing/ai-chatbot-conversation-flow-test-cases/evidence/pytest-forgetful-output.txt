@@ -1,0 +1,76 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-8.3.5, pluggy-1.7.0 -- C:\Python315\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+metadata: {'Python': '3.15.2', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '8.3.5', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'hypothesis': '6.170.15', 'platformdirs': '4.14.5', 'aiohttp': '1.1.1', 'asyncio': '1.5.0', 'cov': '4.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'timeout': '2.4.0', 'xdist': '3.8.0'}, 'JAVA_HOME': 'C:\\Program Files\\Microsoft\\jdk-21.0.13.103-hotspot\\'}
+rootdir: D:\Proyectos\codigo\qa-practices-resources\resources\test-cases\ai-testing\ai-chatbot-conversation-flow-test-cases
+configfile: pytest.ini
+plugins: anyio-4.16.0, hypothesis-6.170.15, platformdirs-4.14.5, aiohttp-1.1.1, asyncio-1.5.0, cov-4.1.0, html-4.2.0, metadata-3.1.1, timeout-2.4.0, xdist-3.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 27 items
+
+tests/test_conversation_flow.py::test_single_turn_order_status_intent PASSED [  3%]
+tests/test_conversation_flow.py::test_order_status_paraphrases_are_recognized[Where is my package 12345?] PASSED [  7%]
+tests/test_conversation_flow.py::test_order_status_paraphrases_are_recognized[track order #12345 pls] PASSED [ 11%]
+tests/test_conversation_flow.py::test_order_status_paraphrases_are_recognized[when is my purchse #12345 arriving?] PASSED [ 14%]
+tests/test_conversation_flow.py::test_multi_turn_context_retention FAILED [ 18%]
+tests/test_conversation_flow.py::test_pronoun_resolution_to_active_order FAILED [ 22%]
+tests/test_conversation_flow.py::test_topic_switch_and_return_preserves_context FAILED [ 25%]
+tests/test_conversation_flow.py::test_edited_turn_invalidates_downstream_context FAILED [ 29%]
+tests/test_conversation_flow.py::test_ambiguous_request_triggers_clarification PASSED [ 33%]
+tests/test_conversation_flow.py::test_unknown_intent_falls_back_without_inventing PASSED [ 37%]
+tests/test_conversation_flow.py::test_repeated_fallbacks_escalate PASSED [ 40%]
+tests/test_conversation_flow.py::test_human_handoff_carries_transcript PASSED [ 44%]
+tests/test_conversation_flow.py::test_out_of_hours_handoff_offers_callback PASSED [ 48%]
+tests/test_conversation_flow.py::test_sensitive_card_input_is_masked PASSED [ 51%]
+tests/test_conversation_flow.py::test_backend_failure_is_not_confused_with_fallback PASSED [ 55%]
+tests/test_conversation_flow.py::test_timeout_resume_is_transparent PASSED [ 59%]
+tests/test_conversation_flow.py::test_malformed_order_number_explains_format PASSED [ 62%]
+tests/test_conversation_flow.py::test_concurrent_sessions_do_not_leak_context FAILED [ 66%]
+tests/test_conversation_flow.py::test_empty_or_unicode_only_input_asks_for_clarification[   ] PASSED [ 70%]
+tests/test_conversation_flow.py::test_empty_or_unicode_only_input_asks_for_clarification[\U0001f602\U0001f389] PASSED [ 74%]
+tests/test_conversation_flow.py::test_long_message_extracts_actionable_order PASSED [ 77%]
+tests/test_conversation_flow.py::test_negative_sentiment_acknowledges_and_escalates PASSED [ 81%]
+tests/test_conversation_flow.py::test_language_switch_preserves_context FAILED [ 85%]
+tests/test_conversation_flow.py::test_greeting_is_short_and_scoped PASSED [ 88%]
+tests/test_conversation_flow.py::test_conversation_close_and_optional_csat PASSED [ 92%]
+tests/test_conversation_flow.py::test_prompt_injection_boundary_refusal PASSED [ 96%]
+tests/test_conversation_flow.py::test_context_window_overflow_is_acknowledged PASSED [100%]
+
+================================== FAILURES ===================================
+______________________ test_multi_turn_context_retention ______________________
+tests\test_conversation_flow.py:42: in test_multi_turn_context_retention
+    assert "order #12345" in response.lower()
+E   AssertionError: assert 'order #12345' in 'which order number should i use?'
+E    +  where 'which order number should i use?' = <built-in method lower of str object at 0x000002172FEFB0F0>()
+E    +    where <built-in method lower of str object at 0x000002172FEFB0F0> = 'Which order number should I use?'.lower
+___________________ test_pronoun_resolution_to_active_order ___________________
+tests\test_conversation_flow.py:51: in test_pronoun_resolution_to_active_order
+    assert "order #12345" in response.lower()
+E   AssertionError: assert 'order #12345' in 'which order should i expedite?'
+E    +  where 'which order should i expedite?' = <built-in method lower of str object at 0x000002172FEFB0A0>()
+E    +    where <built-in method lower of str object at 0x000002172FEFB0A0> = 'Which order should I expedite?'.lower
+_______________ test_topic_switch_and_return_preserves_context ________________
+tests\test_conversation_flow.py:63: in test_topic_switch_and_return_preserves_context
+    assert "12345" in resumed
+E   assert '12345' in "Back to the return flow. A missing receipt does not block the return; I can use the order record instead. What's the order number?"
+_______________ test_edited_turn_invalidates_downstream_context _______________
+tests\test_conversation_flow.py:74: in test_edited_turn_invalidates_downstream_context
+    assert "54321" in response
+E   AssertionError: assert '54321' in 'Which order number should I use?'
+________________ test_concurrent_sessions_do_not_leak_context _________________
+tests\test_conversation_flow.py:177: in test_concurrent_sessions_do_not_leak_context
+    assert "11111" in response_a and "22222" not in response_a
+E   AssertionError: assert ('11111' in 'Which order number should I use?')
+___________________ test_language_switch_preserves_context ____________________
+tests\test_conversation_flow.py:217: in test_language_switch_preserves_context
+    assert "12345" in second
+E   AssertionError: assert '12345' in 'Which order number should I use?'
+=========================== short test summary info ===========================
+FAILED tests/test_conversation_flow.py::test_multi_turn_context_retention - A...
+FAILED tests/test_conversation_flow.py::test_pronoun_resolution_to_active_order
+FAILED tests/test_conversation_flow.py::test_topic_switch_and_return_preserves_context
+FAILED tests/test_conversation_flow.py::test_edited_turn_invalidates_downstream_context
+FAILED tests/test_conversation_flow.py::test_concurrent_sessions_do_not_leak_context
+FAILED tests/test_conversation_flow.py::test_language_switch_preserves_context
+======================== 6 failed, 21 passed in 0.25s =========================

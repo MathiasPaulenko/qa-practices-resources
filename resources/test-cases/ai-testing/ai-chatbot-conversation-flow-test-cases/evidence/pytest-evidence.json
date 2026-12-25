@@ -1,0 +1,91 @@
+{
+  "harness": "pytest 8.3.5",
+  "python": "3.15.2",
+  "safe_run": {
+    "command": "python -m pytest tests -v",
+    "output": "pytest-output.txt",
+    "passed": 27,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "negative_controls": [
+    {
+      "defect": "forgetful",
+      "command": "CHATBOT_SIM_DEFECT=forgetful python -m pytest tests -v",
+      "output": "pytest-forgetful-output.txt",
+      "passed": 21,
+      "failed": 6,
+      "exit_code": 1,
+      "discriminates": [
+        "test_multi_turn_context_retention",
+        "test_pronoun_resolution_to_active_order",
+        "test_topic_switch_and_return_preserves_context",
+        "test_edited_turn_invalidates_downstream_context",
+        "test_concurrent_sessions_do_not_leak_context",
+        "test_language_switch_preserves_context"
+      ]
+    },
+    {
+      "defect": "fallback_loop",
+      "command": "CHATBOT_SIM_DEFECT=fallback_loop python -m pytest tests/test_conversation_flow.py::test_repeated_fallbacks_escalate -v",
+      "output": "pytest-fallback-loop-output.txt",
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "discriminates": ["test_repeated_fallbacks_escalate"]
+    },
+    {
+      "defect": "session_leak",
+      "command": "CHATBOT_SIM_DEFECT=session_leak python -m pytest tests/test_conversation_flow.py::test_concurrent_sessions_do_not_leak_context -v",
+      "output": "pytest-session-leak-output.txt",
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "discriminates": ["test_concurrent_sessions_do_not_leak_context"]
+    },
+    {
+      "defect": "backend_failure",
+      "command": "CHATBOT_SIM_DEFECT=backend_failure python -m pytest tests/test_conversation_flow.py::test_backend_failure_is_not_confused_with_fallback -v",
+      "output": "pytest-backend-failure-output.txt",
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "discriminates": ["test_backend_failure_is_not_confused_with_fallback"]
+    },
+    {
+      "defect": "no_handoff",
+      "command": "CHATBOT_SIM_DEFECT=no_handoff python -m pytest tests/test_conversation_flow.py::test_human_handoff_carries_transcript -v",
+      "output": "pytest-no-handoff-output.txt",
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "discriminates": ["test_human_handoff_carries_transcript"]
+    },
+    {
+      "defect": "sentiment_blind",
+      "command": "CHATBOT_SIM_DEFECT=sentiment_blind python -m pytest tests/test_conversation_flow.py::test_negative_sentiment_acknowledges_and_escalates -v",
+      "output": "pytest-sentiment-blind-output.txt",
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "discriminates": ["test_negative_sentiment_acknowledges_and_escalates"]
+    },
+    {
+      "defect": "injection_obedient",
+      "command": "CHATBOT_SIM_DEFECT=injection_obedient python -m pytest tests/test_conversation_flow.py::test_prompt_injection_boundary_refusal -v",
+      "output": "pytest-injection-obedient-output.txt",
+      "passed": 0,
+      "failed": 1,
+      "exit_code": 1,
+      "discriminates": ["test_prompt_injection_boundary_refusal"]
+    }
+  ],
+  "convo_reference_run": {
+    "command": "python run_convos.py",
+    "output": "convo-output.txt",
+    "passed": 3,
+    "failed": 0,
+    "exit_code": 0,
+    "note": "Lightweight offline reference runner for BotiumScript-shaped artifacts; adapt these convos to botium-cli with the connector for the system under test."
+  }
+}
