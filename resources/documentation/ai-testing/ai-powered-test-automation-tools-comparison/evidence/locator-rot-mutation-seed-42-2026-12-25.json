@@ -1,0 +1,50 @@
+{
+  "scenario": "/playground/flaky-elements/locator-rot/",
+  "seed": 42,
+  "methodology": "Python Playwright probe against production, captured 2026-12-25. Each mutation step waits 400 ms for the Angular render to flush before reading the DOM.",
+  "morphIdSequence": [
+    "flaky-morph-0002",
+    "flaky-morph-6837",
+    "flaky-morph-3633",
+    "flaky-morph-3371"
+  ],
+  "morphIdChangesPerClick": [
+    true,
+    true,
+    true
+  ],
+  "originalIdLocatorAliveAfterMutations": false,
+  "testidResolvesThroughout": true,
+  "morphExerciseCompleted": true,
+  "chameleonTextSequence": [
+    "Confirm",
+    "Save",
+    "Send",
+    "Save"
+  ],
+  "chameleonTextChangesPerClick": [
+    true,
+    true,
+    true
+  ],
+  "initialTextLocatorAliveAtEnd": false,
+  "chameleonExerciseCompleted": true,
+  "orderBeforeFirstClick": [
+    "zebra",
+    "delta",
+    "kiwi",
+    "alpha",
+    "mango"
+  ],
+  "orderAfterFirstClick": [
+    "zebra",
+    "kiwi",
+    "mango",
+    "alpha",
+    "delta"
+  ],
+  "orderChangedAfterClick": true,
+  "positionalClickHitItem": "zebra",
+  "positionalClickWasZebraByLuck": true,
+  "orderExerciseCompletedByIdentity": true
+}

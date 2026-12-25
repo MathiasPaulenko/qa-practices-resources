@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "terminal-capture",
+  "commands": [
+    "python -m pytest tests -v"
+  ],
+  "workingDirectory": "resources/documentation/ai-testing/ai-powered-test-automation-tools-comparison",
+  "capturedAt": "2026-12-25T09:16:17.848518Z",
+  "environment": {
+    "python": "3.15.2",
+    "platform": "windows",
+    "arch": "AMD64"
+  },
+  "segments": [
+    {
+      "command": "python -m pytest tests -v",
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "lineCount": 20
+    }
+  ],
+  "exitCode": 0,
+  "durationMs": 36340,
+  "outputSha256": "42ad22a95078a57030e1747700db340a5898f3fb641f35aade997b4cb8e7d472",
+  "lineCount": 20,
+  "lines": [
+    {
+      "tMs": 0,
+      "text": "$ python -m pytest tests -v"
+    },
+    {
+      "tMs": 763,
+      "text": "============================= test session starts ============================="
+    },
+    {
+      "tMs": 764,
+      "text": "platform win32 -- Python 3.15.2, pytest-8.3.5, pluggy-1.7.0 -- C:\\Python315\\python.exe"
+    },
+    {
+      "tMs": 897,
+      "text": "cachedir: .pytest_cache"
+    },
+    {
+      "tMs": 897,
+      "text": "hypothesis profile 'default'"
+    },
+    {
+      "tMs": 897,
+      "text": "metadata: {'Python': '3.15.2', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '8.3.5', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.16.0', 'hypothesis': '6.170.15', 'platformdirs': '4.14.5', 'aiohttp': '1.1.1', 'asyncio': '1.5.0', 'cov': '4.1.0', 'html': '4.2.0', 'metadata': '3.1.1', 'timeout': '2.4.0', 'xdist': '3.8.0'}, 'JAVA_HOME': 'C:\\\\Program Files\\\\Microsoft\\\\jdk-21.0.13.103-hotspot\\\\'}"
+    },
+    {
+      "tMs": 897,
+      "text": "rootdir: <pack>"
+    },
+    {
+      "tMs": 897,
+      "text": "configfile: pytest.ini"
+    },
+    {
+      "tMs": 897,
+      "text": "plugins: anyio-4.16.0, hypothesis-6.170.15, platformdirs-4.14.5, aiohttp-1.1.1, asyncio-1.5.0, cov-4.1.0, html-4.2.0, metadata-3.1.1, timeout-2.4.0, xdist-3.8.0"
+    },
+    {
+      "tMs": 897,
+      "text": "asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function"
+    },
+    {
+      "tMs": 1003,
+      "text": "collecting ... collected 5 items"
+    },
+    {
+      "tMs": 1003,
+      "text": ""
+    },
+    {
+      "tMs": 8822,
+      "text": "tests/test_self_healing_fallback.py::test_primary_id_locator_dies_after_first_mutation PASSED [ 20%]"
+    },
+    {
+      "tMs": 15988,
+      "text": "tests/test_self_healing_fallback.py::test_fallback_heals_after_id_mutation PASSED [ 40%]"
+    },
+    {
+      "tMs": 22772,
+      "text": "tests/test_self_healing_fallback.py::test_wrong_element_heal_is_rejected PASSED [ 60%]"
+    },
+    {
+      "tMs": 29476,
+      "text": "tests/test_self_healing_fallback.py::test_fallback_without_identity_anchor_accepts_wrong_element PASSED [ 80%]"
+    },
+    {
+      "tMs": 36256,
+      "text": "tests/test_self_healing_fallback.py::test_unresolvable_chain_raises_with_full_log PASSED [100%]"
+    },
+    {
+      "tMs": 36256,
+      "text": ""
+    },
+    {
+      "tMs": 36256,
+      "text": "============================= 5 passed in 35.49s =============================="
+    },
+    {
+      "tMs": 36340,
+      "text": "exit code: 0"
+    }
+  ]
+}

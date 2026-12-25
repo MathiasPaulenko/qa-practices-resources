@@ -1,0 +1,130 @@
+{
+  "verificationDate": "2026-12-25",
+  "methodology": "Facts read from the official pricing, product and documentation pages on the verification date. Quote-only means no public price; it does not mean expensive or cheap. Nothing here comes from vendor comparison blogs.",
+  "tools": [
+    {
+      "name": "Tricentis Testim",
+      "layer": "ai-authoring-self-healing",
+      "pricingVisibility": "quote-only",
+      "pricingNotes": "Parallelization model: the first three parallel test runs include 1,000 test-run hours per month; additional parallel runs are licensed separately. One free Community plan per organization.",
+      "selfHealingMechanism": "Smart Locators evaluate hundreds of element attributes with weighted scores, learn from every run and auto-improve a locator when its score drops below the 70% threshold. Tricentis documents false positives as a known failure mode.",
+      "codeExport": "Per-test export adapted for Playwright, via a URL suffix in the editor. Tricentis warns the code can require manual adjustments and some steps may not be supported. No documented bulk export.",
+      "freeTier": "Community plan (one per organization)",
+      "sources": [
+        "https://docs.tricentis.com/testim/content/administration/exporting-a-testim-test-as-code-for-playwright.htm",
+        "https://www.tricentis.com/products/test-automation-web-apps-testim"
+      ]
+    },
+    {
+      "name": "mabl",
+      "layer": "ai-authoring-self-healing",
+      "pricingVisibility": "quote-only",
+      "pricingNotes": "One annual credit-based plan covering web, mobile web, API, accessibility and performance testing. Credits are consumed by cloud runs only; local runs, CI runs, users and cloud concurrency are unlimited.",
+      "selfHealingMechanism": "Auto-healing included in every plan, plus failure analysis and agentic test editing.",
+      "codeExport": "No test-code export documented; tests live in the mabl platform. Coexists with Playwright rather than replacing it.",
+      "freeTier": "14-day free trial, full platform",
+      "sources": [
+        "https://www.mabl.com/pricing"
+      ]
+    },
+    {
+      "name": "testRigor",
+      "layer": "ai-authoring-self-healing",
+      "pricingVisibility": "public-model-quote-amount",
+      "pricingNotes": "Charges only for parallelizations (AI agents executing tests). Unlimited users, test cases and executions on every plan. Free Public tier: everything public open source, 1 parallelization. Pay As You Go and Enterprise tiers exist; amounts are not list-published.",
+      "selfHealingMechanism": "Tests are written in plain English from the end-user perspective (click 'Sign in'), so there is no CSS/XPath locator to rot in the first place — the abstraction is the healing.",
+      "codeExport": "Tests are the plain-English specification itself; no compiled-code export model.",
+      "freeTier": "Free Public — unlimited users and cases, results visible to anyone",
+      "sources": [
+        "https://testrigor.com/sign-up/",
+        "https://testrigor.com/faq/"
+      ]
+    },
+    {
+      "name": "Katalon Studio",
+      "layer": "ai-authoring-self-healing",
+      "pricingVisibility": "public",
+      "pricingNotes": "Professional from $84/seat/month billed annually ($1,000/seat/year promotional price on the first 5 seats, list $2,199). Enterprise custom. Free tier authors and runs locally without the AI features.",
+      "selfHealingMechanism": "AI self-healing retries alternative locators automatically when the UI changes — a Professional-tier feature, not in Free.",
+      "codeExport": "Tests are editable Groovy/Java in the Studio project — you own the code by construction.",
+      "freeTier": "Free tier: local authoring, record & playback, local execution",
+      "sources": [
+        "https://katalon.com/pricing"
+      ]
+    },
+    {
+      "name": "Momentic",
+      "layer": "ai-authoring-self-healing",
+      "pricingVisibility": "public-per-unit",
+      "pricingNotes": "Usage-based with a monthly dollar balance, no per-seat charges. Free tier includes $50 of usage per month. Published unit prices: $0.0125 per test step, $0.025 per AI-generated or failure-recovery step, $1.25 per triage/auto-healing call, $0.39 per failure classification. Scale plan $500/month.",
+      "selfHealingMechanism": "Natural-language locators (describe the element instead of a selector) plus a triage agent that investigates failures and proposes eligible repairs — failure recovery never edits the test.",
+      "codeExport": "No test-code export documented; tests live in the platform.",
+      "freeTier": "Free — $50 of usage per month, no credit card",
+      "sources": [
+        "https://momentic.ai/pricing"
+      ]
+    },
+    {
+      "name": "KaneAI (TestMu AI, formerly LambdaTest)",
+      "layer": "ai-authoring-self-healing",
+      "pricingVisibility": "public",
+      "pricingNotes": "Starter $19/month per agent with 2,000 credits, Pro $99/month per agent with 12,000 credits, Max $199/month per agent with 25,000 credits. 7-day trial with 10,000 credits.",
+      "selfHealingMechanism": "AI-native authoring agent generates and maintains tests in natural language; execution on KaneAI clouds or locally through Kane CLI.",
+      "codeExport": "Generated test scripts can run outside the platform through Kane CLI; no import/conversion path from Testim — migration is re-authoring.",
+      "freeTier": "7-day trial",
+      "sources": [
+        "https://www.testmuai.com/pricing",
+        "https://www.testmuai.com/support/docs/testim-to-kaneai-migration-guide/"
+      ]
+    },
+    {
+      "name": "Testsigma",
+      "layer": "ai-authoring-self-healing",
+      "pricingVisibility": "quote-only",
+      "pricingNotes": "Custom pricing on both Pro and Enterprise tiers; Pro includes unlimited automated testing minutes, auto-healing scripts and the Copilot AI companion.",
+      "selfHealingMechanism": "Auto-healing scripts plus NLP-based authoring, close in spirit to testRigor's abstraction.",
+      "codeExport": "No test-code export documented.",
+      "freeTier": "Demo-gated",
+      "sources": [
+        "https://testsigma.com/pricing"
+      ]
+    },
+    {
+      "name": "Functionize",
+      "layer": "ai-authoring-self-healing",
+      "pricingVisibility": "public-per-unit",
+      "pricingNotes": "Studio pivoted the product toward agentic code validation. Pay-as-you-go at $0.05 per credit, 14-day free trial, Enterprise custom.",
+      "selfHealingMechanism": "Visual AI and ML element tracking; the current positioning is a release factory validating agent-written code rather than a recorder replacement.",
+      "codeExport": "No test-code export documented.",
+      "freeTier": "14-day free trial",
+      "sources": [
+        "https://www.functionize.com/"
+      ]
+    },
+    {
+      "name": "CloudBees Smart Tests (formerly Launchable)",
+      "layer": "execution-optimization",
+      "pricingVisibility": "quote-only",
+      "pricingNotes": "Not a Testim replacement: it optimizes suites you already have. CloudBees cites typical test-reduction numbers of 60-80% and recommends defensive full runs.",
+      "selfHealingMechanism": "None — it predicts which tests are worth running; it does not author or heal anything.",
+      "codeExport": "Not applicable; your tests never leave your own framework.",
+      "freeTier": "Contact sales",
+      "sources": [
+        "https://docs.cloudbees.com/docs/cloudbees-smart-tests/latest/reference/cli-reference"
+      ],
+      "cliNote": "The CLI is smart-tests (pip install smart-tests), not launchable. Mandatory sequence: record build, record session, then subset/record tests with --session @session.txt."
+    },
+    {
+      "name": "aqua cloud",
+      "layer": "test-management",
+      "pricingVisibility": "public",
+      "pricingNotes": "Test Management from EUR 89/month billed annually (EUR 119 monthly), Test Runner DEV from EUR 19/month. aqua Intelligence AI included in paid plans, no separate add-on.",
+      "selfHealingMechanism": "None — it is test management with AI case generation, not a UI execution or healing tool.",
+      "codeExport": "Not applicable.",
+      "freeTier": "Trial available",
+      "sources": [
+        "https://aqua-cloud.io/"
+      ]
+    }
+  ]
+}

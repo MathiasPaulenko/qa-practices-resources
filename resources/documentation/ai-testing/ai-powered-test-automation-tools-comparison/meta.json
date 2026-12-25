@@ -1,1 +1,25 @@
-{"id":"ai-powered-test-automation-tools-comparison","slug":"ai-powered-test-automation-tools-comparison","title":"AI-Powered Test Automation Tools Comparison Companion","description":"Companion with self-healing selector fallback, user story parser, and Launchable CLI config for AI test automation.","type":"documentation","topic":"ai-testing","languages":["en","es"],"files":["README.md","README.es.md","meta.json","src/self_healing_fallback.py","src/user_story_parser.py","src/launchable_subset.sh",".github/workflows/ai-tests.yml"]}
+{
+  "id": "ai-powered-test-automation-tools-comparison",
+  "slug": "ai-powered-test-automation-tools-comparison",
+  "title": "Testim Alternatives Comparison Companion",
+  "description": "Executable companion with identity-checked fallback chain, playground probes, captured mutation evidence and a verified tool-facts matrix for the Testim alternatives comparison.",
+  "type": "documentation",
+  "topic": "ai-testing",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "meta.json",
+    "tool-facts.json",
+    "src/self_healing_fallback.py",
+    "src/smart_tests_subset.sh",
+    "tests/test_self_healing_fallback.py",
+    "tests/probe_locator_rot.py",
+    "tests/probe_locator_playground.py",
+    "evidence/locator-rot-mutation-seed-42-2026-12-25.json",
+    "evidence/locator-playground-wide-vs-anchored-seed-42-2026-12-25.json"
+  ]
+}

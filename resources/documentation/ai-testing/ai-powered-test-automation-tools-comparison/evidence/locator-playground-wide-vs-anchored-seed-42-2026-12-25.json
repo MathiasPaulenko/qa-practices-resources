@@ -1,0 +1,27 @@
+{
+  "scenario": "/playground/large-dom/locator-playground/",
+  "seed": 42,
+  "methodology": "Python Playwright probe against production, captured 2026-12-25. Match counts read from the lab's own data attributes and cross-checked against a direct DOM count.",
+  "broadCss": {
+    "matchCount": "2000",
+    "strictModeRisk": "true",
+    "runState": "ok",
+    "locator": ".ld-wide-node"
+  },
+  "anchoredCss": {
+    "matchCount": "1",
+    "strictModeRisk": "false",
+    "runState": "ok",
+    "locator": "#ld-lab-wide-target"
+  },
+  "comparison": {
+    "broadMatchCount": "2000",
+    "anchoredMatchCount": "1",
+    "overlapCount": "1",
+    "nodeSet": "different"
+  },
+  "domGroundTruth": {
+    "wideNodes": 2000,
+    "targetNodes": 1
+  }
+}

@@ -1,0 +1,35 @@
+name: AI test automation comparison
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'resources/documentation/ai-testing/ai-powered-test-automation-tools-comparison/**'
+      - '.github/workflows/ai-test-automation-comparison.yml'
+  pull_request:
+    paths:
+      - 'resources/documentation/ai-testing/ai-powered-test-automation-tools-comparison/**'
+      - '.github/workflows/ai-test-automation-comparison.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fallback-suite:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: resources/documentation/ai-testing/ai-powered-test-automation-tools-comparison
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install dependencies
+        run: pip install selenium pytest
+
+      - name: Run identity-checked fallback suite
+        run: python -m pytest tests/test_self_healing_fallback.py -v
