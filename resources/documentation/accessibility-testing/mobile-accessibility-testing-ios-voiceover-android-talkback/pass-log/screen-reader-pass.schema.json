@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qapractices.com/schemas/mobile-accessibility/screen-reader-pass.schema.json",
+  "title": "Screen reader pass log row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "journey_id",
+    "step",
+    "platform",
+    "device",
+    "os_version",
+    "screen_reader_version",
+    "app_build",
+    "user_goal",
+    "action",
+    "expected_announcement",
+    "observed_announcement",
+    "swipe_count",
+    "action_count",
+    "elapsed_seconds",
+    "error_recovery",
+    "verdict",
+    "severity",
+    "wcag_criterion",
+    "evidence_uri",
+    "notes"
+  ],
+  "properties": {
+    "journey_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "step": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "ios",
+        "android"
+      ]
+    },
+    "device": {
+      "type": "string"
+    },
+    "os_version": {
+      "type": "string"
+    },
+    "screen_reader_version": {
+      "type": "string"
+    },
+    "app_build": {
+      "type": "string"
+    },
+    "user_goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_announcement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_announcement": {
+      "type": "string"
+    },
+    "swipe_count": {
+      "type": "string",
+      "pattern": "^$|^[0-9]+$"
+    },
+    "action_count": {
+      "type": "string",
+      "pattern": "^$|^[0-9]+$"
+    },
+    "elapsed_seconds": {
+      "type": "string",
+      "pattern": "^$|^[0-9]+(\\.[0-9]+)?$"
+    },
+    "error_recovery": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail",
+        "blocked",
+        "not-run"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "",
+        "blocker",
+        "critical",
+        "major",
+        "minor",
+        "none"
+      ]
+    },
+    "wcag_criterion": {
+      "type": "string",
+      "pattern": "^$|^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "evidence_uri": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "device": {
+            "minLength": 1
+          },
+          "os_version": {
+            "minLength": 1
+          },
+          "screen_reader_version": {
+            "minLength": 1
+          },
+          "app_build": {
+            "minLength": 1
+          },
+          "observed_announcement": {
+            "minLength": 1
+          },
+          "swipe_count": {
+            "pattern": "^[0-9]+$"
+          },
+          "action_count": {
+            "pattern": "^[0-9]+$"
+          },
+          "elapsed_seconds": {
+            "pattern": "^[0-9]+(\\.[0-9]+)?$"
+          },
+          "evidence_uri": {
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "fail"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "severity": {
+            "enum": [
+              "blocker",
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "wcag_criterion": {
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          }
+        }
+      }
+    }
+  ]
+}

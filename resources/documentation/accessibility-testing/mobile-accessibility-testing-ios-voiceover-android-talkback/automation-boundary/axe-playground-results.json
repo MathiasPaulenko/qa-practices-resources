@@ -1,0 +1,1371 @@
+{
+  "methodology": {
+    "measurementDate": "2026-12-26",
+    "axeVersion": "4.13.0",
+    "browser": "Chromium headless via Playwright 1.66.1",
+    "baseUrl": "local qapractices-web build",
+    "target": "#a11y-target",
+    "modes": "Explicit clicks on #a11y-mode-broken and #a11y-mode-fixed; mode is visual state, not a URL parameter.",
+    "scanConfigurations": "default axe-core rules, plus a second scan with the disabled-by-default target-size rule explicitly enabled.",
+    "limitation": "The scenarios are controlled web WCAG exercises, not VoiceOver or TalkBack simulators."
+  },
+  "ruleMetadata": {
+    "color-contrast": {
+      "enabledByDefault": true,
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ]
+    },
+    "target-size": {
+      "enabledByDefault": false,
+      "tags": [
+        "cat.sensory-and-visual-cues",
+        "wcag22aa",
+        "wcag258"
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "scenario": "color-contrast",
+      "declaredAxeRules": [
+        "color-contrast"
+      ],
+      "manualChecks": [
+        "computed-ratio"
+      ],
+      "declaredRuleCount": 1,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [
+        "color-contrast"
+      ],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [
+        "color-contrast"
+      ],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [
+        "color-contrast"
+      ],
+      "declaredRulesClearedInFixed": [
+        "color-contrast"
+      ],
+      "automationBoundary": "declared-axe-gate-discriminates"
+    },
+    {
+      "scenario": "form-labels",
+      "declaredAxeRules": [
+        "label"
+      ],
+      "manualChecks": [
+        "placeholder-only"
+      ],
+      "declaredRuleCount": 1,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [
+        "label"
+      ],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [
+        "label"
+      ],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [
+        "label"
+      ],
+      "declaredRulesClearedInFixed": [
+        "label"
+      ],
+      "automationBoundary": "declared-axe-gate-discriminates"
+    },
+    {
+      "scenario": "image-alt",
+      "declaredAxeRules": [
+        "image-alt"
+      ],
+      "manualChecks": [
+        "decorative-alt"
+      ],
+      "declaredRuleCount": 1,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [
+        "image-alt"
+      ],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [
+        "image-alt"
+      ],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [
+        "image-alt"
+      ],
+      "declaredRulesClearedInFixed": [
+        "image-alt"
+      ],
+      "automationBoundary": "declared-axe-gate-discriminates"
+    },
+    {
+      "scenario": "custom-buttons",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "keyboard-operation"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    },
+    {
+      "scenario": "visible-focus",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "computed-focus-indicator"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    },
+    {
+      "scenario": "heading-structure",
+      "declaredAxeRules": [
+        "heading-order"
+      ],
+      "manualChecks": [
+        "heading-tree"
+      ],
+      "declaredRuleCount": 1,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [
+        "heading-order"
+      ],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [
+        "heading-order"
+      ],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [
+        "heading-order"
+      ],
+      "declaredRulesClearedInFixed": [
+        "heading-order"
+      ],
+      "automationBoundary": "declared-axe-gate-discriminates"
+    },
+    {
+      "scenario": "focus-trap",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "tab-cycle",
+        "escape-close",
+        "focus-restoration"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 3,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    },
+    {
+      "scenario": "link-purpose",
+      "declaredAxeRules": [
+        "link-name"
+      ],
+      "manualChecks": [
+        "descriptive-purpose"
+      ],
+      "declaredRuleCount": 1,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [
+        "link-name"
+      ],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [
+        "link-name"
+      ],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [
+        "color-contrast"
+      ],
+      "defaultFixedIncompleteIds": [
+        "color-contrast"
+      ],
+      "declaredRulesDetectedInBroken": [
+        "link-name"
+      ],
+      "declaredRulesClearedInFixed": [
+        "link-name"
+      ],
+      "automationBoundary": "declared-axe-gate-discriminates"
+    },
+    {
+      "scenario": "aria-names",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "visible-text-name-match"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [
+        "color-contrast"
+      ],
+      "defaultFixedIncompleteIds": [
+        "color-contrast"
+      ],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    },
+    {
+      "scenario": "language-of-parts",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "lang-attribute"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    },
+    {
+      "scenario": "table-headers",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "th-scope"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    },
+    {
+      "scenario": "error-handling",
+      "declaredAxeRules": [
+        "aria-valid-attr-value"
+      ],
+      "manualChecks": [
+        "error-identification",
+        "error-association",
+        "error-announcement"
+      ],
+      "declaredRuleCount": 1,
+      "manualCheckCount": 3,
+      "defaultBrokenViolationIds": [
+        "aria-valid-attr-value"
+      ],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [
+        "aria-valid-attr-value"
+      ],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [
+        "aria-valid-attr-value"
+      ],
+      "declaredRulesClearedInFixed": [
+        "aria-valid-attr-value"
+      ],
+      "automationBoundary": "declared-axe-gate-discriminates"
+    },
+    {
+      "scenario": "live-regions",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "status-announcement",
+        "alert-announcement",
+        "live-region-politeness"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 3,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    },
+    {
+      "scenario": "focus-order",
+      "declaredAxeRules": [
+        "tabindex"
+      ],
+      "manualChecks": [
+        "logical-focus-order"
+      ],
+      "declaredRuleCount": 1,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [
+        "tabindex"
+      ],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [
+        "tabindex"
+      ],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [
+        "tabindex"
+      ],
+      "declaredRulesClearedInFixed": [
+        "tabindex"
+      ],
+      "automationBoundary": "declared-axe-gate-discriminates"
+    },
+    {
+      "scenario": "target-size",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "minimum-target-size",
+        "target-spacing"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 2,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [
+        "target-size"
+      ],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [
+        "color-contrast"
+      ],
+      "defaultFixedIncompleteIds": [
+        "color-contrast"
+      ],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    },
+    {
+      "scenario": "autocomplete-purpose",
+      "declaredAxeRules": [
+        "autocomplete-valid"
+      ],
+      "manualChecks": [
+        "missing-autocomplete",
+        "incorrect-autocomplete-purpose"
+      ],
+      "declaredRuleCount": 1,
+      "manualCheckCount": 2,
+      "defaultBrokenViolationIds": [
+        "autocomplete-valid"
+      ],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [
+        "autocomplete-valid"
+      ],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [
+        "autocomplete-valid"
+      ],
+      "declaredRulesClearedInFixed": [
+        "autocomplete-valid"
+      ],
+      "automationBoundary": "declared-axe-gate-discriminates"
+    },
+    {
+      "scenario": "focus-not-obscured",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "focus-not-obscured"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    },
+    {
+      "scenario": "dragging-alternative",
+      "declaredAxeRules": [],
+      "manualChecks": [
+        "dragging-alternative"
+      ],
+      "declaredRuleCount": 0,
+      "manualCheckCount": 1,
+      "defaultBrokenViolationIds": [],
+      "defaultFixedViolationIds": [],
+      "targetSizeEnabledBrokenViolationIds": [],
+      "targetSizeEnabledFixedViolationIds": [],
+      "defaultBrokenIncompleteIds": [],
+      "defaultFixedIncompleteIds": [],
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": [],
+      "automationBoundary": "no-declared-axe-gate"
+    }
+  ],
+  "raw": [
+    {
+      "scenario": "color-contrast",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [
+          "color-contrast"
+        ],
+        "manualChecks": [
+          "computed-ratio"
+        ],
+        "scans": {
+          "default": {
+            "violations": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 2
+              }
+            ],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 2
+              }
+            ],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [
+        "color-contrast"
+      ],
+      "declaredRulesClearedInFixed": [
+        "color-contrast"
+      ]
+    },
+    {
+      "scenario": "form-labels",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [
+          "label"
+        ],
+        "manualChecks": [
+          "placeholder-only"
+        ],
+        "scans": {
+          "default": {
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [
+              {
+                "id": "label",
+                "impact": "critical",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [
+        "label"
+      ],
+      "declaredRulesClearedInFixed": [
+        "label"
+      ]
+    },
+    {
+      "scenario": "image-alt",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [
+          "image-alt"
+        ],
+        "manualChecks": [
+          "decorative-alt"
+        ],
+        "scans": {
+          "default": {
+            "violations": [
+              {
+                "id": "image-alt",
+                "impact": "critical",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [
+              {
+                "id": "image-alt",
+                "impact": "critical",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [
+        "image-alt"
+      ],
+      "declaredRulesClearedInFixed": [
+        "image-alt"
+      ]
+    },
+    {
+      "scenario": "custom-buttons",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "keyboard-operation"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    },
+    {
+      "scenario": "visible-focus",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "computed-focus-indicator"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    },
+    {
+      "scenario": "heading-structure",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [
+          "heading-order"
+        ],
+        "manualChecks": [
+          "heading-tree"
+        ],
+        "scans": {
+          "default": {
+            "violations": [
+              {
+                "id": "heading-order",
+                "impact": "moderate",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [
+              {
+                "id": "heading-order",
+                "impact": "moderate",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [
+        "heading-order"
+      ],
+      "declaredRulesClearedInFixed": [
+        "heading-order"
+      ]
+    },
+    {
+      "scenario": "focus-trap",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "tab-cycle",
+          "escape-close",
+          "focus-restoration"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    },
+    {
+      "scenario": "link-purpose",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [
+          "link-name"
+        ],
+        "manualChecks": [
+          "descriptive-purpose"
+        ],
+        "scans": {
+          "default": {
+            "violations": [
+              {
+                "id": "link-name",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ]
+          },
+          "targetSizeEnabled": {
+            "violations": [
+              {
+                "id": "link-name",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ]
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ]
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [
+        "link-name"
+      ],
+      "declaredRulesClearedInFixed": [
+        "link-name"
+      ]
+    },
+    {
+      "scenario": "aria-names",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "visible-text-name-match"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ]
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ]
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ]
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    },
+    {
+      "scenario": "language-of-parts",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "lang-attribute"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    },
+    {
+      "scenario": "table-headers",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "th-scope"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    },
+    {
+      "scenario": "error-handling",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [
+          "aria-valid-attr-value"
+        ],
+        "manualChecks": [
+          "error-identification",
+          "error-association",
+          "error-announcement"
+        ],
+        "scans": {
+          "default": {
+            "violations": [
+              {
+                "id": "aria-valid-attr-value",
+                "impact": "critical",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [
+              {
+                "id": "aria-valid-attr-value",
+                "impact": "critical",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [
+        "aria-valid-attr-value"
+      ],
+      "declaredRulesClearedInFixed": [
+        "aria-valid-attr-value"
+      ]
+    },
+    {
+      "scenario": "live-regions",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "status-announcement",
+          "alert-announcement",
+          "live-region-politeness"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    },
+    {
+      "scenario": "focus-order",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [
+          "tabindex"
+        ],
+        "manualChecks": [
+          "logical-focus-order"
+        ],
+        "scans": {
+          "default": {
+            "violations": [
+              {
+                "id": "tabindex",
+                "impact": "serious",
+                "nodes": 3
+              }
+            ],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [
+              {
+                "id": "tabindex",
+                "impact": "serious",
+                "nodes": 3
+              }
+            ],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [
+        "tabindex"
+      ],
+      "declaredRulesClearedInFixed": [
+        "tabindex"
+      ]
+    },
+    {
+      "scenario": "target-size",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "minimum-target-size",
+          "target-spacing"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 2
+              }
+            ]
+          },
+          "targetSizeEnabled": {
+            "violations": [
+              {
+                "id": "target-size",
+                "impact": "serious",
+                "nodes": 3
+              }
+            ],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 2
+              }
+            ]
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 2
+              }
+            ]
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "impact": "serious",
+                "nodes": 2
+              }
+            ]
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    },
+    {
+      "scenario": "autocomplete-purpose",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [
+          "autocomplete-valid"
+        ],
+        "manualChecks": [
+          "missing-autocomplete",
+          "incorrect-autocomplete-purpose"
+        ],
+        "scans": {
+          "default": {
+            "violations": [
+              {
+                "id": "autocomplete-valid",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [
+              {
+                "id": "autocomplete-valid",
+                "impact": "serious",
+                "nodes": 1
+              }
+            ],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [
+        "autocomplete-valid"
+      ],
+      "declaredRulesClearedInFixed": [
+        "autocomplete-valid"
+      ]
+    },
+    {
+      "scenario": "focus-not-obscured",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "focus-not-obscured"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    },
+    {
+      "scenario": "dragging-alternative",
+      "broken": {
+        "oracleMode": "broken",
+        "declaredAxeRules": [],
+        "manualChecks": [
+          "dragging-alternative"
+        ],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "declaredAxeRules": [],
+        "manualChecks": [],
+        "scans": {
+          "default": {
+            "violations": [],
+            "incomplete": []
+          },
+          "targetSizeEnabled": {
+            "violations": [],
+            "incomplete": []
+          }
+        }
+      },
+      "declaredRulesDetectedInBroken": [],
+      "declaredRulesClearedInFixed": []
+    }
+  ],
+  "discriminableHarness": {
+    "assertions": [
+      "Every declared axe gate is present in broken mode and absent in fixed mode.",
+      "The explicitly enabled target-size rule is present in broken mode and absent in fixed mode.",
+      "Fixed mode has no remaining default violations outside the intentionally noisy target-size contrast control."
+    ],
+    "failures": []
+  }
+}

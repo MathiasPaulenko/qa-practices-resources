@@ -1,0 +1,468 @@
+{
+  "methodology": {
+    "measurementDate": "2026-12-26",
+    "browser": "Chromium headless via Playwright 1.66.1",
+    "baseUrl": "local qapractices-web build",
+    "probes": [
+      "Chrome DevTools Protocol Accessibility.getFullAXTree for roles, accessible names, invalid state, described-by and live-region properties.",
+      "Real keyboard Tab presses for focus-order sequence.",
+      "DOM bounding boxes and computed gaps for target-size geometry."
+    ],
+    "limitation": "These are Chromium observations of controlled web WCAG exercises, not VoiceOver or TalkBack transcripts. They show the kind of observable fact a scripted pass records; they do not replace native-device evidence."
+  },
+  "observations": [
+    {
+      "scenario": "form-labels",
+      "probe": "Chromium accessibility-tree names plus DOM label association",
+      "broken": {
+        "ax": {
+          "#a11y-email": {
+            "role": "textbox",
+            "accessibleName": "Email address",
+            "nameSources": [
+              {
+                "type": "placeholder",
+                "attribute": "placeholder",
+                "nativeSource": null,
+                "value": "Email address"
+              }
+            ],
+            "properties": {
+              "invalid": "false",
+              "focusable": true,
+              "editable": "plaintext",
+              "settable": true,
+              "multiline": false,
+              "readonly": false,
+              "required": false
+            }
+          },
+          "#a11y-message": {
+            "role": "textbox",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {
+              "invalid": "false",
+              "focusable": true,
+              "editable": "plaintext",
+              "settable": true,
+              "multiline": true,
+              "readonly": false,
+              "required": false
+            }
+          }
+        },
+        "dom": {
+          "#a11y-email": {
+            "labelCount": 0,
+            "labelText": [],
+            "placeholder": "Email address",
+            "dataCheck": "placeholder-only"
+          },
+          "#a11y-message": {
+            "labelCount": 0,
+            "labelText": [],
+            "placeholder": null,
+            "dataCheck": "no-accessible-name"
+          }
+        }
+      },
+      "fixed": {
+        "ax": {
+          "#a11y-email": {
+            "role": "textbox",
+            "accessibleName": "Email address",
+            "nameSources": [
+              {
+                "type": "relatedElement",
+                "attribute": null,
+                "nativeSource": "labelfor",
+                "value": "Email address"
+              },
+              {
+                "type": "placeholder",
+                "attribute": "placeholder",
+                "nativeSource": null,
+                "value": "Email address"
+              }
+            ],
+            "properties": {
+              "invalid": "false",
+              "focusable": true,
+              "editable": "plaintext",
+              "settable": true,
+              "multiline": false,
+              "readonly": false,
+              "required": false
+            }
+          },
+          "#a11y-message": {
+            "role": "textbox",
+            "accessibleName": "Message",
+            "nameSources": [
+              {
+                "type": "relatedElement",
+                "attribute": null,
+                "nativeSource": "labelfor",
+                "value": "Message"
+              },
+              {
+                "type": "placeholder",
+                "attribute": "placeholder",
+                "nativeSource": null,
+                "value": "Message"
+              }
+            ],
+            "properties": {
+              "invalid": "false",
+              "focusable": true,
+              "editable": "plaintext",
+              "settable": true,
+              "multiline": true,
+              "readonly": false,
+              "required": false
+            }
+          }
+        },
+        "dom": {
+          "#a11y-email": {
+            "labelCount": 1,
+            "labelText": [
+              "Email address"
+            ],
+            "placeholder": "Email address",
+            "dataCheck": "placeholder-only"
+          },
+          "#a11y-message": {
+            "labelCount": 1,
+            "labelText": [
+              "Message"
+            ],
+            "placeholder": "Message",
+            "dataCheck": "no-accessible-name"
+          }
+        }
+      }
+    },
+    {
+      "scenario": "error-handling",
+      "probe": "Invalid state, described-by association and alert semantics",
+      "broken": {
+        "ax": {
+          "#a11y-error-quantity": {
+            "role": "spinbutton",
+            "accessibleName": "Attendees",
+            "nameSources": [
+              {
+                "type": "relatedElement",
+                "attribute": null,
+                "nativeSource": "labelfor",
+                "value": "Attendees"
+              }
+            ],
+            "properties": {
+              "invalid": "false",
+              "focusable": true,
+              "editable": "plaintext",
+              "required": false,
+              "valuemin": 0,
+              "valuemax": 0,
+              "valuetext": "0"
+            }
+          },
+          "#a11y-error-quantity-message": null
+        },
+        "dom": {
+          "quantity": {
+            "ariaInvalid": null,
+            "ariaDescribedby": null
+          },
+          "message": null,
+          "visualOnlyIconPresent": true
+        }
+      },
+      "fixed": {
+        "ax": {
+          "#a11y-error-quantity": {
+            "role": "spinbutton",
+            "accessibleName": "Attendees",
+            "nameSources": [
+              {
+                "type": "relatedElement",
+                "attribute": null,
+                "nativeSource": "labelfor",
+                "value": "Attendees"
+              }
+            ],
+            "properties": {
+              "invalid": "true",
+              "focusable": true,
+              "editable": "plaintext",
+              "required": false,
+              "valuemin": 0,
+              "valuemax": 0,
+              "valuetext": "0",
+              "describedby": "a11y-error-quantity-message"
+            }
+          },
+          "#a11y-error-quantity-message": {
+            "role": "alert",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {
+              "live": "assertive",
+              "atomic": true,
+              "relevant": "additions text"
+            }
+          }
+        },
+        "dom": {
+          "quantity": {
+            "ariaInvalid": "true",
+            "ariaDescribedby": "a11y-error-quantity-message"
+          },
+          "message": {
+            "role": "alert",
+            "text": "Choose at least one attendee."
+          },
+          "visualOnlyIconPresent": false
+        }
+      }
+    },
+    {
+      "scenario": "live-regions",
+      "probe": "Chromium accessibility-tree live-region roles before and after status updates",
+      "broken": {
+        "before": {
+          "#a11y-save-status": {
+            "role": "generic",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {}
+          },
+          "#a11y-alert-region": {
+            "role": "generic",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {}
+          }
+        },
+        "after": {
+          "#a11y-save-status": {
+            "role": "generic",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {}
+          },
+          "#a11y-alert-region": {
+            "role": "generic",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {}
+          }
+        },
+        "dom": {
+          "saveText": "Profile saved. Update #1",
+          "alertText": "Synchronization failed. Incident #1",
+          "saveUpdateCount": "1",
+          "alertUpdateCount": "1"
+        }
+      },
+      "fixed": {
+        "before": {
+          "#a11y-save-status": {
+            "role": "status",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            }
+          },
+          "#a11y-alert-region": {
+            "role": "alert",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {
+              "live": "assertive",
+              "atomic": true,
+              "relevant": "additions text"
+            }
+          }
+        },
+        "after": {
+          "#a11y-save-status": {
+            "role": "status",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {
+              "live": "polite",
+              "atomic": true,
+              "relevant": "additions text"
+            }
+          },
+          "#a11y-alert-region": {
+            "role": "alert",
+            "accessibleName": "",
+            "nameSources": [],
+            "properties": {
+              "live": "assertive",
+              "atomic": true,
+              "relevant": "additions text"
+            }
+          }
+        },
+        "dom": {
+          "saveText": "Profile saved. Update #1",
+          "alertText": "Synchronization failed. Incident #1",
+          "saveUpdateCount": "1",
+          "alertUpdateCount": "1"
+        }
+      }
+    },
+    {
+      "scenario": "focus-order",
+      "probe": "Real keyboard Tab sequence through the three exercise fields",
+      "broken": {
+        "oracleMode": "broken",
+        "sequence": [
+          "a11y-order-shipping",
+          "a11y-order-confirm",
+          "a11y-order-account"
+        ],
+        "positions": {
+          "a11y-order-shipping": {
+            "tabIndexAttribute": "1",
+            "hitNumber": 1
+          },
+          "a11y-order-confirm": {
+            "tabIndexAttribute": "2",
+            "hitNumber": 2
+          },
+          "a11y-order-account": {
+            "tabIndexAttribute": "3",
+            "hitNumber": 3
+          }
+        }
+      },
+      "fixed": {
+        "oracleMode": "fixed",
+        "sequence": [
+          "a11y-order-account",
+          "a11y-order-shipping",
+          "a11y-order-confirm"
+        ],
+        "positions": {
+          "a11y-order-account": {
+            "tabIndexAttribute": null,
+            "hitNumber": 1
+          },
+          "a11y-order-shipping": {
+            "tabIndexAttribute": null,
+            "hitNumber": 2
+          },
+          "a11y-order-confirm": {
+            "tabIndexAttribute": null,
+            "hitNumber": 3
+          }
+        }
+      }
+    },
+    {
+      "scenario": "target-size",
+      "probe": "Measured CSS hit-target geometry and spacing",
+      "broken": {
+        "buttons": [
+          {
+            "id": "a11y-target-archive",
+            "width": 16,
+            "height": 16,
+            "declaredSize": "16x16"
+          },
+          {
+            "id": "a11y-target-move",
+            "width": 16,
+            "height": 16,
+            "declaredSize": "16x16"
+          },
+          {
+            "id": "a11y-target-delete",
+            "width": 16,
+            "height": 16,
+            "declaredSize": "16x16"
+          }
+        ],
+        "gapPx": 2
+      },
+      "fixed": {
+        "buttons": [
+          {
+            "id": "a11y-target-archive",
+            "width": 32,
+            "height": 32,
+            "declaredSize": "32x32"
+          },
+          {
+            "id": "a11y-target-move",
+            "width": 32,
+            "height": 32,
+            "declaredSize": "32x32"
+          },
+          {
+            "id": "a11y-target-delete",
+            "width": 32,
+            "height": 32,
+            "declaredSize": "32x32"
+          }
+        ],
+        "gapPx": 8
+      }
+    }
+  ],
+  "summaryRows": [
+    {
+      "scenario": "form-labels",
+      "probe": "names + labels",
+      "brokenObservation": "email has no label and only a placeholder-derived name; message has an empty accessible name",
+      "fixedObservation": "both fields have label elements; message exposes the accessible name Message",
+      "evidenceMeaning": "A placeholder can produce a computed name without proving durable labeling."
+    },
+    {
+      "scenario": "error-handling",
+      "probe": "invalid state + alert",
+      "brokenObservation": "quantity is not invalid, has no description, and the visual warning icon is not exposed as an alert",
+      "fixedObservation": "quantity is invalid, described by the message, and the message is an assertive alert",
+      "evidenceMeaning": "The user can perceive state and recovery instructions, not just see red."
+    },
+    {
+      "scenario": "live-regions",
+      "probe": "role/live properties after updates",
+      "brokenObservation": "status and alert containers remain generic after both updates",
+      "fixedObservation": "save becomes polite status; failure becomes assertive alert",
+      "evidenceMeaning": "The DOM update is visible in both modes, but only fixed mode carries announcement semantics."
+    },
+    {
+      "scenario": "focus-order",
+      "probe": "real Tab sequence",
+      "brokenObservation": "shipping → confirm → account",
+      "fixedObservation": "account → shipping → confirm",
+      "evidenceMeaning": "Positive tabindex reverses the visual order; the fixed mode follows it."
+    },
+    {
+      "scenario": "target-size",
+      "probe": "CSS geometry",
+      "brokenObservation": "three controls are 16×16 CSS px with 2 px gaps",
+      "fixedObservation": "three controls are 32×32 CSS px with 8 px gaps",
+      "evidenceMeaning": "Geometry is measurable independently of speech output."
+    }
+  ],
+  "discriminatingProbe": {
+    "assertions": [
+      "Broken and fixed modes expose the documented semantic or behavioral difference in all five linked exercises.",
+      "The live-region probe clicks both update buttons before comparing roles.",
+      "The focus-order probe uses real Tab keypresses rather than reading data-focus-order."
+    ],
+    "failures": []
+  }
+}

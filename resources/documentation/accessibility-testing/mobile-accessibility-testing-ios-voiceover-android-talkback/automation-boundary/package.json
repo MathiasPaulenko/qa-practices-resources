@@ -1,0 +1,13 @@
+{
+  "name": "mobile-a11y-automation-boundary",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "measure": "node measure-a11y-automation-boundary.mjs",
+    "probe": "node probe-observable-pass.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}

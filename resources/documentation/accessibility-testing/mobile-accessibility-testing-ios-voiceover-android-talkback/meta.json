@@ -1,0 +1,40 @@
+{
+  "title": "Mobile Accessibility Testing: VoiceOver & TalkBack Scripts — Companion Examples",
+  "title_es": "Accesibilidad Móvil: Guiones de VoiceOver y TalkBack — Ejemplos companion",
+  "description": "Pass-log schema and validator, XCTest and Compose accessibility examples, plus measured axe-core and observable accessibility-boundary data for the QAPractices a11y playground.",
+  "description_es": "Schema y validador de pass-log, ejemplos de accesibilidad XCTest y Compose, y datos medidos de axe-core y de frontera observable para el playground a11y de QAPractices.",
+  "type": "documentation",
+  "topic": "accessibility-testing",
+  "slug": "mobile-accessibility-testing-ios-voiceover-android-talkback",
+  "source_urls": [
+    "https://qapractices.com/documentation/mobile-accessibility-testing-ios-voiceover-android-talkback/",
+    "https://qapractices.com/es/documentation/mobile-accessibility-testing-ios-voiceover-android-talkback/"
+  ],
+  "language": "multi",
+  "tags": [
+    "mobile-accessibility",
+    "voiceover",
+    "talkback",
+    "xctest",
+    "jetpack-compose",
+    "accessibility",
+    "screen-reader",
+    "axe-core"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "ios-xctest/AccessibilityAuditUITests.swift",
+    "android-compose/AccessibilityChecksTest.kt",
+    "pass-log/screen-reader-pass-template.csv",
+    "pass-log/screen-reader-pass.schema.json",
+    "pass-log/validate_pass_log.py",
+    "automation-boundary/package.json",
+    "automation-boundary/measure-a11y-automation-boundary.mjs",
+    "automation-boundary/axe-playground-results.json",
+    "automation-boundary/axe-playground-results.csv",
+    "automation-boundary/observable-pass-results.csv",
+    "automation-boundary/observable-pass-results.json",
+    "automation-boundary/probe-observable-pass.mjs"
+  ]
+}

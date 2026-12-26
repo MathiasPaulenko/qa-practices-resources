@@ -1,0 +1,5 @@
+journey_id,step,platform,device,os_version,screen_reader_version,app_build,user_goal,action,expected_announcement,observed_announcement,swipe_count,action_count,elapsed_seconds,error_recovery,verdict,severity,wcag_criterion,evidence_uri,notes
+login-critical,1,ios,,,,,Sign in,Move focus to the email field,"""Email address, text field""",,,,,not checked,not-run,,4.1.2,,Format row only — fill it during a real device pass.
+login-critical,1,android,,,,,Sign in,Move focus to the email field,"""Email address, edit box""",,,,,not checked,not-run,,4.1.2,,Format row only — fill it during a real device pass.
+login-critical,2,ios,,,,,Sign in,Submit the empty form,"""Email is required"" is announced immediately or focus moves to the error",,,,,not checked,not-run,,4.1.3,,Format row only — do not copy this as a measurement.
+login-critical,2,android,,,,,Sign in,Submit the empty form,"""Email is required"" is announced immediately or focus moves to the error",,,,,not checked,not-run,,4.1.3,,Format row only — do not copy this as a measurement.

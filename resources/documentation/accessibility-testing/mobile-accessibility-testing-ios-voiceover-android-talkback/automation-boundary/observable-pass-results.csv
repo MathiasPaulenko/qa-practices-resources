@@ -1,0 +1,6 @@
+scenario,probe,broken_observation,fixed_observation,evidence_meaning
+"form-labels","names + labels","email has no label and only a placeholder-derived name; message has an empty accessible name","both fields have label elements; message exposes the accessible name Message","A placeholder can produce a computed name without proving durable labeling."
+"error-handling","invalid state + alert","quantity is not invalid, has no description, and the visual warning icon is not exposed as an alert","quantity is invalid, described by the message, and the message is an assertive alert","The user can perceive state and recovery instructions, not just see red."
+"live-regions","role/live properties after updates","status and alert containers remain generic after both updates","save becomes polite status; failure becomes assertive alert","The DOM update is visible in both modes, but only fixed mode carries announcement semantics."
+"focus-order","real Tab sequence","shipping → confirm → account","account → shipping → confirm","Positive tabindex reverses the visual order; the fixed mode follows it."
+"target-size","CSS geometry","three controls are 16×16 CSS px with 2 px gaps","three controls are 32×32 CSS px with 8 px gaps","Geometry is measurable independently of speech output."
