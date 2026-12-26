@@ -1,0 +1,15 @@
+suite: branch_complete
+surviving mutants:
+- payments.pricing.x_coupon_discount_cents__mutmut_17
+- payments.pricing.x_coupon_discount_cents__mutmut_18
+- payments.pricing.x_member_discount_cents__mutmut_3
+- payments.pricing.x_quote_order__mutmut_22
+- payments.pricing.x_quote_order__mutmut_25
+- payments.pricing.x_quote_order__mutmut_30
+- payments.pricing.x_quote_order__mutmut_35
+- payments.pricing.x_quote_order__mutmut_36
+- payments.pricing.x_quote_order__mutmut_39
+- payments.pricing.x_quote_order__mutmut_40
+- payments.pricing.x_shipping_cents__mutmut_2
+- payments.pricing.x_shipping_cents__mutmut_5
+- payments.pricing.x_validate_subtotal__mutmut_4

@@ -1,0 +1,36 @@
+name: coverage-gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install pinned tools
+        run: pip install -r requirements.txt
+
+      - name: Run the risk-based suite with branch coverage
+        run: >-
+          python -m pytest suites/risk_based
+          --cov=payments
+          --cov-branch
+          --cov-report=xml:coverage.xml
+
+      - name: Block untested changed lines
+        run: >-
+          diff-cover coverage.xml
+          --compare-branch origin/${{ github.base_ref || 'main' }}
+          --branch-coverage
+          --fail-under 80

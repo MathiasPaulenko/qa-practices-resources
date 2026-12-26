@@ -1,0 +1,11 @@
+# payments.pricing.x_member_discount_cents__mutmut_3: survived
+--- src/payments/pricing.py
++++ src/payments/pricing.py
+@@ -1,6 +1,6 @@
+ def member_discount_cents(subtotal_cents: int, is_member: bool) -> int:
+     if not is_member:
+         return 0
+-    if subtotal_cents >= MEMBER_DISCOUNT_THRESHOLD_CENTS:
++    if subtotal_cents > MEMBER_DISCOUNT_THRESHOLD_CENTS:
+         return round(subtotal_cents * MEMBER_DISCOUNT_RATE)
+     return 0

@@ -1,0 +1,9 @@
+suite: risk_based
+command: python -m pytest suites/risk_based --cov=payments --cov-branch --cov-report=term-missing
+tests passed: 13
+statement coverage: 100.0% (41/41 statements)
+branch coverage: 100.0% (18/18 branches)
+combined coverage.py metric: 100.0%
+pricing file: src/payments/pricing.py
+missing lines: none
+missing branches (source->target): none

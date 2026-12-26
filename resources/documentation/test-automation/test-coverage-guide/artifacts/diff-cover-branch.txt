@@ -1,0 +1,16 @@
+diff coverage with branch awareness
+command: diff-cover coverage.xml --compare-branch main --branch-coverage --fail-under 80
+exit code: 1
+
+-------------
+Diff Coverage
+Diff: main...HEAD, staged and unstaged changes
+-------------
+src/payments/pricing.py (0.0%): Missing lines 28-29
+-------------
+Total:   2 lines
+Missing: 2 lines
+Coverage: 0%
+-------------
+
+Failure. Coverage is below 80%.

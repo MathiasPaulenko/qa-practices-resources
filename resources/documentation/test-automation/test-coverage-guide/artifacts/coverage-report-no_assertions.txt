@@ -1,0 +1,9 @@
+suite: no_assertions
+command: python -m pytest suites/no_assertions --cov=payments --cov-branch --cov-report=term-missing
+tests passed: 3
+statement coverage: 100.0% (41/41 statements)
+branch coverage: 100.0% (18/18 branches)
+combined coverage.py metric: 100.0%
+pricing file: src/payments/pricing.py
+missing lines: none
+missing branches (source->target): none

@@ -1,0 +1,13 @@
+diff --git a/src/payments/pricing.py b/src/payments/pricing.py
+index 32e80e6..9e2ca3a 100644
+--- a/src/payments/pricing.py
++++ b/src/payments/pricing.py
+@@ -25,6 +25,8 @@ def member_discount_cents(subtotal_cents: int, is_member: bool) -> int:
+ def coupon_discount_cents(subtotal_cents: int, coupon_code: str | None, is_member: bool) -> int:
+     if coupon_code is None:
+         return 0
++    if coupon_code == "FLASH15" and subtotal_cents >= 2_000:
++        return round(subtotal_cents * 0.15)
+     if coupon_code == "WELCOME10":
+         return round(subtotal_cents * WELCOME_COUPON_RATE)
+     if coupon_code == "VIP20" and is_member:

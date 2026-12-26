@@ -1,0 +1,5 @@
+suite,tests_passed,statement_coverage_pct,branch_coverage_pct,combined_coverage_pct,covered_lines,num_statements,covered_branches,num_branches,missing_lines,missing_branches
+happy_path,1,70.7,33.3,59.3,29,41,6,18,"14,19,22,28,29,30,31,32,33,34,39,42","13->14,18->19,20->22,26->28,28->29,28->30,30->31,30->32,32->33,32->34,38->39,40->42"
+no_assertions,3,100.0,100.0,100.0,41,41,18,18,none,none
+branch_complete,11,100.0,100.0,100.0,41,41,18,18,none,none
+risk_based,13,100.0,100.0,100.0,41,41,18,18,none,none

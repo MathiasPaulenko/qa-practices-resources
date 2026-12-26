@@ -1,0 +1,10 @@
+suite,killed,survived,total,mutation_score_pct
+no_assertions,25,54,79,31.6
+branch_complete,66,13,79,83.5
+risk_based,74,5,79,93.7
+
+boundary mutant:
+payments.pricing.x_member_discount_cents__mutmut_3
+change: subtotal_cents >= MEMBER_DISCOUNT_THRESHOLD_CENTS becomes >
+branch_complete result: survived
+risk_based result: killed

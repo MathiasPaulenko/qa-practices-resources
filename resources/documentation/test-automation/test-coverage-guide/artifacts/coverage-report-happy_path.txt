@@ -1,0 +1,9 @@
+suite: happy_path
+command: python -m pytest suites/happy_path --cov=payments --cov-branch --cov-report=term-missing
+tests passed: 1
+statement coverage: 70.7% (29/41 statements)
+branch coverage: 33.3% (6/18 branches)
+combined coverage.py metric: 59.3%
+pricing file: src/payments/pricing.py
+missing lines: 14,19,22,28,29,30,31,32,33,34,39,42
+missing branches (source->target): 13->14,18->19,20->22,26->28,28->29,28->30,30->31,30->32,32->33,32->34,38->39,40->42
