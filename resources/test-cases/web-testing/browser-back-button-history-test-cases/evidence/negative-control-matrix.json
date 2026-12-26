@@ -1,0 +1,367 @@
+{
+  "evidenceType": "playwright-negative-control-matrix",
+  "capturedOn": "2026-12-26",
+  "methodology": {
+    "isolation": "each run executes in a fresh temporary copy of the companion, including node_modules; the working tree is never mutated",
+    "suite": "full 13-test Playwright contract suite per run",
+    "validation": "artifacts are only written when the baseline passes 13/13 and each inversion fails exactly its expected oracle set"
+  },
+  "environment": {
+    "node": "v26.13.1",
+    "playwright": "1.66.1",
+    "browser": "Chromium 161.0.8219.4",
+    "platform": "win32 x64"
+  },
+  "sourceSha256": {
+    "fixture/app.js": "27288f697ad722f3adc43ea3b5992b41b2893f8a0bbd45f5058ace93b2f92e53",
+    "fixture/server.mjs": "d935581805bf574bff2cf6587acffe83755a077ba9b8d3051b8c79c7d2e81dfd",
+    "tests/history-contract.spec.ts": "ae14f37311560c745d19cd286f4106edbd538ddbc29bbc9715a849e7368045f3"
+  },
+  "runs": [
+    {
+      "id": "baseline",
+      "label": "unmodified fixture",
+      "mutation": null,
+      "expectedExitCode": 0,
+      "command": "node node_modules/playwright/cli.js test --reporter=json",
+      "exitCode": 0,
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "durationSeconds": 3.423,
+      "failingTestIds": [],
+      "failingTitles": [],
+      "outcomes": [
+        {
+          "title": "TC-001 Back and Forward restore the board and task detail as one paired contract",
+          "testId": "TC-001",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 162
+        },
+        {
+          "title": "TC-002 Back preserves dashboard filter query state",
+          "testId": "TC-002",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 150
+        },
+        {
+          "title": "TC-003 Closing a modal replaces its URL so Back does not reopen it",
+          "testId": "TC-003",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 196
+        },
+        {
+          "title": "TC-004 A cold deep link does not invent a parent route",
+          "testId": "TC-004",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 107
+        },
+        {
+          "title": "TC-005 Intentional hash tabs use replaceState instead of flooding history",
+          "testId": "TC-005",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 175
+        },
+        {
+          "title": "TC-006 Broken popstate handling leaves URL and rendered route out of sync",
+          "testId": "TC-006",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 111
+        },
+        {
+          "title": "TC-008 PRG submit followed by Back does not repost the settings form",
+          "testId": "TC-008",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 326
+        },
+        {
+          "title": "TC-010 Authenticated users cannot land back on the login form",
+          "testId": "TC-010",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 464
+        },
+        {
+          "title": "TC-011 Broken login handling exposes the login form again after Back",
+          "testId": "TC-011",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 339
+        },
+        {
+          "title": "TC-012 Back after logout cannot resurrect the authenticated dashboard",
+          "testId": "TC-012",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 382
+        },
+        {
+          "title": "TC-013 A 301 legacy redirect does not become a Back stop",
+          "testId": "TC-013",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 110
+        },
+        {
+          "title": "TC-015 Back recovers from a full 404 document to the dashboard",
+          "testId": "TC-015",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 117
+        },
+        {
+          "title": "TC-016 Returning from an external host keeps the task session intact",
+          "testId": "TC-016",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 131
+        }
+      ]
+    },
+    {
+      "id": "popstate-inversion",
+      "label": "popstate guard inverted",
+      "mutation": {
+        "file": "fixture/app.js",
+        "find": "if (mode === 'broken') return;",
+        "replace": "if (mode !== 'broken') return;",
+        "effect": "correct mode stops rendering popstate while broken mode renders it"
+      },
+      "expectedExitCode": 1,
+      "command": "node node_modules/playwright/cli.js test --reporter=json",
+      "exitCode": 1,
+      "total": 13,
+      "passed": 10,
+      "failed": 3,
+      "durationSeconds": 19.845,
+      "failingTestIds": [
+        "TC-001",
+        "TC-002",
+        "TC-006"
+      ],
+      "failingTitles": [
+        "TC-001 Back and Forward restore the board and task detail as one paired contract",
+        "TC-002 Back preserves dashboard filter query state",
+        "TC-006 Broken popstate handling leaves URL and rendered route out of sync"
+      ],
+      "outcomes": [
+        {
+          "title": "TC-001 Back and Forward restore the board and task detail as one paired contract",
+          "testId": "TC-001",
+          "ok": false,
+          "status": "unexpected",
+          "durationMs": 5178
+        },
+        {
+          "title": "TC-002 Back preserves dashboard filter query state",
+          "testId": "TC-002",
+          "ok": false,
+          "status": "unexpected",
+          "durationMs": 5183
+        },
+        {
+          "title": "TC-003 Closing a modal replaces its URL so Back does not reopen it",
+          "testId": "TC-003",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 225
+        },
+        {
+          "title": "TC-004 A cold deep link does not invent a parent route",
+          "testId": "TC-004",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 108
+        },
+        {
+          "title": "TC-005 Intentional hash tabs use replaceState instead of flooding history",
+          "testId": "TC-005",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 182
+        },
+        {
+          "title": "TC-006 Broken popstate handling leaves URL and rendered route out of sync",
+          "testId": "TC-006",
+          "ok": false,
+          "status": "unexpected",
+          "durationMs": 5121
+        },
+        {
+          "title": "TC-008 PRG submit followed by Back does not repost the settings form",
+          "testId": "TC-008",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 377
+        },
+        {
+          "title": "TC-010 Authenticated users cannot land back on the login form",
+          "testId": "TC-010",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 443
+        },
+        {
+          "title": "TC-011 Broken login handling exposes the login form again after Back",
+          "testId": "TC-011",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 355
+        },
+        {
+          "title": "TC-012 Back after logout cannot resurrect the authenticated dashboard",
+          "testId": "TC-012",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 416
+        },
+        {
+          "title": "TC-013 A 301 legacy redirect does not become a Back stop",
+          "testId": "TC-013",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 149
+        },
+        {
+          "title": "TC-015 Back recovers from a full 404 document to the dashboard",
+          "testId": "TC-015",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 122
+        },
+        {
+          "title": "TC-016 Returning from an external host keeps the task session intact",
+          "testId": "TC-016",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 139
+        }
+      ]
+    },
+    {
+      "id": "login-inversion",
+      "label": "login redirect guard inverted",
+      "mutation": {
+        "file": "fixture/server.mjs",
+        "find": "if (authenticated && mode === 'correct') {",
+        "replace": "if (authenticated && mode !== 'correct') {",
+        "effect": "correct mode exposes the login form again while broken mode redirects away from it"
+      },
+      "expectedExitCode": 1,
+      "command": "node node_modules/playwright/cli.js test --reporter=json",
+      "exitCode": 1,
+      "total": 13,
+      "passed": 11,
+      "failed": 2,
+      "durationSeconds": 14.578,
+      "failingTestIds": [
+        "TC-010",
+        "TC-011"
+      ],
+      "failingTitles": [
+        "TC-010 Authenticated users cannot land back on the login form",
+        "TC-011 Broken login handling exposes the login form again after Back"
+      ],
+      "outcomes": [
+        {
+          "title": "TC-001 Back and Forward restore the board and task detail as one paired contract",
+          "testId": "TC-001",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 165
+        },
+        {
+          "title": "TC-002 Back preserves dashboard filter query state",
+          "testId": "TC-002",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 141
+        },
+        {
+          "title": "TC-003 Closing a modal replaces its URL so Back does not reopen it",
+          "testId": "TC-003",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 179
+        },
+        {
+          "title": "TC-004 A cold deep link does not invent a parent route",
+          "testId": "TC-004",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 111
+        },
+        {
+          "title": "TC-005 Intentional hash tabs use replaceState instead of flooding history",
+          "testId": "TC-005",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 189
+        },
+        {
+          "title": "TC-006 Broken popstate handling leaves URL and rendered route out of sync",
+          "testId": "TC-006",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 130
+        },
+        {
+          "title": "TC-008 PRG submit followed by Back does not repost the settings form",
+          "testId": "TC-008",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 356
+        },
+        {
+          "title": "TC-010 Authenticated users cannot land back on the login form",
+          "testId": "TC-010",
+          "ok": false,
+          "status": "unexpected",
+          "durationMs": 5448
+        },
+        {
+          "title": "TC-011 Broken login handling exposes the login form again after Back",
+          "testId": "TC-011",
+          "ok": false,
+          "status": "unexpected",
+          "durationMs": 5386
+        },
+        {
+          "title": "TC-012 Back after logout cannot resurrect the authenticated dashboard",
+          "testId": "TC-012",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 447
+        },
+        {
+          "title": "TC-013 A 301 legacy redirect does not become a Back stop",
+          "testId": "TC-013",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 129
+        },
+        {
+          "title": "TC-015 Back recovers from a full 404 document to the dashboard",
+          "testId": "TC-015",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 123
+        },
+        {
+          "title": "TC-016 Returning from an external host keeps the task session intact",
+          "testId": "TC-016",
+          "ok": true,
+          "status": "expected",
+          "durationMs": 144
+        }
+      ]
+    }
+  ]
+}

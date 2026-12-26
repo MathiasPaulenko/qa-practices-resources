@@ -9,7 +9,9 @@
     "test:headed": "playwright test --headed",
     "matrix": "node generate-matrix.mjs",
     "capture:playground": "node tests/capture-playground-evidence.mjs",
-    "capture:bfcache": "node tests/capture-bfcache-probe.mjs"
+    "capture:bfcache": "node tests/capture-bfcache-probe.mjs",
+    "measure:negative-controls": "node tests/measure-negative-controls.mjs",
+    "validate:negative-controls": "node tests/validate-negative-control-matrix.mjs"
   },
   "dependencies": {
     "@playwright/test": "1.66.1"

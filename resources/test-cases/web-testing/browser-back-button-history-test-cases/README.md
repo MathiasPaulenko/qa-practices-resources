@@ -73,9 +73,17 @@ The optimized capture is `evidence/bfcache-restoration-chrome-159.mp4` (h264, 12
 
 ## Discriminable negative controls
 
-The suite is not green-only theater:
+```bash
+npm run measure:negative-controls
+npm run validate:negative-controls
+```
 
-- **TC-006** depends on broken `popstate` handling. Mutating the fixture so `popstate` renders correctly makes the negative control fail because URL and view stop diverging.
-- **TC-011** depends on broken authenticated-login handling. Redirecting authenticated users away from `/login` in broken mode makes the control fail because the login form never reappears.
+The measurement copies the companion into a fresh temporary directory, runs the full 13-test suite there and inverts one guard at a time without touching the working tree. It writes `evidence/negative-control-matrix.json` and `.csv` only when the measured failures match the oracle.
 
-Those two mutations are the fastest way to verify that the suite detects the defects it claims to detect.
+Measured with Chromium 161.0.8219.4:
+
+- baseline: 13/13 passed;
+- `popstate` guard inverted: 10/13 passed, with TC-001, TC-002 and TC-006 failing;
+- login redirect guard inverted: 11/13 passed, with TC-010 and TC-011 failing.
+
+The TC-002 failure is real full-suite behavior: the inversion removes correct-mode `popstate` rendering as well as fixing the broken-mode negative control. That is why the matrix measures the whole suite instead of only the two control cases.

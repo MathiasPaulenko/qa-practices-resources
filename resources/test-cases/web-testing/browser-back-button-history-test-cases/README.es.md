@@ -73,9 +73,17 @@ La captura optimizada es `evidence/bfcache-restoration-chrome-159.mp4` (h264, 12
 
 ## Controles negativos discriminables
 
-La suite no es teatro que solo puede salir en verde:
+```bash
+npm run measure:negative-controls
+npm run validate:negative-controls
+```
 
-- **TC-006** depende del `popstate` roto. Si mutas el fixture para que `popstate` renderice correctamente, el control falla porque URL y vista dejan de divergir.
-- **TC-011** depende del login autenticado roto. Si rediriges a los usuarios autenticados fuera de `/login` también en modo roto, el control falla porque el formulario nunca reaparece.
+La medición copia el companion en un directorio temporal limpio, ejecuta allí la suite completa de 13 tests e invierte una guardia cada vez sin tocar el working tree. Solo escribe `evidence/negative-control-matrix.json` y `.csv` cuando los fallos medidos coinciden con el oráculo.
 
-Esas dos mutaciones son la forma más rápida de comprobar que la suite detecta los defectos que dice detectar.
+Medido con Chromium 161.0.8219.4:
+
+- baseline: 13/13 passed;
+- guardia `popstate` invertida: 10/13 passed, con TC-001, TC-002 y TC-006 fallando;
+- guardia de redirect de login invertida: 11/13 passed, con TC-010 y TC-011 fallando.
+
+El fallo de TC-002 es comportamiento real de la suite completa: la inversión también rompe el renderizado `popstate` del modo correcto además de corregir el control negativo del modo roto. Por eso la matriz mide toda la suite en vez de solo los dos casos de control.

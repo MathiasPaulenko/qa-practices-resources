@@ -1,0 +1,4 @@
+run,mutationFile,exitCode,total,passed,failed,durationSeconds,failingTestIds
+baseline,none,0,13,13,0,3.423,
+popstate-inversion,fixture/app.js,1,13,10,3,19.845,TC-001;TC-002;TC-006
+login-inversion,fixture/server.mjs,1,13,11,2,14.578,TC-010;TC-011

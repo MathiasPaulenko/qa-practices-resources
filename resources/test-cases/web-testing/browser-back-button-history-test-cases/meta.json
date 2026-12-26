@@ -1,8 +1,8 @@
 {
   "title": "Browser Back Button History Test Cases — Runnable Companion",
   "title_es": "Casos de prueba del botón Atrás — Companion ejecutable",
-  "description": "Executable companion for the 20-case browser Back/History matrix: local TaskFlow-like SPA fixture, 13 Playwright contract tests, CSV/JSON matrix, redirect/SPA playground evidence and an unsupported real BFCache probe with video.",
-  "description_es": "Companion ejecutable de la matriz de 20 casos de Back/History: fixture SPA local tipo TaskFlow, 13 tests de contrato Playwright, matriz CSV/JSON, evidencia de redirect/SPA del playground y sonda BFCache real no soportada con vídeo.",
+  "description": "Executable companion for the 20-case browser Back/History matrix: local SPA fixture, 13 Playwright contract tests, measured negative controls, CSV/JSON matrix, playground evidence and an unsupported real BFCache probe with video.",
+  "description_es": "Companion ejecutable de la matriz de 20 casos de Back/History: fixture SPA local, 13 tests de contrato Playwright, controles negativos medidos, matriz CSV/JSON, evidencia del playground y sonda BFCache real no soportada con vídeo.",
   "type": "test-cases",
   "topic": "web-testing",
   "slug": "browser-back-button-history-test-cases",
@@ -42,6 +42,10 @@
     "evidence/playwright-evidence.json",
     "evidence/playground-spa-redirect-evidence.json",
     "evidence/bfcache-probe-evidence.json",
-    "evidence/bfcache-restoration-chrome-159.mp4"
+    "evidence/bfcache-restoration-chrome-159.mp4",
+    "tests/measure-negative-controls.mjs",
+    "tests/validate-negative-control-matrix.mjs",
+    "evidence/negative-control-matrix.json",
+    "evidence/negative-control-matrix.csv"
   ]
 }
