@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="876" viewBox="0 0 300 876" role="img" aria-labelledby="title desc">
+<title id="title">Mobile public evidence scan of performance testing providers</title>
+<desc id="desc">Compact heatmap of public evidence categories for performance testing providers.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="14" y="28" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#202939" text-anchor="start">Provider evidence scan</text>
+<text x="14" y="48" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#526071" text-anchor="start">Verified 2026-12-27</text>
+<text x="14" y="70" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#526071" text-anchor="start">P price · T timeline · R report</text>
+<text x="14" y="85" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#526071" text-anchor="start">D deliverables · Tl tools · C cause</text>
+<text x="14" y="100" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#526071" text-anchor="start">S scripts/data · V retest/CI · E proof</text>
+<text x="31" y="118" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#364152" text-anchor="middle">P</text>
+<text x="61" y="118" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#364152" text-anchor="middle">T</text>
+<text x="91" y="118" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#364152" text-anchor="middle">R</text>
+<text x="121" y="118" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#364152" text-anchor="middle">D</text>
+<text x="151" y="118" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#364152" text-anchor="middle">Tl</text>
+<text x="181" y="118" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#364152" text-anchor="middle">C</text>
+<text x="211" y="118" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#364152" text-anchor="middle">S</text>
+<text x="241" y="118" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#364152" text-anchor="middle">V</text>
+<text x="271" y="118" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#364152" text-anchor="middle">E</text>
+<rect x="6" y="128" width="288" height="50" rx="6" fill="#f8fafc"/>
+<text x="14" y="146" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">Mentores Tech</text>
+<rect x="20" y="153" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="167" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="153" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="61" y="167" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="80" y="153" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="167" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="153" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="167" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="153" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="151" y="167" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="170" y="153" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="167" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="153" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="211" y="167" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="230" y="153" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="241" y="167" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="260" y="153" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="271" y="167" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<text x="14" y="196" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">Tecnova</text>
+<rect x="20" y="203" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="31" y="217" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="50" y="203" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="61" y="217" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="80" y="203" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="217" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="203" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="217" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="203" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="151" y="217" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="170" y="203" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="181" y="217" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="200" y="203" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="211" y="217" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="230" y="203" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="241" y="217" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="260" y="203" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="271" y="217" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="6" y="228" width="288" height="50" rx="6" fill="#f8fafc"/>
+<text x="14" y="246" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">BairesQA</text>
+<rect x="20" y="253" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="267" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="253" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="61" y="267" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="80" y="253" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="91" y="267" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="110" y="253" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="267" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="253" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="151" y="267" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="170" y="253" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="267" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="253" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="211" y="267" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="230" y="253" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="241" y="267" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="260" y="253" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="271" y="267" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<text x="14" y="296" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">TestDevLab</text>
+<rect x="20" y="303" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="317" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="303" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="61" y="317" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="80" y="303" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="317" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="303" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="317" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="303" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="151" y="317" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="170" y="303" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="317" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="303" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="211" y="317" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="230" y="303" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="241" y="317" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="260" y="303" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="271" y="317" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="6" y="328" width="288" height="50" rx="6" fill="#f8fafc"/>
+<text x="14" y="346" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">Abstracta</text>
+<rect x="20" y="353" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="367" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="353" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="61" y="367" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="80" y="353" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="367" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="353" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="367" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="353" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="151" y="367" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="170" y="353" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="367" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="353" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="211" y="367" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="230" y="353" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="241" y="367" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="260" y="353" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="271" y="367" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<text x="14" y="396" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">innure</text>
+<rect x="20" y="403" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="31" y="417" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="50" y="403" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="61" y="417" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="80" y="403" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="91" y="417" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="110" y="403" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="417" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="403" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="151" y="417" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="170" y="403" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="417" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="403" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="211" y="417" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="230" y="403" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="241" y="417" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="260" y="403" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="271" y="417" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="6" y="428" width="288" height="50" rx="6" fill="#f8fafc"/>
+<text x="14" y="446" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">MTP</text>
+<rect x="20" y="453" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="467" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="453" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="61" y="467" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="80" y="453" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="467" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="453" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="467" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="453" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="151" y="467" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="170" y="453" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="467" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="453" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="211" y="467" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="230" y="453" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="241" y="467" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="260" y="453" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="271" y="467" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<text x="14" y="496" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">SQS</text>
+<rect x="20" y="503" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="517" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="503" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="61" y="517" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="80" y="503" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="517" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="503" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="517" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="503" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="151" y="517" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="170" y="503" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="181" y="517" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="200" y="503" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="211" y="517" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="230" y="503" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="241" y="517" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="260" y="503" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="271" y="517" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="6" y="528" width="288" height="50" rx="6" fill="#f8fafc"/>
+<text x="14" y="546" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">a1qa</text>
+<rect x="20" y="553" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="567" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="553" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="61" y="567" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="80" y="553" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="567" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="553" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="567" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="553" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="151" y="567" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="170" y="553" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="567" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="553" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="211" y="567" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="230" y="553" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="241" y="567" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="260" y="553" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="271" y="567" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<text x="14" y="596" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">Performance360</text>
+<rect x="20" y="603" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="617" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="603" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="61" y="617" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="80" y="603" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="617" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="603" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="121" y="617" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="140" y="603" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="151" y="617" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="170" y="603" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="617" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="603" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="211" y="617" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="230" y="603" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="241" y="617" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="260" y="603" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="271" y="617" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="6" y="628" width="288" height="50" rx="6" fill="#f8fafc"/>
+<text x="14" y="646" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">QAwerk</text>
+<rect x="20" y="653" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="667" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="653" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="61" y="667" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="80" y="653" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="667" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="653" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="667" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="653" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="151" y="667" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="170" y="653" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="181" y="667" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="200" y="653" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="211" y="667" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="230" y="653" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="241" y="667" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="260" y="653" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="271" y="667" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<text x="14" y="696" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">DataArt</text>
+<rect x="20" y="703" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="717" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="703" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="61" y="717" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="80" y="703" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="717" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="703" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="121" y="717" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="140" y="703" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="151" y="717" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="170" y="703" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="717" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="703" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="211" y="717" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="230" y="703" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="241" y="717" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="260" y="703" width="22" height="20" rx="10" fill="#d99a22"/>
+<text x="271" y="717" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">½</text>
+<rect x="6" y="728" width="288" height="50" rx="6" fill="#f8fafc"/>
+<text x="14" y="746" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="650" fill="#202939" text-anchor="start">OteroQA</text>
+<rect x="20" y="753" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="31" y="767" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="50" y="753" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="61" y="767" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="80" y="753" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="91" y="767" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="110" y="753" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="121" y="767" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="140" y="753" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="151" y="767" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="170" y="753" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="181" y="767" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="200" y="753" width="22" height="20" rx="10" fill="#d0d5dd"/>
+<text x="211" y="767" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#202939" text-anchor="middle">—</text>
+<rect x="230" y="753" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="241" y="767" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="260" y="753" width="22" height="20" rx="10" fill="#0f6b3f"/>
+<text x="271" y="767" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Y</text>
+<rect x="14" y="799" width="14" height="14" rx="4" fill="#0f6b3f"/>
+<text x="33" y="812" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#526071" text-anchor="start">Y public</text>
+<rect x="110" y="799" width="14" height="14" rx="4" fill="#d99a22"/>
+<text x="129" y="812" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#526071" text-anchor="start">½ partial</text>
+<rect x="206" y="799" width="14" height="14" rx="4" fill="#d0d5dd"/>
+<text x="225" y="812" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#526071" text-anchor="start">— not public</text>
+<text x="14" y="844" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400" fill="#526071" text-anchor="start">Absence means not verifiable before the sales call.</text>
+</svg>

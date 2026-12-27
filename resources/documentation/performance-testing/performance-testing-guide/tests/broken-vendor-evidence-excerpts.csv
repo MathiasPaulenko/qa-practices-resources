@@ -1,0 +1,4 @@
+vendor,category,source_url,source_language,exact_excerpt,why_it_matters,capture_file,verified_on
+Tecnova,not-a-category,http://example.com,fr,too short,short,captures/missing.webp,2099-01-01
+Tecnova,not-a-category,http://example.com,fr,too short,short,captures/missing.webp,2099-01-01
+Ghost Vendor,price,https://example.com,en,This excerpt is long enough to pass the minimum length check.,This explanation is long enough to pass the minimum length check.,,2026-12-27

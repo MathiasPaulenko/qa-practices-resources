@@ -1,0 +1,3 @@
+vendor,service_page,evidence_page,market,verified_on,price_public,price_notes,timeline_public,timeline_notes,sample_report_public,deliverables_public,tools_public,root_cause_observability,scripts_or_raw_data,retest_or_ci,case_or_accreditation,notes
+Broken Vendor,http://insecure.example,not-a-url,,2999-01-01,maybe,x,yes,x,yes,maybe,yes,yes,yes,yes,yes,too short
+Broken Vendor,https://duplicate.example,https://duplicate.example,Spain,2026-12-27,no,,no,,no,no,no,no,no,no,no,Duplicate row with an otherwise plausible shape.

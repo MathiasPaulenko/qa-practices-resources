@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="548" viewBox="0 0 800 548" role="img" aria-labelledby="title desc">
+<title id="title">What performance testing providers publish before the sales call</title>
+<desc id="desc">Aggregate counts of public, partial and missing evidence across thirteen providers and nine evidence categories.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="28" y="34" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#202939" text-anchor="start">What vendors publish before the sales call</text>
+<text x="28" y="56" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#526071" text-anchor="start">Aggregate of the 13-provider public evidence scan verified on 2026-12-27.</text>
+<text x="28" y="78" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#526071" text-anchor="start">Commercial terms are the least visible: price and sample reports are usually absent.</text>
+<rect x="20" y="124" width="760" height="38" rx="6" fill="#f8fafc"/>
+<text x="30" y="147" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#202939" text-anchor="start">Price</text>
+<rect x="190" y="131" width="77" height="22" fill="#0f6b3f"/>
+<text x="228" y="146" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="267" y="131" width="423" height="22" fill="#d0d5dd"/>
+<text x="478" y="146" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">11</text>
+<rect x="190" y="131" width="500" height="22" rx="7" fill="none" stroke="#c8d0dc"/>
+<text x="708" y="147" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#364152" text-anchor="start">2 public</text>
+<text x="30" y="185" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#202939" text-anchor="start">Timeline</text>
+<rect x="190" y="169" width="115" height="22" fill="#0f6b3f"/>
+<text x="247" y="184" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="305" y="169" width="38" height="22" fill="#d99a22"/>
+<text x="324" y="184" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">1</text>
+<rect x="343" y="169" width="346" height="22" fill="#d0d5dd"/>
+<text x="516" y="184" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">9</text>
+<rect x="190" y="169" width="500" height="22" rx="7" fill="none" stroke="#c8d0dc"/>
+<text x="708" y="185" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#364152" text-anchor="start">3 public</text>
+<rect x="20" y="200" width="760" height="38" rx="6" fill="#f8fafc"/>
+<text x="30" y="223" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#202939" text-anchor="start">Sample report</text>
+<rect x="190" y="207" width="38" height="22" fill="#0f6b3f"/>
+<text x="209" y="222" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="228" y="207" width="38" height="22" fill="#d99a22"/>
+<text x="247" y="222" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">1</text>
+<rect x="266" y="207" width="423" height="22" fill="#d0d5dd"/>
+<text x="477" y="222" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">11</text>
+<rect x="190" y="207" width="500" height="22" rx="7" fill="none" stroke="#c8d0dc"/>
+<text x="708" y="223" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#364152" text-anchor="start">1 public</text>
+<text x="30" y="261" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#202939" text-anchor="start">Deliverables</text>
+<rect x="190" y="245" width="423" height="22" fill="#0f6b3f"/>
+<text x="401" y="260" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+<rect x="613" y="245" width="77" height="22" fill="#d99a22"/>
+<text x="651" y="260" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">2</text>
+<rect x="190" y="245" width="500" height="22" rx="7" fill="none" stroke="#c8d0dc"/>
+<text x="708" y="261" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#364152" text-anchor="start">11 public</text>
+<rect x="20" y="276" width="760" height="38" rx="6" fill="#f8fafc"/>
+<text x="30" y="299" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#202939" text-anchor="start">Tools</text>
+<rect x="190" y="283" width="308" height="22" fill="#0f6b3f"/>
+<text x="344" y="298" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<rect x="498" y="283" width="77" height="22" fill="#d99a22"/>
+<text x="536" y="298" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">2</text>
+<rect x="575" y="283" width="115" height="22" fill="#d0d5dd"/>
+<text x="632" y="298" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">3</text>
+<rect x="190" y="283" width="500" height="22" rx="7" fill="none" stroke="#c8d0dc"/>
+<text x="708" y="299" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#364152" text-anchor="start">8 public</text>
+<text x="30" y="337" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#202939" text-anchor="start">Root cause</text>
+<rect x="190" y="321" width="385" height="22" fill="#0f6b3f"/>
+<text x="382" y="336" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+<rect x="575" y="321" width="115" height="22" fill="#d99a22"/>
+<text x="632" y="336" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">3</text>
+<rect x="190" y="321" width="500" height="22" rx="7" fill="none" stroke="#c8d0dc"/>
+<text x="708" y="337" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#364152" text-anchor="start">10 public</text>
+<rect x="20" y="352" width="760" height="38" rx="6" fill="#f8fafc"/>
+<text x="30" y="375" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#202939" text-anchor="start">Scripts/data</text>
+<rect x="190" y="359" width="115" height="22" fill="#0f6b3f"/>
+<text x="247" y="374" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="305" y="359" width="192" height="22" fill="#d99a22"/>
+<text x="401" y="374" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">5</text>
+<rect x="497" y="359" width="192" height="22" fill="#d0d5dd"/>
+<text x="593" y="374" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">5</text>
+<rect x="190" y="359" width="500" height="22" rx="7" fill="none" stroke="#c8d0dc"/>
+<text x="708" y="375" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#364152" text-anchor="start">3 public</text>
+<text x="30" y="413" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#202939" text-anchor="start">Retest/CI</text>
+<rect x="190" y="397" width="231" height="22" fill="#0f6b3f"/>
+<text x="305" y="412" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<rect x="421" y="397" width="154" height="22" fill="#d99a22"/>
+<text x="498" y="412" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">4</text>
+<rect x="575" y="397" width="115" height="22" fill="#d0d5dd"/>
+<text x="632" y="412" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">3</text>
+<rect x="190" y="397" width="500" height="22" rx="7" fill="none" stroke="#c8d0dc"/>
+<text x="708" y="413" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#364152" text-anchor="start">6 public</text>
+<rect x="20" y="428" width="760" height="38" rx="6" fill="#f8fafc"/>
+<text x="30" y="451" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="650" fill="#202939" text-anchor="start">Proof</text>
+<rect x="190" y="435" width="308" height="22" fill="#0f6b3f"/>
+<text x="344" y="450" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+<rect x="498" y="435" width="115" height="22" fill="#d99a22"/>
+<text x="555" y="450" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">3</text>
+<rect x="613" y="435" width="77" height="22" fill="#d0d5dd"/>
+<text x="651" y="450" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="middle">2</text>
+<rect x="190" y="435" width="500" height="22" rx="7" fill="none" stroke="#c8d0dc"/>
+<text x="708" y="451" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="650" fill="#364152" text-anchor="start">8 public</text>
+<text x="28" y="504" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#202939" text-anchor="start">Legend:</text>
+<rect x="92" y="491" width="18" height="18" rx="4" fill="#0f6b3f"/>
+<text x="117" y="505" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#526071" text-anchor="start">public</text>
+<rect x="227" y="491" width="18" height="18" rx="4" fill="#d99a22"/>
+<text x="252" y="505" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#526071" text-anchor="start">partial</text>
+<rect x="362" y="491" width="18" height="18" rx="4" fill="#d0d5dd"/>
+<text x="387" y="505" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#526071" text-anchor="start">not found</text>
+<text x="28" y="538" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#526071" text-anchor="start">Numbers inside bars count providers. A missing cell is a question for the first call, not proof of incapacity.</text>
+</svg>
