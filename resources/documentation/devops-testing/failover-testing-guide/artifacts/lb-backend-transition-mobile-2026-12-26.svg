@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="610" viewBox="0 0 380 610" role="img" aria-labelledby="title desc">
+<title id="title">Measured HAProxy active/passive failover transition</title>
+<desc id="desc">HTTP probe rows showing backend A, temporary 503 errors, backup B and failback to backend A.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.small{font-size:11px}.label{font-size:12px;font-weight:600}.title{font-size:20px;font-weight:700}.lane{stroke:#cbd5e1;stroke-width:1}.event{stroke:#7c3aed;stroke-width:1.4;stroke-dasharray:5 4}.note{fill:#475569}.backendA{fill:#2563eb}.backendB{fill:#7c3aed}.error{fill:#dc2626}.highlight{fill:none;stroke:#f59e0b;stroke-width:2.3}</style>
+<rect width="380" height="610" fill="#ffffff"/>
+<text class="title" x="58" y="30">HAProxy backend transition evidence</text>
+<text class="small note" x="58" y="51">Every dot is a real HTTP probe row; the lane shows which backend answered, or whether the user saw a 503.</text>
+<line class="lane" x1="58" x2="362" y1="227.6" y2="227.6"/>
+<text class="small note" x="49" y="231.6" text-anchor="end">backend A</text>
+<line class="lane" x1="58" x2="362" y1="323.0" y2="323.0"/>
+<text class="small note" x="49" y="327.0" text-anchor="end">backend B</text>
+<line class="lane" x1="58" x2="362" y1="418.4" y2="418.4"/>
+<text class="small note" x="49" y="422.4" text-anchor="end">HTTP error</text>
+<line class="event" x1="93.8" x2="93.8" y1="168" y2="472"/>
+<text class="small" x="97.8" y="162" text-anchor="start">A stopped</text>
+<line class="event" x1="255.3" x2="255.3" y1="168" y2="472"/>
+<text class="small" x="259.3" y="177" text-anchor="start">A restarted</text>
+<circle class="backendA" cx="58.0" cy="227.6" r="2.4"><title>probe 1: HTTP 200 from backend-a, 5 ms</title></circle>
+<circle class="backendA" cx="60.2" cy="227.6" r="2.4"><title>probe 2: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="62.5" cy="227.6" r="2.4"><title>probe 3: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="64.3" cy="227.6" r="2.4"><title>probe 4: HTTP 200 from backend-a, 5 ms</title></circle>
+<circle class="backendA" cx="66.6" cy="227.6" r="2.4"><title>probe 5: HTTP 200 from backend-a, 28 ms</title></circle>
+<circle class="backendA" cx="68.5" cy="227.6" r="2.4"><title>probe 6: HTTP 200 from backend-a, 5 ms</title></circle>
+<circle class="backendA" cx="70.8" cy="227.6" r="2.4"><title>probe 7: HTTP 200 from backend-a, 27 ms</title></circle>
+<circle class="backendA" cx="73.0" cy="227.6" r="2.4"><title>probe 8: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="75.2" cy="227.6" r="2.4"><title>probe 9: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="77.5" cy="227.6" r="2.4"><title>probe 10: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="79.3" cy="227.6" r="2.4"><title>probe 11: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="81.6" cy="227.6" r="2.4"><title>probe 12: HTTP 200 from backend-a, 27 ms</title></circle>
+<circle class="backendA" cx="83.8" cy="227.6" r="2.4"><title>probe 13: HTTP 200 from backend-a, 23 ms</title></circle>
+<circle class="backendA" cx="86.0" cy="227.6" r="2.4"><title>probe 14: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="88.3" cy="227.6" r="2.4"><title>probe 15: HTTP 200 from backend-a, 23 ms</title></circle>
+<circle class="backendA" cx="90.1" cy="227.6" r="2.4"><title>probe 16: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="92.0" cy="227.6" r="2.4"><title>probe 17: HTTP 200 from backend-a, 5 ms</title></circle>
+<rect class="error" x="107.6" y="415.7" width="5.4" height="5.4"><title>probe 18: HTTP 503, 524 ms</title></rect>
+<rect class="error" x="118.4" y="415.7" width="5.4" height="5.4"><title>probe 19: HTTP 503, 504 ms</title></rect>
+<rect class="error" x="129.5" y="415.7" width="5.4" height="5.4"><title>probe 20: HTTP 503, 518 ms</title></rect>
+<circle class="backendB" cx="134.3" cy="323.0" r="2.4"><title>probe 21: HTTP 200 from backend-b, 20 ms</title></circle>
+<circle class="backendB" cx="136.2" cy="323.0" r="2.4"><title>probe 22: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="138.5" cy="323.0" r="2.4"><title>probe 23: HTTP 200 from backend-b, 27 ms</title></circle>
+<circle class="backendB" cx="140.7" cy="323.0" r="2.4"><title>probe 24: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="142.9" cy="323.0" r="2.4"><title>probe 25: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="144.8" cy="323.0" r="2.4"><title>probe 26: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="147.1" cy="323.0" r="2.4"><title>probe 27: HTTP 200 from backend-b, 26 ms</title></circle>
+<circle class="backendB" cx="149.3" cy="323.0" r="2.4"><title>probe 28: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="151.5" cy="323.0" r="2.4"><title>probe 29: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="153.7" cy="323.0" r="2.4"><title>probe 30: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="155.6" cy="323.0" r="2.4"><title>probe 31: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="157.9" cy="323.0" r="2.4"><title>probe 32: HTTP 200 from backend-b, 26 ms</title></circle>
+<circle class="backendB" cx="160.1" cy="323.0" r="2.4"><title>probe 33: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="161.9" cy="323.0" r="2.4"><title>probe 34: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="164.0" cy="323.0" r="2.4"><title>probe 35: HTTP 200 from backend-b, 13 ms</title></circle>
+<circle class="backendB" cx="166.2" cy="323.0" r="2.4"><title>probe 36: HTTP 200 from backend-b, 22 ms</title></circle>
+<circle class="backendB" cx="168.0" cy="323.0" r="2.4"><title>probe 37: HTTP 200 from backend-b, 5 ms</title></circle>
+<circle class="backendB" cx="170.3" cy="323.0" r="2.4"><title>probe 38: HTTP 200 from backend-b, 28 ms</title></circle>
+<circle class="backendB" cx="172.2" cy="323.0" r="2.4"><title>probe 39: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="174.5" cy="323.0" r="2.4"><title>probe 40: HTTP 200 from backend-b, 27 ms</title></circle>
+<circle class="backendB" cx="176.4" cy="323.0" r="2.4"><title>probe 41: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="178.3" cy="323.0" r="2.4"><title>probe 42: HTTP 200 from backend-b, 5 ms</title></circle>
+<circle class="backendB" cx="180.3" cy="323.0" r="2.4"><title>probe 43: HTTP 200 from backend-b, 16 ms</title></circle>
+<circle class="backendB" cx="182.8" cy="323.0" r="2.4"><title>probe 44: HTTP 200 from backend-b, 34 ms</title></circle>
+<circle class="backendB" cx="184.6" cy="323.0" r="2.4"><title>probe 45: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="186.5" cy="323.0" r="2.4"><title>probe 46: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="188.7" cy="323.0" r="2.4"><title>probe 47: HTTP 200 from backend-b, 21 ms</title></circle>
+<circle class="backendB" cx="190.9" cy="323.0" r="2.4"><title>probe 48: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="193.1" cy="323.0" r="2.4"><title>probe 49: HTTP 200 from backend-b, 22 ms</title></circle>
+<circle class="backendB" cx="195.3" cy="323.0" r="2.4"><title>probe 50: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="197.5" cy="323.0" r="2.4"><title>probe 51: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="199.7" cy="323.0" r="2.4"><title>probe 52: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="202.0" cy="323.0" r="2.4"><title>probe 53: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="204.2" cy="323.0" r="2.4"><title>probe 54: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="206.4" cy="323.0" r="2.4"><title>probe 55: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="208.6" cy="323.0" r="2.4"><title>probe 56: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="210.8" cy="323.0" r="2.4"><title>probe 57: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="213.0" cy="323.0" r="2.4"><title>probe 58: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="214.9" cy="323.0" r="2.4"><title>probe 59: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="217.2" cy="323.0" r="2.4"><title>probe 60: HTTP 200 from backend-b, 28 ms</title></circle>
+<circle class="backendB" cx="219.1" cy="323.0" r="2.4"><title>probe 61: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="221.3" cy="323.0" r="2.4"><title>probe 62: HTTP 200 from backend-b, 26 ms</title></circle>
+<circle class="backendB" cx="223.5" cy="323.0" r="2.4"><title>probe 63: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="225.8" cy="323.0" r="2.4"><title>probe 64: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="228.0" cy="323.0" r="2.4"><title>probe 65: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="230.2" cy="323.0" r="2.4"><title>probe 66: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="232.4" cy="323.0" r="2.4"><title>probe 67: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="234.7" cy="323.0" r="2.4"><title>probe 68: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="236.5" cy="323.0" r="2.4"><title>probe 69: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="238.6" cy="323.0" r="2.4"><title>probe 70: HTTP 200 from backend-b, 12 ms</title></circle>
+<circle class="backendB" cx="240.8" cy="323.0" r="2.4"><title>probe 71: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="243.0" cy="323.0" r="2.4"><title>probe 72: HTTP 200 from backend-b, 23 ms</title></circle>
+<circle class="backendB" cx="244.9" cy="323.0" r="2.4"><title>probe 73: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="247.1" cy="323.0" r="2.4"><title>probe 74: HTTP 200 from backend-b, 27 ms</title></circle>
+<circle class="backendB" cx="249.4" cy="323.0" r="2.4"><title>probe 75: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="251.6" cy="323.0" r="2.4"><title>probe 76: HTTP 200 from backend-b, 24 ms</title></circle>
+<circle class="backendB" cx="253.5" cy="323.0" r="2.4"><title>probe 77: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="259.7" cy="323.0" r="2.4"><title>probe 78: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="261.6" cy="323.0" r="2.4"><title>probe 79: HTTP 200 from backend-b, 4 ms</title></circle>
+<circle class="backendB" cx="263.8" cy="323.0" r="2.4"><title>probe 80: HTTP 200 from backend-b, 22 ms</title></circle>
+<circle class="backendA" cx="266.0" cy="227.6" r="2.4"><title>probe 81: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="268.2" cy="227.6" r="2.4"><title>probe 82: HTTP 200 from backend-a, 23 ms</title></circle>
+<circle class="backendA" cx="270.4" cy="227.6" r="2.4"><title>probe 83: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="272.6" cy="227.6" r="2.4"><title>probe 84: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="274.9" cy="227.6" r="2.4"><title>probe 85: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="277.1" cy="227.6" r="2.4"><title>probe 86: HTTP 200 from backend-a, 23 ms</title></circle>
+<circle class="backendA" cx="279.3" cy="227.6" r="2.4"><title>probe 87: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="281.5" cy="227.6" r="2.4"><title>probe 88: HTTP 200 from backend-a, 23 ms</title></circle>
+<circle class="backendA" cx="283.7" cy="227.6" r="2.4"><title>probe 89: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="285.6" cy="227.6" r="2.4"><title>probe 90: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="287.9" cy="227.6" r="2.4"><title>probe 91: HTTP 200 from backend-a, 28 ms</title></circle>
+<circle class="backendA" cx="290.1" cy="227.6" r="2.4"><title>probe 92: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="292.0" cy="227.6" r="2.4"><title>probe 93: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="293.9" cy="227.6" r="2.4"><title>probe 94: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="296.0" cy="227.6" r="2.4"><title>probe 95: HTTP 200 from backend-a, 16 ms</title></circle>
+<circle class="backendA" cx="298.2" cy="227.6" r="2.4"><title>probe 96: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="300.4" cy="227.6" r="2.4"><title>probe 97: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="302.3" cy="227.6" r="2.4"><title>probe 98: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="304.2" cy="227.6" r="2.4"><title>probe 99: HTTP 200 from backend-a, 5 ms</title></circle>
+<circle class="backendA" cx="306.3" cy="227.6" r="2.4"><title>probe 100: HTTP 200 from backend-a, 15 ms</title></circle>
+<circle class="backendA" cx="308.5" cy="227.6" r="2.4"><title>probe 101: HTTP 200 from backend-a, 23 ms</title></circle>
+<circle class="backendA" cx="310.7" cy="227.6" r="2.4"><title>probe 102: HTTP 200 from backend-a, 22 ms</title></circle>
+<circle class="backendA" cx="312.5" cy="227.6" r="2.4"><title>probe 103: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="314.8" cy="227.6" r="2.4"><title>probe 104: HTTP 200 from backend-a, 27 ms</title></circle>
+<circle class="backendA" cx="317.1" cy="227.6" r="2.4"><title>probe 105: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="319.3" cy="227.6" r="2.4"><title>probe 106: HTTP 200 from backend-a, 23 ms</title></circle>
+<circle class="backendA" cx="321.5" cy="227.6" r="2.4"><title>probe 107: HTTP 200 from backend-a, 24 ms</title></circle>
+<circle class="backendA" cx="323.7" cy="227.6" r="2.4"><title>probe 108: HTTP 200 from backend-a, 23 ms</title></circle>
+<circle class="backendA" cx="325.6" cy="227.6" r="2.4"><title>probe 109: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="327.8" cy="227.6" r="2.4"><title>probe 110: HTTP 200 from backend-a, 27 ms</title></circle>
+<circle class="backendA" cx="329.7" cy="227.6" r="2.4"><title>probe 111: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="331.6" cy="227.6" r="2.4"><title>probe 112: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="333.7" cy="227.6" r="2.4"><title>probe 113: HTTP 200 from backend-a, 16 ms</title></circle>
+<circle class="backendA" cx="335.6" cy="227.6" r="2.4"><title>probe 114: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="337.6" cy="227.6" r="2.4"><title>probe 115: HTTP 200 from backend-a, 12 ms</title></circle>
+<circle class="backendA" cx="339.5" cy="227.6" r="2.4"><title>probe 116: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="341.3" cy="227.6" r="2.4"><title>probe 117: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="343.2" cy="227.6" r="2.4"><title>probe 118: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="345.1" cy="227.6" r="2.4"><title>probe 119: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="347.3" cy="227.6" r="2.4"><title>probe 120: HTTP 200 from backend-a, 26 ms</title></circle>
+<circle class="backendA" cx="349.2" cy="227.6" r="2.4"><title>probe 121: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="351.5" cy="227.6" r="2.4"><title>probe 122: HTTP 200 from backend-a, 27 ms</title></circle>
+<circle class="backendA" cx="353.4" cy="227.6" r="2.4"><title>probe 123: HTTP 200 from backend-a, 5 ms</title></circle>
+<circle class="backendA" cx="355.6" cy="227.6" r="2.4"><title>probe 124: HTTP 200 from backend-a, 27 ms</title></circle>
+<circle class="backendA" cx="357.9" cy="227.6" r="2.4"><title>probe 125: HTTP 200 from backend-a, 23 ms</title></circle>
+<circle class="backendA" cx="359.7" cy="227.6" r="2.4"><title>probe 126: HTTP 200 from backend-a, 4 ms</title></circle>
+<circle class="backendA" cx="362.0" cy="227.6" r="2.4"><title>probe 127: HTTP 200 from backend-a, 27 ms</title></circle>
+<circle class="highlight" cx="110.3" cy="418.4" r="7"/>
+<circle class="highlight" cx="134.3" cy="323.0" r="7"/>
+<circle class="highlight" cx="266.0" cy="227.6" r="7"/>
+<rect x="58" y="65" width="304" height="88" rx="5" fill="#f1f5f9"/>
+<text class="label" x="68" y="83">first 503 after 919 ms</text>
+<text class="label" x="68" y="100">backup serving after 2.3s</text>
+<text class="label" x="68" y="117">primary back after 599 ms</text>
+<text class="label" x="68" y="134">user-visible HTTP errors: 3</text>
+<circle class="backendA" cx="63" cy="524" r="4"/>
+<text class="small note" x="72" y="528">backend A</text>
+<circle class="backendB" cx="175" cy="524" r="4"/>
+<text class="small note" x="184" y="528">backend B</text>
+<circle class="error" cx="287" cy="524" r="4"/>
+<text class="small note" x="296" y="528">HTTP error</text>
+<text class="small note" x="58.0" y="490" text-anchor="middle">0s</text>
+<text class="small note" x="159.3" y="490" text-anchor="middle">6s</text>
+<text class="small note" x="260.7" y="490" text-anchor="middle">11s</text>
+<text class="small note" x="362.0" y="490" text-anchor="middle">17s</text>
+<text class="small note" x="210.0" y="506" text-anchor="middle">seconds since HTTP probe start</text>
+<text class="small note" x="58" y="580">Source: lb-failover-probes CSV + lb-failover-drill JSON.</text>
+<text class="small note" x="58" y="596">Orange rings mark first error, backup success and failback.</text>
+</svg>

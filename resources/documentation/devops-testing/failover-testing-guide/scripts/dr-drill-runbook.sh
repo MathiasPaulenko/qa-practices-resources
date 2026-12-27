@@ -1,40 +1,8 @@
 #!/usr/bin/env bash
-# dr-drill-runbook.sh — timed disaster recovery drill.
-# Restores the latest backup, deploys, runs smoke tests and reports
-# real elapsed time so you can compare it against the promised RTO.
-#
-# Placeholder: replace the marked commands with your own restore,
-# deploy and health-check commands before running.
+# Compatibility wrapper kept for older links. Disaster recovery is broader than
+# failover; the executable laboratory in this companion is the failover drill suite.
 set -euo pipefail
 
-BACKUP_FILE="${BACKUP_FILE:-/backups/latest.dump}"
-TARGET_ENV="${TARGET_ENV:-dr-restore}"
-HEALTH_URL="${HEALTH_URL:-https://dr-restore.qapractices.com/health}"
-
-log() { echo "[$(date +%H:%M:%S)] $*"; }
-START=$(date +%s)
-
-log "DR drill started against ${TARGET_ENV}"
-
-log "Step 1/5 — Restore backup ${BACKUP_FILE} to clean environment"
-# Placeholder: pg_restore --clean --dbname="${TARGET_ENV}" "${BACKUP_FILE}"
-log "  restore command goes here"
-
-log "Step 2/5 — Deploy latest artifact"
-# Placeholder: kubectl set image deployment/app app=registry/app:latest -n "${TARGET_ENV}"
-log "  deploy command goes here"
-
-log "Step 3/5 — Wait for first healthy response"
-until curl -s -o /dev/null -w "%{http_code}" --max-time 5 "${HEALTH_URL}" | grep -q 200; do
-  sleep 5
-done
-ONLINE=$(date +%s)
-
-log "Step 4/5 — Smoke tests"
-# Placeholder: run your smoke suite here (e.g. ./smoke-tests.sh "${TARGET_ENV}")
-log "  smoke test command goes here"
-
-ELAPSED=$((ONLINE - START))
-log "Step 5/5 — Report"
-log "Time to 'system online': ${ELAPSED}s"
-log "Compare against your RTO target and record the result in the drill log."
+echo "dr-drill-runbook.sh now delegates to failover-drill-runbook.sh."
+echo "Use the DR checklist/template resources for full backup-restore disaster recovery tests."
+exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/failover-drill-runbook.sh" "$@"

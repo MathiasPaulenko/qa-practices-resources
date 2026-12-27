@@ -1,0 +1,163 @@
+{
+  "schema": "qapractices.postgres-failover-drill.v1",
+  "drill": {
+    "date": "2026-12-26",
+    "result": "pass",
+    "elapsed_seconds": 38.488,
+    "environment": "Docker Desktop on Windows; disposable containers on an isolated bridge network"
+  },
+  "config": {
+    "postgres_image": "postgres:15-bookworm",
+    "postgres_version": "15.20",
+    "write_probe_interval_ms": 250,
+    "write_probe_timeout_ms": 4000,
+    "read_probe_interval_ms": 300,
+    "promotion_delay_ms": 1500,
+    "client_failover": "libpq host=failover-pg-primary,failover-pg-replica target_session_attrs=read-write",
+    "replication_partition": "primary_conninfo cleared on the standby before cutover"
+  },
+  "measurement_model": [
+    "failure injected",
+    "application detected failure",
+    "promotion started",
+    "promotion completed",
+    "first correct write",
+    "standby rejoin completed",
+    "failback started",
+    "failback first correct write"
+  ],
+  "events": [
+    {
+      "name": "primary_ready",
+      "ts_epoch": 1798293154.148596,
+      "ts_utc": "2026-12-26T13:52:34.148Z"
+    },
+    {
+      "name": "replica_streaming",
+      "ts_epoch": 1798293159.3903391,
+      "ts_utc": "2026-12-26T13:52:39.390Z"
+    },
+    {
+      "name": "probes_started",
+      "ts_epoch": 1798293160.1278732,
+      "ts_utc": "2026-12-26T13:52:40.127Z"
+    },
+    {
+      "name": "replication_partition_started",
+      "ts_epoch": 1798293163.1283395,
+      "ts_utc": "2026-12-26T13:52:43.128Z"
+    },
+    {
+      "name": "replication_lag_measured",
+      "ts_epoch": 1798293166.3652794,
+      "ts_utc": "2026-12-26T13:52:46.365Z",
+      "lag_bytes": 1936,
+      "replay_lsn": "0/30008C8"
+    },
+    {
+      "name": "failure_injected",
+      "ts_epoch": 1798293166.3653007,
+      "ts_utc": "2026-12-26T13:52:46.365Z"
+    },
+    {
+      "name": "promotion_started",
+      "ts_epoch": 1798293168.204302,
+      "ts_utc": "2026-12-26T13:52:48.204Z"
+    },
+    {
+      "name": "promotion_completed",
+      "ts_epoch": 1798293168.5073676,
+      "ts_utc": "2026-12-26T13:52:48.507Z"
+    },
+    {
+      "name": "rejoin_rebuild_started",
+      "ts_epoch": 1798293175.613622,
+      "ts_utc": "2026-12-26T13:52:55.613Z"
+    },
+    {
+      "name": "standby_rejoin_completed",
+      "ts_epoch": 1798293179.7935665,
+      "ts_utc": "2026-12-26T13:52:59.793Z",
+      "verified": true
+    },
+    {
+      "name": "failback_started",
+      "ts_epoch": 1798293179.7935884,
+      "ts_utc": "2026-12-26T13:52:59.793Z"
+    },
+    {
+      "name": "failback_promotion_started",
+      "ts_epoch": 1798293180.174646,
+      "ts_utc": "2026-12-26T13:53:00.174Z"
+    },
+    {
+      "name": "failback_promotion_completed",
+      "ts_epoch": 1798293180.4980514,
+      "ts_utc": "2026-12-26T13:53:00.498Z"
+    },
+    {
+      "name": "drill_complete",
+      "ts_epoch": 1798293188.4987652,
+      "ts_utc": "2026-12-26T13:53:08.498Z"
+    }
+  ],
+  "metrics": {
+    "failure_to_application_detection_ms": 4235,
+    "failure_to_promotion_completed_ms": 2142,
+    "failure_to_first_correct_write_ms": 13042,
+    "promotion_to_first_correct_write_ms": 10900,
+    "failback_to_first_correct_write_ms": 1468,
+    "replication_lag_bytes_at_cutover": 1936,
+    "stale_read_window_ms": 4747,
+    "lost_committed_writes": 11,
+    "standby_rejoin_verified": true,
+    "successful_writes_before_cutover": 23,
+    "write_errors_before_recovery": 3,
+    "write_attempts_over_1s_before_recovery": 3
+  },
+  "data_loss": {
+    "lost_probe_sequences": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "committed_before_cutover": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "explanation": "The standby was deliberately partitioned before cutover. Committed writes after the partition did not reach it, so promotion sacrificed those probe rows."
+  },
+  "artifacts": {
+    "write_probe_csv": "postgres-failover-probes-2026-12-26.csv",
+    "read_probe_csv": "postgres-read-probes-2026-12-26.csv"
+  }
+}

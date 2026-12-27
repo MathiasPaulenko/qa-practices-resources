@@ -1,0 +1,57 @@
+{
+  "schema": "qapractices.lb-failover-drill.v1",
+  "drill": {
+    "date": "2026-12-26",
+    "result": "pass",
+    "elapsed_seconds": 19.287,
+    "environment": "Docker Desktop on Windows; HAProxy active/passive pair on an isolated bridge network"
+  },
+  "config": {
+    "haproxy": "3.0-alpine",
+    "haproxy_version": "3.0.33",
+    "nginx": "1.27-alpine",
+    "nginx_version": "1.27.5",
+    "check_interval_ms": 500,
+    "fall": 2,
+    "rise": 1,
+    "retries": 0,
+    "probe_interval_ms": 100
+  },
+  "events": [
+    {
+      "name": "proxy_ready",
+      "ts_epoch": 1798292660.773629,
+      "ts_utc": "2026-12-26T13:44:20.773Z"
+    },
+    {
+      "name": "backend_a_failure_injected",
+      "ts_epoch": 1798292662.7779014,
+      "ts_utc": "2026-12-26T13:44:22.777Z"
+    },
+    {
+      "name": "backend_a_restart_started",
+      "ts_epoch": 1798292671.789847,
+      "ts_utc": "2026-12-26T13:44:31.789Z"
+    },
+    {
+      "name": "backend_a_restart_completed",
+      "ts_epoch": 1798292672.0340924,
+      "ts_utc": "2026-12-26T13:44:32.034Z"
+    },
+    {
+      "name": "drill_complete",
+      "ts_epoch": 1798292677.8485494,
+      "ts_utc": "2026-12-26T13:44:37.848Z"
+    }
+  ],
+  "metrics": {
+    "failure_to_first_error_ms": 919,
+    "failure_to_first_backup_success_ms": 2263,
+    "failback_to_primary_success_ms": 599,
+    "user_visible_errors": 3,
+    "backup_status_at_first_success": 200
+  },
+  "artifacts": {
+    "probe_csv": "lb-failover-probes-2026-12-26.csv"
+  }
+}
