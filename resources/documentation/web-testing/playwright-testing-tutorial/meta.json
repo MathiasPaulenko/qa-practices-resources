@@ -1,8 +1,8 @@
 {
   "title": "Playwright Testing Tutorial — Runnable Companion",
-  "title_es": "Tutorial de Playwright Testing — Companion Ejecutable",
-  "description": "Runnable Playwright starter project matching the QAPractices tutorial: playwright.config.ts with three browser projects, the first-test and locators specs from Steps 3-4, a network-mocking spec from Step 7, and the GitHub Actions workflow from Step 10.",
-  "description_es": "Proyecto Playwright ejecutable del tutorial de QAPractices: playwright.config.ts con tres proyectos de navegador, los specs de primer test y localizadores de los Pasos 3-4, un spec de mockeo de red del Paso 7 y el workflow de GitHub Actions del Paso 10.",
+  "title_es": "Tutorial de Playwright — Companion Ejecutable",
+  "description": "Runnable Playwright project byte-verbatim with the QAPractices tutorial: every spec runs against the live seed-deterministic playground — MFA sign-in, locator rot, auto-waiting through animations, and network mocking with the service-worker caveat.",
+  "description_es": "Proyecto Playwright ejecutable copia literal del tutorial de QAPractices: cada spec corre contra el playground determinista por semilla en vivo — login MFA, locators que se degradan, auto-waiting a través de animaciones y mocks de red con la trampa del service worker.",
   "type": "documentation",
   "topic": "web-testing",
   "slug": "playwright-testing-tutorial",
@@ -16,7 +16,9 @@
     "e2e-testing",
     "typescript",
     "locators",
+    "auto-waiting",
     "network-mocking",
+    "service-workers",
     "ci"
   ],
   "files": [
@@ -24,14 +26,14 @@
     "README.es.md",
     "package.json",
     "playwright.config.ts",
-    "tests/first-test.spec.ts",
+    "tests/sign-in-flow.spec.ts",
     "tests/locators.spec.ts",
-    "tests/network-mock.spec.ts",
-    "tests/auth-fixture.spec.ts",
+    "tests/auto-waiting.spec.ts",
+    "tests/network.spec.ts",
     ".github/workflows/playwright.yml"
   ],
-  "run": "npm install && npx playwright install --with-deps && npx playwright test",
+  "run": "npm install && npx playwright install && npx playwright test",
   "requirements": "Node.js 20+",
   "difficulty": "beginner",
-  "lastUpdated": "2026-10-28"
+  "lastUpdated": "2026-12-27"
 }
