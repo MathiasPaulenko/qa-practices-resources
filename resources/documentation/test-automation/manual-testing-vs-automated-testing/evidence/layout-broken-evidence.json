@@ -1,0 +1,29 @@
+{
+  "experiment": "layout-broken-functional-oracle-limit",
+  "measuredAt": "2026-12-27T11:18:37.742Z",
+  "targetUrl": "https://qapractices.com/playground/practice-form/registration/?seed=42&latency=0&errorRate=0&problem=layout-broken",
+  "seed": 42,
+  "latencyMs": 0,
+  "errorRatePercent": 0,
+  "problemMode": "layout-broken",
+  "viewport": {
+    "width": 1280,
+    "height": 1400
+  },
+  "result": {
+    "formState": "success",
+    "response": "success",
+    "attempts": 1,
+    "validationErrors": 0,
+    "reference": "REG-7568A6E1"
+  },
+  "problemLayoutClassCount": 1,
+  "horizontalOverflowPx": 129,
+  "image": "assets/layout-broken-functional-pass-seed-42.webp",
+  "imageSha256": "sha256:a5f3c2b3029303cfbf85d7b9d2c598f76c80dd2c92ad6fd819954e40587a4207",
+  "claimBoundary": "The passing assertions cover the encoded functional contract only; the image is evidence of the visual/layout defect that those assertions do not encode.",
+  "playwrightVersion": "1.66.1",
+  "chromiumVersion": "161.0.8219.4",
+  "nodeVersion": "v26.13.1",
+  "os": "win32 10.0.26300"
+}

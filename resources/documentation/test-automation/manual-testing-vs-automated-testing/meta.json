@@ -1,0 +1,52 @@
+{
+  "title": "Manual Testing vs Automated Testing: Cost Experiment",
+  "title_es": "Testing manual vs automatizado: experimento de costes",
+  "description": "Runnable Playwright companion for measuring manual-paced and automated execution cost, deterministic server-error hardening, layout-oracle limits and break-even scenarios against the seeded registration playground.",
+  "description_es": "Companion Playwright ejecutable para medir coste de ejecuci\u00f3n manual-paced y automatizada, endurecimiento ante errores deterministas, l\u00edmites del oracle visual y escenarios de break-even contra el playground de registro con seed.",
+  "type": "documentation",
+  "topic": "test-automation",
+  "slug": "manual-testing-vs-automated-testing",
+  "source_urls": [
+    "https://qapractices.com/documentation/manual-testing-vs-automated-testing/",
+    "https://qapractices.com/es/documentation/manual-testing-vs-automated-testing/"
+  ],
+  "language": "javascript",
+  "tags": [
+    "manual-testing",
+    "automated-testing",
+    "test-automation-roi",
+    "playwright",
+    "break-even",
+    "flaky-tests"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "package.json",
+    "playwright.config.js",
+    "tests/registration.spec.js",
+    "shared/registration.mjs",
+    "scripts/measure-execution.mjs",
+    "scripts/measure-hardening.mjs",
+    "scripts/capture-layout-evidence.mjs",
+    "scripts/render-break-even.mjs",
+    "data/break-even-inputs.json",
+    "evidence/execution-measurement.json",
+    "evidence/hardening-measurement.json",
+    "evidence/layout-broken-evidence.json",
+    "evidence/break-even-scenarios.json",
+    "assets/break-even-cost-curves.svg",
+    "assets/break-even-cost-curves-mobile.svg",
+    "assets/layout-broken-functional-pass-seed-42.webp",
+    "scripts/capture-video-evidence.mjs",
+    "evidence/video-capture-manifest.json",
+    "assets/manual-vs-automated-race-seed-42.mp4",
+    "assets/manual-vs-automated-race-keyframes-seed-42.webp",
+    "assets/hardening-retry-sequence-seed-42.mp4",
+    "assets/hardening-retry-keyframes-seed-42.webp"
+  ],
+  "run": "npm install && npx playwright install chromium && npm test",
+  "requirements": "Node.js 20+",
+  "difficulty": "intermediate",
+  "lastUpdated": "2026-12-27"
+}

@@ -1,0 +1,71 @@
+{
+  "experiment": "deterministic-server-error-hardening-cost",
+  "measuredAt": "2026-12-27T11:15:40.898Z",
+  "targetUrl": "https://qapractices.com/playground/practice-form/registration/?seed=42&latency=0&errorRate=50",
+  "seed": 42,
+  "latencyMs": 0,
+  "errorRatePercent": 50,
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  },
+  "measurementScope": "interaction time after Angular hydration and environment preparation; page load, reset and cookie consent are excluded",
+  "naive": {
+    "fillMs": 1699,
+    "submitMs": 503,
+    "totalMs": 2202,
+    "result": {
+      "formState": "error",
+      "response": "server-error",
+      "attempts": 1,
+      "validationErrors": 0,
+      "reference": null
+    },
+    "errorText": "The server could not save the registrationThis is a simulated 500 controlled by errorRate. Your data is still in the form; retry once the state leaves submitting.",
+    "wouldPassSuccessAssertion": false
+  },
+  "hardened": {
+    "fillMs": 1676,
+    "submitMs": 1502,
+    "totalMs": 3178,
+    "attempts": [
+      {
+        "formState": "error",
+        "response": "server-error",
+        "attempts": 1,
+        "validationErrors": 0,
+        "reference": null,
+        "durationMs": 503
+      },
+      {
+        "formState": "error",
+        "response": "server-error",
+        "attempts": 2,
+        "validationErrors": 0,
+        "reference": null,
+        "durationMs": 500
+      },
+      {
+        "formState": "success",
+        "response": "success",
+        "attempts": 3,
+        "validationErrors": 0,
+        "reference": "REG-7568A6E1",
+        "durationMs": 498
+      }
+    ],
+    "finalResponse": "success",
+    "finalReference": "REG-7568A6E1",
+    "wouldPassSuccessAssertion": true
+  },
+  "extraExecutionMsForHardenedSuccess": 976,
+  "implementationNote": "The naive path asserts after one submit; the hardened path retries only data-submit-response=\"server-error\" and stops after three attempts. Authoring minutes are deliberately not extrapolated from this controlled exercise.",
+  "playwrightVersion": "1.66.1",
+  "chromiumVersion": "161.0.8219.4",
+  "nodeVersion": "v26.13.1",
+  "os": "win32 10.0.26300",
+  "hashes": {
+    "tests/registration.spec.js": "sha256:aa1af270cb53be7a92fbcd8de9b919416f705d934ec1a984552a3f08d81f2160",
+    "shared/registration.mjs": "sha256:4585470d30a17160e888341bd8d8685cf4cab400dc059acfc73df9666e2a0987"
+  }
+}

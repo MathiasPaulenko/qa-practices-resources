@@ -1,0 +1,176 @@
+{
+  "experiment": "stable-registration-execution-cost",
+  "measuredAt": "2026-12-27T11:13:42.893Z",
+  "targetUrl": "https://qapractices.com/playground/practice-form/registration/?seed=42&latency=0&errorRate=0",
+  "seed": 42,
+  "latencyMs": 0,
+  "errorRatePercent": 0,
+  "viewport": {
+    "width": 1280,
+    "height": 1000
+  },
+  "measurementScope": "interaction time after Angular hydration and environment preparation; page load, reset and cookie consent are excluded",
+  "manualProtocol": "one unmeasured learning pass followed by five error-free manual-paced repetitions; scripted pacing uses 120 ms per keystroke plus field-selection pauses, so treat it as a repeatable lower-bound reference rather than a human time study",
+  "manualWarmupDurationMs": 15640,
+  "automatedProtocol": "ten Chromium repetitions using direct Playwright fill/select/check actions",
+  "playwrightVersion": "1.66.1",
+  "chromiumVersion": "161.0.8219.4",
+  "nodeVersion": "v26.13.1",
+  "os": "win32 10.0.26300",
+  "hashes": {
+    "tests/registration.spec.js": "sha256:aa1af270cb53be7a92fbcd8de9b919416f705d934ec1a984552a3f08d81f2160",
+    "shared/registration.mjs": "sha256:4585470d30a17160e888341bd8d8685cf4cab400dc059acfc73df9666e2a0987"
+  },
+  "manualPaced": {
+    "count": 5,
+    "medianMs": 15545,
+    "minMs": 15532,
+    "maxMs": 15600,
+    "humanErrors": 0,
+    "runs": [
+      {
+        "repetition": 1,
+        "mode": "manual-paced",
+        "durationMs": 15532,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 2,
+        "mode": "manual-paced",
+        "durationMs": 15600,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 3,
+        "mode": "manual-paced",
+        "durationMs": 15596,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 4,
+        "mode": "manual-paced",
+        "durationMs": 15541,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 5,
+        "mode": "manual-paced",
+        "durationMs": 15545,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      }
+    ]
+  },
+  "automated": {
+    "count": 10,
+    "medianMs": 2178,
+    "minMs": 2163,
+    "maxMs": 2194,
+    "runs": [
+      {
+        "repetition": 1,
+        "mode": "automated",
+        "durationMs": 2179,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 2,
+        "mode": "automated",
+        "durationMs": 2178,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 3,
+        "mode": "automated",
+        "durationMs": 2163,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 4,
+        "mode": "automated",
+        "durationMs": 2182,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 5,
+        "mode": "automated",
+        "durationMs": 2176,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 6,
+        "mode": "automated",
+        "durationMs": 2177,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 7,
+        "mode": "automated",
+        "durationMs": 2192,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 8,
+        "mode": "automated",
+        "durationMs": 2194,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 9,
+        "mode": "automated",
+        "durationMs": 2166,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      },
+      {
+        "repetition": 10,
+        "mode": "automated",
+        "durationMs": 2166,
+        "response": "success",
+        "reference": "REG-7568A6E1",
+        "attempts": 1,
+        "validationErrors": 0
+      }
+    ]
+  }
+}

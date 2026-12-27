@@ -1,0 +1,16 @@
+{
+  "name": "manual-testing-vs-automated-testing-cost-experiment",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "measure": "node scripts/measure-execution.mjs",
+    "measure:hardening": "node scripts/measure-hardening.mjs",
+    "render:break-even": "node scripts/render-break-even.mjs",
+    "capture:layout": "node scripts/capture-layout-evidence.mjs",
+    "capture:video": "node scripts/capture-video-evidence.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

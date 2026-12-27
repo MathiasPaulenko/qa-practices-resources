@@ -1,0 +1,70 @@
+{
+  "experiment": "video-evidence-capture",
+  "capturedAt": "2026-12-27T13:36:20.023Z",
+  "viewport": {
+    "width": 1280,
+    "height": 1400
+  },
+  "fontUsedForLabels": "C:/Windows/Fonts/arial.ttf",
+  "playwrightVersion": "1.66.1",
+  "chromiumVersion": "161.0.8219.4",
+  "nodeVersion": "v26.13.1",
+  "os": "win32 10.0.26300",
+  "race": {
+    "targetUrl": "https://qapractices.com/playground/practice-form/registration/?seed=42&latency=0&errorRate=0",
+    "seed": 42,
+    "latencyMs": 0,
+    "errorRatePercent": 0,
+    "recordingNote": "both panels recorded simultaneously in one Chromium instance; the fill interaction of both panels started on the same event-loop tick; the automated panel keeps showing its final success state while the manual-paced panel continues",
+    "manualPacedRun": {
+      "durationMs": 15549,
+      "response": "success",
+      "reference": "REG-7568A6E1",
+      "validationErrors": 0
+    },
+    "automatedRun": {
+      "durationMs": 2216,
+      "response": "success",
+      "reference": "REG-7568A6E1",
+      "validationErrors": 0
+    },
+    "raceWallClockMs": 15549,
+    "inputTrimSeconds": {
+      "manualPaced": 11.37,
+      "automated": 11.34
+    },
+    "video": "assets/manual-vs-automated-race-seed-42.mp4",
+    "videoSha256": "sha256:85cbd634cb4e05f67fbb47800788ce662c92b701a7ded5280c9b54b09fe9ea9c",
+    "videoDurationSeconds": 17.36,
+    "keyframes": "assets/manual-vs-automated-race-keyframes-seed-42.webp",
+    "keyframesSha256": "sha256:bbbd527a7c9b6df4b492fd6f5ef2907838b4a192fcba2f7c6afc693538dcb643",
+    "keyframeTimesSeconds": [
+      1.39,
+      8.68,
+      16.67
+    ]
+  },
+  "hardening": {
+    "targetUrl": "https://qapractices.com/playground/practice-form/registration/?seed=42&latency=1000&errorRate=50",
+    "seed": 42,
+    "latencyMs": 1000,
+    "errorRatePercent": 50,
+    "recordingNote": "same bounded retry logic as submitWithRetryOnServerError in tests/registration.spec.js (three attempts maximum, continuing only on server-error) with a fixed viewing pause of 1200 ms after each response — without it the error banner lives only a few milliseconds because the loop resubmits immediately; captured with 1000 ms of simulated server latency so the submitting state is visible too; both deviations exist only for human perceptibility and the timing claims in the guide come from measure-hardening.mjs at latency 0, not from this capture",
+    "inputTrimSeconds": 7.99,
+    "responseSequence": [
+      "server-error",
+      "server-error",
+      "success"
+    ],
+    "finalReference": "REG-7568A6E1",
+    "attemptCount": 3,
+    "retrySequenceDurationMs": 8179,
+    "video": "assets/hardening-retry-sequence-seed-42.mp4",
+    "videoSha256": "sha256:212308123b20f1209413d593dd41eb94c044fee1ffa7d9dfed4083730a466a14",
+    "videoDurationSeconds": 15.16,
+    "viewingPauseMs": 1200,
+    "keyframes": "assets/hardening-retry-keyframes-seed-42.webp",
+    "keyframesSha256": "sha256:63bad842988b05f83fac3ae010654cdac10bcec2004cbc103ce37504b26bc4d4",
+    "keyframesNote": "real screenshots taken during the capture session at three exact states: filled form before the first submit, first server-error banner, success reference"
+  }
+}

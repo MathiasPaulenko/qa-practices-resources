@@ -1,0 +1,45 @@
+{
+  "model": "manualTotal = manualDesignMinutes + runs * manualRunMinutes; automatedTotal = automationCreationMinutes + maintenanceMinutes + runs * automatedRunMinutes",
+  "unit": "minutes; controlled-floor run values are elapsed interaction time used as a proxy, while a financial model should convert human effort and machine or infrastructure cost separately",
+  "scenarios": [
+    {
+      "id": "controlled-floor",
+      "label": "Controlled interaction floor",
+      "manualRunMinutes": 0.2591,
+      "automatedRunMinutes": 0.0363,
+      "manualDesignMinutes": 15,
+      "automationCreationMinutes": 120,
+      "maintenanceMinutes": 30,
+      "assumptionNote": "Uses the measured interaction-only medians. Creation and maintenance inputs are illustrative assumptions, not measured production costs.",
+      "netAutomationInvestmentMinutes": 135,
+      "perRunSavingMinutes": 0.2228,
+      "breakEvenRuns": 605.9
+    },
+    {
+      "id": "expected-regression",
+      "label": "Expected regression execution",
+      "manualRunMinutes": 1.5,
+      "automatedRunMinutes": 0.05,
+      "manualDesignMinutes": 15,
+      "automationCreationMinutes": 180,
+      "maintenanceMinutes": 60,
+      "assumptionNote": "Adds the setup, oracle reading and result-recording time that the controlled interaction floor intentionally excludes.",
+      "netAutomationInvestmentMinutes": 225,
+      "perRunSavingMinutes": 1.45,
+      "breakEvenRuns": 155.2
+    },
+    {
+      "id": "optimistic-stable-path",
+      "label": "Optimistic stable path",
+      "manualRunMinutes": 3,
+      "automatedRunMinutes": 0.04,
+      "manualDesignMinutes": 15,
+      "automationCreationMinutes": 120,
+      "maintenanceMinutes": 20,
+      "assumptionNote": "A stable, frequently rerun regression path with reusable test data, selectors and harness.",
+      "netAutomationInvestmentMinutes": 125,
+      "perRunSavingMinutes": 2.96,
+      "breakEvenRuns": 42.2
+    }
+  ]
+}
