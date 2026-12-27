@@ -25,7 +25,7 @@ TARGETS = [
         "file": "tecnova-qa-performance-packages.webp",
         "url": "https://www.tecnova.cl/qa-factory/",
         "needle": "Prueba de Carga para",
-        "crop": (60, 35, 1225, 550),
+        "crop": (60, 45, 1225, 690),
     },
     {
         "file": "innure-performance-audit-offer.webp",
@@ -56,25 +56,25 @@ TARGETS = [
         "file": "mtp-capacity-baseline.webp",
         "url": "https://mtpinternational.mx/en/performance-testing/",
         "needle": "Deliverable in 5 business days",
-        "crop": (120, 75, 1165, 710),
+        "crop": (110, 98, 1170, 560),
     },
     {
         "file": "sqs-iso-17025.webp",
         "url": "https://www.sqs.es/pruebas-carga-rendimiento-q-load/",
         "needle": "Acreditación internacional ISO/IEC 17025",
-        "crop": (120, 250, 1165, 690),
+        "crop": (120, 320, 1165, 850),
     },
     {
         "file": "qawerk-reusable-scripts.webp",
         "url": "https://qawerk.es/proceso/pruebas-de-rendimiento/",
         "needle": "scripts de pruebas de rendimiento reutilizables",
-        "crop": (55, 180, 1230, 640),
+        "crop": (55, 240, 1230, 535),
     },
     {
         "file": "oteroqa-scale-report-claim.webp",
         "url": "https://oteroqa.com/pruebas-de-rendimiento/",
         "needle": "Simulamos hasta 10.000 usuarios en paralelo",
-        "crop": (390, 60, 1225, 470),
+        "crop": (390, 78, 1225, 475),
     },
 ]
 
@@ -108,12 +108,25 @@ def first_visible(page, needle: str):
     raise RuntimeError(f"no visible text found: {needle}")
 
 
+def wait_for_rendered_fonts(page) -> None:
+    try:
+        page.evaluate("document.fonts.ready.then(() => true)")
+    except Exception:
+        pass
+
+
 def capture_target(page, target: dict[str, object]) -> tuple[str, tuple[int, int]]:
     page.goto(str(target["url"]), wait_until="domcontentloaded", timeout=45000)
-    page.wait_for_timeout(4200)
+    try:
+        page.wait_for_load_state("networkidle", timeout=10000)
+    except Exception:
+        pass
+    wait_for_rendered_fonts(page)
+    page.wait_for_timeout(1200)
     dismiss_cookies(page)
     visible = first_visible(page, str(target["needle"]))
     visible.scroll_into_view_if_needed(timeout=10000)
+    wait_for_rendered_fonts(page)
     page.wait_for_timeout(1200)
     dismiss_cookies(page)
     png = page.screenshot(full_page=False, type="png")
