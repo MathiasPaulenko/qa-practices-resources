@@ -1,0 +1,83 @@
+{
+  "methodology": "Synthetic labeled dataset, fixed seed; cohorts 200 cheater / 200 clean / 50 skilled-clean samples; score = 0.6*aim_snap_rate + 0.4*headshot_rate; thresholds swept 0.40-0.95.",
+  "seed": 20261228,
+  "cohorts": {
+    "cheater": 200,
+    "clean": 200,
+    "skilled": 50
+  },
+  "thresholds": [
+    {
+      "threshold": 0.4,
+      "cheater_flag_rate": 1.0,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.28
+    },
+    {
+      "threshold": 0.45,
+      "cheater_flag_rate": 1.0,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.2
+    },
+    {
+      "threshold": 0.5,
+      "cheater_flag_rate": 0.995,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.08
+    },
+    {
+      "threshold": 0.55,
+      "cheater_flag_rate": 0.925,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.04
+    },
+    {
+      "threshold": 0.6,
+      "cheater_flag_rate": 0.86,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.0
+    },
+    {
+      "threshold": 0.65,
+      "cheater_flag_rate": 0.82,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "cheater_flag_rate": 0.795,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.0
+    },
+    {
+      "threshold": 0.75,
+      "cheater_flag_rate": 0.795,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "cheater_flag_rate": 0.795,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "cheater_flag_rate": 0.63,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "cheater_flag_rate": 0.3,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "cheater_flag_rate": 0.065,
+      "clean_fp_rate": 0.0,
+      "skilled_fp_rate": 0.0
+    }
+  ]
+}

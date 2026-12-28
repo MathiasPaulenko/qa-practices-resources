@@ -2,12 +2,19 @@
   "resourceType": "test-cases",
   "slug": "anti-cheat-system-testing-test-cases",
   "title": "Anti-Cheat System Testing",
-  "description": "Runnable companion for Anti-Cheat System Testing: server-side reference checks for speed-hack velocity violations, aim-snap rates and ban-evidence auditing, with a pytest suite.",
+  "description": "Runnable companion for Anti-Cheat System Testing: server-side reference checks for speed-hack velocity violations, aim-snap rates, ban-evidence auditing and a deterministic false-positive threshold sweep (TC-06), with a pytest suite.",
   "type": "test-cases",
   "topic": "security-testing",
-  "companionVersion": "1.0.0",
+  "companionVersion": "1.2.0",
   "files": [
     "anticheat_checks.py",
+    "make_fp_threshold_sweep.py",
+    "make_score_distribution.py",
+    "fp_threshold_sweep.json",
+    "fp-threshold-sweep.svg",
+    "fp-threshold-sweep-mobile.svg",
+    "score-distribution.svg",
+    "score-distribution-mobile.svg",
     "tests/test_anticheat.py",
     "requirements.txt"
   ]

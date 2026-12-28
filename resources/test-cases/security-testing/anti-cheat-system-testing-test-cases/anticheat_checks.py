@@ -48,3 +48,19 @@ def bans_missing_evidence(ban_log: list[dict]) -> list[dict]:
         b for b in ban_log
         if b.get("action") == "ban" and not ban_has_evidence(b)
     ]
+
+
+def behavioral_score(snap_rate: float, headshot_rate: float) -> float:
+    """Confidence score 0..1 that a player cheats (TC-06 model).
+
+    Combines the fraction of inhuman aim snaps with the headshot rate —
+    sustained inhuman precision is the signal, a single fast flick is not.
+    """
+    return 0.6 * snap_rate + 0.4 * headshot_rate
+
+
+def flag_rate(scores: list[float], threshold: float) -> float:
+    """Fraction of samples that would be flagged at a confidence threshold."""
+    if not scores:
+        return 0.0
+    return sum(1 for s in scores if s >= threshold) / len(scores)
