@@ -11,7 +11,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE_DIR = ROOT / "evidence"
-ARTIFACTS_DIR = ROOT / "artifacts"
+import sys as _sys
+
+_sys.path.insert(0, str(ROOT / "scripts"))
+from evidence_output import resolve_subdir  # noqa: E402
+
+# canonical outputs live in artifacts/; reproduction runs write to runs/<timestamp>/artifacts
+# unless --write-canonical explicitly requests the maintenance overwrite
+ARTIFACTS_DIR = resolve_subdir("artifacts", "--write-canonical" in _sys.argv)
 
 
 def esc(value: object) -> str:
@@ -224,6 +231,26 @@ def main() -> int:
     for path, width, height, mobile in outputs:
         path.write_text(render(write_rows, read_rows, summary, width=width, height=height, mobile=mobile), encoding="utf-8", newline="\n")
         print(f"wrote {path}")
+
+    if not "--write-canonical" in _sys.argv:
+        print()
+        print(f"reproduction written under {ARTIFACTS_DIR.relative_to(ROOT)} — canonical evidence untouched")
+        print("comparison vs canonical evidence:")
+        canonical_artifacts = ROOT / "artifacts"
+        for path, *_rest in outputs:
+            canonical_file = canonical_artifacts / path.name
+            if not canonical_file.exists():
+                print(f"  {path.name}: no canonical counterpart")
+                continue
+            run_bytes = path.read_bytes()
+            if run_bytes == canonical_file.read_bytes():
+                print(f"  {path.name}: byte-identical to canonical")
+            elif run_bytes.decode("utf-8").replace(chr(13) + chr(10), chr(10)) == canonical_file.read_bytes().decode("utf-8").replace(chr(13) + chr(10), chr(10)):
+                print(f"  {path.name}: identical to canonical up to line endings")
+            else:
+                print(f"  {path.name}: differs from canonical (inspect run output)")
+    else:
+        print("canonical evidence overwritten (--write-canonical); no comparison to report")
     return 0
 
 

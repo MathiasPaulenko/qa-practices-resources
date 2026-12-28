@@ -87,3 +87,7 @@ Measured with Chromium 161.0.8219.4:
 - login redirect guard inverted: 11/13 passed, with TC-010 and TC-011 failing.
 
 The TC-002 failure is real full-suite behavior: the inversion removes correct-mode `popstate` rendering as well as fixing the broken-mode negative control. That is why the matrix measures the whole suite instead of only the two control cases.
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After writing, the script prints a comparison of the fresh run against the canonical evidence. Rewriting the canonical evidence is a maintenance operation: set `EVIDENCE_WRITE_CANONICAL=1` for Playwright specs, or pass `--write-canonical` to the standalone scripts.

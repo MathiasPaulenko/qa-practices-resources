@@ -340,26 +340,34 @@ def shutdown_chart_mobile(trace_path, output):
 def main():
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--evidence-dir", type=Path, default=root / "evidence")
+    parser.add_argument("--evidence-dir", type=Path, default=root / "evidence", help="directory the measurement inputs are read from")
+    parser.add_argument("--write-canonical", action="store_true", help="write the SVGs into the evidence dir itself (maintenance operation)")
     args = parser.parse_args()
+    from evidence_compare import compare_with_canonical, default_run_dir
+
     evidence = args.evidence_dir
+    # inputs come from --evidence-dir (canonical by default); the SVG outputs land
+    # in a reproduction run dir unless --write-canonical explicitly targets the
+    # canonical evidence dir, keeping versioned artifacts untouched on rerenders
+    out_dir = args.evidence_dir if args.write_canonical else default_run_dir()
+    out_dir.mkdir(parents=True, exist_ok=True)
     performance_chart(
         evidence / "performance-baseline-qapractices.csv",
         evidence / "performance-baseline-qapractices.json",
-        evidence / "production-performance-baseline.svg",
+        out_dir / "production-performance-baseline.svg",
     )
     shutdown_chart(
         evidence / "graceful-shutdown-trace.json",
-        evidence / "graceful-shutdown-trace.svg",
+        out_dir / "graceful-shutdown-trace.svg",
     )
     performance_chart_mobile(
         evidence / "performance-baseline-qapractices.csv",
         evidence / "performance-baseline-qapractices.json",
-        evidence / "production-performance-baseline-mobile.svg",
+        out_dir / "production-performance-baseline-mobile.svg",
     )
     shutdown_chart_mobile(
         evidence / "graceful-shutdown-trace.json",
-        evidence / "graceful-shutdown-trace-mobile.svg",
+        out_dir / "graceful-shutdown-trace-mobile.svg",
     )
     for name in (
         "production-performance-baseline.svg",
@@ -367,7 +375,16 @@ def main():
         "production-performance-baseline-mobile.svg",
         "graceful-shutdown-trace-mobile.svg",
     ):
-        print(f"wrote {evidence / name}")
+        print(f"wrote {out_dir / name}")
+    if not args.write_canonical:
+        compare_with_canonical(out_dir, [
+            "production-performance-baseline.svg",
+            "graceful-shutdown-trace.svg",
+            "production-performance-baseline-mobile.svg",
+            "graceful-shutdown-trace-mobile.svg",
+        ])
+    else:
+        print("canonical evidence overwritten (--write-canonical); no comparison to report")
 
 
 if __name__ == "__main__":

@@ -14,7 +14,11 @@ progress bars go to stderr and are excluded; stdout is the report only.
 Nothing else is touched. Provenance of the capturing environment is recorded
 in evidence/manifest.json.
 
-Usage: python tools/capture_evidence.py
+Usage: python tools/capture_evidence.py [--write-canonical]
+
+Without the flag the transcripts land in runs/<timestamp>/evidence and the script
+prints a byte comparison against the canonical evidence; --write-canonical
+overwrites evidence/ and is the maintenance path.
 """
 
 from __future__ import annotations
@@ -30,7 +34,74 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE = ROOT / "evidence"
+CANONICAL = ROOT / "evidence"
+WRITE_CANONICAL = "--write-canonical" in sys.argv
+
+
+def resolve_evidence_dir() -> Path:
+    """Canonical evidence lives in evidence/; reproduction runs write to runs/<timestamp>/evidence.
+
+    Overwriting the canonical transcripts is a maintenance operation and requires
+    the explicit --write-canonical flag.
+    """
+    if WRITE_CANONICAL:
+        return CANONICAL
+    from datetime import datetime, timezone
+
+    return ROOT / "runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") / "evidence"
+
+
+EVIDENCE = resolve_evidence_dir()
+
+
+def compare_with_canonical(names: list[str]) -> bool:
+    """Print the reproduction-vs-canonical comparison for the files just written.
+
+    Transcripts are normalized to be byte-stable, so byte identity is the expected
+    outcome; any diff is evidence drift worth investigating. The manifest compares
+    as JSON so environment provenance does not count as drift.
+    """
+    if WRITE_CANONICAL:
+        print("canonical evidence overwritten (--write-canonical); no comparison to report")
+        return True
+    print(f"\nreproduction written under {EVIDENCE.relative_to(ROOT)} — canonical evidence untouched")
+    print("comparison vs canonical evidence:")
+    consistent = True
+    for name in sorted(names):
+        run_file = EVIDENCE / name
+        canonical_file = CANONICAL / name
+        if not canonical_file.exists():
+            print(f"  {name}: no canonical counterpart")
+            consistent = False
+            continue
+        if run_file.read_bytes() == canonical_file.read_bytes():
+            print(f"  {name}: byte-identical to canonical")
+            continue
+        run_norm = run_file.read_bytes().decode("utf-8").replace(chr(13) + chr(10), chr(10))
+        can_norm = canonical_file.read_bytes().decode("utf-8").replace(chr(13) + chr(10), chr(10))
+        if run_norm == can_norm:
+            print(f"  {name}: identical to canonical up to line endings")
+            continue
+        if name.endswith(".json"):
+            import json as _json
+
+            run_data = _json.loads(run_file.read_text(encoding="utf-8"))
+            canonical_data = _json.loads(canonical_file.read_text(encoding="utf-8"))
+            run_files = run_data.get("files", {})
+            canonical_files = canonical_data.get("files", {})
+            drifted = [n for n in canonical_files if run_files.get(n, {}).get("sha256") != canonical_files[n].get("sha256")]
+            if not drifted:
+                print(f"  {name}: transcript hashes match canonical (provenance differs only)")
+            else:
+                print(f"  {name}: hash drift in {', '.join(sorted(drifted))}")
+                consistent = False
+            continue
+        run_lines = run_file.read_text(encoding="utf-8").splitlines()
+        canonical_lines = canonical_file.read_text(encoding="utf-8").splitlines()
+        first_diff = next((i + 1 for i, (a, b) in enumerate(zip(run_lines, canonical_lines)) if a != b), None)
+        print(f"  {name}: DIFFERS from canonical (first difference at line {first_diff or 'length'})")
+        consistent = False
+    return consistent
 
 ELAPSED_RE = re.compile(r"in \d+\.\d+s")
 
@@ -221,7 +292,7 @@ def build_manifest(transcripts: dict[str, str]) -> str:
 
 
 def main() -> None:
-    EVIDENCE.mkdir(exist_ok=True)
+    EVIDENCE.mkdir(parents=True, exist_ok=True)
     transcripts: dict[str, str] = {}
     capture_green(transcripts)
     capture_gx_report(transcripts)
@@ -234,6 +305,7 @@ def main() -> None:
     for path in written:
         print(f"wrote {path.relative_to(ROOT)}")
     print(f"wrote {(EVIDENCE / 'manifest.json').relative_to(ROOT)}")
+    compare_with_canonical([*transcripts, "manifest.json"])
 
 
 if __name__ == "__main__":

@@ -19,11 +19,11 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 URL = "https://qapractices.com/playground/large-dom/locator-playground/?seed=42"
-OUT = (
-    Path(__file__).resolve().parent.parent
-    / "evidence"
-    / "locator-playground-wide-vs-anchored-seed-42-2026-12-25.json"
-)
+import sys as _sys
+
+from evidence_output import compare_json_leaves, resolve_evidence_dir  # noqa: E402
+
+OUT = resolve_evidence_dir("--write-canonical" in _sys.argv) / "locator-playground-wide-vs-anchored-seed-42-2026-12-25.json"
 
 
 def evaluate(page, locator: str, kind: str = "css") -> dict:
@@ -99,6 +99,19 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {OUT}")
+    if "--write-canonical" not in _sys.argv:
+        from evidence_output import CANONICAL
+
+        print()
+        print(f"reproduction written under {OUT.parent.relative_to(Path(__file__).resolve().parent.parent)} — canonical evidence untouched")
+        print("comparison vs canonical evidence:")
+        canonical_file = CANONICAL / OUT.name
+        if canonical_file.exists():
+            compare_json_leaves(OUT, canonical_file, OUT.name)
+        else:
+            print(f"  {OUT.name}: no canonical counterpart")
+    else:
+        print("canonical evidence overwritten (--write-canonical); no comparison to report")
 
 
 if __name__ == "__main__":

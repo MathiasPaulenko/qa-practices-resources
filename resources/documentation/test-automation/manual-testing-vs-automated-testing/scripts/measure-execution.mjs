@@ -12,6 +12,7 @@ import {
   submitOnce,
   summarizeDurations,
 } from '../shared/registration.mjs';
+import { outPath, reportComparison } from '../shared/evidence-output.mjs';
 
 const viewport = { width: 1280, height: 1000 };
 const keyDelayMs = 120;
@@ -94,7 +95,8 @@ const evidence = {
   },
 };
 
-writeFileSync(new URL('../evidence/execution-measurement.json', import.meta.url), `${JSON.stringify(evidence, null, 2)}\n`);
+writeFileSync(outPath('evidence/execution-measurement.json'), `${JSON.stringify(evidence, null, 2)}\n`);
+reportComparison(['evidence/execution-measurement.json']);
 console.log(JSON.stringify({
   manualMedianMs: evidence.manualPaced.medianMs,
   manualRangeMs: [evidence.manualPaced.minMs, evidence.manualPaced.maxMs],

@@ -153,10 +153,19 @@ def generate_svg(matrix: dict) -> str:
 
 
 def main() -> None:
+    import sys
+
+    from evidence_output import compare_with_canonical, resolve_evidence_dir
+
+    out_dir = resolve_evidence_dir("--write-canonical" in sys.argv)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_out = out_dir / JSON_OUT.name
+    svg_out = out_dir / SVG_OUT.name
     matrix = build_matrix()
-    JSON_OUT.write_text(json.dumps(matrix, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    SVG_OUT.write_text(generate_svg(matrix), encoding="utf-8", newline="")
-    print(f"wrote {JSON_OUT} and {SVG_OUT}: {matrix['counts']}")
+    json_out.write_text(json.dumps(matrix, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    svg_out.write_text(generate_svg(matrix), encoding="utf-8", newline="")
+    print(f"wrote {json_out} and {svg_out}: {matrix['counts']}")
+    compare_with_canonical(out_dir, ["negative-control-matrix.json", "negative-control-matrix.svg"])
 
 
 if __name__ == "__main__":

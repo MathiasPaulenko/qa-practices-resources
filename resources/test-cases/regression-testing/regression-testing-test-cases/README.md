@@ -39,3 +39,7 @@ This harness is not designed to be green no matter what. TC-REG-010 includes see
 The evidence JSON is data, not a screenshot of code. It records the baseline and variant mutation sets, the zero-mutation control, screenshot hashes for the byte comparisons, the four unstable regions and the limited/unlimited stock measurements.
 
 Site resource: [qapractices.com/test-cases/regression-testing-test-cases](https://qapractices.com/test-cases/regression-testing-test-cases)
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After writing, the script prints a comparison of the fresh run against the canonical evidence. Rewriting the canonical evidence is a maintenance operation: set `EVIDENCE_WRITE_CANONICAL=1` for Playwright specs, or pass `--write-canonical` to the standalone scripts.

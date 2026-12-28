@@ -17,6 +17,43 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 JAVA_DIR = ROOT / "java"
 EVIDENCE_DIR = ROOT / "evidence"
+
+
+def resolve_output_dir(write_canonical: bool) -> Path:
+    """Canonical evidence lives in evidence/; reproduction runs write to runs/<timestamp>/evidence."""
+    if write_canonical:
+        return EVIDENCE_DIR
+    import sys as _sys
+    from datetime import datetime, timezone
+
+    return ROOT / "runs" / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") / "evidence"
+
+
+def compare_with_canonical(out_dir: Path, names) -> None:
+    """Print the reproduction-vs-canonical comparison for the artifacts just written."""
+    if out_dir == EVIDENCE_DIR:
+        print("canonical evidence overwritten (--write-canonical); no comparison to report")
+        return
+    print()
+    print(f"reproduction written under {out_dir.relative_to(ROOT)} — canonical evidence untouched")
+    print("comparison vs canonical evidence:")
+    for name in sorted(names):
+        run_file = out_dir / name
+        canonical_file = EVIDENCE_DIR / name
+        if not canonical_file.exists():
+            print(f"  {name}: no canonical counterpart")
+            continue
+        if run_file.read_bytes() == canonical_file.read_bytes():
+            print(f"  {name}: byte-identical to canonical")
+            continue
+        run_norm = run_file.read_bytes().decode("utf-8").replace(chr(13) + chr(10), chr(10))
+        can_norm = canonical_file.read_bytes().decode("utf-8").replace(chr(13) + chr(10), chr(10))
+        if run_norm == can_norm:
+            print(f"  {name}: identical to canonical up to line endings")
+        elif name.endswith(".csv") or name.endswith(".txt"):
+            print(f"  {name}: measurement data differs from canonical (expected — race timing is inherently variable)")
+        else:
+            print(f"  {name}: differs from canonical (inspect run output)")
 FONT = "system-ui,Segoe UI,Arial,sans-serif"
 
 
@@ -246,9 +283,15 @@ def main():
         action="store_true",
         help="render the SVG charts and mode CSV from versioned evidence without rerunning Java",
     )
+    parser.add_argument(
+        "--write-canonical",
+        action="store_true",
+        help="overwrite the versioned canonical evidence (maintenance operation)",
+    )
     args = parser.parse_args()
 
-    EVIDENCE_DIR.mkdir(exist_ok=True)
+    out_dir = resolve_output_dir(args.write_canonical)
+    out_dir.mkdir(parents=True, exist_ok=True)
     if args.render_only:
         csv_output = (EVIDENCE_DIR / "variability-runs.csv").read_text(encoding="utf-8")
     else:
@@ -260,22 +303,38 @@ def main():
             inventory_safe = run(["java", "-cp", tmp, "RaceDemo", "inventory-safe"])
             csv_output = run(["java", "-cp", tmp, "RaceDemo", "csv", "10"])
 
-        (EVIDENCE_DIR / "unsafe-output.txt").write_text(unsafe, encoding="utf-8", newline="\n")
-        (EVIDENCE_DIR / "safe-output.txt").write_text(safe, encoding="utf-8", newline="\n")
-        (EVIDENCE_DIR / "inventory-safe-output.txt").write_text(inventory_safe, encoding="utf-8", newline="\n")
-        (EVIDENCE_DIR / "variability-runs.csv").write_text(csv_output, encoding="utf-8", newline="\n")
+        (out_dir / "unsafe-output.txt").write_text(unsafe, encoding="utf-8", newline="\n")
+        (out_dir / "safe-output.txt").write_text(safe, encoding="utf-8", newline="\n")
+        (out_dir / "inventory-safe-output.txt").write_text(inventory_safe, encoding="utf-8", newline="\n")
+        (out_dir / "variability-runs.csv").write_text(csv_output, encoding="utf-8", newline="\n")
 
     rows = list(csv.DictReader(csv_output.splitlines()))
-    chart(rows, EVIDENCE_DIR / "lost-update-variability.svg", 640, 360, mobile=False)
-    chart(rows, EVIDENCE_DIR / "lost-update-variability-mobile.svg", 360, 360, mobile=True)
+    chart(rows, out_dir / "lost-update-variability.svg", 640, 360, mobile=False)
+    chart(rows, out_dir / "lost-update-variability-mobile.svg", 360, 360, mobile=True)
 
+    mode_source = EVIDENCE_DIR if args.render_only else out_dir
     mode_records = [
-        parse_mode_output(mode, (EVIDENCE_DIR / f"{mode}-output.txt").read_text(encoding="utf-8"))
+        parse_mode_output(mode, (mode_source / f"{mode}-output.txt").read_text(encoding="utf-8"))
         for mode in ["unsafe", "inventory-safe", "safe"]
     ]
-    write_mode_csv(mode_records, EVIDENCE_DIR / "mode-comparison.csv")
-    mode_chart(mode_records, EVIDENCE_DIR / "race-mode-comparison.svg", 640, 410, mobile=False)
-    mode_chart(mode_records, EVIDENCE_DIR / "race-mode-comparison-mobile.svg", 360, 470, mobile=True)
+    write_mode_csv(mode_records, out_dir / "mode-comparison.csv")
+    mode_chart(mode_records, out_dir / "race-mode-comparison.svg", 640, 410, mobile=False)
+    mode_chart(mode_records, out_dir / "race-mode-comparison-mobile.svg", 360, 470, mobile=True)
+
+    artifacts = [
+        "unsafe-output.txt",
+        "safe-output.txt",
+        "inventory-safe-output.txt",
+        "variability-runs.csv",
+        "lost-update-variability.svg",
+        "lost-update-variability-mobile.svg",
+        "mode-comparison.csv",
+        "race-mode-comparison.svg",
+        "race-mode-comparison-mobile.svg",
+    ]
+    if args.render_only:
+        artifacts = [name for name in artifacts if name.endswith((".svg",)) or name == "mode-comparison.csv"]
+    compare_with_canonical(out_dir, artifacts)
 
     if args.render_only:
         print("rendered variability and mode-comparison SVG charts from versioned evidence")

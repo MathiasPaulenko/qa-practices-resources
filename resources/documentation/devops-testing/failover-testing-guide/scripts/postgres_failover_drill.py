@@ -15,7 +15,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 POSTGRES_DIR = ROOT / "postgres"
-EVIDENCE_DIR = ROOT / "evidence"
+import sys as _sys
+
+_sys.path.insert(0, str(ROOT / "scripts"))
+from evidence_output import resolve_subdir  # noqa: E402
+
+# canonical outputs live in evidence/; reproduction runs write to runs/<timestamp>/evidence
+# unless --write-canonical explicitly requests the maintenance overwrite
+EVIDENCE_DIR = resolve_subdir("evidence", "--write-canonical" in _sys.argv)
 IMAGE = "postgres:15-bookworm"
 NETWORK = "failover-lab-net"
 PRIMARY = "failover-pg-primary"
@@ -528,6 +535,24 @@ def main() -> int:
         summary_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
         print(f"wrote {summary_path}")
         print(json.dumps(summary["metrics"], indent=2))
+        if not "--write-canonical" in _sys.argv:
+            sys.path.insert(0, str(ROOT / "scripts"))
+            from evidence_output import compare_json_leaves
+
+            print()
+            print(f"reproduction written under {EVIDENCE_DIR.relative_to(ROOT)} — canonical evidence untouched")
+            print("comparison vs canonical evidence:")
+            canonical_dir = ROOT / "evidence"
+            for written in sorted(EVIDENCE_DIR.glob("*.json")):
+                prefix = written.name.rsplit("-", 1)[0]
+                candidates = sorted(canonical_dir.glob(prefix + "-*.json"))
+                if not candidates:
+                    print(f"  {written.name}: no canonical counterpart")
+                    continue
+                print(f"  {written.name} vs canonical {candidates[-1].name}:")
+                compare_json_leaves(written, candidates[-1], written.name)
+        else:
+            print("canonical evidence overwritten (--write-canonical); no comparison to report")
         return 0
     finally:
         if not args.keep:

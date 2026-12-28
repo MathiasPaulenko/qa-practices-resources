@@ -10,8 +10,17 @@ from xml.sax.saxutils import escape
 
 RESOURCE_DIR = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = RESOURCE_DIR / "evidence" / "retest-password-reset-seed-42.json"
-OUTPUT_PATH = RESOURCE_DIR / "evidence" / "retest-password-reset-seed-42-timeline.svg"
-MOBILE_OUTPUT_PATH = RESOURCE_DIR / "evidence" / "retest-password-reset-seed-42-timeline-mobile.svg"
+import sys as _sys
+
+sys_path = str(TESTS_DIR) if (TESTS_DIR := Path(__file__).resolve().parent) else ""
+if sys_path not in _sys.path:
+    _sys.path.insert(0, sys_path)
+from evidence_output import compare_with_canonical, resolve_evidence_dir  # noqa: E402
+
+_WRITE_CANONICAL = "--write-canonical" in _sys.argv
+_OUT_DIR = resolve_evidence_dir(_WRITE_CANONICAL)
+OUTPUT_PATH = _OUT_DIR / "retest-password-reset-seed-42-timeline.svg"
+MOBILE_OUTPUT_PATH = _OUT_DIR / "retest-password-reset-seed-42-timeline-mobile.svg"
 
 EXPECTED_ACTIONS = [
     "clean-seed-42-state",
@@ -216,6 +225,7 @@ def main() -> int:
     MOBILE_OUTPUT_PATH.write_text(render_mobile(events, digest), encoding="utf-8", newline="\n")
     print(f"wrote {OUTPUT_PATH} sha256={sha256(OUTPUT_PATH)}")
     print(f"wrote {MOBILE_OUTPUT_PATH} sha256={sha256(MOBILE_OUTPUT_PATH)}")
+    compare_with_canonical(_OUT_DIR, ["retest-password-reset-seed-42-timeline.svg", "retest-password-reset-seed-42-timeline-mobile.svg"])
     return 0
 
 

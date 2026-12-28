@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { platform, release } from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import {
   EXPECTED_REFERENCE,
@@ -11,6 +10,7 @@ import {
   registrationUrl,
   submitOnce,
 } from '../shared/registration.mjs';
+import { outPath, reportComparison } from '../shared/evidence-output.mjs';
 
 const viewport = { width: 1280, height: 1400 };
 const browser = await chromium.launch({ headless: true });
@@ -32,10 +32,10 @@ if (problemClass === 0 || horizontalOverflowPx === 0) {
   throw new Error(`Layout-broken phenomenon absent: class count ${problemClass}, overflow ${horizontalOverflowPx}px. Refusing to capture evidence of a healthy layout.`);
 }
 
-const pngPath = new URL('../assets/layout-broken-functional-pass-seed-42.png', import.meta.url);
-const webpPath = new URL('../assets/layout-broken-functional-pass-seed-42.webp', import.meta.url);
-await page.locator('#pf-registration-lab').screenshot({ path: fileURLToPath(pngPath) });
-execFileSync('ffmpeg', ['-y', '-i', fileURLToPath(pngPath), '-quality', '82', fileURLToPath(webpPath)], { stdio: 'ignore' });
+const pngPath = outPath('assets/layout-broken-functional-pass-seed-42.png');
+const webpPath = outPath('assets/layout-broken-functional-pass-seed-42.webp');
+await page.locator('#pf-registration-lab').screenshot({ path: pngPath });
+execFileSync('ffmpeg', ['-y', '-i', pngPath, '-quality', '82', webpPath], { stdio: 'ignore' });
 const evidence = {
   experiment: 'layout-broken-functional-oracle-limit',
   measuredAt: new Date().toISOString(),
@@ -57,6 +57,7 @@ const evidence = {
   os: `${platform()} ${release()}`,
 };
 
-writeFileSync(new URL('../evidence/layout-broken-evidence.json', import.meta.url), `${JSON.stringify(evidence, null, 2)}\n`);
+writeFileSync(outPath('evidence/layout-broken-evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
 await browser.close();
 console.log(JSON.stringify({ response: result.response, reference: result.reference, horizontalOverflowPx, image: evidence.image }, null, 2));
+reportComparison(['evidence/layout-broken-evidence.json', 'assets/layout-broken-functional-pass-seed-42.webp']);

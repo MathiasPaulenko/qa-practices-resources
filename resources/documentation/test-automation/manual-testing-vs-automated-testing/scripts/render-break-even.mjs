@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { outPath, reportComparison } from '../shared/evidence-output.mjs';
 
 const inputs = JSON.parse(readFileSync(new URL('../data/break-even-inputs.json', import.meta.url), 'utf8'));
 const scenarios = inputs.scenarios.map((scenario) => {
@@ -98,7 +99,8 @@ const mobileSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="219" height="7
   </g>
 </svg>`;
 
-writeFileSync(new URL('../assets/break-even-cost-curves.svg', import.meta.url), `${svg}\n`);
-writeFileSync(new URL('../assets/break-even-cost-curves-mobile.svg', import.meta.url), `${mobileSvg}\n`);
-writeFileSync(new URL('../evidence/break-even-scenarios.json', import.meta.url), `${JSON.stringify({ model: inputs.model, unit: inputs.unit, scenarios }, null, 2)}\n`);
+writeFileSync(outPath('assets/break-even-cost-curves.svg'), `${svg}\n`);
+writeFileSync(outPath('assets/break-even-cost-curves-mobile.svg'), `${mobileSvg}\n`);
+writeFileSync(outPath('evidence/break-even-scenarios.json'), `${JSON.stringify({ model: inputs.model, unit: inputs.unit, scenarios }, null, 2)}\n`);
+reportComparison(['evidence/break-even-scenarios.json', 'assets/break-even-cost-curves.svg', 'assets/break-even-cost-curves-mobile.svg']);
 console.log(JSON.stringify(scenarios.map(({ id, breakEvenRuns, perRunSavingMinutes, netAutomationInvestmentMinutes }) => ({ id, breakEvenRuns, perRunSavingMinutes, netAutomationInvestmentMinutes })), null, 2));

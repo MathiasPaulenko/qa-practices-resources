@@ -26,6 +26,7 @@ resources.json
 # Java/Maven
 target/
 test-results/
+runs/
 
 # Playwright generated artifacts
 playwright-report/

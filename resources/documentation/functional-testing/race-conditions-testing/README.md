@@ -70,3 +70,7 @@ The CSV intentionally has no timestamp: the artifact records one measured run, n
 ## Related resource
 
 - [Race Condition Testing: Reproduce Bugs Before Production](https://qapractices.com/documentation/race-conditions-testing/) — the reproduction strategy, oracle comparison, CI policy and async UI lab that this Java pack supports.
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After writing, the script prints a comparison of the fresh run against the canonical evidence (byte equality where the artifact is deterministic, key fields where it is measurement data). Rewriting the canonical evidence is a maintenance operation and requires the explicit `--write-canonical` flag.

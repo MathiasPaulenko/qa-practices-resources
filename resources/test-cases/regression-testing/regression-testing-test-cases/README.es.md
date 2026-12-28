@@ -39,3 +39,7 @@ Este harness no está diseñado para pasar siempre en verde. TC-REG-010 incluye 
 El JSON de evidencia contiene datos, no una captura de código. Registra los conjuntos de mutaciones baseline y variant, el control sin mutaciones, los hashes de las capturas usadas en las comparaciones de bytes, las cuatro regiones inestables y las mediciones de stock limited/unlimited.
 
 Recurso del sitio: [qapractices.com/es/test-cases/regression-testing-test-cases](https://qapractices.com/es/test-cases/regression-testing-test-cases)
+
+## Reproducción vs evidencia canónica
+
+Por defecto la salida cae en `runs/<timestamp>/` en lugar de sobrescribir `evidence/` — la evidencia versionada es el registro canónico que el sitio cita, y la reproducción nunca la toca. Al terminar, el script imprime una comparación de la corrida nueva contra la evidencia canónica. Reescribir la evidencia canónica es una operación de mantenimiento: define `EVIDENCE_WRITE_CANONICAL=1` para los specs de Playwright, o pasa `--write-canonical` a los scripts independientes.

@@ -16,7 +16,18 @@ TESTS_DIR = Path(__file__).resolve().parent
 RESOURCE_DIR = TESTS_DIR.parent
 COMPANION_ROOT = RESOURCE_DIR.parents[3]
 DEFAULT_WEB_ROOT = COMPANION_ROOT.parent / "qa-practices-web"
-COMPANION_EVIDENCE_DIR = RESOURCE_DIR / "evidence"
+import sys as _sys
+
+sys_path = str(TESTS_DIR)
+if sys_path not in _sys.path:
+    _sys.path.insert(0, sys_path)
+from evidence_output import CANONICAL as _CANONICAL
+from evidence_output import compare_json_leaves, resolve_evidence_dir  # noqa: E402
+
+# canonical evidence lives in evidence/; reproduction runs write to runs/<timestamp>/evidence
+# unless --write-canonical explicitly requests the maintenance overwrite
+WRITE_CANONICAL = "--write-canonical" in _sys.argv
+COMPANION_EVIDENCE_DIR = resolve_evidence_dir(WRITE_CANONICAL)
 COMPANION_VIDEO_OUTPUT = COMPANION_EVIDENCE_DIR / "retest-password-reset-seed-42.mp4"
 COMPANION_KEYFRAMES_OUTPUT = COMPANION_EVIDENCE_DIR / "retest-password-reset-keyframes-seed-42.webp"
 COMPANION_MANIFEST_OUTPUT = COMPANION_EVIDENCE_DIR / "retest-password-reset-seed-42.json"
@@ -376,7 +387,7 @@ def write_manifest(capture: dict, web_root: Path | None) -> dict:
         "rawCaptureDigests": [raw_meta],
     }
     payload = json.dumps(manifest, indent=2) + "\n"
-    if web_root is not None:
+    if web_root is not None and WRITE_CANONICAL:
         web_video, web_keyframes, web_manifest = web_output_paths(web_root)
         web_video.parent.mkdir(parents=True, exist_ok=True)
         web_manifest.parent.mkdir(parents=True, exist_ok=True)
@@ -384,6 +395,20 @@ def write_manifest(capture: dict, web_root: Path | None) -> dict:
         shutil.copy2(COMPANION_KEYFRAMES_OUTPUT, web_keyframes)
         web_manifest.write_text(payload, encoding="utf-8")
     COMPANION_MANIFEST_OUTPUT.write_text(payload, encoding="utf-8")
+    if not WRITE_CANONICAL:
+        print()
+        print(f"reproduction written under {COMPANION_EVIDENCE_DIR.relative_to(RESOURCE_DIR)} — canonical evidence untouched")
+        print("comparison vs canonical evidence:")
+        for artifact in (COMPANION_VIDEO_OUTPUT, COMPANION_KEYFRAMES_OUTPUT, COMPANION_MANIFEST_OUTPUT):
+            canonical_file = _CANONICAL / artifact.name
+            if not canonical_file.exists():
+                print(f"  {artifact.name}: no canonical counterpart")
+            elif artifact.suffix == ".json":
+                compare_json_leaves(artifact, canonical_file, artifact.name)
+            else:
+                print(f"  {artifact.name}: media artifact re-captured (bytes differ per capture by design; canonical sha in the manifest)")
+    else:
+        print("canonical evidence overwritten (--write-canonical); no comparison to report")
     return manifest
 
 

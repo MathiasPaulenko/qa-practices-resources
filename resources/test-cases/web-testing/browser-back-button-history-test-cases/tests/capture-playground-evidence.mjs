@@ -1,5 +1,6 @@
 import { chromium } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
+import { outPath, reportComparison } from './evidence-output.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -197,5 +198,6 @@ const evidence = {
 };
 await browser.close();
 validateEvidence(evidence);
-writeFileSync(join(root, 'evidence', 'playground-spa-redirect-evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
+writeFileSync(outPath('evidence/playground-spa-redirect-evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
+reportComparison(['evidence/playground-spa-redirect-evidence.json']);
 console.log('wrote evidence/playground-spa-redirect-evidence.json');

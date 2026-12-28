@@ -93,3 +93,7 @@ Estos harnesses discriminan en vez de limitarse a producir una salida tranquiliz
 - `python scripts/graceful-shutdown-evidence.py --delay 0.1` es el sabotaje rápido: el request termina antes de SIGTERM, así que el harness falla porque el camino de drenaje nunca se ejercitó.
 
 Recurso en el sitio: [qapractices.com/es/checklists/production-deployment-testing-checklist](https://qapractices.com/es/checklists/production-deployment-testing-checklist)
+
+## Reproducción vs evidencia canónica
+
+Por defecto la salida cae en `runs/<timestamp>/` en lugar de sobrescribir `evidence/` — la evidencia versionada es el registro canónico que el sitio cita, y la reproducción nunca la toca. Al terminar, el script imprime una comparación de la corrida nueva contra la evidencia canónica (igualdad byte a byte cuando el artefacto es determinista, campos clave cuando son datos de medición). Reescribir la evidencia canónica es una operación de mantenimiento y requiere el flag explícito `--write-canonical`.

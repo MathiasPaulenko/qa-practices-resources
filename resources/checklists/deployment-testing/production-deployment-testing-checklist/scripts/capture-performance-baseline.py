@@ -80,8 +80,16 @@ def main():
     parser.add_argument("--warmups", type=int, default=1)
     parser.add_argument("--pause-ms", type=int, default=200)
     parser.add_argument("--timeout", type=int, default=20)
-    parser.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parents[1] / "evidence")
+    parser.add_argument("--out-dir", type=Path, default=None)
+    parser.add_argument("--write-canonical", action="store_true", help="overwrite the versioned canonical evidence (maintenance operation)")
     args = parser.parse_args()
+
+    from evidence_compare import compare_with_canonical, resolve_output_dir
+
+    if args.out_dir is None:
+        args.out_dir = resolve_output_dir(args.write_canonical)
+    elif args.write_canonical:
+        raise SystemExit("--out-dir and --write-canonical are mutually exclusive")
 
     if args.samples < 5:
         raise SystemExit("--samples must be at least 5 for a meaningful baseline")
@@ -133,6 +141,7 @@ def main():
     json_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {csv_path} ({len(rows)} rows)")
     print(f"wrote {json_path}: ttfb p50={summary['summaryMs']['ttfbP50']}ms p95={summary['summaryMs']['ttfbP95']}ms")
+    compare_with_canonical(args.out_dir, ["performance-baseline-qapractices.csv", "performance-baseline-qapractices.json"])
 
 
 if __name__ == "__main__":

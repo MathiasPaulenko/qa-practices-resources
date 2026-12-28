@@ -26,8 +26,15 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE_DIR = ROOT / "evidence"
-ARTIFACTS_DIR = ROOT / "artifacts"
+import sys as _sys
+
+_sys.path.insert(0, str(ROOT / "scripts"))
+from evidence_output import resolve_subdir  # noqa: E402
+
+# canonical outputs live in evidence/; reproduction runs write to runs/<timestamp>/evidence
+# unless --write-canonical explicitly requests the maintenance overwrite
+EVIDENCE_DIR = resolve_subdir("evidence", "--write-canonical" in _sys.argv)
+ARTIFACTS_DIR = resolve_subdir("artifacts", "--write-canonical" in _sys.argv)
 ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[a-zA-Z]")
 
 

@@ -62,3 +62,7 @@ python capture_evidence.py
 The capture writes the mp4 clips, webp keyframe composites and `evidence/capture-manifest.json`. Videos are h264 baseline, `yuv420p`, even dimensions, `+faststart`, crf 28. The same files are copied byte-identical into the web repository under `src/assets/images/evidence/ai-testing-prompts-for-qa-engineers/`.
 
 Model outputs are captured artifacts. Re-running the experiment can produce different text even with the same model, seed-like settings and prompt.
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After writing, the script prints a comparison of the fresh run against the canonical evidence (byte equality where the artifact is deterministic, key fields where it is measurement data). Rewriting the canonical evidence is a maintenance operation and requires the explicit `--write-canonical` flag.

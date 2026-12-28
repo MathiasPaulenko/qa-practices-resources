@@ -35,3 +35,7 @@ El smoke test usa solo loopback local salvo que definas explícitamente `SMOKE_B
 ## Caso discriminable
 
 El validador está diseñado para fallar cuando un control desaparece. Por ejemplo, cambiar `contents: read` por `contents: write` en el workflow de GitHub debe hacer fallar `token-read-only`, y quitar `resource_group` del job de deploy de GitLab debe hacer fallar `serialized-deployment-resource-group`. Esos caminos negativos están cubiertos en `tests/test_validate_pipeline_controls.py`.
+
+## Reproducción vs evidencia canónica
+
+Por defecto la salida cae en `runs/<timestamp>/` en lugar de sobrescribir `evidence/` — la evidencia versionada es el registro canónico que el sitio cita, y la reproducción nunca la toca. Al terminar, el script imprime una comparación de la corrida nueva contra la evidencia canónica (igualdad byte a byte cuando el artefacto es determinista, campos clave cuando son datos de medición). Reescribir la evidencia canónica es una operación de mantenimiento y requiere el flag explícito `--write-canonical`.

@@ -8,8 +8,17 @@ function sha256(buffer: Buffer): string {
   return createHash('sha256').update(buffer).digest('hex');
 }
 
+// canonical evidence lives in evidence/; reproduction runs write to runs/<timestamp>/evidence
+// unless EVIDENCE_WRITE_CANONICAL=1 explicitly requests the maintenance overwrite
+const runStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..+$/, '');
+
+function evidenceDirectory(): string {
+  if (process.env.EVIDENCE_WRITE_CANONICAL === '1') return join(process.cwd(), 'evidence');
+  return join(process.cwd(), 'runs', runStamp, 'evidence');
+}
+
 function writeEvidence(patch: Record<string, unknown>): void {
-  const directory = join(process.cwd(), 'evidence');
+  const directory = evidenceDirectory();
   mkdirSync(directory, { recursive: true });
   const file = join(directory, 'visual-config-evidence.json');
   const current = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown> : {};

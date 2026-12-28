@@ -62,3 +62,7 @@ python capture_evidence.py
 La captura escribe los clips mp4, los composites webp y `evidence/capture-manifest.json`. Los vídeos son h264 baseline, `yuv420p`, dimensiones pares, `+faststart`, crf 28. Los mismos archivos se copian byte-idénticos al repositorio web en `src/assets/images/evidence/ai-testing-prompts-for-qa-engineers/`.
 
 Las salidas de modelos son artefactos capturados. Volver a ejecutar el experimento puede producir texto distinto incluso con el mismo modelo, configuración y prompt.
+
+## Reproducción vs evidencia canónica
+
+Por defecto la salida cae en `runs/<timestamp>/` en lugar de sobrescribir `evidence/` — la evidencia versionada es el registro canónico que el sitio cita, y la reproducción nunca la toca. Al terminar, el script imprime una comparación de la corrida nueva contra la evidencia canónica (igualdad byte a byte cuando el artefacto es determinista, campos clave cuando son datos de medición). Reescribir la evidencia canónica es una operación de mantenimiento y requiere el flag explícito `--write-canonical`.

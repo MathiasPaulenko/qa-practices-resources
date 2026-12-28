@@ -224,6 +224,7 @@ def capture_trace(output, port, delay):
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(trace, indent=2) + "\n", encoding="utf-8")
         print(f"wrote {output}: drain={summary['drainAfterSigtermMs']}ms probe={summary['newProbeResult']}")
+        compare_with_canonical(output.parent, ["graceful-shutdown-trace.json"])
 
 
 def main():
@@ -232,8 +233,15 @@ def main():
     parser.add_argument("--port", type=int, default=18766)
     parser.add_argument("--delay", type=float, default=1.8)
     parser.add_argument("--log", type=Path, default=Path("server-events.jsonl"), help=argparse.SUPPRESS)
-    parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "evidence" / "graceful-shutdown-trace.json")
+    parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--write-canonical", action="store_true", help="overwrite the versioned canonical evidence (maintenance operation)")
     args = parser.parse_args()
+    from evidence_compare import CANONICAL, compare_with_canonical, resolve_output_dir
+
+    if args.output is not None and args.write_canonical:
+        raise SystemExit("--output and --write-canonical are mutually exclusive")
+    if args.output is None:
+        args.output = resolve_output_dir(args.write_canonical) / "graceful-shutdown-trace.json"
     if args.server:
         run_server(args.port, args.delay, args.log)
     else:

@@ -119,3 +119,7 @@ La matriz no finge que todo se puede automatizar en navegador:
 - `manual-ux`: requiere verificación humana en navegador, password manager o tecnología asistiva.
 
 Recurso del sitio: [qapractices.com/es/test-cases/password-reset-test-cases](https://qapractices.com/es/test-cases/password-reset-test-cases)
+
+## Reproducción vs evidencia canónica
+
+Por defecto la salida cae en `runs/<timestamp>/` en lugar de sobrescribir `evidence/` — la evidencia versionada es el registro canónico que el sitio cita, y la reproducción nunca la toca. Al terminar, la salida incluye una comparación de la captura nueva contra la evidencia canónica (campos clave para datos de medición, igualdad byte a byte para artefactos deterministas). Reescribir la evidencia canónica es una operación de mantenimiento: pasa `--write-canonical` a pytest (los scripts aceptan el mismo flag directamente).

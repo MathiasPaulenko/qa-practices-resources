@@ -84,11 +84,19 @@ def generate_chart(data: dict) -> str:
 
 
 def main() -> None:
+    import sys
+
+    from evidence_output import compare_with_canonical, resolve_evidence_dir
+
+    out_dir = resolve_evidence_dir("--write-canonical" in sys.argv)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / OUT_PATH.name
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     svg = generate_chart(data)
-    OUT_PATH.write_text(svg, encoding="utf-8", newline="")
+    out_path.write_text(svg, encoding="utf-8", newline="")
     print(f"wrote {OUT_PATH} ({len(svg)} chars)")
 
 
 if __name__ == "__main__":
     main()
+    compare_with_canonical(out_dir, ["enumeration-timing.svg"])

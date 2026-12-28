@@ -112,8 +112,13 @@ def run_scenario(model: str, scenario: str, force: bool) -> dict[str, str]:
     filled = fill_meta_prompt(template, values)
 
     model_slug = safe_name(model)
-    outputs = ROOT / "outputs"
-    outputs.mkdir(exist_ok=True)
+    import sys as _sys
+
+    from evidence_output import resolve_subdir
+
+    # canonical experiment outputs live in outputs/; reproduction runs write to runs/<timestamp>/outputs
+    outputs = resolve_subdir("outputs", "--write-canonical" in _sys.argv)
+    outputs.mkdir(parents=True, exist_ok=True)
     filled_path = outputs / f"filled-meta-prompt-{scenario}.txt"
     generated_prompt_path = outputs / f"generated-prompt-{model_slug}-{scenario}.txt"
     strong_output_path = outputs / f"strong-output-{model_slug}-{scenario}.md"
@@ -165,9 +170,27 @@ def main() -> int:
         },
         "results": results,
     }
-    (ROOT / "outputs" / f"experiment-manifest-{safe_name(args.model)}.json").write_text(
+    from evidence_output import CANONICAL as _CANONICAL
+    from evidence_output import compare_json_leaves, resolve_subdir
+
+    write_canonical = "--write-canonical" in sys.argv
+    manifest_dir = resolve_subdir("outputs", write_canonical)
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = manifest_dir / f"experiment-manifest-{safe_name(args.model)}.json"
+    manifest_path.write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
+    if not write_canonical:
+        print()
+        print(f"reproduction written under {manifest_dir.relative_to(ROOT)} — canonical evidence untouched")
+        print("comparison vs canonical evidence:")
+        canonical_manifest = _CANONICAL.parent / "outputs" / manifest_path.name
+        if canonical_manifest.exists():
+            compare_json_leaves(manifest_path, canonical_manifest, manifest_path.name)
+        else:
+            print(f"  {manifest_path.name}: no canonical counterpart")
+    else:
+        print("canonical evidence overwritten (--write-canonical); no comparison to report")
     print(json.dumps({"elapsed_seconds": round(time.time() - started, 2), "results": results}, indent=2))
     return 0
 

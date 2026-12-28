@@ -49,3 +49,7 @@ The negative control is deliberate: run the same tests with `AUTH_MOCK_MODE=vuln
 The timing charts are evidence, not live instrumentation: `capture_timing_evidence.py` was run once against the embedded mock and its output is versioned in `evidence/backend-timing-data.json`. `generate_timing_charts.py` turns that JSON into `enumeration-timing.svg` and `throttling-ramp.svg` deterministically — the same input always produces the same bytes, so a verifier can rebuild the charts and compare hashes instead of trusting images. The same SVGs are published byte-identical on the resource page.
 
 Site resource: [qapractices.com/test-cases/login-test-cases](https://qapractices.com/test-cases/login-test-cases)
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After the run, the output includes a comparison of the fresh capture against the canonical evidence (key fields for measurement data, byte equality for deterministic artifacts). Rewriting the canonical evidence is a maintenance operation: pass `--write-canonical` to pytest (scripts accept the same flag directly).

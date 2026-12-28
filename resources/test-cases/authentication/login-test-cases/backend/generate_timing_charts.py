@@ -137,14 +137,21 @@ def generate_throttling_chart(data: dict) -> str:
 
 
 def main() -> None:
+    import sys
+
+    from evidence_output import compare_with_canonical, resolve_evidence_dir
+
+    out_dir = resolve_evidence_dir("--write-canonical" in sys.argv)
+    out_dir.mkdir(parents=True, exist_ok=True)
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     outputs = {
         "enumeration-timing.svg": generate_enumeration_chart(data),
         "throttling-ramp.svg": generate_throttling_chart(data),
     }
     for name, svg in outputs.items():
-        (OUT_DIR / name).write_text(svg, encoding="utf-8", newline="")
-        print(f"wrote {OUT_DIR / name} ({len(svg)} chars)")
+        (out_dir / name).write_text(svg, encoding="utf-8", newline="")
+        print(f"wrote {out_dir / name} ({len(svg)} chars)")
+    compare_with_canonical(out_dir, list(outputs))
 
 
 if __name__ == "__main__":

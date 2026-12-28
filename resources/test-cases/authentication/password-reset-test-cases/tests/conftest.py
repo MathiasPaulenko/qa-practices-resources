@@ -116,13 +116,21 @@ def login(client: httpx.Client, email: str, password: str, mfa_code: str | None 
     return client.post("/auth/login", json=payload)
 
 
+def pytest_addoption(parser):  # noqa: ANN001, ANN201 - pytest hook signature
+    parser.addoption("--write-canonical", action="store_true", default=False,
+                     help="overwrite the versioned canonical evidence (maintenance operation)")
+
+
 def pytest_sessionfinish(session, exitstatus):  # noqa: ANN001, ANN201 - pytest hook signature
     if RESET_BASE_URL and os.environ.get("WRITE_BACKEND_EVIDENCE") != "1":
         return
 
+    from evidence_output import compare_with_canonical, resolve_evidence_dir
+
     mock_mode = os.environ.get("AUTH_MOCK_MODE", "secure")
     evidence_name = "backend-evidence-vulnerable.json" if mock_mode == "vulnerable" else "backend-evidence.json"
-    evidence_path = Path(__file__).resolve().parents[1] / "evidence" / evidence_name
+    out_dir = resolve_evidence_dir(session.config.getoption("--write-canonical"))
+    evidence_path = out_dir / evidence_name
     evidence_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "schemaVersion": 1,
@@ -131,3 +139,4 @@ def pytest_sessionfinish(session, exitstatus):  # noqa: ANN001, ANN201 - pytest 
         "results": RESULTS,
     }
     evidence_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    compare_with_canonical(out_dir, [evidence_name])

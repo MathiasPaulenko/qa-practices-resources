@@ -16,7 +16,7 @@ from playwright.sync_api import expect, sync_playwright
 
 import capture_reset_browser_evidence as base
 
-COMPANION_EVIDENCE_DIR = base.RESOURCE_DIR / "evidence"
+COMPANION_EVIDENCE_DIR = base.resolve_companion_evidence_dir()
 KEYFRAMES_OUTPUT = COMPANION_EVIDENCE_DIR / "reset-session-invalidation-keyframes-seed-42.webp"
 MANIFEST_OUTPUT = COMPANION_EVIDENCE_DIR / "reset-session-invalidation-seed-42.json"
 
@@ -161,7 +161,27 @@ def write_manifest(capture: dict, web_root: Path | None) -> dict:
     }
     payload = json.dumps(manifest, indent=2) + "\n"
     MANIFEST_OUTPUT.write_text(payload, encoding="utf-8")
-    if web_root is not None:
+    if not base.WRITE_CANONICAL:
+        import sys as _sys
+
+        _sys.path.insert(0, str(base.TESTS_DIR))
+        from evidence_output import CANONICAL as _CANONICAL
+        from evidence_output import compare_json_leaves
+
+        print()
+        print(f"reproduction written under {COMPANION_EVIDENCE_DIR.relative_to(base.RESOURCE_DIR)} — canonical evidence untouched")
+        print("comparison vs canonical evidence:")
+        for artifact in (KEYFRAMES_OUTPUT, MANIFEST_OUTPUT):
+            canonical_file = _CANONICAL / artifact.name
+            if not canonical_file.exists():
+                print(f"  {artifact.name}: no canonical counterpart")
+            elif artifact.suffix == ".json":
+                compare_json_leaves(artifact, canonical_file, artifact.name)
+            else:
+                print(f"  {artifact.name}: media artifact re-captured (bytes differ per capture by design; canonical sha in the manifest)")
+    else:
+        print("canonical evidence overwritten (--write-canonical); no comparison to report")
+    if web_root is not None and base.WRITE_CANONICAL:
         web_keyframes, web_manifest = web_output_paths(web_root)
         web_keyframes.parent.mkdir(parents=True, exist_ok=True)
         web_manifest.parent.mkdir(parents=True, exist_ok=True)

@@ -48,3 +48,7 @@ Both probes hit production and rewrite the JSONs under `evidence/`. The files ca
 - selenium 4.x and a local Chrome for the fallback tests
 - Python Playwright for the probes
 - `smart-tests` CLI (optional, only for the predictive-selection script): `pip install smart-tests`
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After writing, the script prints a comparison of the fresh run against the canonical evidence (byte equality where the artifact is deterministic, key fields where it is measurement data). Rewriting the canonical evidence is a maintenance operation and requires the explicit `--write-canonical` flag.

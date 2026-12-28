@@ -105,7 +105,14 @@ def capture_host_header(mode: str) -> dict:
 
 
 def main() -> None:
-    EVIDENCE_DIR.mkdir(parents=True, exist_ok=True)
+    import sys
+
+    from evidence_output import compare_with_canonical, resolve_evidence_dir
+
+    out_dir = resolve_evidence_dir("--write-canonical" in sys.argv)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    timing_path = out_dir / TIMING_PATH.name
+    host_path = out_dir / HOST_PATH.name
     timing_payload = {
         "schemaVersion": 1,
         "artifactType": "password-reset-enumeration-timing",
@@ -116,7 +123,7 @@ def main() -> None:
             "vulnerable": measure_enumeration("vulnerable"),
         },
     }
-    TIMING_PATH.write_text(json.dumps(timing_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    timing_path.write_text(json.dumps(timing_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     host_payload = {
         "schemaVersion": 1,
@@ -125,7 +132,7 @@ def main() -> None:
         "secure": capture_host_header("secure"),
         "vulnerable": capture_host_header("vulnerable"),
     }
-    HOST_PATH.write_text(json.dumps(host_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    host_path.write_text(json.dumps(host_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     secure = timing_payload["enumeration"]["secure"]
     vulnerable = timing_payload["enumeration"]["vulnerable"]
@@ -133,6 +140,7 @@ def main() -> None:
     print(f"vulnerable medians: registered {vulnerable['medianRegisteredMs']} ms / unknown {vulnerable['medianUnknownMs']} ms")
     print(f"secure hostile-host link: {host_payload['secure']['generatedLink']}")
     print(f"vulnerable hostile-host link: {host_payload['vulnerable']['generatedLink']}")
+    compare_with_canonical(out_dir, ["reset-timing-data.json", "host-header-evidence.json"])
 
 
 if __name__ == "__main__":

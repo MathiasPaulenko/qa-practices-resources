@@ -49,3 +49,7 @@ El script reescribe el video, los fotogramas y el manifiesto de captura dentro d
 4. Mantén los vectores CVSS correctos y usa el impacto para el contexto de negocio.
 5. Cierra hallazgos solo con evidencia observable posterior al despliegue.
 6. Enmascara credenciales, tokens y datos de clientes sin borrar los IDs de evidencia.
+
+## Reproducción vs evidencia canónica
+
+Por defecto la salida cae en `runs/<timestamp>/` en lugar de sobrescribir `evidence/` — la evidencia versionada es el registro canónico que el sitio cita, y la reproducción nunca la toca. Al terminar, el script imprime una comparación de la corrida nueva contra la evidencia canónica (igualdad byte a byte cuando el artefacto es determinista, campos clave cuando son datos de medición). Reescribir la evidencia canónica es una operación de mantenimiento y requiere el flag explícito `--write-canonical`.

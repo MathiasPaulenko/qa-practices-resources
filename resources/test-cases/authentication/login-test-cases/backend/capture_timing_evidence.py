@@ -17,7 +17,7 @@ from pathlib import Path
 import httpx
 from mock_auth_server import make_server
 
-EVIDENCE_PATH = Path(__file__).resolve().parents[1] / "evidence" / "backend-timing-data.json"
+CANONICAL_PATH = Path(__file__).resolve().parents[1] / "evidence" / "backend-timing-data.json"
 ENUMERATION_SAMPLES = 20
 THROTTLE_ATTEMPTS = 15
 
@@ -101,8 +101,14 @@ def main() -> None:
             "vulnerable": measure_throttling("vulnerable"),
         },
     }
-    EVIDENCE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    EVIDENCE_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    import sys
+
+    from evidence_output import compare_with_canonical, resolve_evidence_dir
+
+    out_dir = resolve_evidence_dir("--write-canonical" in sys.argv)
+    evidence_path = out_dir / "backend-timing-data.json"
+    evidence_path.parent.mkdir(parents=True, exist_ok=True)
+    evidence_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     secure = payload["enumeration"]["secure"]
     vuln = payload["enumeration"]["vulnerable"]
     print(f"secure enumeration medians: existing {secure['medianExistingMs']} ms / unknown {secure['medianUnknownMs']} ms")
@@ -110,6 +116,7 @@ def main() -> None:
     print(f"secure throttling first protection at attempt {payload['throttling']['secure']['firstProtectedAttempt']}")
     print(f"secure correct-password probe after lockout: {payload['throttling']['secure']['correctPasswordProbe']['status']}")
     print(f"vulnerable correct-password probe after 15 failures: {payload['throttling']['vulnerable']['correctPasswordProbe']['status']}")
+    compare_with_canonical(out_dir, ["backend-timing-data.json"])
 
 
 if __name__ == "__main__":

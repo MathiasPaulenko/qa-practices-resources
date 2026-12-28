@@ -140,3 +140,7 @@ The checked-in artifacts were generated on Windows with Docker 29.10.1, Python 3
 
 - Guide: <https://qapractices.com/documentation/failover-testing-guide/>
 - Guía en español: <https://qapractices.com/es/documentation/failover-testing-guide/>
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After writing, the script prints a comparison of the fresh run against the canonical evidence (byte equality where the artifact is deterministic, key fields where it is measurement data). Rewriting the canonical evidence is a maintenance operation and requires the explicit `--write-canonical` flag.

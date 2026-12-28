@@ -2,6 +2,7 @@ import { chromium } from '@playwright/test';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { outPath, reportComparison } from './evidence-output.mjs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -196,8 +197,7 @@ const evidence = {
   runs,
 };
 
-mkdirSync(join(root, 'evidence'), { recursive: true });
-writeFileSync(join(root, 'evidence', 'negative-control-matrix.json'), `${JSON.stringify(evidence, null, 2)}\n`);
+writeFileSync(outPath('evidence/negative-control-matrix.json'), `${JSON.stringify(evidence, null, 2)}\n`);
 
 const csvHeader = ['run', 'mutationFile', 'exitCode', 'total', 'passed', 'failed', 'durationSeconds', 'failingTestIds'];
 const csvRows = runs.map((run) => [
@@ -211,7 +211,8 @@ const csvRows = runs.map((run) => [
   run.failingTestIds,
 ]);
 writeFileSync(
-  join(root, 'evidence', 'negative-control-matrix.csv'),
+  outPath('evidence/negative-control-matrix.csv'),
   `${[csvHeader.join(','), ...csvRows.map((row) => row.map(csvCell).join(','))].join('\n')}\n`,
 );
 console.log('wrote evidence/negative-control-matrix.json and evidence/negative-control-matrix.csv');
+reportComparison(['evidence/negative-control-matrix.json', 'evidence/negative-control-matrix.csv']);

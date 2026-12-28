@@ -119,3 +119,7 @@ The matrix does not pretend that every row is browser-automatable:
 - `manual-ux`: human browser, password-manager or assistive-technology verification is required.
 
 Site resource: [qapractices.com/test-cases/password-reset-test-cases](https://qapractices.com/test-cases/password-reset-test-cases)
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After the run, the output includes a comparison of the fresh capture against the canonical evidence (key fields for measurement data, byte equality for deterministic artifacts). Rewriting the canonical evidence is a maintenance operation: pass `--write-canonical` to pytest (scripts accept the same flag directly).

@@ -50,6 +50,8 @@ Ejecutá `python tools/drill_silent_drop.py` (o leé `evidence/drill-silent-drop
 
 ## Regenerar la evidencia
 
+Por defecto la salida cae en `runs/<timestamp>/` en lugar de sobrescribir `evidence/` — la evidencia versionada es el registro canónico que el sitio cita, y la reproducción nunca la toca. Al terminar, el script imprime una comparación de la corrida nueva contra la evidencia canónica (igualdad byte a byte cuando el artefacto es determinista, campos clave cuando son datos de medición). Reescribir la evidencia canónica es una operación de mantenimiento y requiere el flag explícito `--write-canonical`.
+
 ```bash
 python tools/capture_evidence.py
 ```

@@ -10,6 +10,7 @@ import {
   registrationUrl,
   submitOnce,
 } from '../shared/registration.mjs';
+import { outPath, reportComparison } from '../shared/evidence-output.mjs';
 
 const viewport = { width: 1280, height: 1000 };
 const browser = await chromium.launch({ headless: true });
@@ -101,7 +102,8 @@ const evidence = {
   },
 };
 
-writeFileSync(new URL('../evidence/hardening-measurement.json', import.meta.url), `${JSON.stringify(evidence, null, 2)}\n`);
+writeFileSync(outPath('evidence/hardening-measurement.json'), `${JSON.stringify(evidence, null, 2)}\n`);
+reportComparison(['evidence/hardening-measurement.json']);
 console.log(JSON.stringify({
   naive: { response: naive.result.response, totalMs: naive.totalMs },
   hardened: { sequence: hardened.attempts.map((attempt) => attempt.response), totalMs: hardened.totalMs },

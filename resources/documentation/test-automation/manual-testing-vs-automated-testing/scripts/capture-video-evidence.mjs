@@ -3,7 +3,6 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { platform, release } from 'node:os';
 import { performance } from 'node:perf_hooks';
-import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import {
   EXPECTED_REFERENCE,
@@ -14,6 +13,7 @@ import {
   registrationUrl,
   submitOnce,
 } from '../shared/registration.mjs';
+import { outPath, reportComparison } from '../shared/evidence-output.mjs';
 
 // Captures the moving evidence embedded in the guide: the manual-paced vs
 // automated race on the stable flow, and the deterministic server-error retry
@@ -22,8 +22,7 @@ import {
 // Requires ffmpeg on PATH for mp4 conversion and keyframe composites.
 
 const viewport = { width: 1280, height: 1400 };
-const assetsDir = fileURLToPath(new URL('../assets/', import.meta.url));
-const rawDir = fileURLToPath(new URL('../evidence/raw/', import.meta.url));
+const rawDir = outPath('evidence/raw');
 mkdirSync(rawDir, { recursive: true });
 for (const leftover of readdirSync(rawDir)) rmSync(`${rawDir}/${leftover}`, { force: true });
 
@@ -171,10 +170,10 @@ await browser.close();
 
 // ---------- Part 3: ffmpeg post-processing ----------
 
-const raceMp4 = `${assetsDir}/manual-vs-automated-race-seed-42.mp4`;
-const raceKeyframes = `${assetsDir}/manual-vs-automated-race-keyframes-seed-42.webp`;
-const hardeningMp4 = `${assetsDir}/hardening-retry-sequence-seed-42.mp4`;
-const hardeningKeyframes = `${assetsDir}/hardening-retry-keyframes-seed-42.webp`;
+const raceMp4 = outPath('assets/manual-vs-automated-race-seed-42.mp4');
+const raceKeyframes = outPath('assets/manual-vs-automated-race-keyframes-seed-42.webp');
+const hardeningMp4 = outPath('assets/hardening-retry-sequence-seed-42.mp4');
+const hardeningKeyframes = outPath('assets/hardening-retry-keyframes-seed-42.webp');
 
 // Race composite: both panels scaled to half size, hstacked at 1280x700.
 // Each input is trimmed to just before its fill interaction begins, measured
@@ -273,10 +272,17 @@ const manifest = {
   },
 };
 
-writeFileSync(new URL('../evidence/video-capture-manifest.json', import.meta.url), `${JSON.stringify(manifest, null, 2)}\n`);
+writeFileSync(outPath('evidence/video-capture-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 rmSync(rawDir, { recursive: true, force: true });
 
 console.log(JSON.stringify({
   race: { manualMs: manualOutcome.durationMs, automatedMs: automatedOutcome.durationMs, videoSeconds: manifest.race.videoDurationSeconds },
   hardening: { sequence, retryMs: retryDurationMs, videoSeconds: manifest.hardening.videoDurationSeconds },
 }, null, 2));
+reportComparison([
+  'evidence/video-capture-manifest.json',
+  'assets/manual-vs-automated-race-seed-42.mp4',
+  'assets/manual-vs-automated-race-keyframes-seed-42.webp',
+  'assets/hardening-retry-sequence-seed-42.mp4',
+  'assets/hardening-retry-keyframes-seed-42.webp',
+]);

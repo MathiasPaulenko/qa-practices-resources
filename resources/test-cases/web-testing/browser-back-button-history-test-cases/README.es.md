@@ -87,3 +87,7 @@ Medido con Chromium 161.0.8219.4:
 - guardia de redirect de login invertida: 11/13 passed, con TC-010 y TC-011 fallando.
 
 El fallo de TC-002 es comportamiento real de la suite completa: la inversión también rompe el renderizado `popstate` del modo correcto además de corregir el control negativo del modo roto. Por eso la matriz mide toda la suite en vez de solo los dos casos de control.
+
+## Reproducción vs evidencia canónica
+
+Por defecto la salida cae en `runs/<timestamp>/` en lugar de sobrescribir `evidence/` — la evidencia versionada es el registro canónico que el sitio cita, y la reproducción nunca la toca. Al terminar, el script imprime una comparación de la corrida nueva contra la evidencia canónica. Reescribir la evidencia canónica es una operación de mantenimiento: define `EVIDENCE_WRITE_CANONICAL=1` para los specs de Playwright, o pasa `--write-canonical` a los scripts independientes.

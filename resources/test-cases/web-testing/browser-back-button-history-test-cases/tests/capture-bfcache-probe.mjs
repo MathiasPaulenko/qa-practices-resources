@@ -4,12 +4,13 @@ import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { type as osType, release as osRelease } from 'node:os';
 import { dirname, join } from 'node:path';
+import { outPath, reportComparison } from './evidence-output.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const baseUrl = process.env.QAP_BASE_URL || 'https://qapractices.com';
 const target = `${baseUrl}/playground/browser-state/history-restoration/`;
-const videoTmp = join(root, 'evidence', 'video-tmp');
+const videoTmp = outPath('evidence/video-tmp');
 const deterministicNote = 'browser-state-note-042';
 mkdirSync(videoTmp, { recursive: true });
 
@@ -191,7 +192,7 @@ async function runProbe({ name, customBfcache, armVeto = false, recordVideo = fa
     await context.close();
     if (video) {
       const rawPath = await video.path();
-      videoPath = join(root, 'evidence', 'bfcache-restoration-chrome-159-raw.webm');
+      videoPath = outPath('evidence/bfcache-restoration-chrome-159-raw.webm');
       copyFileSync(rawPath, videoPath);
     }
   } else {
@@ -206,17 +207,17 @@ const custom = await runProbe({ name: 'custom-bfcache-probe', customBfcache: tru
 const unloadVeto = await runProbe({ name: 'custom-unload-veto-probe', customBfcache: true, armVeto: true });
 validateProbeEvidence({ stock, custom, unloadVeto });
 
-const finalVideo = join(root, 'evidence', 'bfcache-restoration-chrome-159.mp4');
+const finalVideo = outPath('evidence/bfcache-restoration-chrome-159.mp4');
 const trimStartSeconds = Math.max(0, Number(((custom.captureTimeline?.fillStarted ?? 6.2) - 0.7).toFixed(2)));
 let videoFacts;
-if (custom.rawVideo && existsSync(join(root, custom.rawVideo))) {
+if (custom.rawVideo && existsSync(outPath('evidence/bfcache-restoration-chrome-159-raw.webm'))) {
   execFileSync('ffmpeg', [
-    '-y', '-v', 'error', '-ss', String(trimStartSeconds), '-i', join(root, custom.rawVideo),
+    '-y', '-v', 'error', '-ss', String(trimStartSeconds), '-i', outPath('evidence/bfcache-restoration-chrome-159-raw.webm'),
     '-vf', 'crop=1214:720:0:0,scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-profile:v', 'baseline',
     '-pix_fmt', 'yuv420p', '-crf', '28', '-movflags', '+faststart', '-an', finalVideo,
   ]);
   videoFacts = ffprobeJson(finalVideo);
-  rmSync(join(root, custom.rawVideo), { force: true });
+  rmSync(outPath('evidence/bfcache-restoration-chrome-159-raw.webm'), { force: true });
   rmSync(videoTmp, { recursive: true, force: true });
   delete custom.rawVideo;
 }
@@ -258,6 +259,7 @@ const evidence = {
     dimensions: width && height ? `${width}x${height}` : 'unknown',
   },
 };
-writeFileSync(join(root, 'evidence', 'bfcache-probe-evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
+writeFileSync(outPath('evidence/bfcache-probe-evidence.json'), `${JSON.stringify(evidence, null, 2)}\n`);
+reportComparison(['evidence/bfcache-probe-evidence.json', 'evidence/bfcache-restoration-chrome-159.mp4']);
 console.log('wrote evidence/bfcache-probe-evidence.json');
 if (existsSync(finalVideo)) console.log('optimized video: evidence/bfcache-restoration-chrome-159.mp4');

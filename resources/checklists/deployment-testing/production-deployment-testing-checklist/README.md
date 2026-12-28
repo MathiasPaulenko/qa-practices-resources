@@ -93,3 +93,7 @@ These harnesses discriminate instead of merely producing reassuring output:
 - `python scripts/graceful-shutdown-evidence.py --delay 0.1` is the quick sabotage check: the request finishes before SIGTERM, so the harness fails because the drain path was never exercised.
 
 Site resource: [qapractices.com/checklists/production-deployment-testing-checklist](https://qapractices.com/checklists/production-deployment-testing-checklist)
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After writing, the script prints a comparison of the fresh run against the canonical evidence (byte equality where the artifact is deterministic, key fields where it is measurement data). Rewriting the canonical evidence is a maintenance operation and requires the explicit `--write-canonical` flag.

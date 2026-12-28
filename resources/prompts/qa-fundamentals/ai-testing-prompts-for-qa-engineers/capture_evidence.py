@@ -22,7 +22,15 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
-EVIDENCE = ROOT / "evidence"
+import sys as _sys
+
+from evidence_output import CANONICAL as _CANONICAL
+from evidence_output import compare_json_leaves, resolve_evidence_dir  # noqa: E402
+
+# canonical evidence lives in evidence/; reproduction runs write to runs/<timestamp>/evidence
+# unless --write-canonical explicitly requests the maintenance overwrite
+_WRITE_CANONICAL = "--write-canonical" in _sys.argv
+EVIDENCE = resolve_evidence_dir(_WRITE_CANONICAL)
 RAW = EVIDENCE / "raw"
 VIEWPORT = {"width": 1280, "height": 720}
 
@@ -300,6 +308,17 @@ def main() -> None:
     (EVIDENCE / "capture-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print("capture complete")
     print(json.dumps(manifest, indent=2))
+    if not _WRITE_CANONICAL:
+        print()
+        print(f"reproduction written under {EVIDENCE.relative_to(ROOT)} — canonical evidence untouched")
+        print("comparison vs canonical evidence:")
+        canonical_manifest = _CANONICAL / "capture-manifest.json"
+        if canonical_manifest.exists():
+            compare_json_leaves(EVIDENCE / "capture-manifest.json", canonical_manifest, "capture-manifest.json")
+        for media in sorted(EVIDENCE.glob("*.mp4")) + sorted(EVIDENCE.glob("*.webp")):
+            print(f"  {media.name}: media artifact re-captured (bytes differ per capture by design)")
+    else:
+        print("canonical evidence overwritten (--write-canonical); no comparison to report")
 
 
 if __name__ == "__main__":

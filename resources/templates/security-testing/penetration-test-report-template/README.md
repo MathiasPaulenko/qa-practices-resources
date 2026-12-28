@@ -49,3 +49,7 @@ The capture script rewrites the video, keyframes and capture manifest under `evi
 4. Keep CVSS vectors accurate and use impact text for business context.
 5. Close findings only with observable post-deployment evidence.
 6. Redact credentials, tokens and customer data without removing evidence IDs.
+
+## Reproducing vs canonical evidence
+
+By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After writing, the script prints a comparison of the fresh run against the canonical evidence (byte equality where the artifact is deterministic, key fields where it is measurement data). Rewriting the canonical evidence is a maintenance operation and requires the explicit `--write-canonical` flag.
