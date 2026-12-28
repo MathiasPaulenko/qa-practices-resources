@@ -1,0 +1,14 @@
+Baseline GX validation
+PASS expect_column_values_to_not_be_null column=order_id
+PASS expect_column_values_to_be_unique column=order_id
+PASS expect_column_values_to_not_be_null column=customer_id
+PASS expect_column_values_to_not_be_null column=total_cents
+suite PASS 4/4 expectations
+
+duplicate_email: PASS
+orphan_order: PASS
+null_total: FAIL
+order_total_mismatch: PASS
+consistent_rounding_drift: PASS
+missing_rows: PASS
+temporal_inversion: PASS

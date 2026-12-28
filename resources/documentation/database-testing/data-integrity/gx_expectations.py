@@ -1,49 +1,67 @@
-"""Validate the orders table with Great Expectations 1.x (tested on 1.25.0).
-
-Uses the fluent datasource API — context.data_sources plus a batch
-definition. The old 0.x style ``context.get_batch(batch_kwargs=...)`` was
-removed in GX 1.0 and will not run.
-
-Set the connection string via GX_CONNECTION_STRING, e.g.::
-
-    export GX_CONNECTION_STRING="postgresql+psycopg2://user:password@localhost:5432/warehouse"
-    python gx_expectations.py
-"""
+"""Great Expectations 1.25 validation for the lab's target orders table."""
 
 import os
 import sys
 
 import great_expectations as gx
 
-CONNECTION_STRING = os.environ.get(
-    "GX_CONNECTION_STRING",
-    "postgresql+psycopg2://user:password@localhost:5432/warehouse",
-)
+DEFAULT_CONNECTION = "postgresql+psycopg2://postgres:postgres@localhost:5432/integrity_lab"
+
+
+def validate_target_orders(connection_string: str):
+    """Validate the target.orders projection and return the GX result."""
+    context = gx.get_context(mode="ephemeral")
+    datasource = context.data_sources.add_postgres(
+        name="integrity_lab",
+        connection_string=connection_string,
+    )
+    asset = datasource.add_query_asset(
+        name="target_orders",
+        query=(
+            "SELECT order_id, customer_id, total_cents, ordered_at "
+            "FROM target.orders"
+        ),
+    )
+    batch = asset.add_batch_definition_whole_table("whole").get_batch()
+
+    suite = gx.ExpectationSuite(name="target_orders_integrity")
+    suite = context.suites.add(suite)
+    suite.add_expectation(
+        gx.expectations.ExpectColumnValuesToNotBeNull(column="order_id")
+    )
+    suite.add_expectation(
+        gx.expectations.ExpectColumnValuesToBeUnique(column="order_id")
+    )
+    suite.add_expectation(
+        gx.expectations.ExpectColumnValuesToNotBeNull(column="customer_id")
+    )
+    suite.add_expectation(
+        gx.expectations.ExpectColumnValuesToNotBeNull(column="total_cents")
+    )
+    return batch.validate(suite)
+
+
+def summarize_results(results) -> list[str]:
+    lines = []
+    for result in results.results:
+        status = "PASS" if result.success else "FAIL"
+        expectation_type = result.expectation_config.type
+        column = result.expectation_config.kwargs.get("column", "-")
+        lines.append(f"{status} {expectation_type} column={column}")
+    stats = results.statistics
+    lines.append(
+        "suite "
+        + ("PASS" if results.success else "FAIL")
+        + f" {stats['successful_expectations']}/{stats['evaluated_expectations']} expectations"
+    )
+    return lines
 
 
 def main() -> int:
-    context = gx.get_context(mode="ephemeral")
-    datasource = context.data_sources.add_sql(
-        name="warehouse",
-        connection_string=CONNECTION_STRING,
-    )
-    asset = datasource.add_table_asset(name="orders", table_name="orders")
-    batch = asset.add_batch_definition_whole_table("orders_full").get_batch()
-
-    results = batch.validate(
-        expect=[
-            gx.expectations.ExpectColumnValuesToNotBeNull(column="order_id"),
-            gx.expectations.ExpectColumnValuesToBeUnique(column="order_id"),
-            gx.expectations.ExpectColumnPairValuesToBeEqual(
-                column_A="total", column_B="calculated_total"
-            ),
-        ]
-    )
-
-    for result in results.results:
-        status = "PASS" if result.success else "FAIL"
-        print(f"{status} {result.expectation_config.type}")
-
+    connection_string = os.environ.get("GX_CONNECTION_STRING", DEFAULT_CONNECTION)
+    results = validate_target_orders(connection_string)
+    for line in summarize_results(results):
+        print(line)
     return 0 if results.success else 1
 
 

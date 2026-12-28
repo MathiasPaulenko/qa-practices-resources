@@ -1,0 +1,720 @@
+{
+  "methodology": {
+    "database": "PostgreSQL 16.16",
+    "runner": "python:3.12.12-slim",
+    "gx": "great-expectations 1.25.0",
+    "seed": "seed.sql",
+    "baseline": "etl_copy.sql without mutations"
+  },
+  "layer_labels": {
+    "targeted_sql": "targeted SQL",
+    "row_count": "row count",
+    "aggregate_sums": "aggregate sums",
+    "checksums": "checksums",
+    "golden_diff": "golden diff",
+    "gx_suite": "GX suite"
+  },
+  "baseline": {
+    "targeted": {},
+    "row_count_mismatches": [],
+    "aggregate_mismatches": [],
+    "checksum_mismatches": [],
+    "golden_mismatches": [],
+    "golden_diff_details": {},
+    "gx_success": true,
+    "gx_lines": [
+      "PASS expect_column_values_to_not_be_null column=order_id",
+      "PASS expect_column_values_to_be_unique column=order_id",
+      "PASS expect_column_values_to_not_be_null column=customer_id",
+      "PASS expect_column_values_to_not_be_null column=total_cents",
+      "suite PASS 4/4 expectations"
+    ],
+    "reconciliation": {
+      "orders": {
+        "source_rows": 8,
+        "target_rows": 8,
+        "source_total_cents": 81920,
+        "target_total_cents": 81920,
+        "source_checksum": "ce11e4023d2eded4",
+        "target_checksum": "ce11e4023d2eded4"
+      },
+      "order_items": {
+        "source_rows": 15,
+        "target_rows": 15,
+        "source_extended_cents": 81920,
+        "target_extended_cents": 81920,
+        "source_checksum": "e84899efee75381d",
+        "target_checksum": "e84899efee75381d"
+      }
+    },
+    "layers": {
+      "targeted_sql": false,
+      "row_count": false,
+      "aggregate_sums": false,
+      "checksums": false,
+      "golden_diff": false,
+      "gx_suite": false
+    }
+  },
+  "mutations": [
+    {
+      "id": "duplicate_email",
+      "file": "mutations/01_duplicate_email.sql",
+      "defect": "Two target customers share ada@shop.test",
+      "layers": {
+        "targeted_sql": true,
+        "row_count": false,
+        "aggregate_sums": false,
+        "checksums": true,
+        "golden_diff": true,
+        "gx_suite": false
+      },
+      "escaped_layers": [
+        "row_count",
+        "aggregate_sums",
+        "gx_suite"
+      ],
+      "evidence": {
+        "targeted": {
+          "duplicate_customer_email": 1
+        },
+        "row_count_mismatches": [],
+        "aggregate_mismatches": [],
+        "checksum_mismatches": [
+          "customers"
+        ],
+        "golden_mismatches": [
+          "customers"
+        ],
+        "golden_diff_details": {
+          "customers": {
+            "counts": {
+              "missingInTarget": 0,
+              "unexpectedInTarget": 0,
+              "changed": 1
+            },
+            "missingInTarget": [],
+            "unexpectedInTarget": [],
+            "changed": [
+              {
+                "key": "2",
+                "changes": [
+                  {
+                    "column": "email",
+                    "golden": "bruno@shop.test",
+                    "target": "ada@shop.test"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "gx_success": true
+      },
+      "reconciliation": {
+        "orders": {
+          "source_rows": 8,
+          "target_rows": 8,
+          "source_total_cents": 81920,
+          "target_total_cents": 81920,
+          "source_checksum": "ce11e4023d2eded4",
+          "target_checksum": "ce11e4023d2eded4"
+        },
+        "order_items": {
+          "source_rows": 15,
+          "target_rows": 15,
+          "source_extended_cents": 81920,
+          "target_extended_cents": 81920,
+          "source_checksum": "e84899efee75381d",
+          "target_checksum": "e84899efee75381d"
+        }
+      }
+    },
+    {
+      "id": "orphan_order",
+      "file": "mutations/02_orphan_order.sql",
+      "defect": "Order 1002 points at missing customer 999",
+      "layers": {
+        "targeted_sql": true,
+        "row_count": false,
+        "aggregate_sums": false,
+        "checksums": true,
+        "golden_diff": true,
+        "gx_suite": false
+      },
+      "escaped_layers": [
+        "row_count",
+        "aggregate_sums",
+        "gx_suite"
+      ],
+      "evidence": {
+        "targeted": {
+          "orphan_orders": 1
+        },
+        "row_count_mismatches": [],
+        "aggregate_mismatches": [],
+        "checksum_mismatches": [
+          "orders"
+        ],
+        "golden_mismatches": [
+          "orders"
+        ],
+        "golden_diff_details": {
+          "orders": {
+            "counts": {
+              "missingInTarget": 0,
+              "unexpectedInTarget": 0,
+              "changed": 1
+            },
+            "missingInTarget": [],
+            "unexpectedInTarget": [],
+            "changed": [
+              {
+                "key": "1002",
+                "changes": [
+                  {
+                    "column": "customer_id",
+                    "golden": "2",
+                    "target": "999"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "gx_success": true
+      },
+      "reconciliation": {
+        "orders": {
+          "source_rows": 8,
+          "target_rows": 8,
+          "source_total_cents": 81920,
+          "target_total_cents": 81920,
+          "source_checksum": "ce11e4023d2eded4",
+          "target_checksum": "a8914a8c44f7fea3"
+        },
+        "order_items": {
+          "source_rows": 15,
+          "target_rows": 15,
+          "source_extended_cents": 81920,
+          "target_extended_cents": 81920,
+          "source_checksum": "e84899efee75381d",
+          "target_checksum": "e84899efee75381d"
+        }
+      }
+    },
+    {
+      "id": "null_total",
+      "file": "mutations/03_null_total.sql",
+      "defect": "Order 1003 has a null total_cents",
+      "layers": {
+        "targeted_sql": true,
+        "row_count": false,
+        "aggregate_sums": true,
+        "checksums": true,
+        "golden_diff": true,
+        "gx_suite": true
+      },
+      "escaped_layers": [
+        "row_count"
+      ],
+      "evidence": {
+        "targeted": {
+          "null_required_order_fields": 1
+        },
+        "row_count_mismatches": [],
+        "aggregate_mismatches": [
+          {
+            "metric": "orders.total_cents",
+            "source": 81920,
+            "target": 74131,
+            "difference": -7789
+          }
+        ],
+        "checksum_mismatches": [
+          "orders"
+        ],
+        "golden_mismatches": [
+          "orders"
+        ],
+        "golden_diff_details": {
+          "orders": {
+            "counts": {
+              "missingInTarget": 0,
+              "unexpectedInTarget": 0,
+              "changed": 1
+            },
+            "missingInTarget": [],
+            "unexpectedInTarget": [],
+            "changed": [
+              {
+                "key": "1003",
+                "changes": [
+                  {
+                    "column": "total_cents",
+                    "golden": "7789",
+                    "target": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "gx_success": false
+      },
+      "reconciliation": {
+        "orders": {
+          "source_rows": 8,
+          "target_rows": 8,
+          "source_total_cents": 81920,
+          "target_total_cents": 74131,
+          "source_checksum": "ce11e4023d2eded4",
+          "target_checksum": "73f40ec7e3c8eb4a"
+        },
+        "order_items": {
+          "source_rows": 15,
+          "target_rows": 15,
+          "source_extended_cents": 81920,
+          "target_extended_cents": 81920,
+          "source_checksum": "e84899efee75381d",
+          "target_checksum": "e84899efee75381d"
+        }
+      }
+    },
+    {
+      "id": "order_total_mismatch",
+      "file": "mutations/04_order_total_mismatch.sql",
+      "defect": "Order 1004 total is 137 cents above its line items",
+      "layers": {
+        "targeted_sql": true,
+        "row_count": false,
+        "aggregate_sums": true,
+        "checksums": true,
+        "golden_diff": true,
+        "gx_suite": false
+      },
+      "escaped_layers": [
+        "row_count",
+        "gx_suite"
+      ],
+      "evidence": {
+        "targeted": {
+          "order_total_invariant": 1
+        },
+        "row_count_mismatches": [],
+        "aggregate_mismatches": [
+          {
+            "metric": "orders.total_cents",
+            "source": 81920,
+            "target": 82057,
+            "difference": 137
+          }
+        ],
+        "checksum_mismatches": [
+          "orders"
+        ],
+        "golden_mismatches": [
+          "orders"
+        ],
+        "golden_diff_details": {
+          "orders": {
+            "counts": {
+              "missingInTarget": 0,
+              "unexpectedInTarget": 0,
+              "changed": 1
+            },
+            "missingInTarget": [],
+            "unexpectedInTarget": [],
+            "changed": [
+              {
+                "key": "1004",
+                "changes": [
+                  {
+                    "column": "total_cents",
+                    "golden": "25999",
+                    "target": "26136"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "gx_success": true
+      },
+      "reconciliation": {
+        "orders": {
+          "source_rows": 8,
+          "target_rows": 8,
+          "source_total_cents": 81920,
+          "target_total_cents": 82057,
+          "source_checksum": "ce11e4023d2eded4",
+          "target_checksum": "6bf7b8fd58855211"
+        },
+        "order_items": {
+          "source_rows": 15,
+          "target_rows": 15,
+          "source_extended_cents": 81920,
+          "target_extended_cents": 81920,
+          "source_checksum": "e84899efee75381d",
+          "target_checksum": "e84899efee75381d"
+        }
+      }
+    },
+    {
+      "id": "consistent_rounding_drift",
+      "file": "mutations/05_consistent_rounding_drift.sql",
+      "defect": "Line prices drift down and order totals are recomputed consistently",
+      "layers": {
+        "targeted_sql": false,
+        "row_count": false,
+        "aggregate_sums": true,
+        "checksums": true,
+        "golden_diff": true,
+        "gx_suite": false
+      },
+      "escaped_layers": [
+        "targeted_sql",
+        "row_count",
+        "gx_suite"
+      ],
+      "evidence": {
+        "targeted": {},
+        "row_count_mismatches": [],
+        "aggregate_mismatches": [
+          {
+            "metric": "orders.total_cents",
+            "source": 81920,
+            "target": 81911,
+            "difference": -9
+          },
+          {
+            "metric": "order_items.quantity*unit_price_cents",
+            "source": 81920,
+            "target": 81911,
+            "difference": -9
+          }
+        ],
+        "checksum_mismatches": [
+          "orders",
+          "order_items"
+        ],
+        "golden_mismatches": [
+          "orders",
+          "order_items"
+        ],
+        "golden_diff_details": {
+          "orders": {
+            "counts": {
+              "missingInTarget": 0,
+              "unexpectedInTarget": 0,
+              "changed": 3
+            },
+            "missingInTarget": [],
+            "unexpectedInTarget": [],
+            "changed": [
+              {
+                "key": "1001",
+                "changes": [
+                  {
+                    "column": "total_cents",
+                    "golden": "4999",
+                    "target": "4996"
+                  }
+                ]
+              },
+              {
+                "key": "1004",
+                "changes": [
+                  {
+                    "column": "total_cents",
+                    "golden": "25999",
+                    "target": "25996"
+                  }
+                ]
+              },
+              {
+                "key": "1007",
+                "changes": [
+                  {
+                    "column": "total_cents",
+                    "golden": "9999",
+                    "target": "9996"
+                  }
+                ]
+              }
+            ]
+          },
+          "order_items": {
+            "counts": {
+              "missingInTarget": 0,
+              "unexpectedInTarget": 0,
+              "changed": 5
+            },
+            "missingInTarget": [],
+            "unexpectedInTarget": [],
+            "changed": [
+              {
+                "key": "1001|1",
+                "changes": [
+                  {
+                    "column": "unit_price_cents",
+                    "golden": "1999",
+                    "target": "1998"
+                  }
+                ]
+              },
+              {
+                "key": "1001|2",
+                "changes": [
+                  {
+                    "column": "unit_price_cents",
+                    "golden": "1500",
+                    "target": "1499"
+                  }
+                ]
+              },
+              {
+                "key": "1004|1",
+                "changes": [
+                  {
+                    "column": "unit_price_cents",
+                    "golden": "8999",
+                    "target": "8998"
+                  }
+                ]
+              },
+              {
+                "key": "1004|2",
+                "changes": [
+                  {
+                    "column": "unit_price_cents",
+                    "golden": "8001",
+                    "target": "8000"
+                  }
+                ]
+              },
+              {
+                "key": "1007|1",
+                "changes": [
+                  {
+                    "column": "unit_price_cents",
+                    "golden": "3333",
+                    "target": "3332"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "gx_success": true
+      },
+      "reconciliation": {
+        "orders": {
+          "source_rows": 8,
+          "target_rows": 8,
+          "source_total_cents": 81920,
+          "target_total_cents": 81911,
+          "source_checksum": "ce11e4023d2eded4",
+          "target_checksum": "59d7635dc94cf9dd"
+        },
+        "order_items": {
+          "source_rows": 15,
+          "target_rows": 15,
+          "source_extended_cents": 81920,
+          "target_extended_cents": 81911,
+          "source_checksum": "e84899efee75381d",
+          "target_checksum": "d535f382b0c793be"
+        }
+      }
+    },
+    {
+      "id": "missing_rows",
+      "file": "mutations/06_missing_rows.sql",
+      "defect": "Order 1005 and its two line items disappear from target",
+      "layers": {
+        "targeted_sql": false,
+        "row_count": true,
+        "aggregate_sums": true,
+        "checksums": true,
+        "golden_diff": true,
+        "gx_suite": false
+      },
+      "escaped_layers": [
+        "targeted_sql",
+        "gx_suite"
+      ],
+      "evidence": {
+        "targeted": {},
+        "row_count_mismatches": [
+          "orders",
+          "order_items"
+        ],
+        "aggregate_mismatches": [
+          {
+            "metric": "orders.total_cents",
+            "source": 81920,
+            "target": 69870,
+            "difference": -12050
+          },
+          {
+            "metric": "order_items.quantity*unit_price_cents",
+            "source": 81920,
+            "target": 69870,
+            "difference": -12050
+          }
+        ],
+        "checksum_mismatches": [
+          "orders",
+          "order_items"
+        ],
+        "golden_mismatches": [
+          "orders",
+          "order_items"
+        ],
+        "golden_diff_details": {
+          "orders": {
+            "counts": {
+              "missingInTarget": 1,
+              "unexpectedInTarget": 0,
+              "changed": 0
+            },
+            "missingInTarget": [
+              {
+                "key": "1005",
+                "row": {
+                  "order_id": "1005",
+                  "customer_id": "4",
+                  "total_cents": "12050",
+                  "ordered_at": "2026-11-04"
+                }
+              }
+            ],
+            "unexpectedInTarget": [],
+            "changed": []
+          },
+          "order_items": {
+            "counts": {
+              "missingInTarget": 2,
+              "unexpectedInTarget": 0,
+              "changed": 0
+            },
+            "missingInTarget": [
+              {
+                "key": "1005|1",
+                "row": {
+                  "order_id": "1005",
+                  "line_no": "1",
+                  "quantity": "5",
+                  "unit_price_cents": "1990"
+                }
+              },
+              {
+                "key": "1005|2",
+                "row": {
+                  "order_id": "1005",
+                  "line_no": "2",
+                  "quantity": "1",
+                  "unit_price_cents": "2100"
+                }
+              }
+            ],
+            "unexpectedInTarget": [],
+            "changed": []
+          }
+        },
+        "gx_success": true
+      },
+      "reconciliation": {
+        "orders": {
+          "source_rows": 8,
+          "target_rows": 7,
+          "source_total_cents": 81920,
+          "target_total_cents": 69870,
+          "source_checksum": "ce11e4023d2eded4",
+          "target_checksum": "d077e14202d8e3ac"
+        },
+        "order_items": {
+          "source_rows": 15,
+          "target_rows": 13,
+          "source_extended_cents": 81920,
+          "target_extended_cents": 69870,
+          "source_checksum": "e84899efee75381d",
+          "target_checksum": "208b1986819cd7cd"
+        }
+      }
+    },
+    {
+      "id": "temporal_inversion",
+      "file": "mutations/07_temporal_inversion.sql",
+      "defect": "Customer 4 address ends before it starts",
+      "layers": {
+        "targeted_sql": true,
+        "row_count": false,
+        "aggregate_sums": false,
+        "checksums": true,
+        "golden_diff": true,
+        "gx_suite": false
+      },
+      "escaped_layers": [
+        "row_count",
+        "aggregate_sums",
+        "gx_suite"
+      ],
+      "evidence": {
+        "targeted": {
+          "temporal_inversions": 1
+        },
+        "row_count_mismatches": [],
+        "aggregate_mismatches": [],
+        "checksum_mismatches": [
+          "customer_addresses"
+        ],
+        "golden_mismatches": [
+          "customer_addresses"
+        ],
+        "golden_diff_details": {
+          "customer_addresses": {
+            "counts": {
+              "missingInTarget": 0,
+              "unexpectedInTarget": 0,
+              "changed": 1
+            },
+            "missingInTarget": [],
+            "unexpectedInTarget": [],
+            "changed": [
+              {
+                "key": "4",
+                "changes": [
+                  {
+                    "column": "valid_to",
+                    "golden": "",
+                    "target": "2025-01-01"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "gx_success": true
+      },
+      "reconciliation": {
+        "orders": {
+          "source_rows": 8,
+          "target_rows": 8,
+          "source_total_cents": 81920,
+          "target_total_cents": 81920,
+          "source_checksum": "ce11e4023d2eded4",
+          "target_checksum": "ce11e4023d2eded4"
+        },
+        "order_items": {
+          "source_rows": 15,
+          "target_rows": 15,
+          "source_extended_cents": 81920,
+          "target_extended_cents": 81920,
+          "source_checksum": "e84899efee75381d",
+          "target_checksum": "e84899efee75381d"
+        }
+      }
+    }
+  ]
+}

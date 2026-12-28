@@ -1,0 +1,4 @@
+psycopg[binary]==3.2.13
+psycopg2-binary==2.9.11
+great-expectations==1.25.0
+SQLAlchemy==2.0.45

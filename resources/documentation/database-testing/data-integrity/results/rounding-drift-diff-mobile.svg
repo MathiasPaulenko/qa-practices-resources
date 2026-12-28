@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="720" viewBox="0 0 420 720" role="img" aria-labelledby="title desc">
+<title id="title">Measured rounding-drift row diff</title>
+<desc id="desc">Exact line-price and order-total changes measured in the companion lab.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="20" y="32" font-size="20" font-weight="700" fill="#17202a">Rounding drift diff</text>
+<text x="20" y="55" font-size="12" fill="#52606d">Measured row-level golden diff</text>
+<rect x="20" y="76" width="380" height="72" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+<text x="36" y="102" font-size="13" font-weight="700" fill="#7c2d12">Order sum: 81,920 → 81,911 cents</text>
+<text x="36" y="126" font-size="13" fill="#7c2d12">Rows unchanged; business total drifted -9 cents</text>
+<text x="20" y="178" font-size="15" font-weight="700" fill="#17202a">Line prices</text>
+<text x="20" y="206" font-size="10" font-weight="700" fill="#687684">ORDER·LINE</text>
+<text x="142" y="206" font-size="10" font-weight="700" fill="#687684">GOLDEN → TARGET</text>
+<text x="330" y="206" font-size="10" font-weight="700" fill="#687684">Δ</text>
+<rect x="12" y="213" width="396" height="30" fill="#f6f8fa"/>
+<text x="20" y="230" font-size="13" fill="#263645">1001·1</text>
+<text x="142" y="230" font-size="13" fill="#263645">1,999 → 1,998</text>
+<text x="330" y="230" font-size="13" fill="#b3261e">-1</text>
+<text x="20" y="260" font-size="13" fill="#263645">1001·2</text>
+<text x="142" y="260" font-size="13" fill="#263645">1,500 → 1,499</text>
+<text x="330" y="260" font-size="13" fill="#b3261e">-1</text>
+<rect x="12" y="273" width="396" height="30" fill="#f6f8fa"/>
+<text x="20" y="290" font-size="13" fill="#263645">1004·1</text>
+<text x="142" y="290" font-size="13" fill="#263645">8,999 → 8,998</text>
+<text x="330" y="290" font-size="13" fill="#b3261e">-1</text>
+<text x="20" y="320" font-size="13" fill="#263645">1004·2</text>
+<text x="142" y="320" font-size="13" fill="#263645">8,001 → 8,000</text>
+<text x="330" y="320" font-size="13" fill="#b3261e">-1</text>
+<rect x="12" y="333" width="396" height="30" fill="#f6f8fa"/>
+<text x="20" y="350" font-size="13" fill="#263645">1007·1</text>
+<text x="142" y="350" font-size="13" fill="#263645">3,333 → 3,332</text>
+<text x="330" y="350" font-size="13" fill="#b3261e">-1</text>
+<text x="20" y="414" font-size="15" font-weight="700" fill="#17202a">Order totals</text>
+<text x="20" y="442" font-size="10" font-weight="700" fill="#687684">ORDER</text>
+<text x="112" y="442" font-size="10" font-weight="700" fill="#687684">GOLDEN → TARGET</text>
+<text x="330" y="442" font-size="10" font-weight="700" fill="#687684">Δ</text>
+<rect x="12" y="449" width="396" height="30" fill="#f6f8fa"/>
+<text x="20" y="466" font-size="13" fill="#263645">1001</text>
+<text x="112" y="466" font-size="13" fill="#263645">4,999 → 4,996</text>
+<text x="330" y="466" font-size="13" fill="#b3261e">-3</text>
+<text x="20" y="496" font-size="13" fill="#263645">1004</text>
+<text x="112" y="496" font-size="13" fill="#263645">25,999 → 25,996</text>
+<text x="330" y="496" font-size="13" fill="#b3261e">-3</text>
+<rect x="12" y="509" width="396" height="30" fill="#f6f8fa"/>
+<text x="20" y="526" font-size="13" fill="#263645">1007</text>
+<text x="112" y="526" font-size="13" fill="#263645">9,999 → 9,996</text>
+<text x="330" y="526" font-size="13" fill="#b3261e">-3</text>
+<rect x="20" y="584" width="380" height="92" rx="10" fill="#f6f8fa"/>
+<text x="34" y="611" font-size="12" font-weight="700" fill="#40505f">Target-internal invariant: PASS</text>
+<text x="34" y="632" font-size="12" fill="#52606d">The totals were recomputed from the changed lines,</text>
+<text x="34" y="652" font-size="12" fill="#52606d">so target agrees with itself but not with source.</text>
+<text x="20" y="702" font-size="10" fill="#687684">Source: mutation-matrix.json · 05_consistent_rounding_drift</text>
+</svg>

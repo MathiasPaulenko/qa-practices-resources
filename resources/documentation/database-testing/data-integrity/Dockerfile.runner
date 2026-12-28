@@ -1,0 +1,18 @@
+FROM python:3.12.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY schema.sql seed.sql etl_copy.sql integrity_checks.sql ./
+COPY run_integrity_lab.py gx_expectations.py generate_mutation_matrix_svg.py ./
+COPY mutations ./mutations
+COPY golden ./golden
+
+RUN useradd --create-home labuser && mkdir -p /app/results && chown -R labuser:labuser /app
+USER labuser
+
+CMD ["python", "run_integrity_lab.py"]

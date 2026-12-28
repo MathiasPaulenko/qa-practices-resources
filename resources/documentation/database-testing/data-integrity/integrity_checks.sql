@@ -1,43 +1,54 @@
--- Data integrity checks for a Postgres orders schema.
--- Companion to https://qapractices.com/documentation/data-integrity/
--- Each query should return zero rows on healthy data; run them after every
--- ETL job, migration and backup restore.
+-- Data integrity checks for the lab's target schema.
+-- Each targeted query returns zero rows on healthy data.
+-- Run them after ETL jobs, migrations, restores and continuous syncs.
 
--- 1. Entity uniqueness: no two customers share the same email.
+-- @check duplicate_customer_email
 SELECT email, COUNT(*) AS occurrences
-FROM customers
+FROM target.customers
 GROUP BY email
 HAVING COUNT(*) > 1;
 
--- 2. Referential integrity: no order points at a deleted or missing customer.
-SELECT o.order_id
-FROM orders o
-LEFT JOIN customers c ON c.customer_id = o.customer_id
+-- @check orphan_orders
+SELECT o.order_id, o.customer_id
+FROM target.orders o
+LEFT JOIN target.customers c ON c.customer_id = o.customer_id
 WHERE c.customer_id IS NULL;
 
--- 3. Nullability: required fields must be populated.
-SELECT order_id
-FROM orders
+-- @check null_required_order_fields
+SELECT order_id, customer_id, total_cents
+FROM target.orders
 WHERE order_id IS NULL
    OR customer_id IS NULL
-   OR total IS NULL;
+   OR total_cents IS NULL;
 
--- 4. Business invariant: order total equals the sum of its line items.
-SELECT o.order_id, o.total, SUM(li.quantity * li.unit_price) AS calculated_total
-FROM orders o
-JOIN order_items li ON li.order_id = o.order_id
-GROUP BY o.order_id, o.total
-HAVING o.total <> SUM(li.quantity * li.unit_price);
-
--- 5. Reconciliation: row counts and totals must match between source and target.
--- Run on both databases and compare the two results.
+-- @check order_total_invariant
 SELECT
-    COUNT(*)          AS row_count,
-    COALESCE(SUM(total), 0) AS total_sum,
-    MD5(STRING_AGG(MD5(order_id::text), '' ORDER BY order_id)) AS id_checksum
-FROM orders;
+  o.order_id,
+  o.total_cents,
+  COALESCE(SUM(li.quantity * li.unit_price_cents), 0) AS calculated_total_cents
+FROM target.orders o
+LEFT JOIN target.order_items li ON li.order_id = o.order_id
+GROUP BY o.order_id, o.total_cents
+HAVING o.total_cents IS NOT NULL
+   AND o.total_cents <> COALESCE(SUM(li.quantity * li.unit_price_cents), 0);
 
--- 6. Temporal integrity: no versioned record ends before it starts.
+-- @check temporal_inversions
 SELECT customer_id, valid_from, valid_to
-FROM customer_addresses
-WHERE valid_to IS NOT NULL AND valid_to < valid_from;
+FROM target.customer_addresses
+WHERE valid_to IS NOT NULL
+  AND valid_to < valid_from;
+
+-- @reconciliation orders
+SELECT
+  'source' AS store,
+  COUNT(*) AS row_count,
+  COALESCE(SUM(total_cents), 0) AS total_cents_sum,
+  MD5(STRING_AGG(MD5(order_id::text || '|' || customer_id::text || '|' || COALESCE(total_cents::text, 'NULL')), '' ORDER BY order_id)) AS row_checksum
+FROM source.orders
+UNION ALL
+SELECT
+  'target' AS store,
+  COUNT(*) AS row_count,
+  COALESCE(SUM(total_cents), 0) AS total_cents_sum,
+  MD5(STRING_AGG(MD5(order_id::text || '|' || customer_id::text || '|' || COALESCE(total_cents::text, 'NULL')), '' ORDER BY order_id)) AS row_checksum
+FROM target.orders;

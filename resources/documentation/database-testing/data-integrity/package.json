@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "serve:mock": "node mock-order-server.js",
+    "test:ui-api": "playwright test order-total.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

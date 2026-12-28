@@ -1,0 +1,79 @@
+Data integrity lab reconciliation transcript
+PostgreSQL 16.16 / deterministic seed.sql / no timestamps
+
+Baseline healthy copy
+  orders: source rows=8 target rows=8 source total_cents=81920 target total_cents=81920 checksums ce11e4023d2eded4/ce11e4023d2eded4
+  order_items: source rows=15 target rows=15 source extended_cents=81920 target extended_cents=81920 checksums e84899efee75381d/e84899efee75381d
+  result: no targeted violations, no reconciliation drift, golden diff clean, GX suite passed
+
+Mutation: duplicate_email
+  defect: Two target customers share ada@shop.test
+  targeted SQL violations: duplicate_customer_email=1
+  row-count mismatches: none
+  aggregate mismatches: none
+  checksum mismatches: customers
+  golden mismatches: customers
+  GX suite: passed
+  escaped layers: row_count, aggregate_sums, gx_suite
+
+Mutation: orphan_order
+  defect: Order 1002 points at missing customer 999
+  targeted SQL violations: orphan_orders=1
+  row-count mismatches: none
+  aggregate mismatches: none
+  checksum mismatches: orders
+  golden mismatches: orders
+  GX suite: passed
+  escaped layers: row_count, aggregate_sums, gx_suite
+
+Mutation: null_total
+  defect: Order 1003 has a null total_cents
+  targeted SQL violations: null_required_order_fields=1
+  row-count mismatches: none
+  aggregate mismatch: orders.total_cents source=81920 target=74131 difference=-7789
+  checksum mismatches: orders
+  golden mismatches: orders
+  GX suite: failed
+  escaped layers: row_count
+
+Mutation: order_total_mismatch
+  defect: Order 1004 total is 137 cents above its line items
+  targeted SQL violations: order_total_invariant=1
+  row-count mismatches: none
+  aggregate mismatch: orders.total_cents source=81920 target=82057 difference=137
+  checksum mismatches: orders
+  golden mismatches: orders
+  GX suite: passed
+  escaped layers: row_count, gx_suite
+
+Mutation: consistent_rounding_drift
+  defect: Line prices drift down and order totals are recomputed consistently
+  targeted SQL violations: none
+  row-count mismatches: none
+  aggregate mismatch: orders.total_cents source=81920 target=81911 difference=-9
+  aggregate mismatch: order_items.quantity*unit_price_cents source=81920 target=81911 difference=-9
+  checksum mismatches: orders, order_items
+  golden mismatches: orders, order_items
+  GX suite: passed
+  escaped layers: targeted_sql, row_count, gx_suite
+
+Mutation: missing_rows
+  defect: Order 1005 and its two line items disappear from target
+  targeted SQL violations: none
+  row-count mismatches: orders, order_items
+  aggregate mismatch: orders.total_cents source=81920 target=69870 difference=-12050
+  aggregate mismatch: order_items.quantity*unit_price_cents source=81920 target=69870 difference=-12050
+  checksum mismatches: orders, order_items
+  golden mismatches: orders, order_items
+  GX suite: passed
+  escaped layers: targeted_sql, gx_suite
+
+Mutation: temporal_inversion
+  defect: Customer 4 address ends before it starts
+  targeted SQL violations: temporal_inversions=1
+  row-count mismatches: none
+  aggregate mismatches: none
+  checksum mismatches: customer_addresses
+  golden mismatches: customer_addresses
+  GX suite: passed
+  escaped layers: row_count, aggregate_sums, gx_suite

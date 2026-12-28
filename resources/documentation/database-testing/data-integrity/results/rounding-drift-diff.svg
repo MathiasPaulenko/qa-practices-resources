@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="580" viewBox="0 0 1080 580" role="img" aria-labelledby="title desc">
+<title id="title">Measured row-level diff for consistent rounding drift</title>
+<desc id="desc">The exact order-item and order-total changes measured in the PostgreSQL companion lab.</desc>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="38" font-size="25" font-weight="700" fill="#17202a">What consistent rounding drift changed</text>
+<text x="32" y="64" font-size="14" fill="#52606d">Row-level golden diff measured by the companion; not a redrawn illustration</text>
+<rect x="32" y="88" width="240" height="76" rx="10" fill="#f6f8fa" stroke="#d9e2ec"/>
+<text x="48" y="112" font-size="11" font-weight="700" fill="#687684">ORDER ROWS</text>
+<text x="48" y="137" font-size="19" font-weight="700" fill="#17202a">8 / 8</text>
+<text x="48" y="155" font-size="11" fill="#687684">source / target — unchanged</text>
+<rect x="290" y="88" width="240" height="76" rx="10" fill="#f6f8fa" stroke="#d9e2ec"/>
+<text x="306" y="112" font-size="11" font-weight="700" fill="#687684">LINE ROWS</text>
+<text x="306" y="137" font-size="19" font-weight="700" fill="#17202a">15 / 15</text>
+<text x="306" y="155" font-size="11" fill="#687684">source / target — unchanged</text>
+<rect x="548" y="88" width="240" height="76" rx="10" fill="#f6f8fa" stroke="#d9e2ec"/>
+<text x="564" y="112" font-size="11" font-weight="700" fill="#687684">ORDER SUM</text>
+<text x="564" y="137" font-size="19" font-weight="700" fill="#17202a">81,920 → 81,911</text>
+<text x="564" y="155" font-size="11" fill="#687684">-9 cents</text>
+<rect x="806" y="88" width="240" height="76" rx="10" fill="#f6f8fa" stroke="#d9e2ec"/>
+<text x="822" y="112" font-size="11" font-weight="700" fill="#687684">TARGET-ONLY INVARIANT</text>
+<text x="822" y="137" font-size="19" font-weight="700" fill="#17202a">PASS</text>
+<text x="822" y="155" font-size="11" fill="#687684">target still agrees with itself</text>
+<text x="32" y="196" font-size="17" font-weight="700" fill="#17202a">Line prices rewritten down by one cent</text>
+<text x="32" y="230" font-size="11" font-weight="700" fill="#687684">ORDER</text>
+<text x="114" y="230" font-size="11" font-weight="700" fill="#687684">LINE</text>
+<text x="174" y="230" font-size="11" font-weight="700" fill="#687684">GOLDEN</text>
+<text x="284" y="230" font-size="11" font-weight="700" fill="#687684">TARGET</text>
+<text x="394" y="230" font-size="11" font-weight="700" fill="#687684">Δ</text>
+<rect x="24" y="231" width="500" height="31" fill="#f6f8fa"/>
+<text x="32" y="248" font-size="14" fill="#263645">1001</text>
+<text x="114" y="248" font-size="14" fill="#263645">1</text>
+<text x="174" y="248" font-size="14" fill="#263645">1,999</text>
+<text x="284" y="248" font-size="14" fill="#263645">1,998</text>
+<text x="394" y="248" font-size="14" fill="#b3261e">-1</text>
+<text x="32" y="279" font-size="14" fill="#263645">1001</text>
+<text x="114" y="279" font-size="14" fill="#263645">2</text>
+<text x="174" y="279" font-size="14" fill="#263645">1,500</text>
+<text x="284" y="279" font-size="14" fill="#263645">1,499</text>
+<text x="394" y="279" font-size="14" fill="#b3261e">-1</text>
+<rect x="24" y="293" width="500" height="31" fill="#f6f8fa"/>
+<text x="32" y="310" font-size="14" fill="#263645">1004</text>
+<text x="114" y="310" font-size="14" fill="#263645">1</text>
+<text x="174" y="310" font-size="14" fill="#263645">8,999</text>
+<text x="284" y="310" font-size="14" fill="#263645">8,998</text>
+<text x="394" y="310" font-size="14" fill="#b3261e">-1</text>
+<text x="32" y="341" font-size="14" fill="#263645">1004</text>
+<text x="114" y="341" font-size="14" fill="#263645">2</text>
+<text x="174" y="341" font-size="14" fill="#263645">8,001</text>
+<text x="284" y="341" font-size="14" fill="#263645">8,000</text>
+<text x="394" y="341" font-size="14" fill="#b3261e">-1</text>
+<rect x="24" y="355" width="500" height="31" fill="#f6f8fa"/>
+<text x="32" y="372" font-size="14" fill="#263645">1007</text>
+<text x="114" y="372" font-size="14" fill="#263645">1</text>
+<text x="174" y="372" font-size="14" fill="#263645">3,333</text>
+<text x="284" y="372" font-size="14" fill="#263645">3,332</text>
+<text x="394" y="372" font-size="14" fill="#b3261e">-1</text>
+<text x="620" y="196" font-size="17" font-weight="700" fill="#17202a">Totals recomputed consistently</text>
+<text x="620" y="230" font-size="11" font-weight="700" fill="#687684">ORDER</text>
+<text x="720" y="230" font-size="11" font-weight="700" fill="#687684">GOLDEN</text>
+<text x="830" y="230" font-size="11" font-weight="700" fill="#687684">TARGET</text>
+<text x="940" y="230" font-size="11" font-weight="700" fill="#687684">Δ</text>
+<rect x="612" y="230" width="420" height="35" fill="#f6f8fa"/>
+<text x="620" y="248" font-size="14" fill="#263645">1001</text>
+<text x="720" y="248" font-size="14" fill="#263645">4,999</text>
+<text x="830" y="248" font-size="14" fill="#263645">4,996</text>
+<text x="940" y="248" font-size="14" fill="#b3261e">-3</text>
+<text x="620" y="283" font-size="14" fill="#263645">1004</text>
+<text x="720" y="283" font-size="14" fill="#263645">25,999</text>
+<text x="830" y="283" font-size="14" fill="#263645">25,996</text>
+<text x="940" y="283" font-size="14" fill="#b3261e">-3</text>
+<rect x="612" y="300" width="420" height="35" fill="#f6f8fa"/>
+<text x="620" y="318" font-size="14" fill="#263645">1007</text>
+<text x="720" y="318" font-size="14" fill="#263645">9,999</text>
+<text x="830" y="318" font-size="14" fill="#263645">9,996</text>
+<text x="940" y="318" font-size="14" fill="#b3261e">-3</text>
+<text x="620" y="382" font-size="13" fill="#52606d">Quantities did not change. The 9-cent loss comes from</text>
+<text x="620" y="402" font-size="13" fill="#52606d">multiplied quantities across 5 rewritten lines.</text>
+<rect x="32" y="440" width="1016" height="92" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+<text x="52" y="470" font-size="15" font-weight="700" fill="#7c2d12">Why the target-internal check stays green</text>
+<text x="52" y="494" font-size="13" fill="#7c2d12">The mutation rewrites the line prices first, then recomputes the order totals from those changed lines.</text>
+<text x="52" y="514" font-size="13" fill="#7c2d12">Comparing target with itself proves consistency; comparing target with source exposes the −9 cent drift.</text>
+<text x="32" y="558" font-size="12" fill="#687684">Source: results/mutation-matrix.json · evidence.golden_diff_details for mutation 05_consistent_rounding_drift</text>
+</svg>
