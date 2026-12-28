@@ -1,0 +1,8 @@
+Commits on hotfix/zero since v1.2.3:
+(none)
+
+Changed files (0):
+(none)
+
+FAIL: expected the fix on top of v1.2.3, found 0 commits.
+The hotfix branch has no fix to verify.

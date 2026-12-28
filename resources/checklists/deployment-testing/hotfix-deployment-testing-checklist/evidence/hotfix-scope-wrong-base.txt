@@ -1,0 +1,2 @@
+FAIL: 'hotfix/wrong-base' is not based on production tag 'v1.2.3'.
+Branch from the tag: git checkout -b hotfix/wrong-base v1.2.3

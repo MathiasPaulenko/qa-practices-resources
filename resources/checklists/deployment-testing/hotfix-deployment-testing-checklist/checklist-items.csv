@@ -1,0 +1,72 @@
+area,item,risk,gate
+15-Minute Triage and Scope Freeze,"Issue severity confirmed as Critical or High, with the reason written down",High,15-minute triage
+15-Minute Triage and Scope Freeze,"Blast radius documented: revenue, affected users, data exposure, compliance impact",High,15-minute triage
+15-Minute Triage and Scope Freeze,"Decision recorded: ship hotfix, roll back first, wait, or fix forward after rollback",High,15-minute triage
+15-Minute Triage and Scope Freeze,Product owner and engineering lead approved the exception to the release train,High,15-minute triage
+15-Minute Triage and Scope Freeze,"Incident owner and rollback owner named by person, not by rotation",High,15-minute triage
+15-Minute Triage and Scope Freeze,"Production tag, commit and running artifact digest identified before branching",High,15-minute triage
+15-Minute Triage and Scope Freeze,"Rollback target identified exactly: image tag, release version or artifact digest",High,15-minute triage
+15-Minute Triage and Scope Freeze,"Scope freeze written down: logical fix, expected files, explicit exclusions",High,15-minute triage
+15-Minute Triage and Scope Freeze,Incident channel opened with the decision owner and next checkpoint visible,Medium,15-minute triage
+30-Minute Fix Proof and Regression Scope,"Root cause written in the incident ticket, not inferred from the visible symptom alone",High,30-minute proof
+30-Minute Fix Proof and Regression Scope,"Production reproduction captured with the same input shape, account state or data shape that broke production",High,30-minute proof
+30-Minute Fix Proof and Regression Scope,Regression test added or identified that fails without the fix,High,30-minute proof
+30-Minute Fix Proof and Regression Scope,Fix passes the original reproduction locally or in staging,High,30-minute proof
+30-Minute Fix Proof and Regression Scope,"Adjacent code path exercised when the fix touches shared branching, validation, pricing, auth or data mapping logic",High,30-minute proof
+30-Minute Fix Proof and Regression Scope,"Integration touched by the fix tested end to end when the failure crosses an API, queue, webhook or third-party boundary",High,30-minute proof
+30-Minute Fix Proof and Regression Scope,Affected critical user journey passes; unrelated journeys stay out of the emergency scope,High,30-minute proof
+30-Minute Fix Proof and Regression Scope,"Database change tested forward and backward when schema or data migration is involved, or N/A recorded explicitly",High,30-minute proof
+30-Minute Fix Proof and Regression Scope,Smoke subset selected from the affected surface instead of running an unbounded full suite,Medium,30-minute proof
+30-Minute Fix Proof and Regression Scope,Deferred full regression scheduled with owner and date before the fix ships,High,30-minute proof
+"Build, Artifact and Deploy Execution",Hotfix branch created from the production tag or exact production commit,High,ship execution
+"Build, Artifact and Deploy Execution","Diff reviewed against the scope freeze: files, migrations, feature flags and generated code match the expected surface",High,ship execution
+"Build, Artifact and Deploy Execution",Scope guard executed and output attached when using the companion script,High,ship execution
+"Build, Artifact and Deploy Execution",Single logical fix preserved; any multi-commit or multi-file exception explained and approved in the ticket,High,ship execution
+"Build, Artifact and Deploy Execution",Patch version or hotfix identifier incremented according to the repository convention,Medium,ship execution
+"Build, Artifact and Deploy Execution","Artifact digest, image tag or package checksum recorded before deploy",High,ship execution
+"Build, Artifact and Deploy Execution","Debug flags, test routes, temporary logging and local configuration removed from the build",High,ship execution
+"Build, Artifact and Deploy Execution",Feature flags and environment-specific configuration verified against the production target,High,ship execution
+"Build, Artifact and Deploy Execution",Exact artifact deployed to staging or a production-like environment before production,High,ship execution
+"Build, Artifact and Deploy Execution","Migration duration and reversibility measured on production-like data when a migration ships, or N/A recorded",High,ship execution
+"Build, Artifact and Deploy Execution","Deploy plan written with steps, order, owner, expected duration and abort timeout",High,ship execution
+"Build, Artifact and Deploy Execution","Rollout watched live by a human who can stop it, with deploy logs open",High,ship execution
+60-Minute Production Verification,"Health endpoint or deployment metadata reports the exact expected version, not only HTTP 200",High,60-minute verification
+60-Minute Production Verification,"All active instances, pods or targets serve the expected artifact, or the incomplete rollout is explicitly still in progress",High,60-minute verification
+60-Minute Production Verification,Original production reproduction re-run and confirmed fixed,High,60-minute verification
+60-Minute Production Verification,Critical affected journey verified on production data without mutating customer data,High,60-minute verification
+60-Minute Production Verification,Symptom metric improves or returns inside the threshold written before deploy,High,60-minute verification
+60-Minute Production Verification,"Error rate compared against the pre-hotfix baseline for the same endpoint, flow or cohort",High,60-minute verification
+60-Minute Production Verification,"Latency, CPU, memory or queue depth compared against the agreed delta, not against silence in the dashboard",Medium,60-minute verification
+60-Minute Production Verification,Logs and traces checked for new error signatures during the first verification interval,High,60-minute verification
+60-Minute Production Verification,"Second verification pass scheduled with owner and time, ideally at the next traffic peak",Medium,60-minute verification
+Rollback Readiness and Abort Criteria,"Rollback triggers written before deploy with metric, threshold and time-box",High,rollback readiness
+Rollback Readiness and Abort Criteria,Abort owner named and present for the deployment and first verification interval,High,rollback readiness
+Rollback Readiness and Abort Criteria,Rollback command or runbook path documented with the exact target version,High,rollback readiness
+Rollback Readiness and Abort Criteria,Previous working artifact confirmed reachable from the deploy tool or registry,High,rollback readiness
+Rollback Readiness and Abort Criteria,Database rollback path tested when the schema changed; irreversible changes have a written forward-fix plan,High,rollback readiness
+Rollback Readiness and Abort Criteria,"Configuration, secrets and feature-flag rollback steps documented when the hotfix touches them",High,rollback readiness
+Rollback Readiness and Abort Criteria,Rollback rehearsed in staging or the most recent rehearsal evidence attached to the ticket,High,rollback readiness
+Rollback Readiness and Abort Criteria,Rollback execution time measured in rehearsal and compared against the incident tolerance,High,rollback readiness
+Rollback Readiness and Abort Criteria,"Mid-deploy abort path defined, including what happens to partially applied migrations or traffic shifts",High,rollback readiness
+Incident Communication and Evidence,"Hotfix decision announced in the incident channel with owner, scope and rollback target",Medium,evidence closeout
+Incident Communication and Evidence,"Gate checkpoints reported when triage, proof, deploy and verification finish or fail",Medium,evidence closeout
+Incident Communication and Evidence,"Completion message states the verified outcome, not just that the deploy ran",High,evidence closeout
+Incident Communication and Evidence,"Incident ticket updated with commit, artifact digest, rollback target and verification outputs or links",High,evidence closeout
+Incident Communication and Evidence,Customer-facing communication sent when users saw the failure or need to change behavior,Medium,evidence closeout
+Incident Communication and Evidence,"Evidence closeout block completed: decision, checks run, outputs, remaining risk and follow-up owners",High,evidence closeout
+Incident Communication and Evidence,"Second pass, deferred regression and merge-back owners visible in the same ticket",Medium,evidence closeout
+Merge-Back and Post-Hotfix Survival,Hotfix merged back to `main` and every active development or release line that needs the fix,High,post-hotfix survival
+Merge-Back and Post-Hotfix Survival,"Merge conflicts reviewed for semantic loss, not just textual resolution",High,post-hotfix survival
+Merge-Back and Post-Hotfix Survival,Hotfix tag or release marker created where the repository convention requires it,Low,post-hotfix survival
+Merge-Back and Post-Hotfix Survival,Changelog or already-published release notes corrected when users or support rely on them,Low,post-hotfix survival
+Merge-Back and Post-Hotfix Survival,"Monitoring continued for the agreed post-hotfix window, with the owner named",High,post-hotfix survival
+Merge-Back and Post-Hotfix Survival,No recurrence of the original symptom during that window,High,post-hotfix survival
+Merge-Back and Post-Hotfix Survival,Deferred full regression executed or still scheduled before the next release with owner and date,High,post-hotfix survival
+Merge-Back and Post-Hotfix Survival,Expedited shortcuts and technical debt tracked with owner and expiry or review date,Medium,post-hotfix survival
+Merge-Back and Post-Hotfix Survival,"Post-mortem or incident review completed for Critical incidents, including why the defect escaped the normal release process",Medium,post-hotfix survival
+Failure Scenarios,"Rollback path considered for a mid-deploy failure, not only for a completed deploy that later degrades",High,failure scenarios
+Failure Scenarios,"Irreversible schema or data mutation identified before production, with the forward-fix plan written",High,failure scenarios
+Failure Scenarios,Feature flag state verified after deploy instead of assuming the intended value propagated,Medium,failure scenarios
+Failure Scenarios,Version field or deployment metadata confirms the new build even when the health endpoint already returns 200,High,failure scenarios
+Failure Scenarios,"CDN, edge cache, service worker or application cache invalidated when the fix touches cached responses or static assets",Medium,failure scenarios
+Failure Scenarios,"Monitoring covers gradual degradation such as memory growth, queue build-up or slow latency drift, not only hard failures",Medium,failure scenarios

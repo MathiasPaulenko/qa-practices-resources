@@ -1,0 +1,11 @@
+== Post-deploy verification ==
+URL:              http://127.0.0.1:4174/health
+Expected version: 1.2.4-hotfix
+
+HTTP status:      OK
+Reported status:  ok
+Reported version: 1.2.4-hotfix
+Latency:          250ms (limit 100ms)
+
+FAIL: latency 250ms exceeded the 100ms limit.
+The fix landed but degraded the service — check error rates before deciding.

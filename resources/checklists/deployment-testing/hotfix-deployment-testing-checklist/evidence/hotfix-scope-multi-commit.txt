@@ -1,0 +1,10 @@
+Commits on hotfix/multi since v1.2.3:
+8ada3e0 chore: unrelated copy tweak
+7130802 fix: handle null cart totals on checkout retry
+
+Changed files (2):
+src/checkout/cart-total.ts
+src/marketing-copy.ts
+
+FAIL: expected at most 1 commit(s), found 2.
+Every extra commit is unreviewed risk — split it out before deploying.

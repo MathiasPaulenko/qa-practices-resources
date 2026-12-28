@@ -1,0 +1,11 @@
+== Post-deploy verification ==
+URL:              http://127.0.0.1:4174/health
+Expected version: 1.2.4-hotfix
+
+HTTP status:      OK
+Reported status:  ok
+Reported version: 1.2.3
+Latency:          42ms (limit 2000ms)
+
+FAIL: version mismatch — running '1.2.3', expected '1.2.4-hotfix'.
+The deploy did not land. Check the pipeline, then roll back.

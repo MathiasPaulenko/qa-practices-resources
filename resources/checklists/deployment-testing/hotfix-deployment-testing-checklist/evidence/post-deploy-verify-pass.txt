@@ -1,0 +1,11 @@
+== Post-deploy verification ==
+URL:              http://127.0.0.1:4174/health
+Expected version: 1.2.4-hotfix
+
+HTTP status:      OK
+Reported status:  ok
+Reported version: 1.2.4-hotfix
+Latency:          42ms (limit 2000ms)
+
+PASS: version 1.2.4-hotfix verified in 42ms.
+Keep watching dashboards for the agreed window — gradual degradation won't show here.

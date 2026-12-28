@@ -1,0 +1,7 @@
+Commits on hotfix/pass since v1.2.3:
+373bd70 fix: handle null cart totals on checkout retry
+
+Changed files (1):
+src/checkout/cart-total.ts
+
+PASS: clean scope — 1 commit and 1 file on top of v1.2.3.

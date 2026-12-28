@@ -1,0 +1,9 @@
+Commits on hotfix/scope-creep since v1.2.3:
+95220f5 fix: handle null cart totals plus unrelated copy
+
+Changed files (2):
+src/checkout/cart-total.ts
+src/marketing-copy.ts
+
+FAIL: expected at most 1 file(s) for this fix, found 2.
+Review the diff before deploying; every extra file is scope you did not test.

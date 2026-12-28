@@ -1,13 +1,46 @@
 {
   "resourceType": "checklists",
   "slug": "hotfix-deployment-testing-checklist",
-  "title": "Hotfix Deployment Testing Checklist: Fast & Safe",
-  "description": "Runnable companion for the Hotfix Deployment Testing Checklist: a scope guard that verifies the hotfix branch only contains the fix, and a post-deploy verifier that checks health, version and latency.",
+  "title": "Hotfix Deployment Testing Checklist: 15/30/60-Minute Gates",
+  "title_es": "Checklist de Hotfix Deployment: Controles 15/30/60",
+  "description": "Runnable companion for hotfix deployment gates: git scope guard, production version verifier, deterministic negative controls, evidence transcripts and an importable 71-item CSV.",
+  "description_es": "Companion ejecutable para los gates de hotfix deployment: guardia de alcance en git, verificador de versión en producción, controles negativos deterministas, transcripts de evidencia y CSV importable de 71 ítems.",
   "type": "checklists",
   "topic": "deployment-testing",
-  "companionVersion": "1.0.0",
+  "companionVersion": "1.1.0",
+  "source_urls": [
+    "https://qapractices.com/checklists/hotfix-deployment-testing-checklist/",
+    "https://qapractices.com/es/checklists/hotfix-deployment-testing-checklist/"
+  ],
+  "language": "bash, javascript",
+  "tags": [
+    "hotfix",
+    "deployment",
+    "rollback",
+    "scope-check",
+    "version-verification",
+    "incident-response",
+    "evidence",
+    "csv"
+  ],
   "files": [
+    "README.md",
+    "README.es.md",
+    "checklist-items.csv",
     "scripts/hotfix-scope-check.sh",
-    "scripts/post-deploy-verify.sh"
-  ]
+    "scripts/post-deploy-verify.sh",
+    "mock-health-server.mjs",
+    "verify-companion.sh",
+    "evidence/hotfix-scope-pass.txt",
+    "evidence/hotfix-scope-zero-commit.txt",
+    "evidence/hotfix-scope-multi-commit.txt",
+    "evidence/hotfix-scope-creep.txt",
+    "evidence/hotfix-scope-wrong-base.txt",
+    "evidence/post-deploy-verify-pass.txt",
+    "evidence/post-deploy-verify-wrong-version.txt",
+    "evidence/post-deploy-verify-missing-version.txt",
+    "evidence/post-deploy-verify-slow.txt"
+  ],
+  "difficulty": "advanced",
+  "lastUpdated": "2026-12-28"
 }

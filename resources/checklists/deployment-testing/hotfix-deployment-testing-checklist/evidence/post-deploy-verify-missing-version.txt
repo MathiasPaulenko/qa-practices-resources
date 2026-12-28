@@ -1,0 +1,11 @@
+== Post-deploy verification ==
+URL:              http://127.0.0.1:4174/health
+Expected version: 1.2.4-hotfix
+
+HTTP status:      OK
+Reported status:  ok
+Reported version: 
+Latency:          42ms (limit 2000ms)
+
+FAIL: no 'version' field in the health response.
+Status 200 alone proves nothing — the endpoint must tell you what is running.
