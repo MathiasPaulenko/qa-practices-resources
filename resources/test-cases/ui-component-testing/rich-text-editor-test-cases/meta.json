@@ -1,0 +1,18 @@
+{
+  "title": "Rich Text Editor Test Cases — Runnable Companion",
+  "title_es": "Casos de Prueba de Editor de Texto Enriquecido — Companion Ejecutable",
+  "description": "Playwright 1.48 live spec against seeded QAPractices rich-text editor labs plus CSV/JSON matrices for all 46 test cases, covering formatting, paste sanitization, undo/redo and clipboard contracts.",
+  "description_es": "Spec en vivo de Playwright 1.48 contra laboratorios sembrados de editores rich-text de QAPractices, más matrices CSV/JSON de los 46 casos: formato, sanitización de pegado, undo/redo y portapapeles.",
+  "type": "test-cases",
+  "topic": "ui-component-testing",
+  "slug": "rich-text-editor-test-cases",
+  "source_urls": [
+    "https://qapractices.com/test-cases/rich-text-editor-test-cases/",
+    "https://qapractices.com/es/test-cases/rich-text-editor-test-cases/"
+  ],
+  "language": "typescript",
+  "tags": ["rich-text-editor-testing", "contenteditable", "paste-sanitization", "clipboard-testing", "undo-redo", "playwright"],
+  "files": ["README.md", "README.es.md", "rich-text-editor-test-cases.csv", "rich-text-editor-test-cases.json", "rich-text-editor.spec.ts", "playwright.config.ts", "package.json", "evidence/playwright-output.txt"],
+  "run": "npm install && npx playwright install chromium && npm test",
+  "requirements": "Node.js 20+; Playwright 1.48; network access to https://qapractices.com"
+}

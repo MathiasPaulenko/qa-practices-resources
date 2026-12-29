@@ -1,0 +1,15 @@
+
+> test
+> playwright test rich-text-editor.spec.ts
+
+
+Running 4 tests using 1 worker
+
+  ok 1 rich-text-editor.spec.ts:64:3 › rich text editor live playground oracles › seed 42 formats the target word and exposes it in serialized state (6.2s)
+  ok 2 rich-text-editor.spec.ts:83:3 › rich text editor live playground oracles › seeded paste strips active markup differently in sanitize and preserve lanes (5.2s)
+  ok 3 rich-text-editor.spec.ts:126:3 › rich text editor live playground oracles › undo and redo cross the paste boundary without resurrecting dirty markup (5.0s)
+  ok 4 rich-text-editor.spec.ts:147:3 › rich text editor live playground oracles › clipboard denial feedback and paste-only normalization are machine-readable (5.4s)
+
+  Slow test file: rich-text-editor.spec.ts (21.7s)
+  Consider splitting slow test files to speed up parallel execution
+  4 passed (22.3s)

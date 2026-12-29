@@ -1,0 +1,11 @@
+{
+  "name": "rich-text-editor-test-cases",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test rich-text-editor.spec.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.48.0"
+  }
+}
