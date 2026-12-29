@@ -60,3 +60,5 @@ Site resource: [qapractices.com/test-cases/regression-testing-test-cases](https:
 ## Reproducing vs canonical evidence
 
 By default the output lands in `runs/<timestamp>/` instead of overwriting `evidence/` — the versioned evidence is the canonical record the site cites, and reproduction never touches it. After writing, the script prints a comparison of the fresh run against the canonical evidence. Rewriting the canonical evidence is a maintenance operation: set `EVIDENCE_WRITE_CANONICAL=1` for Playwright specs, or pass `--write-canonical` to the standalone scripts.
+
+When the comparison prints `differs` on the raw screenshot fields of `visual-config-evidence.json` (`baselineSha256`, `variantSha256`, byte counts), that is expected, not a failure: rasterized pixels depend on the machine's font rendering and GPU, so hashes only reproduce byte-identically on the same machine. What must match across machines are the semantic oracles — the mutation sets, mutation counts and the zero-mutation control — and those are what the comparison is for.

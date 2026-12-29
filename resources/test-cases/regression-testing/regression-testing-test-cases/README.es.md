@@ -60,3 +60,5 @@ Recurso del sitio: [qapractices.com/es/test-cases/regression-testing-test-cases]
 ## Reproducción vs evidencia canónica
 
 Por defecto la salida cae en `runs/<timestamp>/` en lugar de sobrescribir `evidence/` — la evidencia versionada es el registro canónico que el sitio cita, y la reproducción nunca la toca. Al terminar, el script imprime una comparación de la corrida nueva contra la evidencia canónica. Reescribir la evidencia canónica es una operación de mantenimiento: define `EVIDENCE_WRITE_CANONICAL=1` para los specs de Playwright, o pasa `--write-canonical` a los scripts independientes.
+
+Cuando la comparación imprime `differs` en los campos crudos de screenshot de `visual-config-evidence.json` (`baselineSha256`, `variantSha256`, conteos de bytes), es lo esperado y no un fallo: los píxeles rasterizados dependen del renderizado de fuentes y la GPU de cada máquina, así que los hashes solo se reproducen byte a byte en la misma máquina. Lo que debe coincidir entre máquinas son los oráculos semánticos — los conjuntos de mutaciones, los conteos y el control de cero mutaciones —, que es para lo que está la comparación.
