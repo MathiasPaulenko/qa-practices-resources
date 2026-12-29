@@ -1,1 +1,23 @@
-{"id":"authentication-checklist","slug":"authentication-checklist","title":"Authentication Testing Checklist Companion","description":"Companion with Playwright brute force lockout test, Python security header validation and JWT expiration test for the authentication testing checklist.","type":"checklists","topic":"security-testing","languages":["en","es"],"files":["README.md","README.es.md","meta.json","src/brute-force-lockout-test.ts","src/security-header-validation.py","src/jwt-expiration-test.py"]}
+{
+  "id": "authentication-checklist",
+  "slug": "authentication-checklist",
+  "title": "Authentication Testing Checklist Companion",
+  "description": "Eight executable release-gate oracles (Playwright) verified against the live seed-deterministic QAPractices playground, one per checklist area.",
+  "type": "checklists",
+  "topic": "security-testing",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "meta.json",
+    "package.json",
+    "playwright.config.ts",
+    "playwright.capture.config.ts",
+    "tests/release-gate.spec.ts",
+    "capture/capture-lockout-video.spec.ts",
+    "evidence/playwright-output.txt"
+  ]
+}

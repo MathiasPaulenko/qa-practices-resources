@@ -1,0 +1,12 @@
+
+Running 8 tests using 1 worker
+
+[1/8] tests\release-gate.spec.ts:16:1 › login errors stay identical for an unknown user and a wrong password
+[2/8] tests\release-gate.spec.ts:38:1 › three wrong OTP codes trigger the lockout
+[3/8] tests\release-gate.spec.ts:57:1 › remember-me picks the storage boundary the session lives in
+[4/8] tests\release-gate.spec.ts:92:1 › a password reset kills the old password, the consumed token and every session
+[5/8] tests\release-gate.spec.ts:132:1 › an OAuth callback with a foreign state is rejected even with a code
+[6/8] tests\release-gate.spec.ts:159:1 › admin actions are absent from the DOM for a user role, not hidden
+[7/8] tests\release-gate.spec.ts:174:1 › an expired session returns to login and the re-login lands back on the interrupted step
+[8/8] tests\release-gate.spec.ts:207:1 › login stays closed until the registration is confirmed
+  8 passed (49.3s)
