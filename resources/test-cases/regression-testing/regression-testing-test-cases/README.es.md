@@ -10,11 +10,13 @@ Archivos companion de [Casos de prueba de regresión que puedes ejecutar en vivo
 | `regression-test-cases.json` | Versión machine-readable de la misma matriz |
 | `regression-test-cases-source.json` | Fuente canónica usada para generar el CSV y el JSON de forma estable |
 | `scripts/generate_matrix.py` | Regenera el CSV y el JSON desde la fuente canónica |
+| `scripts/measure_tier_economics.mjs` | Mide los carriles smoke, selective, full y especializados contra el playground vivo |
 | `tests/regression-ecommerce.spec.ts` | Nueve comprobaciones ejecutables de regresión para catálogo, carrito, checkout, cupones, envío, pedidos, cancelación y reorder |
 | `tests/regression-visual-config.spec.ts` | Comprobaciones de baseline/variant visual, control sin mutaciones, ruido de masking y configuración de stock |
 | `tests/helpers.ts` | Carritos, pedidos y helpers de hidratación deterministas compartidos |
 | `evidence/playwright-output.txt` | Salida capturada de la ejecución de verificación |
 | `evidence/visual-config-evidence.json` | Evidencia estable de oráculos, hashes y comparaciones de bytes producida por los tests visuales y de configuración |
+| `evidence/tier-economics.json` | Coste medido canónico, por wall-clock y por test, de los carriles de regresión |
 
 ## Uso
 
@@ -31,6 +33,21 @@ Después de editar `regression-test-cases-source.json`, regenera la matriz así:
 ```bash
 python scripts/generate_matrix.py
 ```
+
+Mide la economía de los carriles sin tocar la evidencia canónica:
+
+```bash
+npm install
+npx playwright install chromium
+npx playwright test --grep "TC-REG-00[123]"
+npx playwright test --grep "TC-REG-00[456]"
+npx playwright test --grep "TC-REG-00[1-9]"
+npx playwright test --grep "TC-REG-01[01]"
+npx playwright test
+node scripts/measure_tier_economics.mjs
+```
+
+El artefacto separa cinco carriles: PR smoke (`TC-REG-00[123]`), merge selective (`TC-REG-00[456]`), core full (`TC-REG-00[1-9]`), visual/entorno (`TC-REG-01[01]`) y la suite completa de referencia de 11 tests. En la corrida canónica todos los carriles pasaron. El detalle importante de implementación es el paralelismo por archivo: las nueve comprobaciones e-commerce viven en un mismo spec y corren en serie con `fullyParallel` desactivado, mientras las dos comprobaciones visuales y de configuración viven en otro archivo y pueden ocupar el segundo worker cuando corre la suite completa.
 
 ## Controles discriminantes
 

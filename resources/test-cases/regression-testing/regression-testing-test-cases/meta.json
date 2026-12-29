@@ -7,7 +7,7 @@
   "description_es": "Companion de los casos de prueba de regresión: matriz CSV/JSON de 11 casos, specs de Playwright y evidencia capturada contra escenarios deterministas del playground.",
   "type": "test-cases",
   "topic": "regression-testing",
-  "companionVersion": "1.0.0",
+  "companionVersion": "1.1.0",
   "source_urls": [
     "https://qapractices.com/test-cases/regression-testing-test-cases/",
     "https://qapractices.com/es/test-cases/regression-testing-test-cases/"
@@ -30,12 +30,14 @@
     "regression-test-cases.json",
     "regression-test-cases-source.json",
     "scripts/generate_matrix.py",
+    "scripts/measure_tier_economics.mjs",
     "package.json",
     "playwright.config.ts",
     "tests/helpers.ts",
     "tests/regression-ecommerce.spec.ts",
     "tests/regression-visual-config.spec.ts",
     "evidence/playwright-output.txt",
-    "evidence/visual-config-evidence.json"
+    "evidence/visual-config-evidence.json",
+    "evidence/tier-economics.json"
   ]
 }

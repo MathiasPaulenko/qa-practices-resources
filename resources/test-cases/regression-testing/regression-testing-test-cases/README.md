@@ -10,11 +10,13 @@ Companion files for [Regression Testing Test Cases You Can Run Live](https://qap
 | `regression-test-cases.json` | Machine-readable version of the same matrix |
 | `regression-test-cases-source.json` | Canonical source used to generate the CSV and JSON byte-stably |
 | `scripts/generate_matrix.py` | Regenerates the CSV and JSON from the canonical source |
+| `scripts/measure_tier_economics.mjs` | Measures the smoke, selective, full and specialized lanes against the live playground |
 | `tests/regression-ecommerce.spec.ts` | Nine executable regression checks for catalog, cart, checkout, coupons, shipping, orders, cancellation and reorder |
 | `tests/regression-visual-config.spec.ts` | Visual baseline/variant, zero-mutation control, masking noise and stock-configuration checks |
 | `tests/helpers.ts` | Shared deterministic carts, orders and playground hydration helpers |
 | `evidence/playwright-output.txt` | Captured output from the verification run |
 | `evidence/visual-config-evidence.json` | Stable oracle, hash and byte-comparison evidence produced by the visual/config tests |
+| `evidence/tier-economics.json` | Canonical measured wall-clock and per-test cost for the regression lanes |
 
 ## Usage
 
@@ -31,6 +33,21 @@ Regenerate the matrix after editing `regression-test-cases-source.json`:
 ```bash
 python scripts/generate_matrix.py
 ```
+
+Measure the lane economics without touching canonical evidence:
+
+```bash
+npm install
+npx playwright install chromium
+npx playwright test --grep "TC-REG-00[123]"
+npx playwright test --grep "TC-REG-00[456]"
+npx playwright test --grep "TC-REG-00[1-9]"
+npx playwright test --grep "TC-REG-01[01]"
+npx playwright test
+node scripts/measure_tier_economics.mjs
+```
+
+The measurement artifact separates five lanes: PR smoke (`TC-REG-00[123]`), merge selective (`TC-REG-00[456]`), core full (`TC-REG-00[1-9]`), visual/environment (`TC-REG-01[01]`) and the whole 11-test reference suite. In the canonical run every lane passed. The important implementation detail is file-level parallelism: the nine e-commerce checks live in one spec file and run serially with `fullyParallel` disabled, while the two visual/config checks live in another file and can occupy the second worker when the whole suite runs.
 
 ## Discriminating controls
 

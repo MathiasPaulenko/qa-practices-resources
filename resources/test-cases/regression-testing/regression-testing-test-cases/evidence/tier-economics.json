@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 1,
+  "evidenceRevision": "2026-12-29",
+  "methodology": {
+    "systemUnderTest": "https://qapractices.com",
+    "playwrightVersion": "1.61.1",
+    "browser": "chromium",
+    "workers": 2,
+    "retries": 0,
+    "viewport": "1280x720",
+    "laneMeasurement": "One canonical run per lane. Wall-clock time includes parallel execution and live-site network latency; use it as a reference implementation measurement, not as a universal CI benchmark.",
+    "reproducibility": "Run without --write-canonical to write a fresh report under runs/; canonical evidence is rewritten only as explicit maintenance."
+  },
+  "lanes": [
+    {
+      "id": "pr-smoke",
+      "label": "PR smoke lane",
+      "pipelineStage": "pull request",
+      "riskCovered": "Revenue surface renders, canonical cart money math is exact, and cart state survives reload.",
+      "command": "npx playwright test --grep \"TC-REG-00[123]\"",
+      "grep": "TC-REG-00[123]",
+      "expectedTests": 3,
+      "measuredTests": 3,
+      "passedTests": 3,
+      "failedTests": 0,
+      "flakyTests": 0,
+      "wallSeconds": 13.8,
+      "playwrightReportedSeconds": 13.6,
+      "totalTestSeconds": 13.2,
+      "tests": [
+        {
+          "id": "TC-REG-001",
+          "title": "TC-REG-001 seeded catalog renders the revenue surface",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5.4
+        },
+        {
+          "id": "TC-REG-002",
+          "title": "TC-REG-002 canonical cart preserves exact money math",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 3.6
+        },
+        {
+          "id": "TC-REG-003",
+          "title": "TC-REG-003 cart state survives a browser reload",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 4.2
+        }
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "merge-selective",
+      "label": "Merge selective lane",
+      "pipelineStage": "merge to main or targeted change-impact run",
+      "riskCovered": "Checkout validation, payment outcomes, stale-cart revalidation and coupon-rule totals remain deterministic.",
+      "command": "npx playwright test --grep \"TC-REG-00[456]\"",
+      "grep": "TC-REG-00[456]",
+      "expectedTests": 3,
+      "measuredTests": 3,
+      "passedTests": 3,
+      "failedTests": 0,
+      "flakyTests": 0,
+      "wallSeconds": 19.3,
+      "playwrightReportedSeconds": 18.8,
+      "totalTestSeconds": 18.3,
+      "tests": [
+        {
+          "id": "TC-REG-004",
+          "title": "TC-REG-004 checkout validation and payment outcomes stay deterministic",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 6.9
+        },
+        {
+          "id": "TC-REG-005",
+          "title": "TC-REG-005 stale cart data triggers explicit revalidation",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5
+        },
+        {
+          "id": "TC-REG-006",
+          "title": "TC-REG-006 advanced coupon rules keep distinct states and totals",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 6.4
+        }
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "core-full",
+      "label": "Core full lane",
+      "pipelineStage": "nightly or release candidate",
+      "riskCovered": "All functional e-commerce regression coverage: catalog, cart, checkout, coupons, shipping/tax, orders, cancellation and reorder.",
+      "command": "npx playwright test --grep \"TC-REG-00[1-9]\"",
+      "grep": "TC-REG-00[1-9]",
+      "expectedTests": 9,
+      "measuredTests": 9,
+      "passedTests": 9,
+      "failedTests": 0,
+      "flakyTests": 0,
+      "wallSeconds": 52.3,
+      "playwrightReportedSeconds": 52,
+      "totalTestSeconds": 51.6,
+      "tests": [
+        {
+          "id": "TC-REG-001",
+          "title": "TC-REG-001 seeded catalog renders the revenue surface",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5.1
+        },
+        {
+          "id": "TC-REG-002",
+          "title": "TC-REG-002 canonical cart preserves exact money math",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 4.1
+        },
+        {
+          "id": "TC-REG-003",
+          "title": "TC-REG-003 cart state survives a browser reload",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5.1
+        },
+        {
+          "id": "TC-REG-004",
+          "title": "TC-REG-004 checkout validation and payment outcomes stay deterministic",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 6.3
+        },
+        {
+          "id": "TC-REG-005",
+          "title": "TC-REG-005 stale cart data triggers explicit revalidation",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5.2
+        },
+        {
+          "id": "TC-REG-006",
+          "title": "TC-REG-006 advanced coupon rules keep distinct states and totals",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 6.4
+        },
+        {
+          "id": "TC-REG-007",
+          "title": "TC-REG-007 shipping method and country tax matrix stays exact",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 8.7
+        },
+        {
+          "id": "TC-REG-008",
+          "title": "TC-REG-008 guest order lookup does not leak order details",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5.4
+        },
+        {
+          "id": "TC-REG-009",
+          "title": "TC-REG-009 cancellation window and reorder merge rules survive regression",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5.3
+        }
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "visual-environment",
+      "label": "Visual and environment lane",
+      "pipelineStage": "targeted visual/config change or nightly specialization",
+      "riskCovered": "Visual mutations stay inside the oracle and environment noise is separated from product regressions.",
+      "command": "npx playwright test --grep \"TC-REG-01[01]\"",
+      "grep": "TC-REG-01[01]",
+      "expectedTests": 2,
+      "measuredTests": 2,
+      "passedTests": 2,
+      "failedTests": 0,
+      "flakyTests": 0,
+      "wallSeconds": 16.3,
+      "playwrightReportedSeconds": 15.9,
+      "totalTestSeconds": 15.4,
+      "tests": [
+        {
+          "id": "TC-REG-010",
+          "title": "TC-REG-010 visual baseline and variant differ only in oracle mutations",
+          "file": "regression-visual-config.spec.ts",
+          "status": "passed",
+          "durationSeconds": 7.1
+        },
+        {
+          "id": "TC-REG-011",
+          "title": "TC-REG-011 environment noise and configuration drift stay separated from product regressions",
+          "file": "regression-visual-config.spec.ts",
+          "status": "passed",
+          "durationSeconds": 8.3
+        }
+      ],
+      "exitCode": 0
+    },
+    {
+      "id": "reference-all",
+      "label": "Whole reference suite",
+      "pipelineStage": "release candidate or weekly suite-health benchmark",
+      "riskCovered": "Every reference implementation check in the companion.",
+      "command": "npx playwright test",
+      "grep": null,
+      "expectedTests": 11,
+      "measuredTests": 11,
+      "passedTests": 11,
+      "failedTests": 0,
+      "flakyTests": 0,
+      "wallSeconds": 50.3,
+      "playwrightReportedSeconds": 49.9,
+      "totalTestSeconds": 64,
+      "tests": [
+        {
+          "id": "TC-REG-001",
+          "title": "TC-REG-001 seeded catalog renders the revenue surface",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 4.4
+        },
+        {
+          "id": "TC-REG-002",
+          "title": "TC-REG-002 canonical cart preserves exact money math",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 4.4
+        },
+        {
+          "id": "TC-REG-003",
+          "title": "TC-REG-003 cart state survives a browser reload",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5
+        },
+        {
+          "id": "TC-REG-004",
+          "title": "TC-REG-004 checkout validation and payment outcomes stay deterministic",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 6
+        },
+        {
+          "id": "TC-REG-005",
+          "title": "TC-REG-005 stale cart data triggers explicit revalidation",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 4.9
+        },
+        {
+          "id": "TC-REG-006",
+          "title": "TC-REG-006 advanced coupon rules keep distinct states and totals",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5.8
+        },
+        {
+          "id": "TC-REG-007",
+          "title": "TC-REG-007 shipping method and country tax matrix stays exact",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 8.6
+        },
+        {
+          "id": "TC-REG-008",
+          "title": "TC-REG-008 guest order lookup does not leak order details",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5.3
+        },
+        {
+          "id": "TC-REG-009",
+          "title": "TC-REG-009 cancellation window and reorder merge rules survive regression",
+          "file": "regression-ecommerce.spec.ts",
+          "status": "passed",
+          "durationSeconds": 5
+        },
+        {
+          "id": "TC-REG-010",
+          "title": "TC-REG-010 visual baseline and variant differ only in oracle mutations",
+          "file": "regression-visual-config.spec.ts",
+          "status": "passed",
+          "durationSeconds": 7.1
+        },
+        {
+          "id": "TC-REG-011",
+          "title": "TC-REG-011 environment noise and configuration drift stay separated from product regressions",
+          "file": "regression-visual-config.spec.ts",
+          "status": "passed",
+          "durationSeconds": 7.5
+        }
+      ],
+      "exitCode": 0
+    }
+  ]
+}
