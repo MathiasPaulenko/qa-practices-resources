@@ -1,0 +1,249 @@
+{
+  "methodology": {
+    "experimentDate": "2026-12-29",
+    "runsPerTool": 5,
+    "scenario": "create-or-reuse qa@qapractices.com, log in through POST /api/v1/auth/login, then read GET /api/v1/dashboard with the returned bearer token",
+    "scope": "one API login scenario against the Flask service in api/app.py; dependency caches were warm before timing; medians are indicative local measurements, not universal benchmarks",
+    "lineCounts": "non-empty lines in the committed files, including comments but excluding blank lines",
+    "environment": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10",
+      "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+      "maven": "Apache Maven 3.9.9 (8e8579a9e76f7d015ee5ec7bfcdc97d260186937)"
+    }
+  },
+  "tools": {
+    "cucumber": {
+      "label": "Cucumber JVM 8.1.0 + REST Assured 7.0.1",
+      "command": "mvn -q -B test -Dtest=RunCucumberTest",
+      "runs": [
+        {
+          "seconds": 4.751,
+          "exitCode": 0
+        },
+        {
+          "seconds": 5.198,
+          "exitCode": 0
+        },
+        {
+          "seconds": 4.893,
+          "exitCode": 0
+        },
+        {
+          "seconds": 4.507,
+          "exitCode": 0
+        },
+        {
+          "seconds": 5.243,
+          "exitCode": 0
+        }
+      ],
+      "medianSeconds": 4.893,
+      "minSeconds": 4.507,
+      "maxSeconds": 5.243,
+      "allPassed": true,
+      "successLog": "logs/cucumber-success.txt",
+      "specificationFiles": 1,
+      "specificationLines": 8,
+      "glueFiles": 1,
+      "glueLines": 55,
+      "runnerAndBuildFiles": 2,
+      "runnerAndBuildLines": 89,
+      "directDependencies": 8
+    },
+    "robot": {
+      "label": "Robot Framework 7.5.1 + RequestsLibrary 0.9.7",
+      "command": "python -m robot --variable BASE_URL:http://127.0.0.1:8080 --outputdir <artifact-root>/robot tests/login.robot",
+      "runs": [
+        {
+          "seconds": 0.403,
+          "exitCode": 0
+        },
+        {
+          "seconds": 0.403,
+          "exitCode": 0
+        },
+        {
+          "seconds": 0.529,
+          "exitCode": 0
+        },
+        {
+          "seconds": 0.584,
+          "exitCode": 0
+        },
+        {
+          "seconds": 0.471,
+          "exitCode": 0
+        }
+      ],
+      "medianSeconds": 0.471,
+      "minSeconds": 0.403,
+      "maxSeconds": 0.584,
+      "allPassed": true,
+      "successLog": "logs/robot-success.txt",
+      "specificationFiles": 1,
+      "specificationLines": 35,
+      "glueFiles": 0,
+      "glueLines": 0,
+      "runnerAndBuildFiles": 1,
+      "runnerAndBuildLines": 3,
+      "directDependencies": 3
+    },
+    "behave": {
+      "label": "Behave 1.3.3 + requests 2.34.2",
+      "command": "python -m behave --format=plain --junit --junit-directory <artifact-root>/behave features/login.feature",
+      "runs": [
+        {
+          "seconds": 0.277,
+          "exitCode": 0
+        },
+        {
+          "seconds": 0.28,
+          "exitCode": 0
+        },
+        {
+          "seconds": 0.279,
+          "exitCode": 0
+        },
+        {
+          "seconds": 0.259,
+          "exitCode": 0
+        },
+        {
+          "seconds": 0.25,
+          "exitCode": 0
+        }
+      ],
+      "medianSeconds": 0.277,
+      "minSeconds": 0.25,
+      "maxSeconds": 0.28,
+      "allPassed": true,
+      "successLog": "logs/behave-success.txt",
+      "specificationFiles": 1,
+      "specificationLines": 8,
+      "glueFiles": 1,
+      "glueLines": 28,
+      "runnerAndBuildFiles": 1,
+      "runnerAndBuildLines": 2,
+      "directDependencies": 2
+    }
+  },
+  "artifacts": [
+    {
+      "tool": "cucumber",
+      "file": "reports/cucumber/cucumber-reports.html",
+      "bytes": 951044
+    },
+    {
+      "tool": "cucumber",
+      "file": "reports/cucumber/cucumber-junit.xml",
+      "bytes": 750
+    },
+    {
+      "tool": "robot",
+      "file": "reports/robot/output.xml",
+      "bytes": 7777
+    },
+    {
+      "tool": "robot",
+      "file": "reports/robot/log.html",
+      "bytes": 244983
+    },
+    {
+      "tool": "robot",
+      "file": "reports/robot/report.html",
+      "bytes": 248393
+    },
+    {
+      "tool": "behave",
+      "file": "reports/behave/TESTS-login.xml",
+      "bytes": 980
+    }
+  ],
+  "failureCases": [
+    {
+      "tool": "cucumber",
+      "case": "api-down",
+      "log": "logs/cucumber-api-down.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "robot",
+      "case": "api-down",
+      "log": "logs/robot-api-down.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "behave",
+      "case": "api-down",
+      "log": "logs/behave-api-down.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "cucumber",
+      "case": "undefined-step",
+      "log": "logs/cucumber-undefined-step.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "cucumber",
+      "case": "invalid-credentials",
+      "log": "logs/cucumber-invalid-credentials.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "cucumber",
+      "case": "missing-token",
+      "log": "logs/cucumber-missing-token.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "robot",
+      "case": "missing-library",
+      "log": "logs/robot-missing-library.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "robot",
+      "case": "invalid-credentials",
+      "log": "logs/robot-invalid-credentials.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "robot",
+      "case": "missing-token",
+      "log": "logs/robot-missing-token.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "behave",
+      "case": "undefined-step",
+      "log": "logs/behave-undefined-step.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "behave",
+      "case": "invalid-credentials",
+      "log": "logs/behave-invalid-credentials.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    },
+    {
+      "tool": "behave",
+      "case": "missing-token",
+      "log": "logs/behave-missing-token.txt",
+      "exitCode": 1,
+      "expectedFailure": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+==============================================================================
+Login                                                                         
+==============================================================================
+Valid User Logs In And Reaches Dashboard                              | PASS |
+------------------------------------------------------------------------------
+Login                                                                 | PASS |
+1 test, 1 passed, 0 failed
+==============================================================================
+Output:  D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\artifacts\robot\output.xml
+Log:     D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\artifacts\robot\log.html
+Report:  D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\artifacts\robot\report.html

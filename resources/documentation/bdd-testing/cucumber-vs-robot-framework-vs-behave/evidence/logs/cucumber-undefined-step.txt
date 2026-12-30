@@ -1,0 +1,61 @@
+@smoke
+Scenario: Valid user logs in and reaches the dashboard                         # classpath:features/login.feature:4
+  ? Given a user account exists with "qa@qapractices.com" and "ValidPass!2026" # steps.LoginSteps.createAccount(java.lang.String,java.lang.String)
+  ? When "qa@qapractices.com" logs in through the API with "ValidPass!2026"    # steps.LoginSteps.login(java.lang.String,java.lang.String)
+  ? Then the API should respond with 200 and a token                           # steps.LoginSteps.assertLogin(int)
+  ? When the user requests the dashboard with the token                        # steps.LoginSteps.requestDashboard()
+  ? Then the dashboard should respond with 200 and "Welcome to QA Practices"   # steps.LoginSteps.assertDashboard(int,java.lang.String)
+  ? And the dashboard exposes the user's last login time
+
+Undefined scenarios:
+  1) Valid user logs in and reaches the dashboard # classpath:features/login.feature:4
+       And the dashboard exposes the user's last login time
+
+1 scenario (1 undefined)
+6 steps (5 passed, 1 undefined)
+0m 0.944s (0m 0.796s executing your code)
+
+You can implement missing steps with the snippets below:
+
+@Then("the dashboard exposes the user's last login time")
+public void the_dashboard_exposes_the_user_s_last_login_time() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.248 s <<< FAILURE! -- in runners.RunCucumberTest
+[ERROR] runners.RunCucumberTest.Valid user logs in and reaches the dashboard -- Time elapsed: 0.883 s <<< ERROR!
+io.cucumber.junit.platform.engine.UndefinedStepException: 
+The step 'the dashboard exposes the user's last login time' is undefined.
+You can implement this step using the snippet(s) below:
+
+@Then("the dashboard exposes the user's last login time")
+public void the_dashboard_exposes_the_user_s_last_login_time() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+	at ?.the dashboard exposes the user's last login time(classpath:features/login.feature:10)
+
+[ERROR] Errors: 
+[ERROR]   RunCucumberTest.Valid user logs in and reaches the dashboard » UndefinedStep The step 'the dashboard exposes the user's last login time' is undefined.
+You can implement this step using the snippet(s) below:
+
+@Then("the dashboard exposes the user's last login time")
+public void the_dashboard_exposes_the_user_s_last_login_time() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.7.0:test (default-test) on project cucumber-login: 
+[ERROR] 
+[ERROR] See D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\failure-capture-24xi_88h\cucumber-undefined-step\cucumber-jvm\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

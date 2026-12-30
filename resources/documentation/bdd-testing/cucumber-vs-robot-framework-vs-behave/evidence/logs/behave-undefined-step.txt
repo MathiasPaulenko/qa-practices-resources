@@ -1,0 +1,28 @@
+USING RUNNER: behave.runner:Runner
+Feature: Login via API
+
+  Scenario: Valid user logs in and reaches the dashboard
+    Given a user account exists with "qa@qapractices.com" and "ValidPass!2026" ... passed in 0.003s
+    When "qa@qapractices.com" logs in through the API with "ValidPass!2026" ... passed in 0.003s
+    Then the API should respond with 200 and a token ... passed in 0.000s
+    When the user requests the dashboard with the token ... passed in 0.002s
+    Then the dashboard should respond with 200 and "Welcome to QA Practices" ... passed in 0.000s
+    And the dashboard exposes the user's last login time ... undefined in 0.000s
+
+
+Errored scenarios:
+  features/login.feature:4  Valid user logs in and reaches the dashboard
+
+0 features passed, 0 failed, 1 error, 0 skipped
+0 scenarios passed, 0 failed, 1 error, 0 skipped
+5 steps passed, 0 failed, 0 skipped, 1 undefined
+Took 0min 0.007s
+
+--- stderr ---
+
+You can implement step definitions for undefined steps with these snippets:
+
+from behave.api.pending_step import StepNotImplementedError
+@then(u'the dashboard exposes the user\'s last login time')
+def step_impl(context):
+    raise StepNotImplementedError(u'Then the dashboard exposes the user\'s last login time')

@@ -1,0 +1,14 @@
+USING RUNNER: behave.runner:Runner
+Feature: Login via API
+
+  Scenario: Valid user logs in and reaches the dashboard
+    Given a user account exists with "qa@qapractices.com" and "ValidPass!2026" ... passed in 0.002s
+    When "qa@qapractices.com" logs in through the API with "ValidPass!2026" ... passed in 0.003s
+    Then the API should respond with 200 and a token ... passed in 0.000s
+    When the user requests the dashboard with the token ... passed in 0.001s
+    Then the dashboard should respond with 200 and "Welcome to QA Practices" ... passed in 0.000s
+
+1 feature passed, 0 failed, 0 skipped
+1 scenario passed, 0 failed, 0 skipped
+5 steps passed, 0 failed, 0 skipped
+Took 0min 0.006s

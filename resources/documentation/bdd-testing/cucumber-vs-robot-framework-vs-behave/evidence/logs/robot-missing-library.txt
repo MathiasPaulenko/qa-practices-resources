@@ -1,0 +1,15 @@
+==============================================================================
+Login                                                                         
+==============================================================================
+Valid User Logs In And Reaches Dashboard                              | FAIL |
+No keyword with name 'Create Session' found.
+
+Also teardown failed:
+No keyword with name 'Delete All Sessions' found.
+------------------------------------------------------------------------------
+Login                                                                 | FAIL |
+1 test, 0 passed, 1 failed
+==============================================================================
+Output:  D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\failure-capture-24xi_88h\robot-missing-library-artifacts\robot\output.xml
+Log:     D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\failure-capture-24xi_88h\robot-missing-library-artifacts\robot\log.html
+Report:  D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\failure-capture-24xi_88h\robot-missing-library-artifacts\robot\report.html

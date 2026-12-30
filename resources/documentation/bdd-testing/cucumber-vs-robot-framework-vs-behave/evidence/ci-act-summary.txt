@@ -1,0 +1,29 @@
+Local CI validation excerpt
+Date: 2026-12-29
+Runner emulation: act 0.2.99 with catthehacker/ubuntu:act-22.04
+Workflow: .github/workflows/bdd-comparison.yml
+Command: act workflow_dispatch -W .github/workflows/bdd-comparison.yml -P ubuntu-latest=catthehacker/ubuntu:act-22.04 --artifact-server-path <local-artifact-dir>
+Result: job succeeded
+
+Relevant transcript lines:
+✅  Success - Main actions/checkout@v7 [5.6703439s]
+✅  Success - Main actions/setup-java@v6 [3.1328015s]
+✅  Success - Main actions/setup-python@v7 [1.4358162s]
+✅  Success - Main Install Maven 3.9.9 [5.1816705s]
+✅  Success - Main Install Python dependencies [1.9671133s]
+✅  Success - Main Test the login API contract [292.0266ms]
+✅  Success - Main Start the login API [360.6834ms]
+1 scenario (1 passed)
+5 steps (5 passed)
+[INFO] BUILD SUCCESS
+✅  Success - Main Run Cucumber JVM [1m11.043158s]
+1 test, 1 passed, 0 failed
+✅  Success - Main Run Robot Framework [399.1562ms]
+1 feature passed, 0 failed, 0 skipped
+1 scenario passed, 0 failed, 0 skipped
+5 steps passed, 0 failed, 0 skipped
+✅  Success - Main Run Behave [275.5407ms]
+Artifact bdd-comparison-reports has been successfully uploaded! Final size is 442090 bytes. Artifact ID is 632623847
+✅  Success - Main Upload BDD reports [968.4323ms]
+✅  Success - Main Stop the login API [100.5582ms]
+🏁  Job succeeded

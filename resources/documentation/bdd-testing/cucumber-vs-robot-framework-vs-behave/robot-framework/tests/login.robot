@@ -12,6 +12,13 @@ Valid User Logs In And Reaches Dashboard
     Create Session    qapractices    ${BASE_URL}
     ${data}=    Create Dictionary    email=${EMAIL}    password=${PASSWORD}
     ${headers}=    Create Dictionary    Content-Type=application/json
+    ${created}=    POST On Session
+    ...    qapractices
+    ...    /api/v1/test-users
+    ...    json=${data}
+    ...    headers=${headers}
+    ...    expected_status=anything
+    Should Be True    ${created.status_code} in (201, 409)
     ${auth}=    POST On Session
     ...    qapractices
     ...    /api/v1/auth/login

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.12.10 on win32)" generated="2026-12-29T21:23:14.058053" rpa="false" schemaversion="5">
+<suite id="s1" name="Login" source="D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\robot-framework\tests\login.robot">
+<test id="s1-t1" name="Valid User Logs In And Reaches Dashboard" line="11">
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-12-29T21:23:14.156221" level="INFO">Creating Session using : alias=qapractices, url=http://127.0.0.1:8080, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>qapractices</arg>
+<arg>${BASE_URL}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-12-29T21:23:14.156221" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-29T21:23:14.156721" level="INFO">${data} = {'email': 'qa@qapractices.com', 'password': 'ValidPass!2026'}</msg>
+<var>${data}</var>
+<arg>email=${EMAIL}</arg>
+<arg>password=${PASSWORD}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.156721" elapsed="0.000000"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-29T21:23:14.157221" level="INFO">${headers} = {'Content-Type': 'application/json'}</msg>
+<var>${headers}</var>
+<arg>Content-Type=application/json</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.157221" elapsed="0.000000"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-12-29T21:23:14.160718" level="INFO">POST Request : url=http://127.0.0.1:8080/api/v1/test-users 
+ path_url=/api/v1/test-users 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '61'} 
+ body=b'{"email": "qa@qapractices.com", "password": "ValidPass!2026"}' 
+ </msg>
+<msg time="2026-12-29T21:23:14.160718" level="INFO">POST Response : url=http://127.0.0.1:8080/api/v1/test-users 
+ status=409, reason=CONFLICT 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Tue, 29 Dec 2026 13:23:14 GMT', 'Content-Type': 'application/json', 'Content-Length': '24', 'Connection': 'close'} 
+ body={"error":"user-exists"}
+ 
+ </msg>
+<msg time="2026-12-29T21:23:14.160718" level="INFO">${created} = &lt;Response [409]&gt;</msg>
+<var>${created}</var>
+<arg>qapractices</arg>
+<arg>/api/v1/test-users</arg>
+<arg>json=${data}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=anything</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.157221" elapsed="0.003497"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${created.status_code} in (201, 409)</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.160718" elapsed="0.000503"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-12-29T21:23:14.163726" level="INFO">POST Request : url=http://127.0.0.1:8080/api/v1/auth/login 
+ path_url=/api/v1/auth/login 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '61'} 
+ body=b'{"email": "qa@qapractices.com", "password": "ValidPass!2026"}' 
+ </msg>
+<msg time="2026-12-29T21:23:14.163726" level="INFO">POST Response : url=http://127.0.0.1:8080/api/v1/auth/login 
+ status=200, reason=OK 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Tue, 29 Dec 2026 13:23:14 GMT', 'Content-Type': 'application/json', 'Content-Length': '77', 'Connection': 'close'} 
+ body={"expiresIn":3600,"token":"qap-token-f954b4ac750d6274","tokenType":"Bearer"}
+ 
+ </msg>
+<msg time="2026-12-29T21:23:14.163726" level="INFO">${auth} = &lt;Response [200]&gt;</msg>
+<var>${auth}</var>
+<arg>qapractices</arg>
+<arg>/api/v1/auth/login</arg>
+<arg>json=${data}</arg>
+<arg>headers=${headers}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.161221" elapsed="0.002505"/>
+</kw>
+<kw name="Get From Dictionary" owner="Collections">
+<msg time="2026-12-29T21:23:14.163726" level="INFO">${token} = qap-token-f954b4ac750d6274</msg>
+<var>${token}</var>
+<arg>${auth.json()}</arg>
+<arg>token</arg>
+<doc>Returns a value from the given `dictionary` based on the given `key`.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.163726" elapsed="0.000000"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-12-29T21:23:14.164227" level="INFO">Length is 26.</msg>
+<arg>${token}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.163726" elapsed="0.000501"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-29T21:23:14.164726" level="INFO">${auth_headers} = {'Authorization': 'Bearer qap-token-f954b4ac750d6274'}</msg>
+<var>${auth_headers}</var>
+<arg>Authorization=Bearer ${token}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.164227" elapsed="0.000499"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-12-29T21:23:14.166228" level="INFO">GET Request : url=http://127.0.0.1:8080/api/v1/dashboard 
+ path_url=/api/v1/dashboard 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer qap-token-f954b4ac750d6274'} 
+ body=None 
+ </msg>
+<msg time="2026-12-29T21:23:14.166228" level="INFO">GET Response : url=http://127.0.0.1:8080/api/v1/dashboard 
+ status=200, reason=OK 
+ headers={'Server': 'Werkzeug/3.1.9 Python/3.12.10', 'Date': 'Tue, 29 Dec 2026 13:23:14 GMT', 'Content-Type': 'application/json', 'Content-Length': '76', 'Connection': 'close'} 
+ body={"message":"Welcome to QA Practices","user":{"email":"qa@qapractices.com"}}
+ 
+ </msg>
+<msg time="2026-12-29T21:23:14.166228" level="INFO">${dash} = &lt;Response [200]&gt;</msg>
+<var>${dash}</var>
+<arg>qapractices</arg>
+<arg>/api/v1/dashboard</arg>
+<arg>headers=${auth_headers}</arg>
+<arg>expected_status=200</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.164726" elapsed="0.001502"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${dash.text}</arg>
+<arg>Welcome to QA Practices</arg>
+<doc>Fails if the `container` does not contain the `item` one or more times.</doc>
+<status status="PASS" start="2026-12-29T21:23:14.166228" elapsed="0.000499"/>
+</kw>
+<kw name="Delete All Sessions" owner="RequestsLibrary" type="TEARDOWN">
+<msg time="2026-12-29T21:23:14.166727" level="INFO">Deleting All Sessions</msg>
+<doc>Removes all the session objects </doc>
+<status status="PASS" start="2026-12-29T21:23:14.166727" elapsed="0.000000"/>
+</kw>
+<status status="PASS" start="2026-12-29T21:23:14.155721" elapsed="0.011006"/>
+</test>
+<status status="PASS" start="2026-12-29T21:23:14.059055" elapsed="0.108172"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Login" id="s1" pass="1" fail="0" skip="0">Login</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

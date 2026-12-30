@@ -1,0 +1,17 @@
+==============================================================================
+Login                                                                         
+==============================================================================
+Valid User Logs In And Reaches Dashboard                              | FAIL |
+ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8080): Max retries exceeded with url: /api/v1/test-users (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=8080): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión"))
+------------------------------------------------------------------------------
+Login                                                                 | FAIL |
+1 test, 0 passed, 1 failed
+==============================================================================
+Output:  D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\failure-capture-24xi_88h\robot-api-down-artifacts\robot\output.xml
+Log:     D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\failure-capture-24xi_88h\robot-api-down-artifacts\robot\log.html
+Report:  D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\runs\failure-capture-24xi_88h\robot-api-down-artifacts\robot\report.html
+
+--- stderr ---
+[ WARN ] Retrying (RetryAdapter(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='127.0.0.1', port=8080): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión")': /api/v1/test-users
+[ WARN ] Retrying (RetryAdapter(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='127.0.0.1', port=8080): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión")': /api/v1/test-users
+[ WARN ] Retrying (RetryAdapter(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError("HTTPConnection(host='127.0.0.1', port=8080): Failed to establish a new connection: [WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión")': /api/v1/test-users

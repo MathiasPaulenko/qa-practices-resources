@@ -25,7 +25,7 @@ public class LoginSteps {
         .when()
             .post("/api/v1/test-users")
         .then()
-            .statusCode(anyOf(is(200), is(409)));
+            .statusCode(anyOf(is(201), is(409)));
     }
 
     @When("{string} logs in through the API with {string}")

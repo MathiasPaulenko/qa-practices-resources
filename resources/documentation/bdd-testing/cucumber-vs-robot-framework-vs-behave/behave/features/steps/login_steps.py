@@ -6,7 +6,7 @@ BASE = "http://127.0.0.1:8080"
 @given('a user account exists with "{email}" and "{password}"')
 def step_create_account(context, email, password):
     resp = requests.post(f"{BASE}/api/v1/test-users", json={"email": email, "password": password})
-    assert resp.status_code in (200, 409), f"Unexpected status {resp.status_code}"
+    assert resp.status_code in (201, 409), f"Unexpected status {resp.status_code}"
 
 @when('"{email}" logs in through the API with "{password}"')
 def step_login(context, email, password):

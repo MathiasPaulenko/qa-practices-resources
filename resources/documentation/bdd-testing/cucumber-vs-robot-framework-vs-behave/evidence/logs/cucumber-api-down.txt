@@ -1,0 +1,164 @@
+@smoke
+Scenario: Valid user logs in and reaches the dashboard                         # classpath:features/login.feature:4
+  ? Given a user account exists with "qa@qapractices.com" and "ValidPass!2026" # steps.LoginSteps.createAccount(java.lang.String,java.lang.String)
+        java.net.ConnectException
+        	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:955)
+        	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
+        	at io.restassured.http.jdk.JdkHttpClientInstance.exchange(JdkHttpClientInstance.java:230)
+        	at io.restassured.http.jdk.JdkHttpClientInstance.send(JdkHttpClientInstance.java:213)
+        	at io.restassured.internal.http.client.ProviderTransport.send(ProviderTransport.java:80)
+        	at io.restassured.internal.http.exchange.Exchange.send(Exchange.java:177)
+        	at io.restassured.internal.http.exchange.Exchange.send(Exchange.java:118)
+        	at io.restassured.internal.RequestSpecificationImpl.sendRequest(RequestSpecificationImpl.java:1695)
+        	at io.restassured.internal.filter.SendRequestFilter.filter(SendRequestFilter.java:40)
+        	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.java:69)
+        	at io.restassured.filter.time.TimingFilter.filter(TimingFilter.java:56)
+        	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.java:69)
+        	at io.restassured.internal.filter.CsrfFilter.filter(CsrfFilter.java:91)
+        	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.java:69)
+        	at io.restassured.internal.RequestSpecificationImpl.send(RequestSpecificationImpl.java:2261)
+        	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.java:2175)
+        	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.java:2271)
+        	at io.restassured.internal.RequestSpecificationImpl.lambda$post$2(RequestSpecificationImpl.java:392)
+        	at io.restassured.internal.util.ExceptionUnwrapper.runWithUnwrap(ExceptionUnwrapper.java:40)
+        	at io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.java:392)
+        	at io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.java:175)
+        	at steps.LoginSteps.createAccount(LoginSteps.java:26)
+        	at ?.a user account exists with "qa@qapractices.com" and "ValidPass!2026"(classpath:features/login.feature:5)
+        Caused by: java.net.ConnectException
+        	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1065)
+        	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:227)
+        	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:280)
+        	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$2(PlainHttpConnection.java:238)
+        	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
+        	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
+        	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+        	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
+        	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+        	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+        	at java.base/java.lang.Thread.run(Thread.java:1583)
+        Caused by: java.nio.channels.ClosedChannelException
+        	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:202)
+        	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:786)
+        	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:874)
+        	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:210)
+        	at java.base/java.security.AccessController.doPrivileged(AccessController.java:571)
+        	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:212)
+        	... 9 more
+  ? When "qa@qapractices.com" logs in through the API with "ValidPass!2026"    # steps.LoginSteps.login(java.lang.String,java.lang.String)
+  ? Then the API should respond with 200 and a token                           # steps.LoginSteps.assertLogin(int)
+  ? When the user requests the dashboard with the token                        # steps.LoginSteps.requestDashboard()
+  ? Then the dashboard should respond with 200 and "Welcome to QA Practices"   # steps.LoginSteps.assertDashboard(int,java.lang.String)
+
+Failed scenarios:
+  1) Valid user logs in and reaches the dashboard # classpath:features/login.feature:4
+       Given a user account exists with "qa@qapractices.com" and "ValidPass!2026" # steps.LoginSteps.createAccount(java.lang.String,java.lang.String)
+           java.net.ConnectException
+           	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:955)
+           	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
+           	at io.restassured.http.jdk.JdkHttpClientInstance.exchange(JdkHttpClientInstance.java:230)
+           	at io.restassured.http.jdk.JdkHttpClientInstance.send(JdkHttpClientInstance.java:213)
+           	at io.restassured.internal.http.client.ProviderTransport.send(ProviderTransport.java:80)
+           	at io.restassured.internal.http.exchange.Exchange.send(Exchange.java:177)
+           	at io.restassured.internal.http.exchange.Exchange.send(Exchange.java:118)
+           	at io.restassured.internal.RequestSpecificationImpl.sendRequest(RequestSpecificationImpl.java:1695)
+           	at io.restassured.internal.filter.SendRequestFilter.filter(SendRequestFilter.java:40)
+           	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.java:69)
+           	at io.restassured.filter.time.TimingFilter.filter(TimingFilter.java:56)
+           	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.java:69)
+           	at io.restassured.internal.filter.CsrfFilter.filter(CsrfFilter.java:91)
+           	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.java:69)
+           	at io.restassured.internal.RequestSpecificationImpl.send(RequestSpecificationImpl.java:2261)
+           	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.java:2175)
+           	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.java:2271)
+           	at io.restassured.internal.RequestSpecificationImpl.lambda$post$2(RequestSpecificationImpl.java:392)
+           	at io.restassured.internal.util.ExceptionUnwrapper.runWithUnwrap(ExceptionUnwrapper.java:40)
+           	at io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.java:392)
+           	at io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.java:175)
+           	at steps.LoginSteps.createAccount(LoginSteps.java:26)
+           	at ?.a user account exists with "qa@qapractices.com" and "ValidPass!2026"(classpath:features/login.feature:5)
+           Caused by: java.net.ConnectException
+           	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1065)
+           	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:227)
+           	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:280)
+           	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$2(PlainHttpConnection.java:238)
+           	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
+           	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
+           	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+           	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
+           	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+           	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+           	at java.base/java.lang.Thread.run(Thread.java:1583)
+           Caused by: java.nio.channels.ClosedChannelException
+           	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:202)
+           	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:786)
+           	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:874)
+           	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:210)
+           	at java.base/java.security.AccessController.doPrivileged(AccessController.java:571)
+           	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:212)
+           	... 9 more
+
+1 scenario (1 failed)
+5 steps (4 skipped, 1 failed)
+0m 0.478s (0m 0.281s executing your code)
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.806 s <<< FAILURE! -- in runners.RunCucumberTest
+[ERROR] runners.RunCucumberTest.Valid user logs in and reaches the dashboard -- Time elapsed: 0.392 s <<< ERROR!
+java.net.ConnectException
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:955)
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:133)
+	at io.restassured.http.jdk.JdkHttpClientInstance.exchange(JdkHttpClientInstance.java:230)
+	at io.restassured.http.jdk.JdkHttpClientInstance.send(JdkHttpClientInstance.java:213)
+	at io.restassured.internal.http.client.ProviderTransport.send(ProviderTransport.java:80)
+	at io.restassured.internal.http.exchange.Exchange.send(Exchange.java:177)
+	at io.restassured.internal.http.exchange.Exchange.send(Exchange.java:118)
+	at io.restassured.internal.RequestSpecificationImpl.sendRequest(RequestSpecificationImpl.java:1695)
+	at io.restassured.internal.filter.SendRequestFilter.filter(SendRequestFilter.java:40)
+	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.java:69)
+	at io.restassured.filter.time.TimingFilter.filter(TimingFilter.java:56)
+	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.java:69)
+	at io.restassured.internal.filter.CsrfFilter.filter(CsrfFilter.java:91)
+	at io.restassured.internal.filter.FilterContextImpl.next(FilterContextImpl.java:69)
+	at io.restassured.internal.RequestSpecificationImpl.send(RequestSpecificationImpl.java:2261)
+	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.java:2175)
+	at io.restassured.internal.RequestSpecificationImpl.applyPathParamsAndSendRequest(RequestSpecificationImpl.java:2271)
+	at io.restassured.internal.RequestSpecificationImpl.lambda$post$2(RequestSpecificationImpl.java:392)
+	at io.restassured.internal.util.ExceptionUnwrapper.runWithUnwrap(ExceptionUnwrapper.java:40)
+	at io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.java:392)
+	at io.restassured.internal.RequestSpecificationImpl.post(RequestSpecificationImpl.java:175)
+	at steps.LoginSteps.createAccount(LoginSteps.java:26)
+	at ?.a user account exists with "qa@qapractices.com" and "ValidPass!2026"(classpath:features/login.feature:5)
+Caused by: java.net.ConnectException
+	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1065)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:227)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:280)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$2(PlainHttpConnection.java:238)
+	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
+	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.nio.channels.ClosedChannelException
+	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:202)
+	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:786)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:874)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:210)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:571)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:212)
+	... 9 more
+
+[ERROR] Errors: 
+[ERROR]   RunCucumberTest.Valid user logs in and reaches the dashboard » Connect
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.7.0:test (default-test) on project cucumber-login: 
+[ERROR] 
+[ERROR] See D:\workspace\source\qa-practices-resources\resources\documentation\bdd-testing\cucumber-vs-robot-framework-vs-behave\cucumber-jvm\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
