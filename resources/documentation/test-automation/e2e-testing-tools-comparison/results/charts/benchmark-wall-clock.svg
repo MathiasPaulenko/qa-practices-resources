@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="308" viewBox="0 0 860 308" font-family="Segoe UI, Arial, sans-serif">
+<rect width="860" height="308" fill="#ffffff"/>
+<text x="150" y="28" font-size="17" font-weight="600" fill="#1a1a2e">Median wall-clock per full run (6 spec instances, Windows 11.26300 x64, 32 CPUs)</text>
+<line x1="150" y1="48" x2="150" y2="268" stroke="#e4e4ef" stroke-width="1"/>
+<text x="150" y="284" font-size="11" fill="#666677" text-anchor="middle">0.0s</text>
+<line x1="305" y1="48" x2="305" y2="268" stroke="#e4e4ef" stroke-width="1"/>
+<text x="305" y="284" font-size="11" fill="#666677" text-anchor="middle">19.4s</text>
+<line x1="460" y1="48" x2="460" y2="268" stroke="#e4e4ef" stroke-width="1"/>
+<text x="460" y="284" font-size="11" fill="#666677" text-anchor="middle">38.9s</text>
+<line x1="615" y1="48" x2="615" y2="268" stroke="#e4e4ef" stroke-width="1"/>
+<text x="615" y="284" font-size="11" fill="#666677" text-anchor="middle">58.3s</text>
+<line x1="770" y1="48" x2="770" y2="268" stroke="#e4e4ef" stroke-width="1"/>
+<text x="770" y="284" font-size="11" fill="#666677" text-anchor="middle">77.8s</text>
+<text x="140" y="71" font-size="12.5" fill="#333344" text-anchor="end">playwright · 1 worker</text>
+<rect x="150" y="56" width="527.2334935590891" height="22" rx="3" fill="#2ead33ff"/>
+<text x="685.2334935590891" y="71" font-size="12" fill="#333344">66.2s median</text>
+<text x="140" y="105" font-size="12.5" fill="#333344" text-anchor="end">playwright · 4 workers</text>
+<rect x="150" y="90" width="145.0408174598767" height="22" rx="3" fill="#2ead3399"/>
+<text x="303.04081745987673" y="105" font-size="12" fill="#333344">18.2s median</text>
+<text x="140" y="139" font-size="12.5" fill="#333344" text-anchor="end">cypress · 1 worker</text>
+<rect x="150" y="124" width="528.421046136379" height="22" rx="3" fill="#6c5ce7ff"/>
+<text x="686.421046136379" y="139" font-size="12" fill="#333344">66.3s median</text>
+<text x="140" y="173" font-size="12.5" fill="#333344" text-anchor="end">cypress · 4 workers</text>
+<rect x="150" y="158" width="229.90699090271477" height="22" rx="3" fill="#6c5ce799"/>
+<text x="387.90699090271477" y="173" font-size="12" fill="#333344">28.8s median</text>
+<text x="140" y="207" font-size="12.5" fill="#333344" text-anchor="end">selenium · 1 worker</text>
+<rect x="150" y="192" width="574.074074074074" height="22" rx="3" fill="#e74c3cff"/>
+<text x="732.074074074074" y="207" font-size="12" fill="#333344">72.0s median</text>
+<text x="140" y="241" font-size="12.5" fill="#333344" text-anchor="end">selenium · 4 workers</text>
+<rect x="150" y="226" width="183.26566417586574" height="22" rx="3" fill="#e74c3c99"/>
+<text x="341.2656641758657" y="241" font-size="12" fill="#333344">23.0s median</text>
+<text x="460" y="302" font-size="11.5" fill="#666677" text-anchor="middle">Lower is better. Same seeded scenarios in every tool, zero retries, headless Chrome.</text>
+</svg>

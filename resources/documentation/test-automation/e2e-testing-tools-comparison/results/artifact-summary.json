@@ -1,0 +1,88 @@
+{
+  "measuredOn": "2026-12-30",
+  "note": "One passing network scenario per tool with ARTIFACTS=1 where the runner supports it. This measures debugging artifacts produced by the companion configuration; it is separate from benchmark timing because tracing and video change runtime cost.",
+  "results": [
+    {
+      "tool": "playwright",
+      "scenario": "network",
+      "status": "passed",
+      "exitCode": 0,
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "artifactDirectory": "artifacts/debug-sample/playwright",
+      "totalBytes": 12553124,
+      "byExtension": {
+        ".json": {
+          "files": 1,
+          "bytes": 45
+        },
+        ".png": {
+          "files": 1,
+          "bytes": 67355
+        },
+        ".zip": {
+          "files": 1,
+          "bytes": 11354221
+        },
+        ".webm": {
+          "files": 1,
+          "bytes": 1131503
+        }
+      },
+      "files": [
+        {
+          "path": "artifacts/debug-sample/playwright/.last-run.json",
+          "bytes": 45,
+          "extension": ".json"
+        },
+        {
+          "path": "artifacts/debug-sample/playwright/network-seeded-REST-CRUD-traffic-can-be-observed/test-finished-1.png",
+          "bytes": 67355,
+          "extension": ".png"
+        },
+        {
+          "path": "artifacts/debug-sample/playwright/network-seeded-REST-CRUD-traffic-can-be-observed/trace.zip",
+          "bytes": 11354221,
+          "extension": ".zip"
+        },
+        {
+          "path": "artifacts/debug-sample/playwright/network-seeded-REST-CRUD-traffic-can-be-observed/video.webm",
+          "bytes": 1131503,
+          "extension": ".webm"
+        }
+      ]
+    },
+    {
+      "tool": "cypress",
+      "scenario": "network",
+      "status": "passed",
+      "exitCode": 0,
+      "command": "node_modules\\.bin\\cypress.cmd",
+      "artifactDirectory": "artifacts/cypress",
+      "totalBytes": 1597965,
+      "byExtension": {
+        ".mp4": {
+          "files": 1,
+          "bytes": 1597965
+        }
+      },
+      "files": [
+        {
+          "path": "artifacts/cypress/videos/network.cy.js.mp4",
+          "bytes": 1597965,
+          "extension": ".mp4"
+        }
+      ]
+    },
+    {
+      "tool": "selenium",
+      "scenario": "network",
+      "status": "passed",
+      "exitCode": 0,
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "artifactDirectory": "artifacts/debug-sample/selenium",
+      "totalBytes": 0,
+      "byExtension": {},
+      "files": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+name: E2E tools benchmark
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'resources/documentation/test-automation/e2e-testing-tools-comparison/**'
+      - '.github/workflows/e2e-tools-benchmark.yml'
+  pull_request:
+    paths:
+      - 'resources/documentation/test-automation/e2e-testing-tools-comparison/**'
+      - '.github/workflows/e2e-tools-benchmark.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: resources/documentation/test-automation/e2e-testing-tools-comparison
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'resources/documentation/test-automation/e2e-testing-tools-comparison/package-lock.json'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Cypress binary
+        run: npx cypress install
+
+      - name: Capability matrix (iframes and network interception)
+        run: node bench/run-capability-check.mjs --out results/ci
+
+      - name: Quick benchmark (1 repetition, 1 worker)
+        run: node bench/run-benchmark.mjs --repetitions 1 --workers 1 --out results/ci
+
+      - name: Upload raw results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: benchmark-results
+          path: resources/documentation/test-automation/e2e-testing-tools-comparison/results/ci/
+          retention-days: 30

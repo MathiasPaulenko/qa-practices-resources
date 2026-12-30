@@ -1,0 +1,64 @@
+{
+  "measuredOn": "2026-12-30",
+  "target": "https://qapractices.com production playground",
+  "results": [
+    {
+      "tool": "playwright",
+      "capability": "sibling-payment-iframes",
+      "status": "passed",
+      "exitCode": 0,
+      "command": "C:\\Program Files\\nodejs\\node.exe node_modules\\@playwright\\test\\cli.js test tests/playwright/iframes.spec.mjs --workers=1 --reporter=json",
+      "stdoutPath": "results/capability-raw/playwright-sibling-payment-iframes.stdout.txt",
+      "stderrPath": "results/capability-raw/playwright-sibling-payment-iframes.stderr.txt"
+    },
+    {
+      "tool": "playwright",
+      "capability": "network-response-injection",
+      "status": "passed",
+      "exitCode": 0,
+      "command": "C:\\Program Files\\nodejs\\node.exe node_modules\\@playwright\\test\\cli.js test tests/playwright/network-interception.spec.mjs --workers=1 --reporter=json",
+      "stdoutPath": "results/capability-raw/playwright-network-response-injection.stdout.txt",
+      "stderrPath": "results/capability-raw/playwright-network-response-injection.stderr.txt"
+    },
+    {
+      "tool": "cypress",
+      "capability": "sibling-payment-iframes",
+      "status": "passed",
+      "exitCode": 0,
+      "command": "node_modules\\.bin\\cypress.cmd run --browser chrome --spec tests/cypress/iframes.cy.js --reporter json",
+      "stdoutPath": "results/capability-raw/cypress-sibling-payment-iframes.stdout.txt",
+      "stderrPath": "results/capability-raw/cypress-sibling-payment-iframes.stderr.txt"
+    },
+    {
+      "tool": "cypress",
+      "capability": "network-response-injection",
+      "status": "passed",
+      "exitCode": 0,
+      "command": "node_modules\\.bin\\cypress.cmd run --browser chrome --spec tests/cypress/network-interception.cy.js --reporter json",
+      "stdoutPath": "results/capability-raw/cypress-network-response-injection.stdout.txt",
+      "stderrPath": "results/capability-raw/cypress-network-response-injection.stderr.txt"
+    },
+    {
+      "tool": "selenium",
+      "capability": "sibling-payment-iframes",
+      "status": "passed",
+      "exitCode": 0,
+      "command": "C:\\Program Files\\nodejs\\node.exe tests/selenium/run-scenario.mjs iframes",
+      "stdoutPath": "results/capability-raw/selenium-sibling-payment-iframes.stdout.txt",
+      "stderrPath": "results/capability-raw/selenium-sibling-payment-iframes.stderr.txt"
+    },
+    {
+      "tool": "selenium",
+      "capability": "network-response-injection",
+      "status": "passed",
+      "exitCode": 0,
+      "command": "C:\\Program Files\\nodejs\\node.exe tests/selenium/run-scenario.mjs network-interception",
+      "stdoutPath": "results/capability-raw/selenium-network-response-injection.stdout.txt",
+      "stderrPath": "results/capability-raw/selenium-network-response-injection.stderr.txt"
+    }
+  ],
+  "interpretation": {
+    "network-response-injection": "Playwright uses page.route, Cypress uses cy.intercept, and Selenium uses WebDriver BiDi network.provideResponse. In selenium-webdriver 4.55 the generated BiDi module is marked unsupported/internal, so the capability exists but without the same stable high-level API contract.",
+    "sibling-payment-iframes": "All three can select sibling frames by stable data-frame-field attributes. Playwright exposes frameLocator as a first-class locator; Selenium uses explicit context switching. Cypress can query same-origin frame documents directly, but this scenario needs modifyObstructiveCode: false because the default rewrite suppresses the payment frames' window.parent.postMessage integration."
+  }
+}

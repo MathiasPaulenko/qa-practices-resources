@@ -1,0 +1,151 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Proyectos\\codigo\\qa-practices-resources\\resources\\documentation\\test-automation\\e2e-testing-tools-comparison\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/playwright/network-interception.spec.mjs",
+      "--workers=1",
+      "--reporter=json"
+    ],
+    "configFile": "D:\\Proyectos\\codigo\\qa-practices-resources\\resources\\documentation\\test-automation\\e2e-testing-tools-comparison\\playwright.config.mjs",
+    "rootDir": "D:/Proyectos/codigo/qa-practices-resources/resources/documentation/test-automation/e2e-testing-tools-comparison/tests/playwright",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Proyectos/codigo/qa-practices-resources/resources/documentation/test-automation/e2e-testing-tools-comparison/artifacts/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "D:/Proyectos/codigo/qa-practices-resources/resources/documentation/test-automation/e2e-testing-tools-comparison/tests/playwright",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Proyectos\\codigo\\qa-practices-resources\\resources\\documentation\\test-automation\\e2e-testing-tools-comparison\\artifacts\\playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "D:\\Proyectos\\codigo\\qa-practices-resources\\resources\\documentation\\test-automation\\e2e-testing-tools-comparison\\tests\\playwright",
+        "snapshotDir": "D:\\Proyectos\\codigo\\qa-practices-resources\\resources\\documentation\\test-automation\\e2e-testing-tools-comparison\\tests\\playwright",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "browserName": "chromium",
+          "channel": "chrome",
+          "headless": true,
+          "viewport": {
+            "width": 1366,
+            "height": 900
+          },
+          "actionTimeout": 8000,
+          "navigationTimeout": 20000,
+          "trace": "off",
+          "video": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "network-interception.spec.mjs",
+      "file": "network-interception.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "injects a 503 into the pass-through REST lane",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13444,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-30T13:45:22.481Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40f08734451041b18f17-231135090505252c5d13",
+          "file": "network-interception.spec.mjs",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-30T13:45:22.169Z",
+    "duration": 14063.193,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

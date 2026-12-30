@@ -1,0 +1,78 @@
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.7.0                                                                         │
+  │ Browser:        Chrome 159 (headless)                                                          │
+  │ Node Version:   v26.13.1 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          1 found (iframes.cy.js)                                                        │
+  │ Searched:       D:\Proyectos\codigo\qa-practices-resources\resources\documentation\test-automa │
+  │                 tion\e2e-testing-tools-comparison\tests\cypress\iframes.cy.js                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  iframes.cy.js                                                                   (1 of 1)
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-30T13:45:53.624Z",
+    "end": "2026-12-30T13:46:02.687Z",
+    "duration": 9063
+  },
+  "tests": [
+    {
+      "title": "fills fields inside frames selected by stable attributes",
+      "fullTitle": "payment form split across sibling frames fills fields inside frames selected by stable attributes",
+      "file": null,
+      "duration": 6855,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [],
+  "passes": [
+    {
+      "title": "fills fields inside frames selected by stable attributes",
+      "fullTitle": "payment form split across sibling frames fills fields inside frames selected by stable attributes",
+      "file": null,
+      "duration": 6855,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ]
+}
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     9 seconds                                                                        │
+  │ Spec Ran:     iframes.cy.js                                                                    │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  iframes.cy.js                            00:09        1        1        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:09        1        1        -        -        -  
+

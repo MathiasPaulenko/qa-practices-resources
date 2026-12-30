@@ -1,0 +1,287 @@
+{
+  "measuredOn": "2026-12-30",
+  "repeatSpecs": 2,
+  "scenarios": [
+    "checkout",
+    "flaky-timing",
+    "network"
+  ],
+  "runs": [
+    {
+      "tool": "playwright",
+      "workers": 1,
+      "exitCode": 0,
+      "specCount": 6,
+      "failedCount": 0,
+      "wallClockMs": 64057,
+      "specs": [
+        {
+          "spec": "checkout-1",
+          "startMs": 0,
+          "endMs": 12052,
+          "status": "passed"
+        },
+        {
+          "spec": "checkout-2",
+          "startMs": 12222,
+          "endMs": 19425,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-1",
+          "startMs": 19448,
+          "endMs": 35033,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-2",
+          "startMs": 35039,
+          "endMs": 48952,
+          "status": "passed"
+        },
+        {
+          "spec": "network-1",
+          "startMs": 48970,
+          "endMs": 56098,
+          "status": "passed"
+        },
+        {
+          "spec": "network-2",
+          "startMs": 56118,
+          "endMs": 64057,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "tool": "playwright",
+      "workers": 4,
+      "exitCode": 0,
+      "specCount": 6,
+      "failedCount": 0,
+      "wallClockMs": 16821,
+      "specs": [
+        {
+          "spec": "flaky-timing-1",
+          "startMs": 0,
+          "endMs": 13962,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-2",
+          "startMs": 15,
+          "endMs": 13928,
+          "status": "passed"
+        },
+        {
+          "spec": "checkout-2",
+          "startMs": 16,
+          "endMs": 9996,
+          "status": "passed"
+        },
+        {
+          "spec": "checkout-1",
+          "startMs": 31,
+          "endMs": 9869,
+          "status": "passed"
+        },
+        {
+          "spec": "network-1",
+          "startMs": 10068,
+          "endMs": 16599,
+          "status": "passed"
+        },
+        {
+          "spec": "network-2",
+          "startMs": 10177,
+          "endMs": 16821,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "tool": "cypress",
+      "workers": 1,
+      "exitCode": 0,
+      "specCount": 6,
+      "failedCount": 0,
+      "wallClockMs": 55825,
+      "specs": [
+        {
+          "spec": "checkout-1",
+          "startMs": 0,
+          "endMs": 12181,
+          "status": "passed"
+        },
+        {
+          "spec": "checkout-2",
+          "startMs": 12560,
+          "endMs": 21166,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-1",
+          "startMs": 21713,
+          "endMs": 32831,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-2",
+          "startMs": 33318,
+          "endMs": 44058,
+          "status": "passed"
+        },
+        {
+          "spec": "network-1",
+          "startMs": 44474,
+          "endMs": 50273,
+          "status": "passed"
+        },
+        {
+          "spec": "network-2",
+          "startMs": 50675,
+          "endMs": 55825,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "tool": "cypress",
+      "workers": 4,
+      "exitCode": 0,
+      "specCount": 6,
+      "failedCount": 0,
+      "wallClockMs": 19624,
+      "specs": [
+        {
+          "spec": "checkout-1",
+          "startMs": 0,
+          "endMs": 12641,
+          "status": "passed"
+        },
+        {
+          "spec": "checkout-2",
+          "startMs": 3320,
+          "endMs": 14130,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-1",
+          "startMs": 3381,
+          "endMs": 16966,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-2",
+          "startMs": 3442,
+          "endMs": 16739,
+          "status": "passed"
+        },
+        {
+          "spec": "network-1",
+          "startMs": 13164,
+          "endMs": 19398,
+          "status": "passed"
+        },
+        {
+          "spec": "network-2",
+          "startMs": 14619,
+          "endMs": 19624,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "tool": "selenium",
+      "workers": 1,
+      "exitCode": 0,
+      "specCount": 6,
+      "failedCount": 0,
+      "wallClockMs": 63679,
+      "specs": [
+        {
+          "spec": "checkout-1",
+          "startMs": 0,
+          "endMs": 11055,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-1",
+          "startMs": 11097,
+          "endMs": 24328,
+          "status": "passed"
+        },
+        {
+          "spec": "network-1",
+          "startMs": 24356,
+          "endMs": 32632,
+          "status": "passed"
+        },
+        {
+          "spec": "checkout-2",
+          "startMs": 32663,
+          "endMs": 42700,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-2",
+          "startMs": 42729,
+          "endMs": 55581,
+          "status": "passed"
+        },
+        {
+          "spec": "network-2",
+          "startMs": 55621,
+          "endMs": 63679,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "tool": "selenium",
+      "workers": 4,
+      "exitCode": 0,
+      "specCount": 6,
+      "failedCount": 0,
+      "wallClockMs": 20983,
+      "specs": [
+        {
+          "spec": "checkout-1",
+          "startMs": 0,
+          "endMs": 9838,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-1",
+          "startMs": 6,
+          "endMs": 13432,
+          "status": "passed"
+        },
+        {
+          "spec": "network-1",
+          "startMs": 9,
+          "endMs": 7615,
+          "status": "passed"
+        },
+        {
+          "spec": "checkout-2",
+          "startMs": 11,
+          "endMs": 9810,
+          "status": "passed"
+        },
+        {
+          "spec": "flaky-timing-2",
+          "startMs": 7736,
+          "endMs": 20983,
+          "status": "passed"
+        },
+        {
+          "spec": "network-2",
+          "startMs": 9932,
+          "endMs": 16715,
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

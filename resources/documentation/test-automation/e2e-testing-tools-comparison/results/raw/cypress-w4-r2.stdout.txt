@@ -1,0 +1,351 @@
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.7.0                                                                         │
+  │ Browser:        Chrome 159 (headless)                                                          │
+  │ Node Version:   v26.13.1 (C:\Program Files\nodejs\node.exe)                                    │
+  │ Specs:          6 found (checkout-1.cy.js, checkout-2.cy.js, flaky-timing-1.cy.js, flaky-timin │
+  │                 g-2.cy.js, network-1.cy.js, network-2.cy.js)                                   │
+  │ Searched:       D:\Proyectos\codigo\qa-practices-resources\resources\documentation\test-automa │
+  │                 tion\e2e-testing-tools-comparison\tests\cypress\bench-generated\*.cy.js        │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  Running 6 specs on 4 workers. Each spec's output is printed when it finishes.
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  checkout-1.cy.js                                                                (1 of 6)
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-30T14:16:18.959Z",
+    "end": "2026-12-30T14:16:30.471Z",
+    "duration": 11512
+  },
+  "tests": [
+    {
+      "title": "recovers from a declined card",
+      "fullTitle": "seeded checkout recovers from a declined card",
+      "file": null,
+      "duration": 9891,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [],
+  "passes": [
+    {
+      "title": "recovers from a declined card",
+      "fullTitle": "seeded checkout recovers from a declined card",
+      "file": null,
+      "duration": 9891,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ]
+}
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     11 seconds                                                                       │
+  │ Spec Ran:     checkout-1.cy.js                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  checkout-2.cy.js                                                                (2 of 6)
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-30T14:16:22.062Z",
+    "end": "2026-12-30T14:16:33.604Z",
+    "duration": 11542
+  },
+  "tests": [
+    {
+      "title": "recovers from a declined card",
+      "fullTitle": "seeded checkout recovers from a declined card",
+      "file": null,
+      "duration": 9521,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [],
+  "passes": [
+    {
+      "title": "recovers from a declined card",
+      "fullTitle": "seeded checkout recovers from a declined card",
+      "file": null,
+      "duration": 9521,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ]
+}
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     11 seconds                                                                       │
+  │ Spec Ran:     checkout-2.cy.js                                                                 │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  flaky-timing-2.cy.js                                                            (4 of 6)
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-30T14:16:22.178Z",
+    "end": "2026-12-30T14:16:35.862Z",
+    "duration": 13684
+  },
+  "tests": [
+    {
+      "title": "resolves through final-state waits",
+      "fullTitle": "seeded timing exercises resolves through final-state waits",
+      "file": null,
+      "duration": 11876,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [],
+  "passes": [
+    {
+      "title": "resolves through final-state waits",
+      "fullTitle": "seeded timing exercises resolves through final-state waits",
+      "file": null,
+      "duration": 11876,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ]
+}
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     13 seconds                                                                       │
+  │ Spec Ran:     flaky-timing-2.cy.js                                                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  flaky-timing-1.cy.js                                                            (3 of 6)
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-30T14:16:22.191Z",
+    "end": "2026-12-30T14:16:36.603Z",
+    "duration": 14412
+  },
+  "tests": [
+    {
+      "title": "resolves through final-state waits",
+      "fullTitle": "seeded timing exercises resolves through final-state waits",
+      "file": null,
+      "duration": 12293,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [],
+  "passes": [
+    {
+      "title": "resolves through final-state waits",
+      "fullTitle": "seeded timing exercises resolves through final-state waits",
+      "file": null,
+      "duration": 12293,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ]
+}
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     14 seconds                                                                       │
+  │ Spec Ran:     flaky-timing-1.cy.js                                                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  network-1.cy.js                                                                 (5 of 6)
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-30T14:16:30.929Z",
+    "end": "2026-12-30T14:16:36.956Z",
+    "duration": 6027
+  },
+  "tests": [
+    {
+      "title": "observes the deterministic collection contract",
+      "fullTitle": "seeded REST CRUD traffic observes the deterministic collection contract",
+      "file": null,
+      "duration": 5401,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [],
+  "passes": [
+    {
+      "title": "observes the deterministic collection contract",
+      "fullTitle": "seeded REST CRUD traffic observes the deterministic collection contract",
+      "file": null,
+      "duration": 5401,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ]
+}
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     network-1.cy.js                                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  network-2.cy.js                                                                 (6 of 6)
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-30T14:16:34.051Z",
+    "end": "2026-12-30T14:16:40.769Z",
+    "duration": 6718
+  },
+  "tests": [
+    {
+      "title": "observes the deterministic collection contract",
+      "fullTitle": "seeded REST CRUD traffic observes the deterministic collection contract",
+      "file": null,
+      "duration": 5777,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ],
+  "pending": [],
+  "failures": [],
+  "passes": [
+    {
+      "title": "observes the deterministic collection contract",
+      "fullTitle": "seeded REST CRUD traffic observes the deterministic collection contract",
+      "file": null,
+      "duration": 5777,
+      "currentRetry": 0,
+      "err": {}
+    }
+  ]
+}
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  0                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     network-2.cy.js                                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  checkout-1.cy.js                         00:11        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  checkout-2.cy.js                         00:11        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  flaky-timing-1.cy.js                     00:14        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  flaky-timing-2.cy.js                     00:13        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  network-1.cy.js                          00:06        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  network-2.cy.js                          00:06        1        1        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:21        6        6        -        -        -  
+

@@ -1,0 +1,998 @@
+{
+  "benchmark": "selenium-cypress-playwright-playground-ci",
+  "measuredOn": "2026-12-30",
+  "target": "https://qapractices.com production playground",
+  "methodology": {
+    "scenarios": [
+      "checkout",
+      "flaky-timing",
+      "network"
+    ],
+    "repeatSpecs": 2,
+    "specInstancesPerRun": 6,
+    "repetitions": 3,
+    "workerConfigs": [
+      1,
+      4
+    ],
+    "browser": "Google Chrome headless",
+    "fairness": "same seeded scenarios, JavaScript bindings in all three tools, zero retries, cache/cookie state cleared inside the checkout flow",
+    "timingDefinitions": "wallClockMs is external process time; runnerDurationMs is the tool-reported suite span; measuredTestMs is the sum of individual test durations; runnerOverheadMs is wall-clock minus runner duration, so it includes runner startup, browser launch and teardown rather than a separately instrumented setup phase"
+  },
+  "environment": {
+    "os": "Windows_NT 10.0.26300 x64",
+    "node": "v26.13.1",
+    "chrome": "159.0.8154.113",
+    "cpus": 32,
+    "memoryGb": 62
+  },
+  "toolVersions": {
+    "playwright": "1.66.1",
+    "cypress": "16.7.0",
+    "seleniumWebdriverJs": "4.55.0"
+  },
+  "aggregates": [
+    {
+      "tool": "playwright",
+      "workers": 1,
+      "repetitions": 3,
+      "successfulRuns": 3,
+      "medianWallClockMs": 66151,
+      "p95WallClockMs": 66461,
+      "minWallClockMs": 63768,
+      "maxWallClockMs": 66461,
+      "medianRunnerDurationMs": 65883,
+      "medianMeasuredTestMs": 65258,
+      "medianRunnerOverheadMs": 272,
+      "medianScenarioMs": {
+        "checkout": 9776,
+        "flaky-timing": 14599,
+        "network": 8090
+      },
+      "specCount": 18,
+      "passed": 18,
+      "failed": 0,
+      "failureRate": 0,
+      "speedupVsOneWorker": 1
+    },
+    {
+      "tool": "playwright",
+      "workers": 4,
+      "repetitions": 3,
+      "successfulRuns": 3,
+      "medianWallClockMs": 18198,
+      "p95WallClockMs": 18270,
+      "minWallClockMs": 17268,
+      "maxWallClockMs": 18270,
+      "medianRunnerDurationMs": 17876,
+      "medianMeasuredTestMs": 60100,
+      "medianRunnerOverheadMs": 283,
+      "medianScenarioMs": {
+        "checkout": 8661,
+        "flaky-timing": 14486,
+        "network": 6916
+      },
+      "specCount": 18,
+      "passed": 18,
+      "failed": 0,
+      "failureRate": 0,
+      "speedupVsOneWorker": 3.64
+    },
+    {
+      "tool": "cypress",
+      "workers": 1,
+      "repetitions": 3,
+      "successfulRuns": 3,
+      "medianWallClockMs": 66300,
+      "p95WallClockMs": 69764,
+      "minWallClockMs": 63852,
+      "maxWallClockMs": 69764,
+      "medianRunnerDurationMs": 61128,
+      "medianMeasuredTestMs": 53615,
+      "medianRunnerOverheadMs": 5247,
+      "medianScenarioMs": {
+        "checkout": 9663,
+        "flaky-timing": 10487,
+        "network": 5631
+      },
+      "specCount": 18,
+      "passed": 18,
+      "failed": 0,
+      "failureRate": 0,
+      "speedupVsOneWorker": 1
+    },
+    {
+      "tool": "cypress",
+      "workers": 4,
+      "repetitions": 3,
+      "successfulRuns": 3,
+      "medianWallClockMs": 28846,
+      "p95WallClockMs": 29095,
+      "minWallClockMs": 28266,
+      "maxWallClockMs": 29095,
+      "medianRunnerDurationMs": 23442,
+      "medianMeasuredTestMs": 57526,
+      "medianRunnerOverheadMs": 5608,
+      "medianScenarioMs": {
+        "checkout": 10674,
+        "flaky-timing": 12751,
+        "network": 5589
+      },
+      "specCount": 18,
+      "passed": 18,
+      "failed": 0,
+      "failureRate": 0,
+      "speedupVsOneWorker": 2.3
+    },
+    {
+      "tool": "selenium",
+      "workers": 1,
+      "repetitions": 3,
+      "successfulRuns": 3,
+      "medianWallClockMs": 72028,
+      "p95WallClockMs": 73538,
+      "minWallClockMs": 70094,
+      "maxWallClockMs": 73538,
+      "medianRunnerDurationMs": 71896,
+      "medianMeasuredTestMs": 71703,
+      "medianRunnerOverheadMs": 132,
+      "medianScenarioMs": {
+        "checkout": 11094,
+        "flaky-timing": 14355,
+        "network": 10159
+      },
+      "specCount": 18,
+      "passed": 18,
+      "failed": 0,
+      "failureRate": 0,
+      "speedupVsOneWorker": 1
+    },
+    {
+      "tool": "selenium",
+      "workers": 4,
+      "repetitions": 3,
+      "successfulRuns": 3,
+      "medianWallClockMs": 22994,
+      "p95WallClockMs": 23154,
+      "minWallClockMs": 22284,
+      "maxWallClockMs": 23154,
+      "medianRunnerDurationMs": 22850,
+      "medianMeasuredTestMs": 67650,
+      "medianRunnerOverheadMs": 147,
+      "medianScenarioMs": {
+        "checkout": 10999,
+        "flaky-timing": 14298,
+        "network": 8628
+      },
+      "specCount": 18,
+      "passed": 18,
+      "failed": 0,
+      "failureRate": 0,
+      "speedupVsOneWorker": 3.13
+    }
+  ],
+  "runs": [
+    {
+      "tool": "playwright",
+      "workers": 1,
+      "repetition": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe node_modules\\@playwright\\test\\cli.js test tests/playwright/bench-generated --workers 1 --reporter=json",
+      "exitCode": 0,
+      "wallClockMs": 66151,
+      "stdoutPath": "results\\local\\raw\\playwright-w1-r1.stdout.txt",
+      "stderrPath": "results\\local\\raw\\playwright-w1-r1.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 65883,
+      "measuredTestMs": 65258,
+      "scenarioDurations": {
+        "checkout": [
+          9105,
+          10969
+        ],
+        "flaky-timing": [
+          13830,
+          14626
+        ],
+        "network": [
+          8203,
+          8525
+        ]
+      },
+      "details": {
+        "expected": 6,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tool": "playwright",
+      "workers": 1,
+      "repetition": 2,
+      "command": "C:\\Program Files\\nodejs\\node.exe node_modules\\@playwright\\test\\cli.js test tests/playwright/bench-generated --workers 1 --reporter=json",
+      "exitCode": 0,
+      "wallClockMs": 66461,
+      "stdoutPath": "results\\local\\raw\\playwright-w1-r2.stdout.txt",
+      "stderrPath": "results\\local\\raw\\playwright-w1-r2.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 66181,
+      "measuredTestMs": 65557,
+      "scenarioDurations": {
+        "checkout": [
+          10260,
+          9535
+        ],
+        "flaky-timing": [
+          14571,
+          14783
+        ],
+        "network": [
+          8431,
+          7977
+        ]
+      },
+      "details": {
+        "expected": 6,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tool": "playwright",
+      "workers": 1,
+      "repetition": 3,
+      "command": "C:\\Program Files\\nodejs\\node.exe node_modules\\@playwright\\test\\cli.js test tests/playwright/bench-generated --workers 1 --reporter=json",
+      "exitCode": 0,
+      "wallClockMs": 63768,
+      "stdoutPath": "results\\local\\raw\\playwright-w1-r3.stdout.txt",
+      "stderrPath": "results\\local\\raw\\playwright-w1-r3.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 63496,
+      "measuredTestMs": 62841,
+      "scenarioDurations": {
+        "checkout": [
+          9013,
+          10017
+        ],
+        "flaky-timing": [
+          15157,
+          14441
+        ],
+        "network": [
+          7143,
+          7070
+        ]
+      },
+      "details": {
+        "expected": 6,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tool": "playwright",
+      "workers": 4,
+      "repetition": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe node_modules\\@playwright\\test\\cli.js test tests/playwright/bench-generated --workers 4 --reporter=json",
+      "exitCode": 0,
+      "wallClockMs": 18270,
+      "stdoutPath": "results\\local\\raw\\playwright-w4-r1.stdout.txt",
+      "stderrPath": "results\\local\\raw\\playwright-w4-r1.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 17987,
+      "measuredTestMs": 61901,
+      "scenarioDurations": {
+        "checkout": [
+          8962,
+          8359
+        ],
+        "flaky-timing": [
+          14488,
+          14484
+        ],
+        "network": [
+          7280,
+          8328
+        ]
+      },
+      "details": {
+        "expected": 6,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tool": "playwright",
+      "workers": 4,
+      "repetition": 2,
+      "command": "C:\\Program Files\\nodejs\\node.exe node_modules\\@playwright\\test\\cli.js test tests/playwright/bench-generated --workers 4 --reporter=json",
+      "exitCode": 0,
+      "wallClockMs": 18198,
+      "stdoutPath": "results\\local\\raw\\playwright-w4-r2.stdout.txt",
+      "stderrPath": "results\\local\\raw\\playwright-w4-r2.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 17876,
+      "measuredTestMs": 59878,
+      "scenarioDurations": {
+        "checkout": [
+          7462,
+          10393
+        ],
+        "flaky-timing": [
+          13150,
+          15245
+        ],
+        "network": [
+          6822,
+          6806
+        ]
+      },
+      "details": {
+        "expected": 6,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tool": "playwright",
+      "workers": 4,
+      "repetition": 3,
+      "command": "C:\\Program Files\\nodejs\\node.exe node_modules\\@playwright\\test\\cli.js test tests/playwright/bench-generated --workers 4 --reporter=json",
+      "exitCode": 0,
+      "wallClockMs": 17268,
+      "stdoutPath": "results\\local\\raw\\playwright-w4-r3.stdout.txt",
+      "stderrPath": "results\\local\\raw\\playwright-w4-r3.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 16995,
+      "measuredTestMs": 60100,
+      "scenarioDurations": {
+        "checkout": [
+          7964,
+          9398
+        ],
+        "flaky-timing": [
+          14616,
+          14290
+        ],
+        "network": [
+          6872,
+          6960
+        ]
+      },
+      "details": {
+        "expected": 6,
+        "flaky": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "tool": "cypress",
+      "workers": 1,
+      "repetition": 1,
+      "command": "node_modules\\.bin\\cypress.cmd run --browser chrome --workers 1 --spec tests/cypress/bench-generated/*.cy.js --reporter json",
+      "exitCode": 0,
+      "wallClockMs": 63852,
+      "stdoutPath": "results\\local\\raw\\cypress-w1-r1.stdout.txt",
+      "stderrPath": "results\\local\\raw\\cypress-w1-r1.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 58605,
+      "measuredTestMs": 51023,
+      "scenarioDurations": {
+        "checkout": [
+          9807,
+          9154
+        ],
+        "flaky-timing": [
+          10000,
+          11357
+        ],
+        "network": [
+          5258,
+          5447
+        ]
+      },
+      "details": {
+        "pending": 0,
+        "specFiles": 6
+      }
+    },
+    {
+      "tool": "cypress",
+      "workers": 1,
+      "repetition": 2,
+      "command": "node_modules\\.bin\\cypress.cmd run --browser chrome --workers 1 --spec tests/cypress/bench-generated/*.cy.js --reporter json",
+      "exitCode": 0,
+      "wallClockMs": 66300,
+      "stdoutPath": "results\\local\\raw\\cypress-w1-r2.stdout.txt",
+      "stderrPath": "results\\local\\raw\\cypress-w1-r2.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 61128,
+      "measuredTestMs": 53615,
+      "scenarioDurations": {
+        "checkout": [
+          11546,
+          9519
+        ],
+        "flaky-timing": [
+          10448,
+          10261
+        ],
+        "network": [
+          6381,
+          5460
+        ]
+      },
+      "details": {
+        "pending": 0,
+        "specFiles": 6
+      }
+    },
+    {
+      "tool": "cypress",
+      "workers": 1,
+      "repetition": 3,
+      "command": "node_modules\\.bin\\cypress.cmd run --browser chrome --workers 1 --spec tests/cypress/bench-generated/*.cy.js --reporter json",
+      "exitCode": 0,
+      "wallClockMs": 69764,
+      "stdoutPath": "results\\local\\raw\\cypress-w1-r3.stdout.txt",
+      "stderrPath": "results\\local\\raw\\cypress-w1-r3.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 64481,
+      "measuredTestMs": 55894,
+      "scenarioDurations": {
+        "checkout": [
+          11473,
+          8090
+        ],
+        "flaky-timing": [
+          10525,
+          11868
+        ],
+        "network": [
+          5801,
+          8137
+        ]
+      },
+      "details": {
+        "pending": 0,
+        "specFiles": 6
+      }
+    },
+    {
+      "tool": "cypress",
+      "workers": 4,
+      "repetition": 1,
+      "command": "node_modules\\.bin\\cypress.cmd run --browser chrome --workers 4 --spec tests/cypress/bench-generated/*.cy.js --reporter json",
+      "exitCode": 0,
+      "wallClockMs": 29095,
+      "stdoutPath": "results\\local\\raw\\cypress-w4-r1.stdout.txt",
+      "stderrPath": "results\\local\\raw\\cypress-w4-r1.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 23487,
+      "measuredTestMs": 61540,
+      "scenarioDurations": {
+        "checkout": [
+          11566,
+          11414
+        ],
+        "flaky-timing": [
+          13208,
+          13512
+        ],
+        "network": [
+          5900,
+          5940
+        ]
+      },
+      "details": {
+        "pending": 0,
+        "specFiles": 6
+      }
+    },
+    {
+      "tool": "cypress",
+      "workers": 4,
+      "repetition": 2,
+      "command": "node_modules\\.bin\\cypress.cmd run --browser chrome --workers 4 --spec tests/cypress/bench-generated/*.cy.js --reporter json",
+      "exitCode": 0,
+      "wallClockMs": 28266,
+      "stdoutPath": "results\\local\\raw\\cypress-w4-r2.stdout.txt",
+      "stderrPath": "results\\local\\raw\\cypress-w4-r2.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 21810,
+      "measuredTestMs": 54759,
+      "scenarioDurations": {
+        "checkout": [
+          9891,
+          9521
+        ],
+        "flaky-timing": [
+          11876,
+          12293
+        ],
+        "network": [
+          5401,
+          5777
+        ]
+      },
+      "details": {
+        "pending": 0,
+        "specFiles": 6
+      }
+    },
+    {
+      "tool": "cypress",
+      "workers": 4,
+      "repetition": 3,
+      "command": "node_modules\\.bin\\cypress.cmd run --browser chrome --workers 4 --spec tests/cypress/bench-generated/*.cy.js --reporter json",
+      "exitCode": 0,
+      "wallClockMs": 28846,
+      "stdoutPath": "results\\local\\raw\\cypress-w4-r3.stdout.txt",
+      "stderrPath": "results\\local\\raw\\cypress-w4-r3.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 23442,
+      "measuredTestMs": 57526,
+      "scenarioDurations": {
+        "checkout": [
+          10351,
+          10997
+        ],
+        "flaky-timing": [
+          12246,
+          13519
+        ],
+        "network": [
+          5087,
+          5326
+        ]
+      },
+      "details": {
+        "pending": 0,
+        "specFiles": 6
+      }
+    },
+    {
+      "tool": "selenium",
+      "workers": 1,
+      "repetition": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe tests\\selenium\\run-suite.mjs --workers 1 --repeat-specs 2",
+      "exitCode": 0,
+      "wallClockMs": 73538,
+      "stdoutPath": "results\\local\\raw\\selenium-w1-r1.stdout.txt",
+      "stderrPath": "results\\local\\raw\\selenium-w1-r1.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 73407,
+      "measuredTestMs": 73230,
+      "scenarioDurations": {
+        "checkout": [
+          11114,
+          11734
+        ],
+        "flaky-timing": [
+          14585,
+          16014
+        ],
+        "network": [
+          8247,
+          11536
+        ]
+      },
+      "details": [
+        {
+          "scenario": "checkout",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 11114
+        },
+        {
+          "scenario": "checkout",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 11734
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 14585
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 16014
+        },
+        {
+          "scenario": "network",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 8247
+        },
+        {
+          "scenario": "network",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 11536
+        }
+      ]
+    },
+    {
+      "tool": "selenium",
+      "workers": 1,
+      "repetition": 2,
+      "command": "C:\\Program Files\\nodejs\\node.exe tests\\selenium\\run-suite.mjs --workers 1 --repeat-specs 2",
+      "exitCode": 0,
+      "wallClockMs": 72028,
+      "stdoutPath": "results\\local\\raw\\selenium-w1-r2.stdout.txt",
+      "stderrPath": "results\\local\\raw\\selenium-w1-r2.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 71896,
+      "measuredTestMs": 71703,
+      "scenarioDurations": {
+        "checkout": [
+          11074,
+          12993
+        ],
+        "flaky-timing": [
+          14415,
+          14294
+        ],
+        "network": [
+          10280,
+          8647
+        ]
+      },
+      "details": [
+        {
+          "scenario": "checkout",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 11074
+        },
+        {
+          "scenario": "checkout",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 12993
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 14415
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 14294
+        },
+        {
+          "scenario": "network",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 10280
+        },
+        {
+          "scenario": "network",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 8647
+        }
+      ]
+    },
+    {
+      "tool": "selenium",
+      "workers": 1,
+      "repetition": 3,
+      "command": "C:\\Program Files\\nodejs\\node.exe tests\\selenium\\run-suite.mjs --workers 1 --repeat-specs 2",
+      "exitCode": 0,
+      "wallClockMs": 70094,
+      "stdoutPath": "results\\local\\raw\\selenium-w1-r3.stdout.txt",
+      "stderrPath": "results\\local\\raw\\selenium-w1-r3.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 69954,
+      "measuredTestMs": 69777,
+      "scenarioDurations": {
+        "checkout": [
+          10984,
+          10427
+        ],
+        "flaky-timing": [
+          14128,
+          13764
+        ],
+        "network": [
+          10038,
+          10436
+        ]
+      },
+      "details": [
+        {
+          "scenario": "checkout",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 10984
+        },
+        {
+          "scenario": "checkout",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 10427
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 14128
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 13764
+        },
+        {
+          "scenario": "network",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 10038
+        },
+        {
+          "scenario": "network",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 10436
+        }
+      ]
+    },
+    {
+      "tool": "selenium",
+      "workers": 4,
+      "repetition": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe tests\\selenium\\run-suite.mjs --workers 4 --repeat-specs 2",
+      "exitCode": 0,
+      "wallClockMs": 22994,
+      "stdoutPath": "results\\local\\raw\\selenium-w4-r1.stdout.txt",
+      "stderrPath": "results\\local\\raw\\selenium-w4-r1.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 22850,
+      "measuredTestMs": 67650,
+      "scenarioDurations": {
+        "checkout": [
+          11319,
+          10692
+        ],
+        "flaky-timing": [
+          14283,
+          14100
+        ],
+        "network": [
+          8447,
+          8809
+        ]
+      },
+      "details": [
+        {
+          "scenario": "checkout",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 11319
+        },
+        {
+          "scenario": "checkout",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 10692
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 14283
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 14100
+        },
+        {
+          "scenario": "network",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 8447
+        },
+        {
+          "scenario": "network",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 8809
+        }
+      ]
+    },
+    {
+      "tool": "selenium",
+      "workers": 4,
+      "repetition": 2,
+      "command": "C:\\Program Files\\nodejs\\node.exe tests\\selenium\\run-suite.mjs --workers 4 --repeat-specs 2",
+      "exitCode": 0,
+      "wallClockMs": 22284,
+      "stdoutPath": "results\\local\\raw\\selenium-w4-r2.stdout.txt",
+      "stderrPath": "results\\local\\raw\\selenium-w4-r2.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 22137,
+      "measuredTestMs": 67062,
+      "scenarioDurations": {
+        "checkout": [
+          11306,
+          10306
+        ],
+        "flaky-timing": [
+          14620,
+          13750
+        ],
+        "network": [
+          8068,
+          9012
+        ]
+      },
+      "details": [
+        {
+          "scenario": "checkout",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 11306
+        },
+        {
+          "scenario": "checkout",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 10306
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 14620
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 13750
+        },
+        {
+          "scenario": "network",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 8068
+        },
+        {
+          "scenario": "network",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 9012
+        }
+      ]
+    },
+    {
+      "tool": "selenium",
+      "workers": 4,
+      "repetition": 3,
+      "command": "C:\\Program Files\\nodejs\\node.exe tests\\selenium\\run-suite.mjs --workers 4 --repeat-specs 2",
+      "exitCode": 0,
+      "wallClockMs": 23154,
+      "stdoutPath": "results\\local\\raw\\selenium-w4-r3.stdout.txt",
+      "stderrPath": "results\\local\\raw\\selenium-w4-r3.stderr.txt",
+      "parseError": null,
+      "specCount": 6,
+      "passed": 6,
+      "failed": 0,
+      "runnerDurationMs": 22994,
+      "measuredTestMs": 69223,
+      "scenarioDurations": {
+        "checkout": [
+          10376,
+          11565
+        ],
+        "flaky-timing": [
+          14312,
+          14325
+        ],
+        "network": [
+          8326,
+          10319
+        ]
+      },
+      "details": [
+        {
+          "scenario": "checkout",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 10376
+        },
+        {
+          "scenario": "checkout",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 11565
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 14312
+        },
+        {
+          "scenario": "flaky-timing",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 14325
+        },
+        {
+          "scenario": "network",
+          "copy": 1,
+          "status": "passed",
+          "durationMs": 8326
+        },
+        {
+          "scenario": "network",
+          "copy": 2,
+          "status": "passed",
+          "durationMs": 10319
+        }
+      ]
+    }
+  ]
+}

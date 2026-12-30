@@ -1,14 +1,26 @@
 {
-  "name": "playwright-vs-cypress-vs-selenium-2025-comparison",
-  "version": "1.0.0",
-  "description": "Runnable examples for Playwright, Cypress and Selenium comparison",
+  "name": "e2e-testing-tools-comparison",
+  "version": "2.0.0",
+  "description": "Reproducible Selenium, Cypress and Playwright benchmark against the QA Practices playground",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test:playwright": "npx playwright test tests/playwright",
-    "test:cypress": "npx cypress run --spec tests/cypress/checkout.cy.js",
-    "test:selenium": "mvn test -Dtest=CheckoutTest -f tests/selenium/pom.xml"
+    "test:playwright": "playwright test tests/playwright --workers=1",
+    "test:cypress": "cypress run --browser chrome --spec \"tests/cypress/*.cy.js\"",
+    "test:selenium": "node tests/selenium/run-suite.mjs --workers=1",
+    "test:iframes": "node bench/run-capability-check.mjs",
+    "bench": "node bench/run-benchmark.mjs",
+    "bench:quick": "node bench/run-benchmark.mjs --repetitions 1 --workers 1",
+    "charts": "node bench/generate-charts.mjs",
+    "timeline": "node bench/measure-timeline.mjs",
+    "charts:evidence": "node bench/generate-evidence-charts.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.48.0",
-    "cypress": "13.15.0"
+    "@playwright/test": "1.66.1",
+    "cypress": "16.7.0",
+    "selenium-webdriver": "4.55.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

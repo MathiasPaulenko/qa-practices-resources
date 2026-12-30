@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" font-family="Segoe UI, Arial, sans-serif">
+<rect width="860" height="400" fill="#ffffff"/>
+<text x="118" y="30" font-size="16.5" font-weight="600" fill="#1a1a2e">Median per-spec duration by scenario at 1 worker (6 instances per tool-scenario)</text>
+<line x1="118" y1="52" x2="118" y2="360" stroke="#e4e4ef" stroke-width="1"/>
+<text x="118" y="376" font-size="11" fill="#666677" text-anchor="middle">0s</text>
+<line x1="281" y1="52" x2="281" y2="360" stroke="#e4e4ef" stroke-width="1"/>
+<text x="281" y="376" font-size="11" fill="#666677" text-anchor="middle">4s</text>
+<line x1="444" y1="52" x2="444" y2="360" stroke="#e4e4ef" stroke-width="1"/>
+<text x="444" y="376" font-size="11" fill="#666677" text-anchor="middle">8s</text>
+<line x1="607" y1="52" x2="607" y2="360" stroke="#e4e4ef" stroke-width="1"/>
+<text x="607" y="376" font-size="11" fill="#666677" text-anchor="middle">12s</text>
+<line x1="770" y1="52" x2="770" y2="360" stroke="#e4e4ef" stroke-width="1"/>
+<text x="770" y="376" font-size="11" fill="#666677" text-anchor="middle">16s</text>
+<text x="106" y="94" font-size="12.5" fill="#333344" text-anchor="end" font-weight="600">checkout</text>
+<rect x="118" y="60" width="389.8" height="20" rx="3" fill="#2ead33"/>
+<text x="124" y="74" font-size="10.5" fill="#ffffff" font-weight="600">playwright</text>
+<text x="514.8365291933123" y="74" font-size="11.5" fill="#333344">9.8s</text>
+<rect x="118" y="85" width="385.3" height="20" rx="3" fill="#6c5ce7"/>
+<text x="124" y="99" font-size="10.5" fill="#ffffff" font-weight="600">cypress</text>
+<text x="510.33044001585284" y="99" font-size="11.5" fill="#333344">9.7s</text>
+<rect x="118" y="110" width="442.4" height="20" rx="3" fill="#e74c3c"/>
+<text x="124" y="124" font-size="10.5" fill="#ffffff" font-weight="600">selenium</text>
+<text x="567.3942772985482" y="124" font-size="11.5" fill="#333344">11.1s</text>
+<text x="106" y="190" font-size="12.5" fill="#333344" text-anchor="end" font-weight="600">flaky timing</text>
+<rect x="118" y="156" width="582.1" height="20" rx="3" fill="#2ead33"/>
+<text x="124" y="170" font-size="10.5" fill="#ffffff" font-weight="600">playwright</text>
+<text x="707.1428571428571" y="170" font-size="11.5" fill="#333344">14.6s</text>
+<rect x="118" y="181" width="418.2" height="20" rx="3" fill="#6c5ce7"/>
+<text x="124" y="195" font-size="10.5" fill="#ffffff" font-weight="600">cypress</text>
+<text x="543.1690633577814" y="195" font-size="11.5" fill="#333344">10.5s</text>
+<rect x="118" y="206" width="572.4" height="20" rx="3" fill="#e74c3c"/>
+<text x="124" y="220" font-size="10.5" fill="#ffffff" font-weight="600">selenium</text>
+<text x="697.4128946711746" y="220" font-size="11.5" fill="#333344">14.4s</text>
+<text x="106" y="286" font-size="12.5" fill="#333344" text-anchor="end" font-weight="600">network</text>
+<rect x="118" y="252" width="322.6" height="20" rx="3" fill="#2ead33"/>
+<text x="124" y="266" font-size="10.5" fill="#ffffff" font-weight="600">playwright</text>
+<text x="447.60408358980123" y="266" font-size="11.5" fill="#333344">8.1s</text>
+<rect x="118" y="277" width="224.5" height="20" rx="3" fill="#6c5ce7"/>
+<text x="124" y="291" font-size="10.5" fill="#ffffff" font-weight="600">cypress</text>
+<text x="349.52685941314905" y="291" font-size="11.5" fill="#333344">5.6s</text>
+<rect x="118" y="302" width="405.1" height="20" rx="3" fill="#e74c3c"/>
+<text x="124" y="316" font-size="10.5" fill="#ffffff" font-weight="600">selenium</text>
+<text x="530.1093801222239" y="316" font-size="11.5" fill="#333344">10.2s</text>
+<text x="444" y="394" font-size="11.5" fill="#666677" text-anchor="middle">Lower is better, test-body medians from the canonical benchmark runs (1 worker, 3 reps). Selenium includes driver launch: its runner has no separate test boundary.</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="206" viewBox="0 0 860 206" font-family="Segoe UI, Arial, sans-serif">
+<rect width="860" height="206" fill="#ffffff"/>
+<text x="150" y="28" font-size="17" font-weight="600" fill="#1a1a2e">Parallel speedup from 1 to 4 workers (median wall-clock ratio)</text>
+<line x1="150" y1="48" x2="150" y2="166" stroke="#e4e4ef" stroke-width="1"/>
+<text x="150" y="182" font-size="11" fill="#666677" text-anchor="middle">0.0x</text>
+<line x1="305" y1="48" x2="305" y2="166" stroke="#e4e4ef" stroke-width="1"/>
+<text x="305" y="182" font-size="11" fill="#666677" text-anchor="middle">1.0x</text>
+<line x1="460" y1="48" x2="460" y2="166" stroke="#e4e4ef" stroke-width="1"/>
+<text x="460" y="182" font-size="11" fill="#666677" text-anchor="middle">2.0x</text>
+<line x1="615" y1="48" x2="615" y2="166" stroke="#e4e4ef" stroke-width="1"/>
+<text x="615" y="182" font-size="11" fill="#666677" text-anchor="middle">2.9x</text>
+<line x1="770" y1="48" x2="770" y2="166" stroke="#e4e4ef" stroke-width="1"/>
+<text x="770" y="182" font-size="11" fill="#666677" text-anchor="middle">3.9x</text>
+<text x="140" y="71" font-size="12.5" fill="#333344" text-anchor="end">playwright</text>
+<rect x="150" y="56" width="574.074074074074" height="22" rx="3" fill="#2ead33"/>
+<text x="716.074074074074" y="71" font-size="12" fill="#ffffff" text-anchor="end">3.64x speedup at 4 workers</text>
+<text x="140" y="105" font-size="12.5" fill="#333344" text-anchor="end">cypress</text>
+<rect x="150" y="90" width="362.73911273911267" height="22" rx="3" fill="#6c5ce7"/>
+<text x="520.7391127391127" y="105" font-size="12" fill="#333344">2.3x speedup at 4 workers</text>
+<text x="140" y="139" font-size="12.5" fill="#333344" text-anchor="end">selenium</text>
+<rect x="150" y="124" width="493.6406186406186" height="22" rx="3" fill="#e74c3c"/>
+<text x="651.6406186406186" y="139" font-size="12" fill="#333344">3.13x speedup at 4 workers</text>
+<text x="460" y="200" font-size="11.5" fill="#666677" text-anchor="middle">Higher is better. Ideal linear scaling at 4 workers would be 4x.</text>
+</svg>

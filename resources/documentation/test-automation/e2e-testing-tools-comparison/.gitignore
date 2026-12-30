@@ -3,3 +3,7 @@ target/
 *.log
 .playwright/
 .cypress/
+bench-generated/
+artifacts/
+results/local/
+results/ci/
