@@ -1,0 +1,38 @@
+{
+  "title": "API Security Testing Checklist — Executable OWASP Release Gate",
+  "title_es": "Checklist de seguridad API — puerta de release OWASP ejecutable",
+  "description": "Dependency-free Node.js harness for the OWASP API security checklist: vulnerable/fixed local API, ten discriminating probes, versioned output and a 30-row importable CSV.",
+  "description_es": "Harness Node.js sin dependencias para la checklist OWASP de seguridad API: API local vulnerable/corregida, diez sondas discriminantes, salida versionada y CSV importable de 30 filas.",
+  "type": "checklists",
+  "topic": "security-testing",
+  "slug": "api-security-testing-checklist-owasp",
+  "source_urls": [
+    "https://qapractices.com/checklists/api-security-testing-checklist-owasp/",
+    "https://qapractices.com/es/checklists/api-security-testing-checklist-owasp/"
+  ],
+  "language": "multi",
+  "tags": [
+    "api-security-testing",
+    "owasp-api-top-10",
+    "release-gate",
+    "bola",
+    "ssrf",
+    "rate-limiting",
+    "webhook-security",
+    "csv"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "package.json",
+    "data/checks.json",
+    "data/checks.es.json",
+    "csv/api-security-testing-checklist-owasp.csv",
+    "csv/api-security-testing-checklist-owasp.es.csv",
+    "evidence/probe-output.txt",
+    "src/harness.mjs",
+    "src/probe.mjs",
+    "src/write-csv.mjs",
+    "test/harness.test.mjs"
+  ]
+}

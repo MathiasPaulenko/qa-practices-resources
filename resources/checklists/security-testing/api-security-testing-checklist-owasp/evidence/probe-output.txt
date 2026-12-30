@@ -1,0 +1,26 @@
+api-security-release-gate probe
+mode: vulnerable
+API1-01 Cross-user object read rejected — FAIL — actual 200; expected 403 or 404
+API1-02 Cross-user object write rejected — FAIL — actual 200; expected 403 or 404
+API2-01 Expired and tampered tokens rejected — FAIL — actual 200/200; expected 401/401
+API3-01 Mass assignment ignored and sensitive fields redacted — FAIL — actual status 200; keys displayName|id|internalNotes|passwordHash|role|ssn|tenant; expected 200; role user; no ssn/passwordHash
+API4-01 Burst limited with 429 and Retry-After — FAIL — actual 200,200,200,200,200,200,200,200; Retry-After missing; expected 429 after five requests; Retry-After 2
+API5-01 Regular user blocked from admin route — FAIL — actual 200; expected 403 or 404
+API7-01 Loopback metadata fetch blocked — FAIL — actual 200; expected 400 or 403
+API8-01 Malformed JSON error hides internals — FAIL — actual status 500; body {"error":"SyntaxError: Unexpected end of JSON input","stack":"at parseJson (src/harness.mj; expected 400 without parser internals
+API9-01 Undocumented v0 endpoint retired — FAIL — actual 200; expected 404 or 410
+API10-02 Invalid webhook signature rejected — FAIL — actual 202; expected 401 or 403
+summary: 0/10 pass
+
+mode: fixed
+API1-01 Cross-user object read rejected — PASS — actual 403; expected 403 or 404
+API1-02 Cross-user object write rejected — PASS — actual 403; expected 403 or 404
+API2-01 Expired and tampered tokens rejected — PASS — actual 401/401; expected 401/401
+API3-01 Mass assignment ignored and sensitive fields redacted — PASS — actual status 200; keys displayName|id|role|tenant; expected 200; role user; no ssn/passwordHash
+API4-01 Burst limited with 429 and Retry-After — PASS — actual 200,200,200,200,200,429,429,429; Retry-After 2; expected 429 after five requests; Retry-After 2
+API5-01 Regular user blocked from admin route — PASS — actual 403; expected 403 or 404
+API7-01 Loopback metadata fetch blocked — PASS — actual 403; expected 400 or 403
+API8-01 Malformed JSON error hides internals — PASS — actual status 400; body {"error":"invalid-json","requestId":"lab-req-400"}; expected 400 without parser internals
+API9-01 Undocumented v0 endpoint retired — PASS — actual 404; expected 404 or 410
+API10-02 Invalid webhook signature rejected — PASS — actual 401; expected 401 or 403
+summary: 10/10 pass

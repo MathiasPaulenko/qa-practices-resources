@@ -1,0 +1,13 @@
+{
+  "name": "api-security-testing-checklist-owasp-release-gate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/harness.test.mjs",
+    "probe": "node src/probe.mjs",
+    "generate:csv": "node src/write-csv.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
