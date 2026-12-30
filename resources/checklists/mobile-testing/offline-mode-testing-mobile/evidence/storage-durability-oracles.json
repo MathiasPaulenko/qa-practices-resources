@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "browser-screenshot",
+  "title": "IndexedDB outbox and Cache Storage survive a browser profile restart",
+  "methodology": {
+    "capturedOn": "2026-12-30",
+    "browser": "system Chrome headless",
+    "viewport": "960x540",
+    "profilePersistenceMethod": "same Chromium user-data-dir closed and reopened; this is a browser/profile restart, not an OS restart"
+  },
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "control": {
+    "beforeClose": {
+      "outboxCount": 1,
+      "serverMutationCount": 1,
+      "writeKeys": [
+        "report-a7acf584-e4e6-4e82-b402-1b924edf80cf"
+      ],
+      "storage": {
+        "keys": [
+          "pages-mobile-offline-v1"
+        ],
+        "entries": {
+          "pages-mobile-offline-v1": [
+            "/",
+            "/index.html",
+            "/offline.html",
+            "/app.js",
+            "/manifest.webmanifest"
+          ]
+        },
+        "estimate": {
+          "quota": 10737449696,
+          "usage": 31456,
+          "usageDetails": {
+            "caches": 27904,
+            "indexedDB": 2059,
+            "serviceWorkerRegistrations": 1493
+          }
+        },
+        "persisted": false
+      }
+    },
+    "afterRestart": {
+      "outboxCount": 1,
+      "serverMutationCount": 1,
+      "writeKeys": [
+        "report-a7acf584-e4e6-4e82-b402-1b924edf80cf"
+      ],
+      "storage": {
+        "keys": [
+          "pages-mobile-offline-v1",
+          "assets-mobile-offline-v1"
+        ],
+        "entries": {
+          "pages-mobile-offline-v1": [
+            "/index.html",
+            "/offline.html",
+            "/app.js",
+            "/manifest.webmanifest",
+            "/"
+          ],
+          "assets-mobile-offline-v1": [
+            "/favicon.ico"
+          ]
+        },
+        "estimate": {
+          "quota": 10737450857,
+          "usage": 32617,
+          "usageDetails": {
+            "caches": 29440,
+            "indexedDB": 1684,
+            "serviceWorkerRegistrations": 1493
+          }
+        },
+        "persisted": false
+      }
+    },
+    "afterReplay": {
+      "outboxCount": 0,
+      "serverMutationCount": 1,
+      "writeKeys": [
+        "report-a7acf584-e4e6-4e82-b402-1b924edf80cf"
+      ]
+    }
+  },
+  "oracle": {
+    "outboxSurvivedBrowserRestart": true,
+    "sameWriteKeyAfterRestart": true,
+    "pagesCacheSurvivedBrowserRestart": true,
+    "replayAfterRestartExactlyOnce": true,
+    "pass": true
+  },
+  "screenshotSha256": "fa9cfa2da6158a310e72fa145f0e33950fefa13de221da669c344fbcc270b8a4"
+}

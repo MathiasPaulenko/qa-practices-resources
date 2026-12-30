@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "browser-capture",
+  "title": "Cached shell and designed fallback survive a server-side data-plane cut",
+  "methodology": {
+    "capturedOn": "2026-12-30",
+    "browser": "system Chrome headless",
+    "viewport": "960x540",
+    "networkMethod": "server-side data-plane cut after service-worker warm-up"
+  },
+  "control": {
+    "beforeCut": {
+      "keys": [
+        "pages-mobile-offline-v1"
+      ],
+      "entries": {
+        "pages-mobile-offline-v1": [
+          "/",
+          "/index.html",
+          "/offline.html",
+          "/app.js",
+          "/manifest.webmanifest"
+        ]
+      },
+      "estimate": {
+        "quota": 10737519879,
+        "usage": 101639,
+        "usageDetails": {
+          "caches": 26418,
+          "indexedDB": 73728,
+          "serviceWorkerRegistrations": 1493
+        }
+      },
+      "persisted": false
+    },
+    "afterCut": {
+      "keys": [
+        "pages-mobile-offline-v1"
+      ],
+      "entries": {
+        "pages-mobile-offline-v1": [
+          "/",
+          "/index.html",
+          "/offline.html",
+          "/app.js",
+          "/manifest.webmanifest"
+        ]
+      },
+      "estimate": {
+        "quota": 10737519879,
+        "usage": 101639,
+        "usageDetails": {
+          "caches": 26418,
+          "indexedDB": 73728,
+          "serviceWorkerRegistrations": 1493
+        }
+      },
+      "persisted": false
+    },
+    "cachedShellVisibleAfterCut": true,
+    "serverDataPlaneCutObserved": true,
+    "neverCachedFallbackVisibleAfterCut": true,
+    "fallbackLinkReturnsToShell": true
+  },
+  "negativeControls": {
+    "emptyFetchHandlerShellVisibleAfterCut": false
+  },
+  "shellControls": {
+    "cachedShellVisibleAfterCut": true,
+    "neverCachedFallbackVisibleAfterCut": true,
+    "emptyFetchHandlerShellVisibleAfterCut": false
+  },
+  "oracle": {
+    "cachedShellVisibleAfterCut": true,
+    "serverDataPlaneCutObserved": true,
+    "neverCachedFallbackVisibleAfterCut": true,
+    "fallbackLinkReturnsToShell": true,
+    "offlineFallbackCached": true,
+    "shellFallbackDiscriminates": true,
+    "pass": true
+  },
+  "videoSha256": "256aef06f7358b492140edf192861a891a67b74f64ff0070493de900e034e030"
+}

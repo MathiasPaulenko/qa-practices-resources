@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "browser-screenshot",
+  "title": "Service-worker update deletes obsolete cache keys and preserves the IndexedDB outbox",
+  "methodology": {
+    "capturedOn": "2026-12-30",
+    "browser": "system Chrome headless",
+    "viewport": "960x540",
+    "updateMethod": "same-origin service-worker byte change followed by registration.update()"
+  },
+  "control": {
+    "beforeUpdate": {
+      "cacheKeys": [
+        "pages-mobile-offline-v1"
+      ],
+      "outboxCount": 1,
+      "serverMutationCount": 1,
+      "serviceWorkerVersion": "v1"
+    },
+    "keysAfterActivation": [
+      "pages-mobile-offline-v2"
+    ],
+    "afterUpdate": {
+      "cacheKeys": [
+        "pages-mobile-offline-v2"
+      ],
+      "outboxCount": 1,
+      "serverMutationCount": 1,
+      "serviceWorkerVersion": "v2",
+      "storage": {
+        "keys": [
+          "pages-mobile-offline-v2"
+        ],
+        "entries": {
+          "pages-mobile-offline-v2": [
+            "/index.html",
+            "/offline.html",
+            "/app.js",
+            "/manifest.webmanifest",
+            "/"
+          ]
+        },
+        "estimate": {
+          "quota": 10737520343,
+          "usage": 102103,
+          "usageDetails": {
+            "caches": 26882,
+            "indexedDB": 73728,
+            "serviceWorkerRegistrations": 1493
+          }
+        },
+        "persisted": false
+      }
+    },
+    "afterReplay": {
+      "outboxCount": 0,
+      "serverMutationCount": 1,
+      "writeKeys": [
+        "report-2a15a02d-ce23-46ac-aa8d-5370a5ae134e"
+      ]
+    }
+  },
+  "oracle": {
+    "v1CachePresentBeforeUpdate": true,
+    "v2CachePresentAfterUpdate": true,
+    "obsoleteV1CacheDeleted": true,
+    "outboxPreservedAcrossWorkerUpdate": true,
+    "replayAfterUpdateExactlyOnce": true,
+    "pass": true
+  },
+  "screenshotSha256": "c25da32d612e45b9d6baadae08bdcaa713c9c93da25cb1610972295ec309c201"
+}

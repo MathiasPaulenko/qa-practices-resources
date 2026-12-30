@@ -1,1 +1,39 @@
-{"id":"offline-mode-testing-mobile","slug":"offline-mode-testing-mobile","title":"PWA Offline Testing Checklist Companion","description":"Companion with Workbox registration, IndexedDB read, Playwright network transition test and Background Sync registration for the PWA offline testing checklist.","type":"checklists","topic":"mobile-testing","languages":["en","es"],"files":["README.md","README.es.md","meta.json","src/workbox-register.js","src/indexeddb-read.js","src/network-transition-test.ts","src/background-sync-register.js"]}
+{
+  "title": "PWA Offline Testing Checklist — Runnable Companion",
+  "title_es": "Checklist de Testing Offline PWA — Companion Ejecutable",
+  "description": "Runnable offline-first PWA harness: service-worker cache fallback and update cleanup, IndexedDB outbox persistence across reload and browser restart, dropped-response replay and idempotency oracles with positive and negative controls.",
+  "description_es": "Harness PWA offline-first ejecutable: fallback de caché del service worker y limpieza tras actualización, persistencia de outbox en IndexedDB tras recarga y reinicio del navegador, reintento tras respuesta perdida y oráculos de idempotencia con controles positivos y negativos.",
+  "type": "checklists",
+  "topic": "mobile-testing",
+  "slug": "offline-mode-testing-mobile",
+  "source_urls": [
+    "https://qapractices.com/checklists/offline-mode-testing-mobile/",
+    "https://qapractices.com/es/checklists/offline-mode-testing-mobile/"
+  ],
+  "language": "python",
+  "tags": [
+    "pwa",
+    "offline-testing",
+    "service-worker",
+    "indexeddb",
+    "idempotency",
+    "playwright",
+    "pytest"
+  ],
+  "files": [
+    "README.md",
+    "README.es.md",
+    "offline_mobile_harness.py",
+    "capture_evidence.py",
+    "requirements.txt",
+    "tests/test_offline_mobile_harness.py",
+    "evidence/offline-write-replay-oracles.json",
+    "capture_supporting_evidence.py",
+    "evidence/offline-shell-fallback-oracles.json",
+    "evidence/storage-durability-oracles.json",
+    "evidence/cache-update-oracles.json",
+    "evidence/unkeyed-negative-control-oracles.json"
+  ],
+  "run": "python -m pytest tests -q",
+  "requirements": "Python 3.10+, Playwright Python 1.65.3, pytest 8.3.5, system Chrome, ffmpeg only for evidence capture"
+}

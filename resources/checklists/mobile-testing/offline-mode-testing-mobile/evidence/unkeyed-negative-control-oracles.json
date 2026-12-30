@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "browser-screenshot",
+  "title": "Unkeyed offline write replay duplicates the server mutation",
+  "methodology": {
+    "capturedOn": "2026-12-30",
+    "browser": "system Chrome headless",
+    "viewport": "960x540"
+  },
+  "control": {
+    "networkUp": true,
+    "mutationCount": 2,
+    "writeKeys": [
+      "anonymous-1",
+      "anonymous-2"
+    ],
+    "anonymousWrites": 2,
+    "serviceWorkerVersion": "v1"
+  },
+  "oracle": {
+    "unkeyedReplayDuplicates": true,
+    "anonymousWritesRecorded": true,
+    "pass": true
+  },
+  "screenshotSha256": "e836b27dcf40332c9c9327b86b715ae8650b2797becea5244321e6bfccf7ad2e"
+}

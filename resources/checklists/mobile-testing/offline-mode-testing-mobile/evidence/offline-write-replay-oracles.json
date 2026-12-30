@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "browser-capture",
+  "title": "Dropped offline write response survives reload and replays exactly once",
+  "methodology": {
+    "capturedOn": "2026-12-30",
+    "browser": "system Chrome headless",
+    "viewport": "960x540",
+    "networkMethod": "server-side data-plane cut plus response destruction after write acceptance",
+    "reason": "browser offline emulation alone does not reliably govern service-worker-initiated requests across engines"
+  },
+  "control": {
+    "afterDrop": {
+      "outboxCount": 1,
+      "serverMutationCount": 1
+    },
+    "afterReload": {
+      "outboxCount": 1,
+      "serverMutationCount": 1
+    },
+    "afterReplay": {
+      "outboxCount": 0,
+      "serverMutationCount": 1,
+      "writeKeys": [
+        "report-0f874394-3ddb-4963-b5be-f9f708065f5c"
+      ]
+    }
+  },
+  "negativeControls": {
+    "unkeyedWrite": {
+      "networkUp": true,
+      "mutationCount": 2,
+      "writeKeys": [
+        "anonymous-1",
+        "anonymous-2"
+      ],
+      "anonymousWrites": 2,
+      "serviceWorkerVersion": "v1"
+    },
+    "emptyFetchHandlerShellVisibleAfterCut": false
+  },
+  "shellControls": {
+    "cachedShellVisibleAfterCut": true,
+    "neverCachedFallbackVisibleAfterCut": true
+  },
+  "oracle": {
+    "keyedMutationCountExactlyOne": true,
+    "keyedOutboxPersistedAcrossReload": true,
+    "unkeyedNegativeControlDuplicates": true,
+    "shellFallbackDiscriminates": true,
+    "pass": true
+  },
+  "videoSha256": "930846812400dc8f1e76396b989ad79c6e3919cd0fd3339ed1f5f76d87399ff0"
+}
