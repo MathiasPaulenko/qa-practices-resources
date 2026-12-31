@@ -5,18 +5,39 @@
   "type": "module",
   "scripts": {
     "test:jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js src/math.test.js --runInBand",
-    "test:vitest": "vitest run src/math.test.ts",
-    "test:mocha": "mocha src/math.test.mocha.js",
-    "verify": "npm run test:jest && npm run test:vitest && npm run test:mocha"
+    "test:vitest": "node node_modules/vitest/vitest.mjs run src/math.test.ts",
+    "test:mocha": "node --loader=testdouble node_modules/mocha/bin/mocha.js src/math.test.mocha.js",
+    "test:typescript:jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config jest.typescript.config.cjs --runInBand",
+    "test:typescript:vitest": "node node_modules/vitest/vitest.mjs run typescript/vitest",
+    "test:typescript:mocha": "node --import=tsx --loader=testdouble node_modules/mocha/bin/mocha.js typescript/mocha/module-mock.test.ts typescript/mocha/typed-math.test.ts",
+    "coverage:jest": "node --experimental-vm-modules node_modules/jest/bin/jest.js src/math.test.js --runInBand --coverage --coverageDirectory=coverage/jest",
+    "coverage:vitest": "node node_modules/vitest/vitest.mjs run src/math.test.ts --coverage --coverage.reportsDirectory=coverage/vitest",
+    "coverage:mocha": "node node_modules/c8/bin/c8.js --report-dir=coverage/mocha node --loader=testdouble node_modules/mocha/bin/mocha.js src/math.test.mocha.js",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "verify:behavior": "node scripts/verify-behavior-probes.mjs --check",
+    "verify:negative": "node scripts/verify-negative-controls.mjs",
+    "verify:artifacts": "node scripts/build-setup-inventory.mjs --check && node scripts/run-greenfield-benchmark.mjs --check",
+    "measure": "node scripts/run-greenfield-benchmark.mjs --print",
+    "record:benchmark": "node scripts/run-greenfield-benchmark.mjs --record",
+    "record:inventory": "node scripts/build-setup-inventory.mjs --write",
+    "record:behavior": "node scripts/verify-behavior-probes.mjs --write",
+    "verify": "npm run test:jest && npm run test:vitest && npm run test:mocha && npm run verify:behavior && npm run verify:negative && npm run verify:artifacts"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
   },
   "devDependencies": {
+    "@types/mocha": "10.0.10",
+    "@vitest/coverage-v8": "5.1.2",
+    "c8": "12.0.0",
     "chai": "6.3.0",
     "jest": "30.5.2",
     "mocha": "12.0.3",
-    "sinon": "22.1.0",
+    "testdouble": "4.1.0",
+    "ts-jest": "29.4.16",
+    "tsx": "4.23.18",
+    "typescript": "6.0.3",
+    "vite": "8.4.5",
     "vitest": "5.1.2"
   }
 }

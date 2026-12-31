@@ -1,0 +1,294 @@
+{
+  "purpose": "Mechanical inventory of minimal greenfield setup profiles for Jest, Vitest and Mocha",
+  "methodology": "Counts are derived from the checked-in files in setup-profiles/. Lines are non-empty physical lines, not tokens or install size. The profiles include TypeScript, coverage, watch and module-mocking capability; Mocha snapshots are marked absent rather than forcing a non-standard package.",
+  "runners": {
+    "jest": {
+      "directDevDependencies": [
+        "jest",
+        "ts-jest",
+        "typescript"
+      ],
+      "directDevDependencyCount": 3,
+      "scriptCount": 4,
+      "scripts": {
+        "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+        "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
+        "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+        "typecheck": "tsc --noEmit"
+      },
+      "setupFiles": [
+        {
+          "file": "package.json",
+          "nonEmptyLines": 16
+        },
+        {
+          "file": "jest.config.cjs",
+          "nonEmptyLines": 11
+        },
+        {
+          "file": "tsconfig.json",
+          "nonEmptyLines": 12
+        }
+      ],
+      "configFileCountExcludingPackageJson": 2,
+      "totalNonEmptySetupLines": 39,
+      "features": {
+        "assertions": {
+          "status": "built-in",
+          "packages": [
+            "jest"
+          ]
+        },
+        "esmModuleMocking": {
+          "status": "built-in experimental API",
+          "packages": [
+            "jest"
+          ],
+          "evidence": "typescript/jest/module-mock.test.ts passes with jest.unstable_mockModule and prints the VM Modules experimental warning"
+        },
+        "coverage": {
+          "status": "built-in",
+          "packages": [
+            "jest"
+          ]
+        },
+        "typescriptTranspile": {
+          "status": "external transformer",
+          "packages": [
+            "ts-jest",
+            "typescript"
+          ]
+        },
+        "typecheck": {
+          "status": "separate command",
+          "packages": [
+            "typescript"
+          ]
+        },
+        "watch": {
+          "status": "built-in",
+          "packages": [
+            "jest"
+          ]
+        },
+        "snapshots": {
+          "status": "built-in",
+          "packages": [
+            "jest"
+          ]
+        }
+      }
+    },
+    "vitest": {
+      "directDevDependencies": [
+        "@vitest/coverage-v8",
+        "typescript",
+        "vite",
+        "vitest"
+      ],
+      "directDevDependencyCount": 4,
+      "scriptCount": 4,
+      "scripts": {
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:coverage": "vitest run --coverage",
+        "typecheck": "tsc --noEmit"
+      },
+      "setupFiles": [
+        {
+          "file": "package.json",
+          "nonEmptyLines": 17
+        },
+        {
+          "file": "tsconfig.json",
+          "nonEmptyLines": 12
+        }
+      ],
+      "configFileCountExcludingPackageJson": 1,
+      "totalNonEmptySetupLines": 29,
+      "features": {
+        "assertions": {
+          "status": "built-in",
+          "packages": [
+            "vitest"
+          ]
+        },
+        "esmModuleMocking": {
+          "status": "built-in",
+          "packages": [
+            "vitest"
+          ],
+          "evidence": "typescript/vitest/module-mock.test.ts passes with vi.mock"
+        },
+        "coverage": {
+          "status": "external provider package",
+          "packages": [
+            "@vitest/coverage-v8"
+          ]
+        },
+        "typescriptTranspile": {
+          "status": "built-in through the Vite pipeline",
+          "packages": [
+            "vitest",
+            "vite"
+          ]
+        },
+        "typecheck": {
+          "status": "separate command",
+          "packages": [
+            "typescript"
+          ]
+        },
+        "watch": {
+          "status": "built-in",
+          "packages": [
+            "vitest"
+          ]
+        },
+        "snapshots": {
+          "status": "built-in",
+          "packages": [
+            "vitest"
+          ]
+        }
+      }
+    },
+    "mocha": {
+      "directDevDependencies": [
+        "@types/mocha",
+        "c8",
+        "chai",
+        "mocha",
+        "testdouble",
+        "tsx",
+        "typescript"
+      ],
+      "directDevDependencyCount": 7,
+      "scriptCount": 4,
+      "scripts": {
+        "test": "node --import=tsx --loader=testdouble node_modules/mocha/bin/mocha.js",
+        "test:watch": "node --import=tsx --loader=testdouble node_modules/mocha/bin/mocha.js --watch",
+        "test:coverage": "c8 node --import=tsx --loader=testdouble node_modules/mocha/bin/mocha.js",
+        "typecheck": "tsc --noEmit"
+      },
+      "setupFiles": [
+        {
+          "file": "package.json",
+          "nonEmptyLines": 20
+        },
+        {
+          "file": ".mocharc.json",
+          "nonEmptyLines": 4
+        },
+        {
+          "file": "tsconfig.json",
+          "nonEmptyLines": 12
+        }
+      ],
+      "configFileCountExcludingPackageJson": 2,
+      "totalNonEmptySetupLines": 36,
+      "features": {
+        "assertions": {
+          "status": "external assertion library",
+          "packages": [
+            "chai"
+          ]
+        },
+        "esmModuleMocking": {
+          "status": "external loader-based library",
+          "packages": [
+            "testdouble"
+          ],
+          "evidence": "typescript/mocha/module-mock.test.ts passes only when the .ts replacement path is used; Node prints loader warnings"
+        },
+        "coverage": {
+          "status": "external coverage tool",
+          "packages": [
+            "c8"
+          ]
+        },
+        "typescriptTranspile": {
+          "status": "external loader",
+          "packages": [
+            "tsx",
+            "typescript"
+          ]
+        },
+        "typecheck": {
+          "status": "separate command plus runner types",
+          "packages": [
+            "typescript",
+            "@types/mocha"
+          ]
+        },
+        "watch": {
+          "status": "built-in --watch flag",
+          "packages": [
+            "mocha"
+          ]
+        },
+        "snapshots": {
+          "status": "not included; no canonical built-in snapshot mechanism",
+          "packages": []
+        }
+      }
+    }
+  },
+  "nodeVersionGate": {
+    "jest": {
+      "version": "30.5.2",
+      "nodeEngines": "^18.14.0 || ^20.0.0 || ^22.0.0 || >=24.0.0",
+      "relevantPeers": {}
+    },
+    "vitest": {
+      "version": "5.1.2",
+      "nodeEngines": "^22.12.0 || ^24.0.0 || >=26.0.0",
+      "relevantPeers": {
+        "vite": "^6.4.0 || ^7.0.0 || ^8.0.0"
+      }
+    },
+    "mocha": {
+      "version": "12.0.3",
+      "nodeEngines": "^20.19.0 || >=22.12.0",
+      "relevantPeers": {}
+    },
+    "vite": {
+      "version": "8.4.5",
+      "nodeEngines": "^20.19.0 || >=22.12.0",
+      "relevantPeers": {}
+    },
+    "ts-jest": {
+      "version": "29.4.16",
+      "nodeEngines": "^14.15.0 || ^16.10.0 || ^18.0.0 || >=20.0.0",
+      "relevantPeers": {
+        "jest": "^29.0.0 || ^30.0.0",
+        "typescript": ">=4.3 <7"
+      }
+    },
+    "tsx": {
+      "version": "4.23.18",
+      "nodeEngines": ">=18.0.0",
+      "relevantPeers": {}
+    },
+    "testdouble": {
+      "version": "4.1.0",
+      "nodeEngines": ">= 22",
+      "relevantPeers": {}
+    },
+    "c8": {
+      "version": "12.0.0",
+      "nodeEngines": "^20.19.0 || ^22.12.0 || >=23",
+      "relevantPeers": {}
+    },
+    "chai": {
+      "version": "6.3.0",
+      "nodeEngines": ">=18",
+      "relevantPeers": {}
+    },
+    "typescript": {
+      "version": "6.0.3",
+      "nodeEngines": ">=14.17",
+      "relevantPeers": {}
+    }
+  }
+}

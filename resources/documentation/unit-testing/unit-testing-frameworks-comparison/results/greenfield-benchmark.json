@@ -1,0 +1,161 @@
+{
+  "purpose": "Reference measurements for the greenfield Jest, Vitest and Mocha comparison harness",
+  "artifactPolicy": "Reference output. npm run measure regenerates fresh numbers without overwriting this file; npm run record:benchmark intentionally replaces it after reviewing environment changes.",
+  "methodology": {
+    "suite": {
+      "generatedFilesPerRunner": 50,
+      "testsPerFile": 10,
+      "totalTests": 500,
+      "asynchronousTestsPerFile": 2
+    },
+    "measurement": "wall-clock milliseconds per process invocation; medians over alternating rounds. This is not watch-mode HMR latency.",
+    "rounds": {
+      "smokeProcess": 5,
+      "fullSuiteWarmupsPerRunner": 1,
+      "fullSuiteMeasured": 5,
+      "targetedFileAfterWarmup": 5
+    }
+  },
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+    "logicalCpus": 32,
+    "totalMemoryGb": 61.6,
+    "versions": {
+      "jest": "30.5.2",
+      "vitest": "5.1.2",
+      "mocha": "12.0.3",
+      "chai": "6.3.0",
+      "testdouble": "4.1.0",
+      "vite": "8.4.5"
+    }
+  },
+  "recordedAt": "2026-12-31",
+  "results": {
+    "smokeProcess": {
+      "jest": {
+        "samplesMs": [
+          662,
+          501,
+          508,
+          449,
+          516
+        ],
+        "passed": 1,
+        "total": 1,
+        "exitCode": 0,
+        "medianMs": 508
+      },
+      "vitest": {
+        "samplesMs": [
+          343,
+          462,
+          335,
+          331,
+          438
+        ],
+        "passed": 1,
+        "total": 1,
+        "exitCode": 0,
+        "medianMs": 343
+      },
+      "mocha": {
+        "samplesMs": [
+          120,
+          176,
+          119,
+          119,
+          143
+        ],
+        "passed": 1,
+        "total": 1,
+        "exitCode": 0,
+        "medianMs": 120
+      }
+    },
+    "fullSuite": {
+      "jest": {
+        "samplesMs": [
+          1127,
+          1140,
+          1024,
+          1298,
+          1255
+        ],
+        "passed": 500,
+        "total": 500,
+        "exitCode": 0,
+        "medianMs": 1140
+      },
+      "vitest": {
+        "samplesMs": [
+          854,
+          902,
+          755,
+          868,
+          818
+        ],
+        "passed": 500,
+        "total": 500,
+        "exitCode": 0,
+        "medianMs": 854
+      },
+      "mocha": {
+        "samplesMs": [
+          234,
+          264,
+          267,
+          210,
+          220
+        ],
+        "passed": 500,
+        "total": 500,
+        "exitCode": 0,
+        "medianMs": 234
+      }
+    },
+    "targetedFile": {
+      "jest": {
+        "samplesMs": [
+          440,
+          593,
+          439,
+          441,
+          582
+        ],
+        "passed": 10,
+        "total": 10,
+        "exitCode": 0,
+        "medianMs": 441
+      },
+      "vitest": {
+        "samplesMs": [
+          353,
+          464,
+          325,
+          355,
+          405
+        ],
+        "passed": 10,
+        "total": 10,
+        "exitCode": 0,
+        "medianMs": 355
+      },
+      "mocha": {
+        "samplesMs": [
+          169,
+          143,
+          104,
+          139,
+          136
+        ],
+        "passed": 10,
+        "total": 10,
+        "exitCode": 0,
+        "medianMs": 139
+      }
+    }
+  }
+}

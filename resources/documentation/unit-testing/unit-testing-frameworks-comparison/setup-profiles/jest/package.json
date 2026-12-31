@@ -1,0 +1,16 @@
+{
+  "name": "greenfield-jest-setup-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "jest": "30.5.2",
+    "ts-jest": "29.4.16",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "purpose": "Executable behavior probes for TypeScript, ESM module mocking, loader warnings and typechecking in the greenfield comparison harness",
+  "artifactPolicy": "Reference outcomes. npm run verify:behavior reruns the probes and compares exit codes plus evidence fragments without overwriting this file; npm run record:behavior intentionally refreshes it.",
+  "probes": [
+    {
+      "id": "jest-typescript-esm-module-mock",
+      "runner": "jest",
+      "claim": "Jest can mock a TypeScript ESM dependency through jest.unstable_mockModule, but Node still labels VM Modules experimental.",
+      "command": [
+        "node",
+        "--experimental-vm-modules",
+        "node_modules/jest/bin/jest.js",
+        "--config",
+        "jest.typescript.config.cjs",
+        "--runInBand"
+      ],
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "evidenceFragments": [
+        "ExperimentalWarning: VM Modules is an experimental feature",
+        "Test Suites: 2 passed, 2 total",
+        "Tests:       2 passed, 2 total"
+      ],
+      "missingEvidence": [],
+      "passes": true
+    },
+    {
+      "id": "vitest-typescript-esm-module-mock",
+      "runner": "vitest",
+      "claim": "Vitest can transpile TypeScript and mock the same ESM dependency through vi.mock without a Node loader flag.",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "typescript/vitest"
+      ],
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "evidenceFragments": [
+        "Test Files  2 passed (2)",
+        "Tests  2 passed (2)"
+      ],
+      "missingEvidence": [],
+      "passes": true
+    },
+    {
+      "id": "mocha-typescript-esm-module-mock",
+      "runner": "mocha",
+      "claim": "Mocha can combine tsx and testdouble for TypeScript ESM module mocking, but the working replacement path is the .ts file and Node prints loader warnings.",
+      "command": [
+        "node",
+        "--import=tsx",
+        "--loader=testdouble",
+        "node_modules/mocha/bin/mocha.js",
+        "typescript/mocha/module-mock.test.ts",
+        "typescript/mocha/typed-math.test.ts"
+      ],
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "evidenceFragments": [
+        "ExperimentalWarning: `--experimental-loader` may be removed in the future",
+        "UnsupportedWarning: `globalPreload` has been removed",
+        "2 passing"
+      ],
+      "missingEvidence": [],
+      "passes": true
+    },
+    {
+      "id": "typescript-typecheck",
+      "runner": "shared",
+      "claim": "Transpiling tests is not typechecking them; tsc --noEmit is a separate gate and passes for these probes.",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "evidenceFragments": [],
+      "missingEvidence": [],
+      "passes": true
+    }
+  ]
+}

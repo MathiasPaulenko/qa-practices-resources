@@ -1,0 +1,20 @@
+{
+  "name": "greenfield-mocha-setup-profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --import=tsx --loader=testdouble node_modules/mocha/bin/mocha.js",
+    "test:watch": "node --import=tsx --loader=testdouble node_modules/mocha/bin/mocha.js --watch",
+    "test:coverage": "c8 node --import=tsx --loader=testdouble node_modules/mocha/bin/mocha.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/mocha": "10.0.10",
+    "c8": "12.0.0",
+    "chai": "6.3.0",
+    "mocha": "12.0.3",
+    "testdouble": "4.1.0",
+    "tsx": "4.23.18",
+    "typescript": "6.0.3"
+  }
+}
