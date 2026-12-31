@@ -185,7 +185,7 @@ function buildArtifact(results) {
         testdouble: packageJson.devDependencies.testdouble,
         vite: packageJson.devDependencies.vite,
       },
-    
+
     },
     recordedAt: new Date().toISOString().slice(0, 10),
     results,
