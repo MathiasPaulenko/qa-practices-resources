@@ -1,0 +1,66 @@
+{
+  "purpose": "Reference install footprint of the three pinned greenfield setup profiles in the supported host environment",
+  "artifactPolicy": "Reference measurements. npm run measure:footprint reruns fresh installs without overwriting this file; npm run record:footprint intentionally replaces it after reviewing environment changes.",
+  "methodology": {
+    "install": "Each round copies a setup profile into a fresh directory and runs host npm install with default configuration. The npm cache is warm after the first round, so medians describe a warm-cache install on this machine, not a cold CI bootstrap.",
+    "footprint": "node_modules size in bytes and file count measured by a recursive walk after install completes; installedPackages counts top-level node_modules entries with scoped packages counted once.",
+    "rounds": 3,
+    "caveat": "Setup profiles pin direct devDependencies but not the transitive tree, so footprint numbers drift as the registry evolves. stableAcrossRounds false means the three rounds disagreed and the artifact must be re-recorded."
+  },
+  "environment": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+    "logicalCpus": 32,
+    "totalMemoryGb": 61.6,
+    "versions": {
+      "jest": "30.5.2",
+      "vitest": "5.1.2",
+      "mocha": "12.0.3"
+    }
+  },
+  "recordedAt": "2027-01-01",
+  "results": {
+    "jest": {
+      "medianInstallMs": 3238,
+      "samplesMs": [
+        3154,
+        4132,
+        3238
+      ],
+      "nodeModulesBytes": 64901326,
+      "nodeModulesMebibytes": 61.9,
+      "nodeModulesFiles": 6530,
+      "installedPackages": 266,
+      "stableAcrossRounds": true
+    },
+    "vitest": {
+      "medianInstallMs": 1518,
+      "samplesMs": [
+        1446,
+        1518,
+        1736
+      ],
+      "nodeModulesBytes": 76473682,
+      "nodeModulesMebibytes": 72.9,
+      "nodeModulesFiles": 1091,
+      "installedPackages": 49,
+      "stableAcrossRounds": true
+    },
+    "mocha": {
+      "medianInstallMs": 2024,
+      "samplesMs": [
+        2024,
+        2056,
+        1638
+      ],
+      "nodeModulesBytes": 51618551,
+      "nodeModulesMebibytes": 49.2,
+      "nodeModulesFiles": 2869,
+      "installedPackages": 88,
+      "stableAcrossRounds": true
+    }
+  }
+}

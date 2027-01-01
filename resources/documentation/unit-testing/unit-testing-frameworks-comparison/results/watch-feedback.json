@@ -1,0 +1,219 @@
+{
+  "purpose": "Reference watch-mode feedback measurements and rerun-integrity probes for the greenfield comparison harness",
+  "artifactPolicy": "Reference measurements. npm run measure:watch reruns everything without overwriting this file; npm run record:watch intentionally replaces it after reviewing environment changes.",
+  "methodology": {
+    "suite": "6 generated files x 10 trivial tests per runner (60 tests).",
+    "latency": "Milliseconds from completing a comment-only append to case-0 until the rerun completion marker appears in the merged stdout/stderr stream. Measured in a non-TTY harness; interactive terminals may differ.",
+    "integrityProbe": "After the latency rounds, one assertion in case-0 is flipped to fail. The probe records what the runner reports on the next rerun: a truthful feedback loop must report the failure.",
+    "commands": {
+      "vitest": "vitest --watch (explicit flag; plain vitest falls back to a single run in this non-TTY harness)",
+      "jest": "jest --watchAll (removes git working-tree heuristics from the measurement)",
+      "mocha": "mocha --watch exactly as the setup profile ships it, including the testdouble loader"
+    },
+    "caveat": "Latency numbers are wall-clock medians on one Windows machine with warm caches. They measure the feedback loop of this harness, not a real application graph.",
+    "mochaLatencyReading": "The mocha median latency is not fast feedback: it is the signature of a rerun that executes zero tests. The rerunScopes entries show tests: 0 on completed rounds, and some rounds never produce a completion marker at all."
+  },
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+    "logicalCpus": 32,
+    "totalMemoryGb": 61.6,
+    "versions": {
+      "jest": "30.5.2",
+      "vitest": "5.1.2",
+      "mocha": "12.0.3",
+      "testdouble": "4.1.0"
+    }
+  },
+  "recordedAt": "2027-01-01",
+  "results": {
+    "vitest": {
+      "samplesMs": [
+        247,
+        248,
+        207,
+        232,
+        216
+      ],
+      "rerunScopes": [
+        {
+          "round": 1,
+          "timedOut": false,
+          "latencyMs": 247,
+          "files": 1,
+          "tests": 10,
+          "failedTests": 0
+        },
+        {
+          "round": 2,
+          "timedOut": false,
+          "latencyMs": 248,
+          "files": 1,
+          "tests": 10,
+          "failedTests": 0
+        },
+        {
+          "round": 3,
+          "timedOut": false,
+          "latencyMs": 207,
+          "files": 1,
+          "tests": 10,
+          "failedTests": 0
+        },
+        {
+          "round": 4,
+          "timedOut": false,
+          "latencyMs": 232,
+          "files": 1,
+          "tests": 10,
+          "failedTests": 0
+        },
+        {
+          "round": 5,
+          "timedOut": false,
+          "latencyMs": 216,
+          "files": 1,
+          "tests": 10,
+          "failedTests": 0
+        }
+      ],
+      "integrity": {
+        "timedOut": false,
+        "rerunReportedPassingTests": 9,
+        "rerunReportedFailedTests": 1,
+        "rerunDetectedBrokenAssertion": true,
+        "observed": "0.test.js:4 > file 0 > case 0 AssertionError: expected +0 to be 999 // Object.is equality - Expected + Received - 999 + 0  ❯ generated/watch-feedback/vitest/case-0.test.js:5:19       3| describe('file 0', () => {       4|   test('case 0', () => {       5|     expect(0 + 0).toBe(999);        |       "
+      },
+      "errors": [],
+      "initialScope": {
+        "files": 6,
+        "tests": 60,
+        "failedTests": 0
+      },
+      "medianLatencyMs": 232
+    },
+    "jest": {
+      "samplesMs": [
+        481,
+        544,
+        518,
+        480,
+        466
+      ],
+      "rerunScopes": [
+        {
+          "round": 1,
+          "timedOut": false,
+          "latencyMs": 481,
+          "files": 6,
+          "tests": 60,
+          "failedTests": 0
+        },
+        {
+          "round": 2,
+          "timedOut": false,
+          "latencyMs": 544,
+          "files": 6,
+          "tests": 60,
+          "failedTests": 0
+        },
+        {
+          "round": 3,
+          "timedOut": false,
+          "latencyMs": 518,
+          "files": 6,
+          "tests": 60,
+          "failedTests": 0
+        },
+        {
+          "round": 4,
+          "timedOut": false,
+          "latencyMs": 480,
+          "files": 6,
+          "tests": 60,
+          "failedTests": 0
+        },
+        {
+          "round": 5,
+          "timedOut": false,
+          "latencyMs": 466,
+          "files": 6,
+          "tests": 60,
+          "failedTests": 0
+        }
+      ],
+      "integrity": {
+        "timedOut": false,
+        "rerunReportedPassingTests": 59,
+        "rerunReportedFailedTests": 1,
+        "rerunDetectedBrokenAssertion": true,
+        "observed": "expect(received).toBe(expected) // Object.is equality     Expected: 999     Received: 0       3 | describe('file 0', () => {       4 |   test('case 0', () => {     > 5 |     expect(0 + 0).toBe(999);         |                   ^       6 |   });       7 |   test('case 1', () => {       8 |     expect"
+      },
+      "errors": [],
+      "initialScope": {
+        "files": 6,
+        "tests": 60,
+        "failedTests": 0
+      },
+      "medianLatencyMs": 481
+    },
+    "mocha": {
+      "samplesMs": [
+        15,
+        16,
+        15
+      ],
+      "rerunScopes": [
+        {
+          "round": 1,
+          "timedOut": false,
+          "latencyMs": 15,
+          "files": null,
+          "tests": 0,
+          "failedTests": 0
+        },
+        {
+          "round": 2,
+          "timedOut": true
+        },
+        {
+          "round": 3,
+          "timedOut": false,
+          "latencyMs": 16,
+          "files": null,
+          "tests": 0,
+          "failedTests": 0
+        },
+        {
+          "round": 4,
+          "timedOut": true
+        },
+        {
+          "round": 5,
+          "timedOut": false,
+          "latencyMs": 15,
+          "files": null,
+          "tests": 0,
+          "failedTests": 0
+        }
+      ],
+      "integrity": {
+        "timedOut": true,
+        "rerunDetectedBrokenAssertion": null,
+        "observed": null
+      },
+      "errors": [
+        "latency round 2 timed out",
+        "latency round 4 timed out"
+      ],
+      "initialScope": {
+        "files": null,
+        "tests": 60,
+        "failedTests": 0
+      },
+      "medianLatencyMs": 15
+    }
+  }
+}

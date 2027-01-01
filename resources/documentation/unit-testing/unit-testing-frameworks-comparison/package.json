@@ -16,12 +16,18 @@
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
     "verify:behavior": "node scripts/verify-behavior-probes.mjs --check",
     "verify:negative": "node scripts/verify-negative-controls.mjs",
-    "verify:artifacts": "node scripts/build-setup-inventory.mjs --check && node scripts/run-greenfield-benchmark.mjs --check",
+    "verify:artifacts": "node scripts/build-setup-inventory.mjs --check && node scripts/run-greenfield-benchmark.mjs --check && node scripts/probe-node20-runtime.mjs --check && node scripts/measure-install-footprint.mjs --check && node scripts/measure-watch-feedback.mjs --check",
     "measure": "node scripts/run-greenfield-benchmark.mjs --print",
     "record:benchmark": "node scripts/run-greenfield-benchmark.mjs --record",
     "record:inventory": "node scripts/build-setup-inventory.mjs --write",
     "record:behavior": "node scripts/verify-behavior-probes.mjs --write",
-    "verify": "npm run test:jest && npm run test:vitest && npm run test:mocha && npm run verify:behavior && npm run verify:negative && npm run verify:artifacts"
+    "verify": "npm run test:jest && npm run test:vitest && npm run test:mocha && npm run verify:behavior && npm run verify:negative && npm run verify:artifacts",
+    "probe:node20": "node scripts/probe-node20-runtime.mjs --print",
+    "record:node20": "node scripts/probe-node20-runtime.mjs --record",
+    "measure:footprint": "node scripts/measure-install-footprint.mjs --print",
+    "record:footprint": "node scripts/measure-install-footprint.mjs --record",
+    "measure:watch": "node scripts/measure-watch-feedback.mjs --print",
+    "record:watch": "node scripts/measure-watch-feedback.mjs --record"
   },
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"

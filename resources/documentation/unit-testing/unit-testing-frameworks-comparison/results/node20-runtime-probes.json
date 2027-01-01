@@ -1,0 +1,269 @@
+{
+  "purpose": "Observed behavior of the pinned greenfield harness under Node 20, outside or at the edge of declared engine ranges",
+  "artifactPolicy": "Reference outcomes. npm run probe:node20 reruns every probe and prints fresh results without overwriting this file; npm run record:node20 intentionally refreshes it.",
+  "methodology": {
+    "node20": "Executed through the node@20.20.2 binary installed into the local probe cache; no system Node installation required.",
+    "runtimeProbes": "Each runtime probe runs inside this harness copy with its pinned dependencies already installed. expectPass encodes the outcome observed when the artifact was recorded; matchesExpectation false signals a changed ecosystem and the artifact must be re-recorded.",
+    "installProbes": "Each install probe copies a setup profile into a fresh directory and runs the pinned npm CLI under Node 20. engine-strict uses --engine-strict; default uses npm defaults.",
+    "caveat": "Passing a runtime probe outside declared engine ranges means the smoke path executed on this machine, not that the combination is supported. The declared ranges remain the support contract."
+  },
+  "environment": {
+    "hostNode": "v26.13.1",
+    "node20": "v20.20.2",
+    "npm": "11.20.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor          ",
+    "logicalCpus": 32,
+    "totalMemoryGb": 61.6,
+    "versions": {
+      "jest": "30.5.2",
+      "vitest": "5.1.2",
+      "mocha": "12.0.3",
+      "chai": "6.3.0",
+      "testdouble": "4.1.0",
+      "tsx": "4.23.18",
+      "c8": "12.0.0"
+    }
+  },
+  "recordedAt": "2027-01-01",
+  "runtimeProbes": [
+    {
+      "id": "jest-typescript-esm-mock",
+      "label": "jest TypeScript ESM module mock",
+      "command": [
+        "node@20.20.2",
+        "--experimental-vm-modules",
+        "node_modules/jest/bin/jest.js",
+        "--config",
+        "jest.typescript.config.cjs",
+        "--runInBand"
+      ],
+      "expectPass": true,
+      "evidenceNeedle": "Tests:",
+      "exitCode": 0,
+      "passed": true,
+      "matchesExpectation": true,
+      "evidenceFragment": "Tests:       2 passed, 2 total",
+      "outputTail": "\nTest Suites: 2 passed, 2 total\nTests:       2 passed, 2 total\nSnapshots:   0 total\nTime:        0.409 s, estimated 1 s\nRan all test suites."
+    },
+    {
+      "id": "vitest-typescript-esm-mock",
+      "label": "vitest TypeScript ESM module mock",
+      "command": [
+        "node@20.20.2",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "typescript/vitest"
+      ],
+      "expectPass": true,
+      "evidenceNeedle": "Tests",
+      "exitCode": 0,
+      "passed": true,
+      "matchesExpectation": true,
+      "evidenceFragment": "Tests  2 passed (2)",
+      "outputTail": "\n\n Test Files  2 passed (2)\n      Tests  2 passed (2)\n   Start at  19:21:12\n   Duration  281ms (transform 49%, import 37%, worker 8%, tests 6%)"
+    },
+    {
+      "id": "vitest-smoke",
+      "label": "vitest smoke suite",
+      "command": [
+        "node@20.20.2",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "src/math.test.ts"
+      ],
+      "expectPass": true,
+      "evidenceNeedle": "Tests",
+      "exitCode": 0,
+      "passed": true,
+      "matchesExpectation": true,
+      "evidenceFragment": "Tests  2 passed (2)",
+      "outputTail": "\n\n Test Files  1 passed (1)\n      Tests  2 passed (2)\n   Start at  19:21:13\n   Duration  193ms (import 48%, transform 26%, tests 14%, worker 12%, environment 1%)"
+    },
+    {
+      "id": "mocha-smoke",
+      "label": "mocha smoke suite with testdouble loader",
+      "command": [
+        "node@20.20.2",
+        "--loader=testdouble",
+        "node_modules/mocha/bin/mocha.js",
+        "src/math.test.mocha.js"
+      ],
+      "expectPass": true,
+      "evidenceNeedle": "passing",
+      "exitCode": 0,
+      "passed": true,
+      "matchesExpectation": true,
+      "evidenceFragment": "2 passing (17ms)",
+      "outputTail": "\n(node:47244) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:\n--import 'data:text/javascript,import { register } from \"node:module\"; import { pathToFileURL } from \"node:url\"; register(\"testdouble\", pathToFileURL(\"./\"));'\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:47244) ExperimentalWarning: `globalPreload` is planned for removal in favor of `initialize`. `globalPreload` is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "mocha-typescript-deprecated-loader-wiring",
+      "label": "mocha + tsx + testdouble TypeScript mock, deprecated --loader wiring",
+      "command": [
+        "node@20.20.2",
+        "--import=tsx",
+        "--loader=testdouble",
+        "node_modules/mocha/bin/mocha.js",
+        "typescript/mocha/module-mock.test.ts",
+        "typescript/mocha/typed-math.test.ts"
+      ],
+      "expectPass": false,
+      "evidenceNeedle": "Quibble",
+      "exitCode": 1,
+      "passed": false,
+      "matchesExpectation": true,
+      "evidenceFragment": "Error: Node.js is not running with the Quibble loader. Run node with \"--loader=quibble\"",
+      "outputTail": "\n(node:54496) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:\n--import 'data:text/javascript,import { register } from \"node:module\"; import { pathToFileURL } from \"node:url\"; register(\"testdouble\", pathToFileURL(\"./\"));'\n(Use `node --trace-warnings ...` to show where the warning was created)\n(node:54496) ExperimentalWarning: `globalPreload` is planned for removal in favor of `initialize`. `globalPreload` is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "mocha-typescript-register-wiring",
+      "label": "mocha + tsx + testdouble TypeScript mock, module.register wiring",
+      "command": [
+        "node@20.20.2",
+        "--import=tsx",
+        "--import=data:text/javascript,import{register}from\"node:module\";import{pathToFileURL}from\"node:url\";register(\"testdouble\",pathToFileURL(\"./\"));",
+        "node_modules/mocha/bin/mocha.js",
+        "typescript/mocha/module-mock.test.ts",
+        "typescript/mocha/typed-math.test.ts"
+      ],
+      "expectPass": true,
+      "evidenceNeedle": "passing",
+      "exitCode": 0,
+      "passed": true,
+      "matchesExpectation": true,
+      "evidenceFragment": "2 passing (19ms)",
+      "outputTail": "\n  2 passing (19ms)\n\n\n(node:51644) ExperimentalWarning: `globalPreload` is planned for removal in favor of `initialize`. `globalPreload` is an experimental feature and might change at any time\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "c8-coverage-smoke",
+      "label": "c8 coverage over the mocha smoke suite",
+      "command": [
+        "node@20.20.2",
+        "node_modules/c8/bin/c8.js",
+        "--report-dir=coverage/.node20-probe",
+        "node_modules/mocha/bin/mocha.js",
+        "src/math.test.mocha.js"
+      ],
+      "expectPass": true,
+      "evidenceNeedle": "passing",
+      "exitCode": 0,
+      "passed": true,
+      "matchesExpectation": true,
+      "evidenceFragment": "2 passing (13ms)",
+      "outputTail": "--------------------|---------|----------|---------|---------|-------------------\nAll files           |   94.87 |      100 |   66.66 |   94.87 |                   \n api.js             |   33.33 |      100 |       0 |   33.33 | 2-3               \n math.js            |     100 |      100 |     100 |     100 |                   \n math.test.mocha.js |     100 |      100 |     100 |     100 |                   \n--------------------|---------|----------|---------|---------|-------------------"
+    }
+  ],
+  "installProbes": [
+    {
+      "id": "jest-profile-engine-strict",
+      "profile": "jest",
+      "mode": "engine-strict",
+      "command": [
+        "node@20.20.2",
+        "npm@11.20.0",
+        "install",
+        "--no-audit",
+        "--no-fund",
+        "--engine-strict"
+      ],
+      "exitCode": 0,
+      "installed": true,
+      "durationMs": 42273,
+      "ebadenginePackages": [],
+      "outputTail": "npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    {
+      "id": "jest-profile-default",
+      "profile": "jest",
+      "mode": "default",
+      "command": [
+        "node@20.20.2",
+        "npm@11.20.0",
+        "install",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "installed": true,
+      "durationMs": 15457,
+      "ebadenginePackages": [],
+      "outputTail": "npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    {
+      "id": "vitest-profile-engine-strict",
+      "profile": "vitest",
+      "mode": "engine-strict",
+      "command": [
+        "node@20.20.2",
+        "npm@11.20.0",
+        "install",
+        "--no-audit",
+        "--no-fund",
+        "--engine-strict"
+      ],
+      "exitCode": 1,
+      "installed": false,
+      "durationMs": 12334,
+      "ebadenginePackages": [
+        "vitest@5.1.2"
+      ],
+      "outputTail": "npm error engine Unsupported engine\nnpm error engine Not compatible with your version of node/npm: vitest@5.1.2\nnpm error notsup Not compatible with your version of node/npm: vitest@5.1.2\nnpm error notsup Required: {\"node\":\"^22.12.0 || ^24.0.0 || >=26.0.0\"}\nnpm error notsup Actual:   {\"node\":\"v20.20.2\",\"npm\":\"11.20.0\"}\nnpm error A complete log of this run can be found in: C:\\Users\\mathi\\AppData\\Local\\npm-cache\\_logs\\2027-01-01T11_22_14_583Z-debug-0.log"
+    },
+    {
+      "id": "vitest-profile-default",
+      "profile": "vitest",
+      "mode": "default",
+      "command": [
+        "node@20.20.2",
+        "npm@11.20.0",
+        "install",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "installed": true,
+      "durationMs": 2766,
+      "ebadenginePackages": [],
+      "outputTail": "npm warn EBADENGINE }\nnpm warn EBADENGINE Unsupported engine {\nnpm warn EBADENGINE   package: '@vitest/istanbul-lib-report@2.2.0',\nnpm warn EBADENGINE   required: { node: '>=22' },\nnpm warn EBADENGINE   current: { node: 'v20.20.2', npm: '11.20.0' }\nnpm warn EBADENGINE }"
+    },
+    {
+      "id": "mocha-profile-engine-strict",
+      "profile": "mocha",
+      "mode": "engine-strict",
+      "command": [
+        "node@20.20.2",
+        "npm@11.20.0",
+        "install",
+        "--no-audit",
+        "--no-fund",
+        "--engine-strict"
+      ],
+      "exitCode": 1,
+      "installed": false,
+      "durationMs": 16854,
+      "ebadenginePackages": [
+        "testdouble@4.1.0"
+      ],
+      "outputTail": "npm error engine Unsupported engine\nnpm error engine Not compatible with your version of node/npm: testdouble@4.1.0\nnpm error notsup Not compatible with your version of node/npm: testdouble@4.1.0\nnpm error notsup Required: {\"node\":\">= 22\"}\nnpm error notsup Actual:   {\"node\":\"v20.20.2\",\"npm\":\"11.20.0\"}\nnpm error A complete log of this run can be found in: C:\\Users\\mathi\\AppData\\Local\\npm-cache\\_logs\\2027-01-01T11_22_29_691Z-debug-0.log"
+    },
+    {
+      "id": "mocha-profile-default",
+      "profile": "mocha",
+      "mode": "default",
+      "command": [
+        "node@20.20.2",
+        "npm@11.20.0",
+        "install",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "installed": true,
+      "durationMs": 5465,
+      "ebadenginePackages": [],
+      "outputTail": "npm warn EBADENGINE }\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    }
+  ]
+}

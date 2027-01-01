@@ -3,8 +3,8 @@
   "slug": "unit-testing-frameworks-comparison",
   "title": "Jest vs Vitest vs Mocha Evidence Companion",
   "title_es": "Companion de evidencia Jest vs Vitest vs Mocha",
-  "description": "Greenfield harness for Jest 30.5.2, Vitest 5.1.2 and Mocha 12.0.3 with setup inventory, behavior probes, negative controls and a reproducible 500-test benchmark.",
-  "description_es": "Harness greenfield para Jest 30.5.2, Vitest 5.1.2 y Mocha 12.0.3 con inventario de setup, probes de comportamiento, controles negativos y un benchmark reproducible de 500 tests.",
+  "description": "Greenfield harness for Jest 30.5.2, Vitest 5.1.2 and Mocha 12.0.3 with setup inventory, behavior probes, negative controls, a 500-test benchmark, Node 20 runtime probes, install footprint and watch feedback measurements.",
+  "description_es": "Harness greenfield para Jest 30.5.2, Vitest 5.1.2 y Mocha 12.0.3 con inventario de setup, probes de comportamiento, controles negativos, benchmark de 500 tests, probes de runtime en Node 20, huella de instalación y feedback de watch medidos.",
   "type": "documentation",
   "topic": "unit-testing",
   "languages": [
@@ -62,8 +62,14 @@
     "scripts/run-greenfield-benchmark.mjs",
     "scripts/verify-behavior-probes.mjs",
     "scripts/verify-negative-controls.mjs",
+    "scripts/measure-watch-feedback.mjs",
+    "scripts/measure-install-footprint.mjs",
+    "scripts/probe-node20-runtime.mjs",
     "results/setup-inventory.json",
     "results/behavior-probes.json",
-    "results/greenfield-benchmark.json"
+    "results/greenfield-benchmark.json",
+    "results/node20-runtime-probes.json",
+    "results/install-footprint.json",
+    "results/watch-feedback.json"
   ]
 }

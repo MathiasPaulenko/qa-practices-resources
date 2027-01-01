@@ -30,3 +30,4 @@ runs/
 
 # Playwright generated artifacts
 playwright-report/
+.probe-cache/
