@@ -8,7 +8,9 @@
     "commands": {
       "vitest": "vitest --watch (explicit flag; plain vitest falls back to a single run in this non-TTY harness)",
       "jest": "jest --watchAll (removes git working-tree heuristics from the measurement)",
-      "mocha": "mocha --watch exactly as the setup profile ships it, including the testdouble loader"
+      "mocha": "mocha --watch exactly as the setup profile ships it, including the testdouble loader",
+      "mochaParallel": "mocha --watch --parallel: the same wiring plus the opt-in parallel flag, which re-executes in fresh worker processes",
+      "parallelTradeoffs": "Parallel reruns re-execute every file in fresh workers rather than only the changed file, worker startup dominates latency on small suites, and each worker re-emits the --experimental-loader deprecation warning in the terminal."
     },
     "caveat": "Latency numbers are wall-clock medians on one Windows machine with warm caches. They measure the feedback loop of this harness, not a real application graph.",
     "mochaLatencyReading": "The mocha median latency is not fast feedback: it is the signature of a rerun that executes zero tests. The rerunScopes entries show tests: 0 on completed rounds, and some rounds never produce a completion marker at all."
@@ -27,21 +29,21 @@
       "testdouble": "4.1.0"
     }
   },
-  "recordedAt": "2027-01-01",
+  "recordedAt": "2027-01-02",
   "results": {
     "vitest": {
       "samplesMs": [
-        247,
-        248,
-        207,
-        232,
-        216
+        216,
+        201,
+        216,
+        216,
+        249
       ],
       "rerunScopes": [
         {
           "round": 1,
           "timedOut": false,
-          "latencyMs": 247,
+          "latencyMs": 216,
           "files": 1,
           "tests": 10,
           "failedTests": 0
@@ -49,7 +51,7 @@
         {
           "round": 2,
           "timedOut": false,
-          "latencyMs": 248,
+          "latencyMs": 201,
           "files": 1,
           "tests": 10,
           "failedTests": 0
@@ -57,7 +59,7 @@
         {
           "round": 3,
           "timedOut": false,
-          "latencyMs": 207,
+          "latencyMs": 216,
           "files": 1,
           "tests": 10,
           "failedTests": 0
@@ -65,7 +67,7 @@
         {
           "round": 4,
           "timedOut": false,
-          "latencyMs": 232,
+          "latencyMs": 216,
           "files": 1,
           "tests": 10,
           "failedTests": 0
@@ -73,7 +75,7 @@
         {
           "round": 5,
           "timedOut": false,
-          "latencyMs": 216,
+          "latencyMs": 249,
           "files": 1,
           "tests": 10,
           "failedTests": 0
@@ -84,7 +86,7 @@
         "rerunReportedPassingTests": 9,
         "rerunReportedFailedTests": 1,
         "rerunDetectedBrokenAssertion": true,
-        "observed": "0.test.js:4 > file 0 > case 0 AssertionError: expected +0 to be 999 // Object.is equality - Expected + Received - 999 + 0  ❯ generated/watch-feedback/vitest/case-0.test.js:5:19       3| describe('file 0', () => {       4|   test('case 0', () => {       5|     expect(0 + 0).toBe(999);        |       "
+        "observed": "\u001bc RERUN  generated/watch-feedback/vitest/case-0.test.js x6          Filename pattern: D:/Proyectos/codigo/qa-practices-resources/resources/documentation/unit-testing/unit-testing-frameworks-comparison/generated/watch-feedback/vitest  ❯ generated/watch-feedback/vitest/case-0.test.js (10 tests | 1 fa"
       },
       "errors": [],
       "initialScope": {
@@ -92,21 +94,21 @@
         "tests": 60,
         "failedTests": 0
       },
-      "medianLatencyMs": 232
+      "medianLatencyMs": 216
     },
     "jest": {
       "samplesMs": [
-        481,
-        544,
-        518,
-        480,
-        466
+        419,
+        451,
+        453,
+        465,
+        512
       ],
       "rerunScopes": [
         {
           "round": 1,
           "timedOut": false,
-          "latencyMs": 481,
+          "latencyMs": 419,
           "files": 6,
           "tests": 60,
           "failedTests": 0
@@ -114,7 +116,7 @@
         {
           "round": 2,
           "timedOut": false,
-          "latencyMs": 544,
+          "latencyMs": 451,
           "files": 6,
           "tests": 60,
           "failedTests": 0
@@ -122,7 +124,7 @@
         {
           "round": 3,
           "timedOut": false,
-          "latencyMs": 518,
+          "latencyMs": 453,
           "files": 6,
           "tests": 60,
           "failedTests": 0
@@ -130,7 +132,7 @@
         {
           "round": 4,
           "timedOut": false,
-          "latencyMs": 480,
+          "latencyMs": 465,
           "files": 6,
           "tests": 60,
           "failedTests": 0
@@ -138,7 +140,7 @@
         {
           "round": 5,
           "timedOut": false,
-          "latencyMs": 466,
+          "latencyMs": 512,
           "files": 6,
           "tests": 60,
           "failedTests": 0
@@ -149,7 +151,7 @@
         "rerunReportedPassingTests": 59,
         "rerunReportedFailedTests": 1,
         "rerunDetectedBrokenAssertion": true,
-        "observed": "expect(received).toBe(expected) // Object.is equality     Expected: 999     Received: 0       3 | describe('file 0', () => {       4 |   test('case 0', () => {     > 5 |     expect(0 + 0).toBe(999);         |                   ^       6 |   });       7 |   test('case 1', () => {       8 |     expect"
+        "observed": "(node:5240) ExperimentalWarning: VM Modules is an experimental feature and might change at any time (Use `node --trace-warnings ...` to show where the warning was created) (node:26708) ExperimentalWarning: VM Modules is an experimental feature and might change at any time (Use `node --trace-warnings"
       },
       "errors": [],
       "initialScope": {
@@ -157,13 +159,14 @@
         "tests": 60,
         "failedTests": 0
       },
-      "medianLatencyMs": 481
+      "medianLatencyMs": 453
     },
     "mocha": {
       "samplesMs": [
         15,
-        16,
-        15
+        31,
+        8719,
+        31
       ],
       "rerunScopes": [
         {
@@ -181,39 +184,109 @@
         {
           "round": 3,
           "timedOut": false,
-          "latencyMs": 16,
+          "latencyMs": 31,
           "files": null,
           "tests": 0,
           "failedTests": 0
         },
         {
           "round": 4,
-          "timedOut": true
+          "timedOut": false,
+          "latencyMs": 8719,
+          "files": null,
+          "tests": 0,
+          "failedTests": 0
         },
         {
           "round": 5,
           "timedOut": false,
-          "latencyMs": 15,
+          "latencyMs": 31,
           "files": null,
           "tests": 0,
           "failedTests": 0
         }
       ],
       "integrity": {
-        "timedOut": true,
-        "rerunDetectedBrokenAssertion": null,
-        "observed": null
+        "timedOut": false,
+        "rerunReportedPassingTests": 0,
+        "rerunReportedFailedTests": 0,
+        "rerunDetectedBrokenAssertion": false,
+        "observed": "0 passing (0ms) ℹ [mocha] waiting for changes..."
       },
       "errors": [
-        "latency round 2 timed out",
-        "latency round 4 timed out"
+        "latency round 2 timed out"
       ],
       "initialScope": {
         "files": null,
         "tests": 60,
         "failedTests": 0
       },
-      "medianLatencyMs": 15
+      "medianLatencyMs": 31
+    },
+    "mochaParallel": {
+      "samplesMs": [
+        434,
+        404,
+        388,
+        403,
+        450
+      ],
+      "rerunScopes": [
+        {
+          "round": 1,
+          "timedOut": false,
+          "latencyMs": 434,
+          "files": null,
+          "tests": 60,
+          "failedTests": 0
+        },
+        {
+          "round": 2,
+          "timedOut": false,
+          "latencyMs": 404,
+          "files": null,
+          "tests": 60,
+          "failedTests": 0
+        },
+        {
+          "round": 3,
+          "timedOut": false,
+          "latencyMs": 388,
+          "files": null,
+          "tests": 60,
+          "failedTests": 0
+        },
+        {
+          "round": 4,
+          "timedOut": false,
+          "latencyMs": 403,
+          "files": null,
+          "tests": 60,
+          "failedTests": 0
+        },
+        {
+          "round": 5,
+          "timedOut": false,
+          "latencyMs": 450,
+          "files": null,
+          "tests": 60,
+          "failedTests": 0
+        }
+      ],
+      "integrity": {
+        "timedOut": false,
+        "rerunReportedPassingTests": 59,
+        "rerunReportedFailedTests": 1,
+        "rerunDetectedBrokenAssertion": true,
+        "observed": "e future; instead use `register()`: --import 'data:text/javascript,import { register } from \"node:module\"; import { pathToFileURL } from \"node:url\"; register(\"testdouble\", pathToFileURL(\"./\"));' (Use `node --trace-warnings ...` to show where the warning was created) (node:44828) UnsupportedWarning: "
+      },
+      "errors": [],
+      "initialScope": {
+        "files": null,
+        "tests": 60,
+        "failedTests": 0
+      },
+      "medianLatencyMs": 404
     }
   }
 }

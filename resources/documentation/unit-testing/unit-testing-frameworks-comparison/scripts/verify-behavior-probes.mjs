@@ -43,6 +43,38 @@ const probes = [
     expectedExitCode: 0,
     evidence: [],
   },
+  {
+    id: 'vitest-typecheck-blind',
+    runner: 'vitest',
+    claim: 'Vitest executes a module whose type error tsc rejects, because vite-node transpiles without typechecking.',
+    args: ['node_modules/vitest/vitest.mjs', 'run', 'typecheck-blind/vitest.test.ts'],
+    expectedExitCode: 0,
+    evidence: ['Tests  1 passed (1)'],
+  },
+  {
+    id: 'mocha-typecheck-blind',
+    runner: 'mocha',
+    claim: 'Mocha with tsx executes the same type-erroring module, because tsx strips types without checking them.',
+    args: ['--import=tsx', '--loader=testdouble', 'node_modules/mocha/bin/mocha.js', 'typecheck-blind/mocha.test.ts'],
+    expectedExitCode: 0,
+    evidence: ['1 passing'],
+  },
+  {
+    id: 'jest-typecheck-blind',
+    runner: 'jest',
+    claim: 'ts-jest 29.4.16 in this pinned setup does not report the TS2322 error either — measured with diagnostics enabled as well — although ts-jest declares typescript >=4.3 <7 peer support; only tsc catches it.',
+    args: ['--experimental-vm-modules', 'node_modules/jest/bin/jest.js', '--config', 'jest.typescript.config.cjs', '--runInBand', '--testMatch', '**/typecheck-blind/jest.test.ts'],
+    expectedExitCode: 0,
+    evidence: ['Tests:       1 passed, 1 total'],
+  },
+  {
+    id: 'tsc-typecheck-gate',
+    runner: 'shared',
+    claim: 'tsc --noEmit is the only gate that rejects the type-erroring module, exiting non-zero with error TS2322.',
+    args: ['node_modules/typescript/bin/tsc', '--noEmit', '-p', 'typecheck-blind/tsconfig.json'],
+    expectedExitCode: 2,
+    evidence: ['error TS2322'],
+  },
 ];
 
 function runProbe(probe) {

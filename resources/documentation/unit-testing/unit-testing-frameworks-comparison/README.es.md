@@ -12,7 +12,7 @@ Este harness sirve para decidir en un proyecto greenfield; no es una demo de car
 - Los números de `results/greenfield-benchmark.json` vienen de una suite generada de 500 tests medida en la máquina registrada. Son evidencia de este harness, no una ley universal de rendimiento.
 - Los rangos de engine de Node se imponen en instalación, no en ejecución: bajo un binario real de Node 20.20.2, Vitest 5.1.2 ejecuta sus probes fuera del rango declarado, mientras `npm install --engine-strict` falla duro con `EBADENGINE` exactamente en `vitest@5.1.2` y `testdouble@4.1.0`.
 - La huella de instalación invierte la intuición del conteo de dependencias: Vitest instala menos paquetes pero más bytes, Jest más archivos, y el perfil Mocha montado es el más ligero en disco.
-- El feedback de watch mode no es igual de veraz en los tres: Vitest reejecuta solo el archivo invalidado, Jest reejecuta todo, y los reruns ESM de Mocha ejecutan cero tests y nunca reportan una aserción deliberadamente rota.
+- El feedback de watch mode no es igual de veraz en los tres: Vitest reejecuta solo el archivo invalidado, Jest reejecuta todo, y los reruns ESM en serie de Mocha ejecutan cero tests y nunca reportan una aserción deliberadamente rota — mientras el watch opt-in con `--parallel` reejecuta en workers frescos y sí la reporta.
 
 ## Contenido
 
@@ -21,6 +21,7 @@ Este harness sirve para decidir en un proyecto greenfield; no es una demo de car
 - `src/math.test.ts`: test smoke de Vitest con `vi.mock`.
 - `src/math.test.mocha.js`: test smoke de Mocha con Chai y `testdouble.replaceEsm`.
 - `typescript/`: probes de transpilación TypeScript y de mocking ESM TypeScript en los tres runners.
+- `typecheck-blind/`: un módulo con un error de tipo `TS2322` deliberado más un test por runner — el contraejemplo que prueba que ejecutar tests no es typecheckear.
 - `setup-profiles/`: perfiles mínimos de package/config usados para calcular el coste de setup.
 - `negative-control/`: tests que fallan a propósito para demostrar que cada runner puede ponerse rojo.
 - `scripts/`: harnesses de inventario, probes de comportamiento, controles negativos, benchmark, probes de Node 20, huella de instalación y feedback de watch.
@@ -67,11 +68,11 @@ npm run coverage:mocha
 ## Artefactos de evidencia
 
 - `results/setup-inventory.json`: conteos mecánicos desde `setup-profiles/`: dependencias dev directas, archivos de setup, líneas no vacías, scripts y empaquetado por capacidad.
-- `results/behavior-probes.json`: resultados de referencia para mocking ESM TypeScript, warnings de loaders y `tsc --noEmit`.
+- `results/behavior-probes.json`: resultados de referencia para mocking ESM TypeScript, warnings de loaders, `tsc --noEmit` y el contraejemplo de ceguera de tipos: un módulo con un error TS2322 deliberado que los tres runners ejecutan en verde mientras `tsc` lo rechaza.
 - `results/greenfield-benchmark.json`: entorno, metodología, muestras y medianas de una suite generada de 50 archivos × 10 tests por runner.
 - `results/node20-runtime-probes.json`: probes de runtime e instalación ejecutados bajo un binario pineado de Node 20.20.2, incluyendo resultados de `--engine-strict` y la comparación de cableados de testdouble.
 - `results/install-footprint.json`: bytes instalados, conteos de archivos y de paquetes por perfil, y tiempos de instalación con caché caliente en tres rondas cada una.
-- `results/watch-feedback.json`: latencias de guardado-a-rerun, alcances por ronda y resultados de integridad con aserción rota para el watcher de cada runner.
+- `results/watch-feedback.json`: latencias de guardado-a-rerun, alcances por ronda y resultados de integridad con aserción rota para el watcher de cada runner, incluida la variante opt-in `--parallel` de Mocha.
 
 La comprobación del inventario es determinista. Regenéralo solo después de revisar un cambio deliberado de setup:
 
@@ -118,7 +119,7 @@ Instala cada perfil de setup desde cero tres veces en directorios temporales y d
 npm run measure:watch
 ```
 
-Genera una suite de 60 tests, arranca el watcher de cada runner, añade un comentario a un archivo de test y mide los milisegundos desde el guardado hasta el rerun completado en cinco rondas. Después invierte una aserción para que tenga que fallar y registra si el runner llega a reportarla — el probe de integridad que expone los reruns de cero tests de Mocha con ESM. El harness es no interactivo, así que Vitest corre con un flag `--watch` explícito y Jest con `--watchAll`; ambas desviaciones quedan registradas en el artefacto. `npm run record:watch` refresca la referencia.
+Genera una suite de 60 tests, arranca el watcher de cada runner, añade un comentario a un archivo de test y mide los milisegundos desde el guardado hasta el rerun completado en cinco rondas. Después invierte una aserción para que tenga que fallar y registra si el runner llega a reportarla — el probe de integridad que expone los reruns de cero tests de Mocha con ESM en serie. Mocha se mide dos veces: una exactamente como lo pinea el setup profile, y otra con el flag opt-in `--parallel`, cuyos workers en procesos frescos esquivan la caché de módulos ESM y sí reportan el fallo — a costa de reejecutar todos los archivos en cada rerun. El harness es no interactivo, así que Vitest corre con un flag `--watch` explícito y Jest con `--watchAll`; ambas desviaciones quedan registradas en el artefacto. `npm run record:watch` refresca la referencia.
 
 ## Caso discriminable para verificación
 

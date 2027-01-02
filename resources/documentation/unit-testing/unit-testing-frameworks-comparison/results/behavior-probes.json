@@ -79,6 +79,84 @@
       "evidenceFragments": [],
       "missingEvidence": [],
       "passes": true
+    },
+    {
+      "id": "vitest-typecheck-blind",
+      "runner": "vitest",
+      "claim": "Vitest executes a module whose type error tsc rejects, because vite-node transpiles without typechecking.",
+      "command": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "typecheck-blind/vitest.test.ts"
+      ],
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "evidenceFragments": [
+        "Tests  1 passed (1)"
+      ],
+      "missingEvidence": [],
+      "passes": true
+    },
+    {
+      "id": "mocha-typecheck-blind",
+      "runner": "mocha",
+      "claim": "Mocha with tsx executes the same type-erroring module, because tsx strips types without checking them.",
+      "command": [
+        "node",
+        "--import=tsx",
+        "--loader=testdouble",
+        "node_modules/mocha/bin/mocha.js",
+        "typecheck-blind/mocha.test.ts"
+      ],
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "evidenceFragments": [
+        "1 passing"
+      ],
+      "missingEvidence": [],
+      "passes": true
+    },
+    {
+      "id": "jest-typecheck-blind",
+      "runner": "jest",
+      "claim": "ts-jest 29.4.16 in this pinned setup does not report the TS2322 error either — measured with diagnostics enabled as well — although ts-jest declares typescript >=4.3 <7 peer support; only tsc catches it.",
+      "command": [
+        "node",
+        "--experimental-vm-modules",
+        "node_modules/jest/bin/jest.js",
+        "--config",
+        "jest.typescript.config.cjs",
+        "--runInBand",
+        "--testMatch",
+        "**/typecheck-blind/jest.test.ts"
+      ],
+      "expectedExitCode": 0,
+      "exitCode": 0,
+      "evidenceFragments": [
+        "Tests:       1 passed, 1 total"
+      ],
+      "missingEvidence": [],
+      "passes": true
+    },
+    {
+      "id": "tsc-typecheck-gate",
+      "runner": "shared",
+      "claim": "tsc --noEmit is the only gate that rejects the type-erroring module, exiting non-zero with error TS2322.",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "-p",
+        "typecheck-blind/tsconfig.json"
+      ],
+      "expectedExitCode": 2,
+      "exitCode": 2,
+      "evidenceFragments": [
+        "error TS2322"
+      ],
+      "missingEvidence": [],
+      "passes": true
     }
   ]
 }

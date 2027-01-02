@@ -47,7 +47,7 @@ function writeSuite(runner) {
   rmSync(dir, { recursive: true, force: true });
   mkdirSync(dir, { recursive: true });
   for (let i = 0; i < fileCount; i += 1) {
-    writeFileSync(join(dir, `case-${i}.test.js`), sourceFor(runner, i));
+    writeFileSync(join(dir, `case-${i}.test.js`), sourceFor(styleKey(runner), i));
   }
   return dir;
 }
@@ -102,7 +102,16 @@ const runners = {
     completion: /(\d+) passing/,
     parse: parseMocha,
   },
+  mochaParallel: {
+    command: () => ['--loader=testdouble', 'node_modules/mocha/bin/mocha.js', '--watch', '--parallel', 'generated/watch-feedback/mochaParallel/*.test.js'],
+    completion: /(\d+) passing/,
+    parse: parseMocha,
+  },
 };
+
+function styleKey(runner) {
+  return runner === 'mochaParallel' ? 'mocha' : runner;
+}
 
 function waitForCompletion(session, timeoutMs) {
   return new Promise((resolvePromise) => {
@@ -113,7 +122,7 @@ function waitForCompletion(session, timeoutMs) {
       if (match) {
         clearInterval(timer);
         session.offset = session.buffer.length;
-        resolvePromise({ timedOut: false, match, latencyMs: Math.round(performance.now() - session.t0), raw: fresh.slice(-600) });
+        resolvePromise({ timedOut: false, match, latencyMs: Math.round(performance.now() - session.t0), raw: fresh.slice(-4000) });
       } else if (performance.now() - session.t0 > timeoutMs) {
         clearInterval(timer);
         resolvePromise({ timedOut: true, match: null, latencyMs: null, raw: fresh.slice(-400) });
@@ -160,7 +169,7 @@ async function measureRunner(runner) {
 
     const target = join(generatedRoot, runner, 'case-0.test.js');
     const content = readFileSync(target, 'utf8');
-    const flipped = runner === 'mocha'
+    const flipped = styleKey(runner) === 'mocha'
       ? content.replace('expect(0 + 0).to.equal(0);', 'expect(0 + 0).to.equal(999);')
       : content.replace('expect(0 + 0).toBe(0);', 'expect(0 + 0).toBe(999);');
     writeFileSync(target, flipped);
@@ -202,6 +211,8 @@ function buildArtifact(results) {
         vitest: 'vitest --watch (explicit flag; plain vitest falls back to a single run in this non-TTY harness)',
         jest: 'jest --watchAll (removes git working-tree heuristics from the measurement)',
         mocha: "mocha --watch exactly as the setup profile ships it, including the testdouble loader",
+        mochaParallel: "mocha --watch --parallel: the same wiring plus the opt-in parallel flag, which re-executes in fresh worker processes",
+      parallelTradeoffs: 'Parallel reruns re-execute every file in fresh workers rather than only the changed file, worker startup dominates latency on small suites, and each worker re-emits the --experimental-loader deprecation warning in the terminal.',
       },
       caveat: 'Latency numbers are wall-clock medians on one Windows machine with warm caches. They measure the feedback loop of this harness, not a real application graph.',
       mochaLatencyReading: 'The mocha median latency is not fast feedback: it is the signature of a rerun that executes zero tests. The rerunScopes entries show tests: 0 on completed rounds, and some rounds never produce a completion marker at all.',
@@ -240,6 +251,13 @@ function checkReference() {
   if (mochaIntegrity.rerunDetectedBrokenAssertion === true) {
     throw new Error('mocha watch now detects the flipped assertion; the recorded broken-feedback outcome is stale and must be re-recorded');
   }
+  const parallel = artifact.results.mochaParallel;
+  if (!parallel || !Number.isFinite(parallel.medianLatencyMs) || !parallel.integrity) {
+    throw new Error('watch feedback artifact is missing the mochaParallel measurements');
+  }
+  if (parallel.integrity.rerunDetectedBrokenAssertion !== true) {
+    throw new Error('mocha --parallel watch no longer reports the flipped assertion; re-record or investigate');
+  }
   for (const runner of ['jest', 'vitest']) {
     if (artifact.results[runner].integrity.rerunDetectedBrokenAssertion !== true) {
       throw new Error(`watch feedback artifact no longer documents a truthful ${runner} rerun; re-record or investigate`);
@@ -256,7 +274,7 @@ async function main() {
   }
 
   const results = {};
-  for (const runner of ['vitest', 'jest', 'mocha']) {
+  for (const runner of ['vitest', 'jest', 'mocha', 'mochaParallel']) {
     results[runner] = await measureRunner(runner);
   }
   const artifact = buildArtifact(results);
