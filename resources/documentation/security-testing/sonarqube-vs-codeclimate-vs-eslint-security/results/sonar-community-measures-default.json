@@ -1,0 +1,48 @@
+{
+  "component": {
+    "key": "qapractices-sonarqube-qlty-eslint-fixture",
+    "name": "SonarQube Qlty ESLint security fixture",
+    "qualifier": "TRK",
+    "measures": [
+      {
+        "metric": "coverage",
+        "value": "0.0",
+        "bestValue": false
+      },
+      {
+        "metric": "bugs",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "code_smells",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "31.4",
+        "bestValue": false
+      },
+      {
+        "metric": "duplicated_blocks",
+        "value": "2",
+        "bestValue": false
+      },
+      {
+        "metric": "ncloc",
+        "value": "147"
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "2",
+        "bestValue": false
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      }
+    ]
+  }
+}

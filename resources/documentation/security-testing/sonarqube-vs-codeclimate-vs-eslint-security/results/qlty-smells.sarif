@@ -1,0 +1,125 @@
+
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "qlty",
+          "informationUri": "https://github.com/qltysh/qlty",
+          "semanticVersion": "0.683.0",
+          "version": "0.683.0 linux-x64 (community 2026-12-28)",
+          "releaseDateUtc": "2026-12-28",
+          "rules": [
+            {
+              "id": "qlty:similar-code"
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "columnKind": "utf16CodeUnits",
+      "results": [
+        {
+          "ruleId": "qlty:similar-code",
+          "level": "warning",
+          "message": {
+            "text": "Found 33 lines of similar code in 2 locations (mass = 233)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/maintenance-a.js"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 33,
+                  "sourceLanguage": "javascript"
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/maintenance-b.js"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "taxa": [
+            {
+              "id": "duplication"
+            }
+          ],
+          "properties": {
+            "mass": 233.0,
+            "structural_hash": "795c904e60d003e7dc30c6eb20c3b12e",
+            "actual": 33.0,
+            "identical": false,
+            "node_kind": "program",
+            "threshold": 15.0
+          }
+        },
+        {
+          "ruleId": "qlty:similar-code",
+          "level": "warning",
+          "message": {
+            "text": "Found 33 lines of similar code in 2 locations (mass = 233)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/maintenance-b.js"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 33,
+                  "sourceLanguage": "javascript"
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/maintenance-a.js"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 33
+                }
+              }
+            }
+          ],
+          "taxa": [
+            {
+              "id": "duplication"
+            }
+          ],
+          "properties": {
+            "structural_hash": "795c904e60d003e7dc30c6eb20c3b12e",
+            "identical": false,
+            "threshold": 15.0,
+            "node_kind": "program",
+            "actual": 33.0,
+            "mass": 233.0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,35 +1,65 @@
-name: Code Quality
+name: security-quality-evidence
+
 on:
+  push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   eslint-security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: '20'
+          node-version: 26.15.1
       - run: npm ci
-      - run: npx eslint src/ --max-warnings 0
-
-  codeclimate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: CodeClimate
-        uses: codeclimate/github-action@v5.0.0
-        env:
-          CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
-
-  sonarqube:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+      - run: node scripts/run-eslint.mjs
+      - name: Upload ESLint evidence
+        uses: actions/upload-artifact@v7.0.2
         with:
-          fetch-depth: 0
-      - name: SonarScanner
-        uses: sonarsource/sonarqube-scan-action@v4.0
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+          name: eslint-security-evidence
+          path: |
+            runs/local/*.json
+            runs/local/*.stderr.txt
+          retention-days: 30
+
+  qlty:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26.15.1
+      - name: Run the pinned Qlty measurement
+        run: node scripts/run-qlty.mjs
+      - name: Upload Qlty evidence
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: qlty-evidence
+          path: |
+            runs/local/*.sarif
+            runs/local/*.json
+            runs/local/*.stderr.txt
+          retention-days: 30
+
+  sonarqube-community:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26.15.1
+      - name: Run the pinned SonarQube Community measurement
+        run: node scripts/run-sonar-community.mjs
+      - name: Upload SonarQube evidence
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: sonarqube-community-evidence
+          path: |
+            runs/local/*.json
+            runs/local/*.stdout.txt
+            runs/local/*.stderr.txt
+          retention-days: 30

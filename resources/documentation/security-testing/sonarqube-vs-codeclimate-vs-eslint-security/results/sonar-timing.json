@@ -1,0 +1,24 @@
+{
+  "tool": "sonarqube-community-build",
+  "serverVersion": "26.12.0.136340",
+  "scannerVersion": "8.5.0.16571",
+  "serverImage": "sonarqube:26.12.0.136340-community",
+  "scannerImage": "sonarsource/sonar-scanner-cli:12.5.0.4351_8.5.0",
+  "serverImageBytes": 2399013019,
+  "scannerImageBytes": 1443123189,
+  "startupMs": 36648,
+  "defaultScanMs": 20569,
+  "defaultScanExitCode": 0,
+  "strictScanMs": 19008,
+  "strictScanExitCode": 3,
+  "defaultApiStatuses": {
+    "issues": 200,
+    "qualitygate": 200,
+    "measures": 200
+  },
+  "strictApiStatuses": {
+    "issues": 200,
+    "qualitygate": 200,
+    "measures": 200
+  }
+}

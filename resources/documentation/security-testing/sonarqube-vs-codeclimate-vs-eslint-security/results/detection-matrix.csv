@@ -1,0 +1,11 @@
+case,label,eslint_security,qlty,sonarqube_community
+dynamic-sql-template,"SQL built with string interpolation",not detected,detected,not detected
+cross-file-sql-dataflow,"HTTP input traced across service boundary into SQL",not detected,not detected,not detected
+reflected-xss-template,"Request input interpolated into an HTML response",not detected,not detected,not detected
+hardcoded-test-secret,"Payment-provider test API key committed to source",not detected,detected,not detected
+eval-expression,"Dynamic expression passed to eval",detected,detected,detected
+non-literal-file-read,"Non-literal filename passed to fs.readFileSync",detected,detected,not detected
+shell-command-construction,"Filename interpolated into child_process.exec",detected,detected,not detected
+object-injection-key,"User-controlled object key instead of a Map allowlist",detected,detected,not detected
+express-version-disclosure,"Express x-powered-by version disclosure",not detected,not detected,detected
+duplicated-maintenance-logic,"Same normalization block duplicated in two modules",not detected,detected,metric only

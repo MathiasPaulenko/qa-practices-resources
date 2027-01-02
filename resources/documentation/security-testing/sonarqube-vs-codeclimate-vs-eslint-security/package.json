@@ -1,0 +1,28 @@
+{
+  "name": "sonarqube-qlty-eslint-security-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deliberately vulnerable Node.js fixture used to compare ESLint Security, Qlty and SonarQube outputs.",
+  "main": "src/app.js",
+  "scripts": {
+    "lint:security": "eslint src --format json --output-file runs/local/eslint-security.json",
+    "measure:eslint": "node scripts/run-eslint.mjs",
+    "measure:qlty": "node scripts/run-qlty.mjs",
+    "measure:sonar": "node scripts/run-sonar-community.mjs",
+    "verify": "node scripts/verify-detection-matrix.mjs",
+    "verify:runs": "node scripts/verify-detection-matrix.mjs --artifact-dir runs/local",
+    "render:charts": "node scripts/render-evidence-charts.mjs",
+    "verify:charts": "node scripts/render-evidence-charts.mjs --check"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "eslint-plugin-security": "4.2.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

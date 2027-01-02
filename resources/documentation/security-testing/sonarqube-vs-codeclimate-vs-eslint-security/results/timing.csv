@@ -1,0 +1,8 @@
+tool,command,milliseconds,measurement
+eslint-security,eslint src --max-warnings 0,333,median of three local runs
+qlty-cold-tools,qlty check --all --sarif,331532,CLI image present; plugin tool cache empty
+qlty-warm,qlty check --all --sarif,1313,median of 3 warm runs
+qlty-smells-warm,qlty smells --all --sarif,1180,median of 3 warm runs
+sonarqube-server-startup,docker run sonarqube community,36648,fresh container startup
+sonarqube-default-scan,sonar-scanner with qualitygate.wait,20569,default Sonar way gate
+sonarqube-strict-scan,sonar-scanner with qualitygate.wait,19008,overall vulnerabilities > 0 gate

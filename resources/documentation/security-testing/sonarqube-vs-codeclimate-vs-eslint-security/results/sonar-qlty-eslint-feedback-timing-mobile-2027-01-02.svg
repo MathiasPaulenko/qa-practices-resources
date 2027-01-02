@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="221" height="470" viewBox="0 0 221 470" role="img" aria-labelledby="title desc">
+<title id="title">Measured feedback timing for ESLint Security, Qlty and SonarQube</title>
+<desc id="desc">Mobile log-scale timing chart. ESLint medians at 333 milliseconds, warm Qlty near 1.2 seconds, SonarQube scans near 20 seconds, server startup at 36.6 seconds, and cold Qlty setup at 331.5 seconds.</desc>
+<style>text{font-family:Inter,Segoe UI,Arial,sans-serif}</style>
+<rect width="221" height="470" fill="#f8fafc"/>
+<text x="10" y="22" font-size="13" fill="#0f172a" font-weight="800">Feedback cost by layer</text>
+<text x="10" y="39" font-size="8" fill="#64748b">147 NCLOC · log scale · 2027-01-02</text>
+<circle cx="13" cy="56" r="3.5" fill="#64748b" opacity="0.7"/>
+<path d="M 29 51 L 34 56 L 29 61 L 24 56 Z" fill="#334155"/>
+<text x="39" y="59" font-size="7.5" fill="#475569" font-weight="650">circles = runs · diamonds = medians/single</text>
+<line x1="90.0" y1="83" x2="90.0" y2="426" stroke="#cbd5e1" stroke-width="1"/>
+<text x="90.0" y="444" font-size="7" fill="#64748b" font-weight="700" text-anchor="middle">0.1 s</text>
+<line x1="120.8" y1="83" x2="120.8" y2="426" stroke="#cbd5e1" stroke-width="1"/>
+<text x="120.8" y="444" font-size="7" fill="#64748b" font-weight="700" text-anchor="middle">1 s</text>
+<line x1="151.6" y1="83" x2="151.6" y2="426" stroke="#cbd5e1" stroke-width="1"/>
+<text x="151.6" y="444" font-size="7" fill="#64748b" font-weight="700" text-anchor="middle">10 s</text>
+<line x1="182.5" y1="83" x2="182.5" y2="426" stroke="#cbd5e1" stroke-width="1"/>
+<text x="182.5" y="444" font-size="7" fill="#64748b" font-weight="700" text-anchor="middle">100 s</text>
+<line x1="204.0" y1="83" x2="204.0" y2="426" stroke="#cbd5e1" stroke-width="1"/>
+<text x="204.0" y="444" font-size="7" fill="#64748b" font-weight="700" text-anchor="middle">500 s</text>
+<rect x="5" y="90" width="211" height="45" rx="6" fill="#ffffff" opacity="0.72"/>
+<text x="10" y="105" font-size="8.5" fill="#0f172a" font-weight="750">ESLint positive</text>
+<text x="10" y="119" font-size="7" fill="#64748b">333 ms · 3 runs</text>
+<circle cx="106.9" cy="118.0" r="3.75" fill="#0f766e" opacity="0.68"/>
+<circle cx="106.1" cy="123.0" r="3.75" fill="#0f766e" opacity="0.68"/>
+<circle cx="105.8" cy="128.0" r="3.75" fill="#0f766e" opacity="0.68"/>
+<path d="M 106.10141270405124 117 L 112.10141270405124 123 L 106.10141270405124 129 L 100.10141270405124 123 Z" fill="#0f766e"/>
+<text x="10" y="153" font-size="8.5" fill="#0f172a" font-weight="750">Qlty smells warm</text>
+<text x="10" y="167" font-size="7" fill="#64748b">1,180 ms · 3 runs</text>
+<circle cx="122.9" cy="166.0" r="3.75" fill="#4f46e5" opacity="0.68"/>
+<circle cx="123.0" cy="171.0" r="3.75" fill="#4f46e5" opacity="0.68"/>
+<circle cx="123.4" cy="176.0" r="3.75" fill="#4f46e5" opacity="0.68"/>
+<path d="M 123.03474986000401 165 L 129.034749860004 171 L 123.03474986000401 177 L 117.03474986000401 171 Z" fill="#4f46e5"/>
+<rect x="5" y="186" width="211" height="45" rx="6" fill="#ffffff" opacity="0.72"/>
+<text x="10" y="201" font-size="8.5" fill="#0f172a" font-weight="750">Qlty check warm</text>
+<text x="10" y="215" font-size="7" fill="#64748b">1,313 ms · 3 runs</text>
+<circle cx="125.0" cy="214.0" r="3.75" fill="#4f46e5" opacity="0.68"/>
+<circle cx="124.2" cy="219.0" r="3.75" fill="#4f46e5" opacity="0.68"/>
+<circle cx="124.5" cy="224.0" r="3.75" fill="#4f46e5" opacity="0.68"/>
+<path d="M 124.46423696995731 213 L 130.4642369699573 219 L 124.46423696995731 225 L 118.46423696995731 219 Z" fill="#4f46e5"/>
+<text x="10" y="249" font-size="8.5" fill="#0f172a" font-weight="750">Sonar strict scan</text>
+<text x="10" y="263" font-size="7" fill="#64748b">19,008 ms</text>
+<path d="M 160.2354309312547 261.75 L 165.4854309312547 267 L 160.2354309312547 272.25 L 154.9854309312547 267 Z" fill="#c2410c"/>
+<rect x="5" y="282" width="211" height="45" rx="6" fill="#ffffff" opacity="0.72"/>
+<text x="10" y="297" font-size="8.5" fill="#0f172a" font-weight="750">Sonar default scan</text>
+<text x="10" y="311" font-size="7" fill="#64748b">20,569 ms</text>
+<path d="M 161.2918196155067 309.75 L 166.5418196155067 315 L 161.2918196155067 320.25 L 156.0418196155067 315 Z" fill="#c2410c"/>
+<text x="10" y="345" font-size="8.5" fill="#0f172a" font-weight="750">Sonar startup</text>
+<text x="10" y="359" font-size="7" fill="#64748b">36,648 ms</text>
+<path d="M 169.02246610189113 357.75 L 174.27246610189113 363 L 169.02246610189113 368.25 L 163.77246610189113 363 Z" fill="#c2410c"/>
+<rect x="5" y="378" width="211" height="45" rx="6" fill="#ffffff" opacity="0.72"/>
+<text x="10" y="393" font-size="8.5" fill="#0f172a" font-weight="750">Qlty cold setup</text>
+<text x="10" y="407" font-size="7" fill="#64748b">331,532 ms · first use</text>
+<path d="M 198.5004477559345 405.75 L 203.7504477559345 411 L 198.5004477559345 416.25 L 193.2504477559345 411 Z" fill="#7c3aed"/>
+<text x="10" y="456" font-size="7" fill="#64748b">Sources: measured eslint, Qlty and Sonar timing JSON</text>
+</svg>

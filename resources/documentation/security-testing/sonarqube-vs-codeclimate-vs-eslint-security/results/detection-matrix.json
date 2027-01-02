@@ -1,0 +1,384 @@
+{
+  "methodology": {
+    "fixture": "The same deliberately vulnerable Node.js source tree is analyzed by all three layers.",
+    "detectionMeaning": "detected means the tool emitted a finding mapped to the planted case; metricOnly means SonarQube reported duplication as a measure without an issue.",
+    "sonarEdition": "SonarQube Community Build 26.12.0.136340"
+  },
+  "cases": [
+    {
+      "id": "dynamic-sql-template",
+      "label": "SQL built with string interpolation",
+      "files": [
+        "src/db/user-repository.js"
+      ],
+      "expected": {
+        "eslint": false,
+        "qlty": true,
+        "sonar": false
+      },
+      "tools": {
+        "eslint": {
+          "detected": false,
+          "evidence": []
+        },
+        "qlty": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/db/user-repository.js",
+              "rule": "semgrep:js-dynamic-sql-template",
+              "message": "SQL is built as a template string with interpolation; parameterize the query even if the input is not tainted here."
+            }
+          ]
+        },
+        "sonar": {
+          "detected": false,
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "cross-file-sql-dataflow",
+      "label": "HTTP input traced across service boundary into SQL",
+      "files": [
+        "src/db/user-repository.js",
+        "src/services/user-service.js",
+        "src/routes/user-routes.js"
+      ],
+      "expected": {
+        "eslint": false,
+        "qlty": false,
+        "sonar": false
+      },
+      "tools": {
+        "eslint": {
+          "detected": false,
+          "evidence": []
+        },
+        "qlty": {
+          "detected": false,
+          "evidence": []
+        },
+        "sonar": {
+          "detected": false,
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "reflected-xss-template",
+      "label": "Request input interpolated into an HTML response",
+      "files": [
+        "src/services/user-service.js",
+        "src/routes/user-routes.js"
+      ],
+      "expected": {
+        "eslint": false,
+        "qlty": false,
+        "sonar": false
+      },
+      "tools": {
+        "eslint": {
+          "detected": false,
+          "evidence": []
+        },
+        "qlty": {
+          "detected": false,
+          "evidence": []
+        },
+        "sonar": {
+          "detected": false,
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "hardcoded-test-secret",
+      "label": "Payment-provider test API key committed to source",
+      "files": [
+        "src/config/payment-credentials.js"
+      ],
+      "expected": {
+        "eslint": false,
+        "qlty": true,
+        "sonar": false
+      },
+      "tools": {
+        "eslint": {
+          "detected": false,
+          "evidence": []
+        },
+        "qlty": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/config/payment-credentials.js",
+              "rule": "gitleaks:generic-api-key",
+              "message": "generic-api-key has detected secret for file src/config/payment-credentials.js."
+            }
+          ]
+        },
+        "sonar": {
+          "detected": false,
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "eval-expression",
+      "label": "Dynamic expression passed to eval",
+      "files": [
+        "src/lib/formulas.js"
+      ],
+      "expected": {
+        "eslint": true,
+        "qlty": true,
+        "sonar": true
+      },
+      "tools": {
+        "eslint": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/formulas.js",
+              "rule": "security/detect-eval-with-expression",
+              "message": "eval with argument of type Identifier"
+            }
+          ]
+        },
+        "qlty": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/formulas.js",
+              "rule": "semgrep:js-eval-expression",
+              "message": "eval() executes a JavaScript expression and needs a safer parser or explicit allowlist."
+            },
+            {
+              "file": "src/lib/formulas.js",
+              "rule": "eslint:security/detect-eval-with-expression",
+              "message": "eval with argument of type Identifier"
+            }
+          ]
+        },
+        "sonar": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/formulas.js",
+              "rule": "javascript:S1523",
+              "message": "Make sure that this dynamic injection or execution of code is safe.",
+              "type": "VULNERABILITY"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "non-literal-file-read",
+      "label": "Non-literal filename passed to fs.readFileSync",
+      "files": [
+        "src/lib/report-files.js"
+      ],
+      "expected": {
+        "eslint": true,
+        "qlty": true,
+        "sonar": false
+      },
+      "tools": {
+        "eslint": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/report-files.js",
+              "rule": "security/detect-non-literal-fs-filename",
+              "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0"
+            }
+          ]
+        },
+        "qlty": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/report-files.js",
+              "rule": "eslint:security/detect-non-literal-fs-filename",
+              "message": "Found readFileSync from package \"node:fs\" with non literal argument at index 0"
+            }
+          ]
+        },
+        "sonar": {
+          "detected": false,
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "shell-command-construction",
+      "label": "Filename interpolated into child_process.exec",
+      "files": [
+        "src/lib/report-files.js"
+      ],
+      "expected": {
+        "eslint": true,
+        "qlty": true,
+        "sonar": false
+      },
+      "tools": {
+        "eslint": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/report-files.js",
+              "rule": "security/detect-child-process",
+              "message": "Found child_process.exec() with non Literal first argument"
+            }
+          ]
+        },
+        "qlty": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/report-files.js",
+              "rule": "eslint:security/detect-child-process",
+              "message": "Found child_process.exec() with non Literal first argument"
+            }
+          ]
+        },
+        "sonar": {
+          "detected": false,
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "object-injection-key",
+      "label": "User-controlled object key instead of a Map allowlist",
+      "files": [
+        "src/lib/sort-map.js"
+      ],
+      "expected": {
+        "eslint": true,
+        "qlty": true,
+        "sonar": false
+      },
+      "tools": {
+        "eslint": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/sort-map.js",
+              "rule": "security/detect-object-injection",
+              "message": "Generic Object Injection Sink"
+            }
+          ]
+        },
+        "qlty": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/sort-map.js",
+              "rule": "eslint:security/detect-object-injection",
+              "message": "Generic Object Injection Sink"
+            }
+          ]
+        },
+        "sonar": {
+          "detected": false,
+          "evidence": []
+        }
+      }
+    },
+    {
+      "id": "express-version-disclosure",
+      "label": "Express x-powered-by version disclosure",
+      "files": [
+        "src/app.js"
+      ],
+      "expected": {
+        "eslint": false,
+        "qlty": false,
+        "sonar": true
+      },
+      "tools": {
+        "eslint": {
+          "detected": false,
+          "evidence": []
+        },
+        "qlty": {
+          "detected": false,
+          "evidence": []
+        },
+        "sonar": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/app.js",
+              "rule": "javascript:S5689",
+              "message": "This framework implicitly discloses version information by default. Make sure it is safe here.",
+              "type": "VULNERABILITY"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "duplicated-maintenance-logic",
+      "label": "Same normalization block duplicated in two modules",
+      "files": [
+        "src/lib/maintenance-a.js",
+        "src/lib/maintenance-b.js"
+      ],
+      "expected": {
+        "eslint": false,
+        "qlty": true,
+        "sonar": false
+      },
+      "tools": {
+        "eslint": {
+          "detected": false,
+          "evidence": []
+        },
+        "qlty": {
+          "detected": true,
+          "evidence": [
+            {
+              "file": "src/lib/maintenance-a.js",
+              "rule": "qlty:similar-code",
+              "message": "Found 33 lines of similar code in 2 locations (mass = 233)"
+            },
+            {
+              "file": "src/lib/maintenance-b.js",
+              "rule": "qlty:similar-code",
+              "message": "Found 33 lines of similar code in 2 locations (mass = 233)"
+            }
+          ]
+        },
+        "sonar": {
+          "detected": false,
+          "evidence": [],
+          "metricOnly": true,
+          "metricEvidence": {
+            "duplicatedBlocks": "2",
+            "duplicatedLinesDensity": "31.4"
+          }
+        }
+      }
+    }
+  ],
+  "totals": {
+    "eslint": {
+      "rawFindings": 4,
+      "detectedCases": 4
+    },
+    "qlty": {
+      "rawFindings": 9,
+      "detectedCases": 7
+    },
+    "sonar": {
+      "rawFindings": 2,
+      "detectedCases": 2
+    }
+  },
+  "negativeControlFindings": 0,
+  "expectedFailures": []
+}

@@ -1,0 +1,20 @@
+{
+  "tool": "qlty",
+  "cliVersion": "0.683.0",
+  "image": "ghcr.io/qltysh/qlty:0.683.0",
+  "checkExitCode": 0,
+  "firstCheckMs": 331532,
+  "cacheMode": "fresh",
+  "warmCheckMedianMs": 1313,
+  "warmCheckRunsMs": [
+    1366,
+    1288,
+    1313
+  ],
+  "smellsMedianMs": 1180,
+  "smellRunsMs": [
+    1171,
+    1180,
+    1213
+  ]
+}

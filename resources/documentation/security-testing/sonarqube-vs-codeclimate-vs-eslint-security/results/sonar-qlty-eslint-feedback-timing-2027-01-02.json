@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "data-visual-render",
+  "renderedAt": "2027-01-02T00:00:00Z",
+  "source": {
+    "results/eslint-timing.json": "57a6405f279f8c3bfb5c9a7f00714b01136a52f7344fb0febbe30ec4cc0c1e28",
+    "results/qlty-timing.json": "db2e7e43ffa1f7095658f3b5794fe71bf86bbdec4ca008030ceee3c38d16daf8",
+    "results/sonar-timing.json": "5e2f430ae851b03e276c8127163aefef37542eee2c76cbec29a8871ea399d5f1"
+  },
+  "validation": "exact positive-run samples, warm Qlty samples, single-scan SonarQube timings and cold first-check timing checked before rendering on a shared log scale",
+  "outputs": {
+    "sonar-qlty-eslint-feedback-timing-2027-01-02.svg": {
+      "bytes": 5355,
+      "sha256": "733a028eba6e8fb1c49e26a91a0121566134a0062e2592e5f212fa189367cafe"
+    },
+    "sonar-qlty-eslint-feedback-timing-mobile-2027-01-02.svg": {
+      "bytes": 5074,
+      "sha256": "2397857e9e40fc9f760f62163511d58522b5b73de8f1680f80ca53b34b6ca5c9"
+    }
+  }
+}

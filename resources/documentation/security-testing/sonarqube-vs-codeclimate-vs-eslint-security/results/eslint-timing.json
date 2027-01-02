@@ -1,0 +1,14 @@
+{
+  "tool": "eslint",
+  "cliVersion": "10.17.0",
+  "pluginVersion": "eslint-plugin-security 4.2.1",
+  "positiveExitCode": 1,
+  "negativeExitCode": 0,
+  "positiveMedianMs": 333,
+  "positiveRunsMs": [
+    353,
+    333,
+    326
+  ],
+  "negativeMs": 360
+}

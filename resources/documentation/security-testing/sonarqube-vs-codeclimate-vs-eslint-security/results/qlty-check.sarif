@@ -1,0 +1,419 @@
+{
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "qlty",
+          "informationUri": "https://github.com/qltysh/qlty",
+          "semanticVersion": "0.683.0",
+          "version": "0.683.0 linux-x64 (community 2026-12-28)",
+          "releaseDateUtc": "2026-12-28",
+          "rules": [
+            {
+              "id": "gitleaks:generic-api-key"
+            },
+            {
+              "id": "semgrep:js-dynamic-sql-template"
+            },
+            {
+              "id": "semgrep:js-eval-expression"
+            },
+            {
+              "id": "eslint:security/detect-eval-with-expression"
+            },
+            {
+              "id": "eslint:security/detect-non-literal-fs-filename"
+            },
+            {
+              "id": "eslint:security/detect-child-process"
+            },
+            {
+              "id": "eslint:security/detect-object-injection"
+            }
+          ]
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.69s [OPqZL8]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran eslint in 10.42s [p1iDXd]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.58s [kNeWem]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.57s [Ntzifj]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.60s [QC230y]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.63s [kPh6Q0]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.64s [GeTaMo]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.63s [wS8YGs]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.70s [GIBomj]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.59s [tz0C79]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.66s [qkjL1f]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.60s [MoQMPc]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.66s [GwfJKQ]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.60s [i5Fjwm]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.65s [SRm9YG]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.69s [VMZmPM]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.68s [HclCCl]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.67s [aJX57G]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran semgrep in 16.79s [M66dkM]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            },
+            {
+              "level": "note",
+              "message": {
+                "text": "Successfully ran gitleaks in 0.60s [dHcBxr]"
+              },
+              "descriptor": {
+                "id": "qlty:message:invocation.concluded.success"
+              }
+            }
+          ]
+        }
+      ],
+      "columnKind": "utf16CodeUnits",
+      "results": [
+        {
+          "ruleId": "gitleaks:generic-api-key",
+          "level": "error",
+          "message": {
+            "text": "generic-api-key has detected secret for file src/config/payment-credentials.js."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/config/payment-credentials.js"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 7,
+                  "endLine": 1,
+                  "endColumn": 72
+                }
+              }
+            }
+          ],
+          "taxa": [
+            {
+              "id": "secret"
+            }
+          ]
+        },
+        {
+          "ruleId": "semgrep:js-dynamic-sql-template",
+          "level": "warning",
+          "message": {
+            "text": "SQL is built as a template string with interpolation; parameterize the query even if the input is not tainted here."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/db/user-repository.js"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 15,
+                  "endLine": 6,
+                  "endColumn": 72
+                }
+              }
+            }
+          ],
+          "taxa": [
+            {
+              "id": "lint"
+            }
+          ]
+        },
+        {
+          "ruleId": "semgrep:js-eval-expression",
+          "level": "error",
+          "message": {
+            "text": "eval() executes a JavaScript expression and needs a safer parser or explicit allowlist."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/formulas.js"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 10,
+                  "endLine": 2,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "taxa": [
+            {
+              "id": "lint"
+            }
+          ]
+        },
+        {
+          "ruleId": "eslint:security/detect-eval-with-expression",
+          "level": "note",
+          "message": {
+            "text": "eval with argument of type Identifier"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/formulas.js"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 10,
+                  "endLine": 2,
+                  "endColumn": 26
+                }
+              }
+            }
+          ],
+          "taxa": [
+            {
+              "id": "lint"
+            }
+          ]
+        },
+        {
+          "ruleId": "eslint:security/detect-non-literal-fs-filename",
+          "level": "note",
+          "message": {
+            "text": "Found readFileSync from package \"node:fs\" with non literal argument at index 0"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/report-files.js"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 10,
+                  "endLine": 8,
+                  "endColumn": 67
+                }
+              }
+            }
+          ],
+          "taxa": [
+            {
+              "id": "lint"
+            }
+          ]
+        },
+        {
+          "ruleId": "eslint:security/detect-child-process",
+          "level": "note",
+          "message": {
+            "text": "Found child_process.exec() with non Literal first argument"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/report-files.js"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 3,
+                  "endLine": 12,
+                  "endColumn": 48
+                }
+              }
+            }
+          ],
+          "taxa": [
+            {
+              "id": "lint"
+            }
+          ]
+        },
+        {
+          "ruleId": "eslint:security/detect-object-injection",
+          "level": "note",
+          "message": {
+            "text": "Generic Object Injection Sink"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/lib/sort-map.js"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 10,
+                  "endLine": 8,
+                  "endColumn": 28
+                }
+              }
+            }
+          ],
+          "taxa": [
+            {
+              "id": "lint"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+rules:
+  - id: js-eval-expression
+    message: eval() executes a JavaScript expression and needs a safer parser or explicit allowlist.
+    languages: [javascript]
+    severity: ERROR
+    mode: search
+    patterns:
+      - pattern: eval($X)
+      - pattern-not: eval('...')
+      - pattern-not: eval("...")
+
+  - id: js-http-input-to-sql-query
+    message: HTTP input reaches a database query. Use parameterized queries instead of string-built SQL.
+    languages: [javascript]
+    severity: ERROR
+    mode: taint
+    pattern-sources:
+      - pattern-either:
+          - pattern: req.query.$PARAM
+          - pattern: req.params.$PARAM
+          - pattern: req.body.$PARAM
+    pattern-sinks:
+      - patterns:
+          - pattern: $DB.query($Q, ...)
+          - focus-metavariable: $Q
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: Number(...)
+          - pattern: parseInt(...)
+
+  - id: js-dynamic-sql-template
+    message: SQL is built as a template string with interpolation; parameterize the query even if the input is not tainted here.
+    languages: [javascript]
+    severity: WARNING
+    mode: search
+    patterns:
+      - pattern: |
+          `$SQLSTR${$EXPR}...`
+      - metavariable-regex:
+          metavariable: $SQLSTR
+          regex: .*\b(?i)(select|delete|insert|update)\b.*
