@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Worker Push Harness</title>
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="harness-shell">
+    <header class="harness-header">
+      <p class="eyebrow">Controlled browser fixture</p>
+      <h1>Service worker push harness</h1>
+      <p>Chromium CDP injects the push message; this page exposes only browser-observable state.</p>
+    </header>
+
+    <section class="status-grid" aria-label="Service worker proof state">
+      <article class="proof-card">
+        <h2>Service worker</h2>
+        <p id="sw-oracle" class="oracle" data-sw-state="booting">Registering service worker…</p>
+        <dl class="fact-list">
+          <div><dt>Controlled</dt><dd id="sw-controlled" data-controlled="false">waiting</dd></div>
+          <div><dt>Scope</dt><dd id="sw-scope">—</dd></div>
+        </dl>
+      </article>
+
+      <article class="proof-card">
+        <h2>Push oracle</h2>
+        <p id="push-oracle" class="oracle" data-push-state="idle" data-last-title="" data-last-url="">No push message rendered yet.</p>
+        <dl class="fact-list">
+          <div><dt>Title</dt><dd id="push-title">—</dd></div>
+          <div><dt>URL</dt><dd id="push-url">—</dd></div>
+        </dl>
+      </article>
+
+      <article class="proof-card">
+        <h2>Precached shell</h2>
+        <p id="cache-count" class="oracle" data-cache-count="0">0 entries</p>
+        <ul id="cache-list" class="cache-list" aria-label="Cached shell paths"></ul>
+      </article>
+    </section>
+
+    <section class="proof-log-card" aria-label="Observed event log">
+      <h2>Observed events</h2>
+      <ol id="proof-log" class="proof-log"></ol>
+    </section>
+  </main>
+</body>
+</html>

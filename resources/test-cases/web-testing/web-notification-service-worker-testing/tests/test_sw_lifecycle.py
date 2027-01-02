@@ -29,7 +29,9 @@ def test_tc09_registers_at_root_scope():
     app = Application()
     sw = app.register(make_worker())
     assert sw.scope == "/"
-    assert app.waiting is not None  # nothing controlling yet -> waits
+    assert sw.state == "activated"
+    assert app.active is sw
+    assert app.waiting is None
 
 
 def test_tc09_first_visit_with_skip_waiting_activates():
@@ -51,8 +53,7 @@ def test_tc10_install_precaches_shell():
 
 def test_tc11_activate_deletes_old_cache():
     app = Application()
-    app.register(make_worker())
-    app.apply_update()  # v1 now active
+    app.register(make_worker())  # first registration activates immediately
     app.register(make_worker(version=2, cache="shell-v2"))
     app.apply_update()
     assert app.caches.keys() == ["shell-v2"]
@@ -63,7 +64,6 @@ def test_tc11_activate_deletes_old_cache():
 def test_tc12_waiting_sw_takes_control_after_update():
     app = Application()
     app.register(make_worker())
-    app.apply_update()
     v2 = app.register(make_worker(version=2, cache="shell-v2"))
     assert app.is_update_stuck()
     assert app.apply_update() == "activated"
@@ -74,15 +74,21 @@ def test_tc12_waiting_sw_takes_control_after_update():
 def test_tc13_stuck_update_detected():
     app = Application()
     app.register(make_worker())
-    app.apply_update()
     app.register(make_worker(version=2, cache="shell-v2", skip_waiting=False))
     assert app.is_update_stuck()
+
+
+def test_tc12_waiting_update_does_not_steal_push_handler():
+    app = Application()
+    v1 = app.register(make_worker())
+    app.register(make_worker(version=2, cache="shell-v2"))
+    assert app.waiting is not None
+    assert app.push_handler.worker is v1
 
 
 def test_tc12_skip_waiting_avoids_stall():
     app = Application()
     app.register(make_worker())
-    app.apply_update()
     app.register(make_worker(version=2, cache="shell-v2", skip_waiting=True))
     assert not app.is_update_stuck()
     assert app.active.version == 2

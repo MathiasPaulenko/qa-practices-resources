@@ -167,12 +167,23 @@ class Application:
             raise InsecureContextError(
                 "service workers require a secure context (HTTPS or localhost)"
             )
+        previous = self.active
         worker.install(self.caches)
         if worker.state == "installed":
-            self.waiting = worker
-        else:
+            if previous is None:
+                # A first registration does not wait for a nonexistent incumbent;
+                # it activates, even though current pages are not controlled until reload/claim.
+                worker.activate(self.caches)
+                self.active = worker
+                self.push_handler = PushHandler(worker)
+            else:
+                self.waiting = worker
+        elif worker.state == "activated":
+            if previous is not None and previous is not worker:
+                previous.state = "redundant"
+            self.waiting = None
             self.active = worker
-        self.push_handler = PushHandler(worker)
+            self.push_handler = PushHandler(worker)
         return worker
 
     def apply_update(self) -> str:

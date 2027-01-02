@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline fallback</title>
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="offline-page">
+  <main class="offline-card">
+    <h1>Offline fallback</h1>
+    <p data-offline-state="served">This navigation was served from the service worker cache.</p>
+    <dl>
+      <div><dt>Source</dt><dd>shell-v1 Cache Storage</dd></div>
+      <div><dt>Network</dt><dd>browser context offline</dd></div>
+      <div><dt>Oracle</dt><dd>data-offline-state="served"</dd></div>
+    </dl>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ok 1 tests/sw-push.spec.js:24:1 › TC-09/10 registers, activates and precaches the shell (duration)
+  ok 2 tests/sw-push.spec.js:48:1 › TC-04 delivers a Chromium CDP push to the active registration (duration)
+  ok 3 tests/sw-push.spec.js:66:1 › TC-05 malformed CDP payload falls back without killing the worker (duration)
+  ok 4 tests/sw-push.spec.js:80:1 › TC-14 controlled navigation uses the offline fallback (duration)
+
+  4 passed (duration)

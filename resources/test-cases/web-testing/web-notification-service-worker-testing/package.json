@@ -1,0 +1,16 @@
+{
+  "name": "web-notification-service-worker-testing-companion",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:model": "pytest tests/",
+    "test:browser": "playwright test",
+    "proof": "node scripts/capture-playwright-proof.mjs && python scripts/capture_pytest_proof.py",
+    "proof:pytest": "python scripts/capture_pytest_proof.py",
+    "proof:visual": "node scripts/capture-visual-proof.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

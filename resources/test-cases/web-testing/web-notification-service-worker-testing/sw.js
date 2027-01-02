@@ -4,7 +4,7 @@
 // notificationclick routing, notificationclose analytics beacon.
 
 const CACHE_NAME = 'shell-v1';
-const SHELL = ['/', '/index.html', '/app.css', '/app.js', '/offline.html'];
+const SHELL = ['/', '/index.html', '/app.css', '/app.js', '/offline.html', '/icon-192.png', '/badge-72.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -41,14 +41,31 @@ self.addEventListener('push', (event) => {
   } catch (_err) {
     data = {};
   }
+  const notification = {
+    title: data.title || 'New update',
+    body: data.body || '',
+    url: data.url || '/',
+    actions: data.actions || [],
+  };
   event.waitUntil(
-    self.registration.showNotification(data.title || 'New update', {
-      body: data.body || '',
+    self.registration.showNotification(notification.title, {
+      body: notification.body,
       icon: '/icon-192.png',
       badge: '/badge-72.png',
-      data: { url: data.url || '/' },
-      actions: data.actions || [],
-    })
+      data: { url: notification.url },
+      actions: notification.actions,
+    }).then(() =>
+      self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+        for (const client of list) {
+          client.postMessage({
+            type: 'push-rendered',
+            title: notification.title,
+            body: notification.body,
+            url: notification.url,
+          });
+        }
+      })
+    )
   );
 });
 

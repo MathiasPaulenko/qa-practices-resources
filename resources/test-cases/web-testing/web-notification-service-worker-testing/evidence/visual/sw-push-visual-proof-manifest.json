@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "browser-visual-proof",
+  "captureSlug": "web-notification-service-worker-sw-push-visual-proof",
+  "capturedAt": "2027-01-02T08:06:13.079Z",
+  "command": "npm run proof:visual",
+  "capturePolicy": "Headless Chromium video and screenshots capture the controlled fixture DOM after real CDP injection, cache reads and offline navigation. Capture annotations prefixed with capture: are visual labels, not application behavior. This evidence does not show OS notification pixels or provider delivery.",
+  "environment": {
+    "os": "win32",
+    "arch": "x64",
+    "node": "v26.13.1",
+    "playwright": "1.66.1",
+    "chromium": "161.0.8219.4"
+  },
+  "sourceSha256": {
+    "index.html": "ca8333a186a9034ab2a04b9df2f7119cb90abe7aec4daea8d7a6e7cc4148834c",
+    "app.js": "73d3e0791b5298784f5ea49686dd78f3b565aa8014988c9b6b27b5ec88f52fc6",
+    "app.css": "efc5caa593ad76cb9817f71aa08c288f6b6b391a978119446a900a9b4b7be9c2",
+    "offline.html": "da546268d153f4f1b73efd08fd88af6acab88faee8300cb7f02ba413146c0b8c",
+    "sw.js": "4b869e2300e07a240183ddd18f68f9e31b427c3d67375c6783d21590b16ee5e7",
+    "serve.mjs": "006198f0517b47331426f1fb5e2db42fd96737a0bcd48a622562cc7bcdceab6b",
+    "playwright.config.mjs": "0d54433f0baa8732b13dea01b7cc96a32d0c116db92bea58d3f2a55f917426d3",
+    "tests/sw-push.spec.js": "31adc62b5c3a6d10bbca5b9b65cc7619e9a087d18b6bbc98dc784951e2d16839",
+    "scripts/capture-visual-proof.mjs": "b06dbeea4fca9b0e4cb63c87e877ff6bdc40f00f97564462903edca620972de3",
+    "package.json": "ee9eea8d428a6c4eca98c912109d481d98201084ca8ff39085732f640ed491b4"
+  },
+  "observations": {
+    "desktopSteps": [
+      {
+        "id": "activated-controlled-precached",
+        "atMs": 172,
+        "state": {
+          "swState": "activated",
+          "controlled": true,
+          "scope": "http://127.0.0.1:41737/",
+          "pushState": "idle",
+          "lastTitle": "",
+          "lastUrl": "",
+          "cacheCount": 7
+        },
+        "cachedShellPaths": [
+          "/",
+          "/app.css",
+          "/app.js",
+          "/badge-72.png",
+          "/icon-192.png",
+          "/index.html",
+          "/offline.html"
+        ]
+      },
+      {
+        "id": "valid-cdp-push-rendered",
+        "atMs": 1107,
+        "state": {
+          "swState": "activated",
+          "controlled": true,
+          "scope": "http://127.0.0.1:41737/",
+          "pushState": "rendered",
+          "lastTitle": "Order shipped",
+          "lastUrl": "/orders/A-1042",
+          "cacheCount": 7
+        },
+        "cdpResult": {}
+      },
+      {
+        "id": "malformed-cdp-push-fallback",
+        "atMs": 1887,
+        "state": {
+          "swState": "activated",
+          "controlled": true,
+          "scope": "http://127.0.0.1:41737/",
+          "pushState": "rendered",
+          "lastTitle": "New update",
+          "lastUrl": "/",
+          "cacheCount": 7
+        },
+        "cdpResult": {}
+      },
+      {
+        "id": "offline-fallback-served",
+        "atMs": 2644,
+        "state": {
+          "status": 200,
+          "heading": "Offline fallback",
+          "dataState": "served"
+        }
+      }
+    ],
+    "mobile": {
+      "pushState": {
+        "swState": "activated",
+        "controlled": true,
+        "scope": "http://127.0.0.1:41737/",
+        "pushState": "rendered",
+        "lastTitle": "Order shipped",
+        "lastUrl": "/orders/A-1042",
+        "cacheCount": 7
+      },
+      "offlineState": {
+        "status": 200,
+        "heading": "Offline fallback",
+        "dataState": "served"
+      }
+    }
+  },
+  "artifacts": {
+    "sw-push-state-desktop.webp": {
+      "codec": "webp",
+      "width": 1120,
+      "height": 630,
+      "pixFmt": "yuv420p",
+      "bytes": 38786,
+      "sha256": "4758a56ed2ac91a1a094af0ab38e31910cececc9b98eb344dbb85402d93bed02"
+    },
+    "sw-push-state-mobile.webp": {
+      "codec": "webp",
+      "width": 390,
+      "height": 844,
+      "pixFmt": "yuv420p",
+      "bytes": 32894,
+      "sha256": "a61c382b4800d3e1c6537e3e6ea50932af2a3f6131bc4b1aa37f55d5d3a7dce7"
+    },
+    "sw-push-offline-desktop.webp": {
+      "codec": "webp",
+      "width": 1120,
+      "height": 630,
+      "pixFmt": "yuv420p",
+      "bytes": 16172,
+      "sha256": "094c611fa4e00fdf85356fc65c394515aa37294bf3bebc1a69ededfc7ed4d959"
+    },
+    "sw-push-offline-mobile.webp": {
+      "codec": "webp",
+      "width": 390,
+      "height": 844,
+      "pixFmt": "yuv420p",
+      "bytes": 13636,
+      "sha256": "f9bdf9d2eca60eca14e632e01fb08d7fefda1ca196d60e151e13b51440338ea2"
+    },
+    "sw-push-visual-proof.mp4": {
+      "codec": "h264",
+      "width": 1120,
+      "height": 630,
+      "pixFmt": "yuv420p",
+      "bytes": 70970,
+      "sha256": "9279c348a91cddc5e8345117c4f5b4abacdbae66da9a8b2cabb6ed1efa36151a",
+      "sampleAspectRatio": "1:1",
+      "durationSeconds": 5.36
+    }
+  }
+}
